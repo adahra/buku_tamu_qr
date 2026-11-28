@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:registrasi_tamu/core/providers.dart';
 import 'package:registrasi_tamu/presentation/widgets/guest_tile.dart';
-
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
@@ -15,6 +14,13 @@ class HomeScreen extends ConsumerWidget {
       appBar: AppBar(
         title: const Text('Daftar Tamu'),
         centerTitle: true,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.file_upload),
+            onPressed: () => context.push('/csv-import'),
+            tooltip: 'Import CSV',
+          ),
+        ],
       ),
       body: guestsAsync.when(
         data: (guests) {
