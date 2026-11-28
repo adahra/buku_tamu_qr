@@ -1,0 +1,58 @@
+import 'package:drift/drift.dart';
+import 'package:registrasi_tamu/data/database/app_database.dart';
+import 'package:registrasi_tamu/domain/models/guest.dart';
+import 'package:registrasi_tamu/domain/models/qr_payload.dart';
+
+class GuestRepository {
+  final AppDatabase _db;
+
+  GuestRepository(this._db);
+
+  Future<GuestModel> upsertFromQr(QrPayload payload) async {
+    final now = DateTime.now();
+    final epochMs = now.millisecondsSinceEpoch;
+    final qrJson = payload.toJson();
+
+    // Check for existing first
+    final existing = await (_db.select(_db.guests)
+          ..where((t) => t.qrPayload.equals(qrJson)))
+        .getSingleOrNull();
+    
+    if (existing != null) {
+      return GuestModel.fromDrift(existing);
+    }
+
+    final companion = GuestsCompanion(
+      qrPayload: Value(qrJson),
+      nama: Value(payload.nama ?? ''),
+      instansi: Value(payload.instansi),
+      noMeja: Value(payload.noMeja),
+      scannedAt: Value(epochMs),
+      createdAt: Value(epochMs),
+    );
+
+    final id = await _db.into(_db.guests).insert(companion);
+    
+    return GuestModel(
+      id: id,
+      qrPayload: qrJson,
+      nama: payload.nama ?? '',
+      instansi: payload.instansi,
+      noMeja: payload.noMeja,
+      scannedAt: now,
+      createdAt: now,
+    );
+  }
+
+  Future<List<GuestModel>> getAll({int? limit, int? offset}) async {
+    final query = _db.select(_db.guests)..orderBy([(t) => OrderingTerm.desc(t.scannedAt)]);
+    if (limit != null) query.limit(limit, offset: offset);
+    final rows = await query.get();
+    return rows.map(GuestModel.fromDrift).toList();
+  }
+
+  Future<int> count() async {
+    final rows = await _db.select(_db.guests).get();
+    return rows.length;
+  }
+}

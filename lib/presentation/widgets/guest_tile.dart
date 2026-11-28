@@ -1,0 +1,59 @@
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:registrasi_tamu/domain/models/guest.dart';
+
+class GuestTile extends StatelessWidget {
+  final GuestModel guest;
+
+  const GuestTile({super.key, required this.guest});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final dateFormat = DateFormat('dd MMM yyyy, HH:mm', 'id_ID');
+
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      child: ListTile(
+        leading: CircleAvatar(
+          backgroundColor: theme.colorScheme.primaryContainer,
+          child: Text(
+            guest.nama.isNotEmpty ? guest.nama[0].toUpperCase() : '?',
+            style: TextStyle(
+              color: theme.colorScheme.onPrimaryContainer,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ),
+        title: Text(
+          guest.nama,
+          style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
+        ),
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (guest.instansi != null && guest.instansi!.isNotEmpty)
+              Text(
+                guest.instansi!,
+                style: TextStyle(fontSize: 13, color: theme.colorScheme.onSurfaceVariant),
+              ),
+            if (guest.noMeja != null && guest.noMeja!.isNotEmpty)
+              Text(
+                'Meja: ${guest.noMeja}',
+                style: TextStyle(fontSize: 13, color: theme.colorScheme.onSurfaceVariant),
+              ),
+            const SizedBox(height: 4),
+            Text(
+              'Scan: ${dateFormat.format(guest.scannedAt)}',
+              style: TextStyle(fontSize: 12, color: theme.colorScheme.onSurfaceVariant),
+            ),
+          ],
+        ),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () {
+          // Future: detail view
+        },
+      ),
+    );
+  }
+}
