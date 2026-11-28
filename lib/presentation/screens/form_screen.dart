@@ -18,6 +18,7 @@ class _FormScreenState extends ConsumerState<FormScreen> {
   final _namaController = TextEditingController();
   final _instansiController = TextEditingController();
   final _noMejaController = TextEditingController();
+  bool? _kehadiran; // true=Ya, false=Tidak
   bool _isSaving = false;
 
   @override
@@ -50,6 +51,7 @@ class _FormScreenState extends ConsumerState<FormScreen> {
           nama: _namaController.text.trim(),
           instansi: _instansiController.text.trim().isEmpty ? null : _instansiController.text.trim(),
           noMeja: _noMejaController.text.trim().isEmpty ? null : _noMejaController.text.trim(),
+          kehadiran: _kehadiran,
         ),
       );
 
@@ -130,6 +132,26 @@ class _FormScreenState extends ConsumerState<FormScreen> {
                     if (int.tryParse(value.trim()) == null) {
                       return 'Nomor meja harus berupa angka';
                     }
+                  }
+                  return null;
+                },
+              ),
+              const SizedBox(height: 16),
+              DropdownButtonFormField<bool>(
+                initialValue: _kehadiran,
+                decoration: const InputDecoration(
+                  labelText: 'Kehadiran *',
+                  hintText: 'Pilih kehadiran',
+                  prefixIcon: Icon(Icons.event_available),
+                ),
+                items: const [
+                  DropdownMenuItem(value: true, child: Text('Ya')),
+                  DropdownMenuItem(value: false, child: Text('Tidak')),
+                ],
+                onChanged: (value) => setState(() => _kehadiran = value),
+                validator: (value) {
+                  if (value == null) {
+                    return 'Kehadiran wajib dipilih';
                   }
                   return null;
                 },
