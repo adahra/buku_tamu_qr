@@ -1,0 +1,135 @@
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:registrasi_tamu/domain/models/guest.dart';
+
+class GuestDetailScreen extends StatelessWidget {
+  final GuestModel guest;
+
+  const GuestDetailScreen({super.key, required this.guest});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final dateFormat = DateFormat('dd MMM yyyy, HH:mm', 'id_ID');
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Detail Tamu'),
+        centerTitle: true,
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Center(
+            child: CircleAvatar(
+              radius: 36,
+              backgroundColor: theme.colorScheme.primaryContainer,
+              child: Text(
+                guest.nama.isNotEmpty ? guest.nama[0].toUpperCase() : '?',
+                style: TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                  color: theme.colorScheme.onPrimaryContainer,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Center(
+            child: Text(
+              guest.nama,
+              style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
+              textAlign: TextAlign.center,
+            ),
+          ),
+          const SizedBox(height: 24),
+          Card(
+            child: Column(
+              children: [
+                _DetailRow(
+                  icon: Icons.badge_outlined,
+                  label: 'ID Tamu',
+                  value: '#${guest.id}',
+                ),
+                const Divider(height: 1),
+                _DetailRow(
+                  icon: Icons.business_outlined,
+                  label: 'Instansi',
+                  value: (guest.instansi != null && guest.instansi!.isNotEmpty)
+                      ? guest.instansi!
+                      : '-',
+                ),
+                const Divider(height: 1),
+                _DetailRow(
+                  icon: Icons.table_restaurant_outlined,
+                  label: 'Nomor Meja',
+                  value: (guest.noMeja != null && guest.noMeja!.isNotEmpty)
+                      ? guest.noMeja!
+                      : '-',
+                ),
+                const Divider(height: 1),
+                _DetailRow(
+                  icon: Icons.qr_code_scanner,
+                  label: 'Waktu Scan',
+                  value: dateFormat.format(guest.scannedAt),
+                ),
+                const Divider(height: 1),
+                _DetailRow(
+                  icon: Icons.schedule,
+                  label: 'Waktu Terdaftar',
+                  value: dateFormat.format(guest.createdAt),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Payload QR',
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  SelectableText(
+                    guest.qrPayload,
+                    style: theme.textTheme.bodyMedium?.copyWith(fontFamily: 'monospace'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _DetailRow extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final String value;
+
+  const _DetailRow({
+    required this.icon,
+    required this.label,
+    required this.value,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      leading: Icon(icon),
+      title: Text(label, style: const TextStyle(fontSize: 13)),
+      subtitle: Text(
+        value,
+        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+      ),
+    );
+  }
+}

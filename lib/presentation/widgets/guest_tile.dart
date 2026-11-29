@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:registrasi_tamu/domain/models/guest.dart';
 
@@ -51,7 +52,7 @@ class GuestTile extends StatelessWidget {
         ),
         trailing: const Icon(Icons.chevron_right),
         onTap: () {
-          // Future: detail view
+          context.push('/guest-detail', extra: {'guest': guest});
         },
       ),
     );

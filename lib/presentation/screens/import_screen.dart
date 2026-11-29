@@ -1,13 +1,15 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:csv/csv.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:registrasi_tamu/core/providers.dart';
+import 'package:registrasi_tamu/core/utils/qr_pdf_exporter.dart';
 import 'package:registrasi_tamu/domain/models/qr_payload.dart';
 
 class ImportScreen extends ConsumerStatefulWidget {
@@ -21,6 +23,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
   List<QrPayload> _parsedPayloads = [];
   List<String> _errors = [];
   bool _isLoading = false;
+  bool _isExportingPdf = false;
 
   Future<void> _pickAndParseCsv() async {
     setState(() {
@@ -36,7 +39,9 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
       );
 
       if (files.isEmpty) {
-        setState(() => _isLoading = false);
+        ref.invalidate(guestListProvider);
+
+    setState(() => _isLoading = false);
         return;
       }
 
@@ -146,9 +151,11 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
     final csv = Csv(fieldDelimiter: ',', lineDelimiter: '\n');
     final csvString = csv.encode([headers, ...sampleRows]);
     final bytes = utf8.encode(csvString);
-    await Share.shareXFiles(
-      [XFile.fromData(bytes, name: 'template_qr_import.csv', mimeType: 'text/csv')],
-      text: 'Template CSV untuk import QR Code',
+    await SharePlus.instance.share(
+      ShareParams(
+        files: [XFile.fromData(bytes, name: 'template_qr_import.csv', mimeType: 'text/csv')],
+        text: 'Template CSV untuk import QR Code',
+      ),
     );
   }
 
@@ -170,6 +177,8 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
       }
     }
 
+    ref.invalidate(guestListProvider);
+
     setState(() => _isLoading = false);
 
     if (!mounted) return;
@@ -182,6 +191,123 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
     );
 
     context.go('/');
+  }
+
+  void _showSingleQrDialog(QrPayload payload) {
+    showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(payload.nama ?? 'QR Tamu'),
+        content: SizedBox(
+          width: 260,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(
+                width: 220,
+                height: 220,
+                child: QrImageView(
+                  data: payload.toJson(),
+                  version: QrVersions.auto,
+                  size: 220,
+                  backgroundColor: Colors.white,
+                ),
+              ),
+              const SizedBox(height: 12),
+              Text('ID: ${payload.id}', style: const TextStyle(fontWeight: FontWeight.w600)),
+              if (payload.instansi != null && payload.instansi!.isNotEmpty)
+                Text('Instansi: ${payload.instansi}'),
+              if (payload.noMeja != null && payload.noMeja!.isNotEmpty)
+                Text('No. Meja: ${payload.noMeja}'),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('Tutup'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showAllQrDialog() {
+    showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text('Semua QR Code (${_parsedPayloads.length})'),
+        content: SizedBox(
+          width: double.maxFinite,
+          height: 420,
+          child: ListView.separated(
+            itemCount: _parsedPayloads.length,
+            separatorBuilder: (_, _) => const Divider(height: 24),
+            itemBuilder: (context, index) {
+              final p = _parsedPayloads[index];
+              return Column(
+                children: [
+                  Text(
+                    '${index + 1}. ${p.nama ?? '-'}',
+                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                  ),
+                  if (p.instansi != null && p.instansi!.isNotEmpty)
+                    Text(p.instansi!, style: const TextStyle(fontSize: 13)),
+                  if (p.noMeja != null && p.noMeja!.isNotEmpty)
+                    Text('Meja: ${p.noMeja}', style: const TextStyle(fontSize: 13)),
+                  const SizedBox(height: 8),
+                  SizedBox(
+                    width: 160,
+                    height: 160,
+                    child: QrImageView(
+                      data: p.toJson(),
+                      version: QrVersions.auto,
+                      size: 160,
+                      backgroundColor: Colors.white,
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('Tutup'),
+          ),
+          FilledButton.icon(
+            onPressed: () => _exportAllQrPdf(context),
+            icon: const Icon(Icons.picture_as_pdf),
+            label: const Text('Simpan PDF'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _exportAllQrPdf([BuildContext? dialogContext]) async {
+    if (_isExportingPdf) return;
+    setState(() => _isExportingPdf = true);
+    try {
+      final bytes = await compute(buildQrPdf, _parsedPayloads);
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [XFile.fromData(bytes, name: 'qr_tamu.pdf', mimeType: 'application/pdf')],
+          text: 'Daftar QR Code Tamu',
+        ),
+      );
+    } catch (e) {
+      debugPrint('Error generating QR PDF: $e');
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Gagal membuat PDF: $e')),
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _isExportingPdf = false);
+      }
+    }
   }
 
   @override
@@ -293,11 +419,42 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
                                     leading: CircleAvatar(child: Text('${index + 1}')),
                                     title: Text(p.nama ?? '-'),
                                     subtitle: Text('ID: ${p.id}${p.instansi != null ? ' • ${p.instansi}' : ''}${p.noMeja != null ? ' • Meja ${p.noMeja}' : ''}${p.kehadiran != null ? ' • ${p.kehadiran! ? "Ya" : "Tidak"}' : ''}'),
+                                    trailing: IconButton(
+                                      icon: const Icon(Icons.qr_code),
+                                      tooltip: 'Generate QR',
+                                      onPressed: () => _showSingleQrDialog(p),
+                                    ),
                                   );
                                 },
                               ),
                             ),
                             const SizedBox(height: 16),
+                            OutlinedButton.icon(
+                              onPressed: _showAllQrDialog,
+                              icon: const Icon(Icons.qr_code_2),
+                              label: Text('Generate Semua QR (${_parsedPayloads.length})'),
+                              style: OutlinedButton.styleFrom(
+                                minimumSize: const Size(double.infinity, 48),
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            OutlinedButton.icon(
+                              onPressed: _isExportingPdf ? null : () => _exportAllQrPdf(),
+                              icon: _isExportingPdf
+                                  ? const SizedBox(
+                                      width: 20,
+                                      height: 20,
+                                      child: CircularProgressIndicator(strokeWidth: 2),
+                                    )
+                                  : const Icon(Icons.picture_as_pdf),
+                              label: Text(_isExportingPdf
+                                  ? 'Membuat PDF...'
+                                  : 'Simpan PDF (${_parsedPayloads.length} QR)'),
+                              style: OutlinedButton.styleFrom(
+                                minimumSize: const Size(double.infinity, 48),
+                              ),
+                            ),
+                            const SizedBox(height: 8),
                             FilledButton.icon(
                               onPressed: _isLoading ? null : _saveAll,
                               icon: _isLoading

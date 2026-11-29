@@ -1,10 +1,42 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:registrasi_tamu/core/providers.dart';
+import 'package:registrasi_tamu/core/utils/csv_exporter.dart';
 import 'package:registrasi_tamu/presentation/widgets/guest_tile.dart';
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
+
+  Future<void> _exportCsv(BuildContext context, WidgetRef ref) async {
+    try {
+      final guests = await ref.read(guestRepositoryProvider).getAll();
+      if (!context.mounted) return;
+      if (guests.isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Belum ada data tamu untuk diekspor')),
+        );
+        return;
+      }
+
+      final csvString = exportGuestsToCsv(guests);
+      final bytes = utf8.encode(csvString);
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [XFile.fromData(bytes, name: 'daftar_tamu.csv', mimeType: 'text/csv')],
+          text: 'Ekspor Daftar Tamu',
+        ),
+      );
+    } catch (e) {
+      debugPrint('Error exporting CSV: $e');
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Gagal mengekspor CSV: $e')),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -15,6 +47,11 @@ class HomeScreen extends ConsumerWidget {
         title: const Text('Daftar Tamu'),
         centerTitle: true,
         actions: [
+          IconButton(
+            icon: const Icon(Icons.file_download),
+            onPressed: () => _exportCsv(context, ref),
+            tooltip: 'Export CSV',
+          ),
           IconButton(
             icon: const Icon(Icons.file_upload),
             onPressed: () => context.push('/csv-import'),

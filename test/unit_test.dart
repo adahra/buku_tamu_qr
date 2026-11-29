@@ -2,6 +2,9 @@
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:registrasi_tamu/core/utils/csv_exporter.dart';
+import 'package:registrasi_tamu/data/database/app_database.dart';
+import 'package:registrasi_tamu/domain/models/guest.dart';
 import 'package:registrasi_tamu/domain/models/qr_payload.dart';
 
 void main() {
@@ -90,7 +93,128 @@ void main() {
       final p3 = QrPayload(id: 'TAMU-009', nama: 'User');
       
       expect(p1, equals(p2));
+      expect(p1.hashCode, equals(p2.hashCode));
       expect(p1, isNot(equals(p3)));
+    });
+
+    test('fromJson throws FormatException on invalid JSON', () {
+      expect(() => QrPayload.fromJson('not-valid-json'), throwsFormatException);
+    });
+  });
+
+  group('GuestModel', () {
+    final scannedAt = DateTime.fromMillisecondsSinceEpoch(1700000000000);
+    final createdAt = DateTime.fromMillisecondsSinceEpoch(1700000001000);
+
+    test('fromDrift converts Drift Guest row to GuestModel', () {
+      final driftGuest = Guest(
+        id: 1,
+        qrPayload: '{"id":"TAMU-001","nama":"Budi"}',
+        nama: 'Budi',
+        instansi: 'PT ABC',
+        noMeja: '5',
+        scannedAt: scannedAt.millisecondsSinceEpoch,
+        createdAt: createdAt.millisecondsSinceEpoch,
+      );
+
+      final model = GuestModel.fromDrift(driftGuest);
+
+      expect(model.id, 1);
+      expect(model.qrPayload, '{"id":"TAMU-001","nama":"Budi"}');
+      expect(model.nama, 'Budi');
+      expect(model.instansi, 'PT ABC');
+      expect(model.noMeja, '5');
+      expect(model.scannedAt, scannedAt);
+      expect(model.createdAt, createdAt);
+    });
+
+    test('toDrift converts GuestModel back to Drift Guest row', () {
+      final model = GuestModel(
+        id: 2,
+        qrPayload: '{"id":"TAMU-002","nama":"Siti"}',
+        nama: 'Siti',
+        instansi: null,
+        noMeja: null,
+        scannedAt: scannedAt,
+        createdAt: createdAt,
+      );
+
+      final driftGuest = model.toDrift();
+
+      expect(driftGuest.id, 2);
+      expect(driftGuest.qrPayload, '{"id":"TAMU-002","nama":"Siti"}');
+      expect(driftGuest.nama, 'Siti');
+      expect(driftGuest.instansi, isNull);
+      expect(driftGuest.noMeja, isNull);
+      expect(driftGuest.scannedAt, scannedAt.millisecondsSinceEpoch);
+      expect(driftGuest.createdAt, createdAt.millisecondsSinceEpoch);
+    });
+
+    test('equality and hashCode work correctly', () {
+      final g1 = GuestModel(
+        id: 1,
+        qrPayload: '{"id":"TAMU-001"}',
+        nama: 'Budi',
+        scannedAt: scannedAt,
+        createdAt: createdAt,
+      );
+      final g2 = GuestModel(
+        id: 1,
+        qrPayload: '{"id":"TAMU-001"}',
+        nama: 'Budi',
+        scannedAt: scannedAt,
+        createdAt: createdAt,
+      );
+      final g3 = GuestModel(
+        id: 2,
+        qrPayload: '{"id":"TAMU-002"}',
+        nama: 'Siti',
+        scannedAt: scannedAt,
+        createdAt: createdAt,
+      );
+
+      expect(g1, equals(g2));
+      expect(g1.hashCode, equals(g2.hashCode));
+      expect(g1, isNot(equals(g3)));
+    });
+  });
+
+  group('exportGuestsToCsv', () {
+    test('returns header only when guest list is empty', () {
+      final result = exportGuestsToCsv([]);
+      expect(result.trim(), 'id,nama,instansi,no_meja,scanned_at');
+    });
+
+    test('encodes guest list with optional fields and null values', () {
+      final scannedAt = DateTime(2026, 11, 30, 10, 30, 0);
+      final guests = [
+        GuestModel(
+          id: 1,
+          qrPayload: '{"id":"TAMU-001"}',
+          nama: 'Budi',
+          instansi: 'PT ABC',
+          noMeja: '5',
+          scannedAt: scannedAt,
+          createdAt: scannedAt,
+        ),
+        GuestModel(
+          id: 2,
+          qrPayload: '{"id":"TAMU-002"}',
+          nama: 'Siti',
+          instansi: null,
+          noMeja: null,
+          scannedAt: scannedAt,
+          createdAt: scannedAt,
+        ),
+      ];
+
+      final result = exportGuestsToCsv(guests);
+      final lines = result.trim().split('\n');
+
+      expect(lines.length, 3);
+      expect(lines[0], 'id,nama,instansi,no_meja,scanned_at');
+      expect(lines[1], '1,Budi,PT ABC,5,2026-11-30 10:30:00');
+      expect(lines[2], '2,Siti,,,2026-11-30 10:30:00');
     });
   });
 }
