@@ -11,93 +11,145 @@ class $GuestsTable extends Guests with TableInfo<$GuestsTable, Guest> {
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<int> id = GeneratedColumn<int>(
-      'id', aliasedName, false,
-      hasAutoIncrement: true,
-      type: DriftSqlType.int,
-      requiredDuringInsert: false,
-      defaultConstraints:
-          GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'));
-  static const VerificationMeta _qrPayloadMeta =
-      const VerificationMeta('qrPayload');
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _qrPayloadMeta = const VerificationMeta(
+    'qrPayload',
+  );
   @override
   late final GeneratedColumn<String> qrPayload = GeneratedColumn<String>(
-      'qr_payload', aliasedName, false,
-      type: DriftSqlType.string,
-      requiredDuringInsert: true,
-      defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'));
+    'qr_payload',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
   static const VerificationMeta _namaMeta = const VerificationMeta('nama');
   @override
   late final GeneratedColumn<String> nama = GeneratedColumn<String>(
-      'nama', aliasedName, false,
-      type: DriftSqlType.string, requiredDuringInsert: true);
-  static const VerificationMeta _instansiMeta =
-      const VerificationMeta('instansi');
+    'nama',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _instansiMeta = const VerificationMeta(
+    'instansi',
+  );
   @override
   late final GeneratedColumn<String> instansi = GeneratedColumn<String>(
-      'instansi', aliasedName, true,
-      type: DriftSqlType.string, requiredDuringInsert: false);
+    'instansi',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _noMejaMeta = const VerificationMeta('noMeja');
   @override
   late final GeneratedColumn<String> noMeja = GeneratedColumn<String>(
-      'no_meja', aliasedName, true,
-      type: DriftSqlType.string, requiredDuringInsert: false);
-  static const VerificationMeta _scannedAtMeta =
-      const VerificationMeta('scannedAt');
+    'no_meja',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _scannedAtMeta = const VerificationMeta(
+    'scannedAt',
+  );
   @override
   late final GeneratedColumn<int> scannedAt = GeneratedColumn<int>(
-      'scanned_at', aliasedName, false,
-      type: DriftSqlType.int, requiredDuringInsert: true);
-  static const VerificationMeta _createdAtMeta =
-      const VerificationMeta('createdAt');
+    'scanned_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
   @override
   late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
-      'created_at', aliasedName, false,
-      type: DriftSqlType.int, requiredDuringInsert: true);
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
   @override
-  List<GeneratedColumn> get $columns =>
-      [id, qrPayload, nama, instansi, noMeja, scannedAt, createdAt];
+  List<GeneratedColumn> get $columns => [
+    id,
+    qrPayload,
+    nama,
+    instansi,
+    noMeja,
+    scannedAt,
+    createdAt,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
   String get actualTableName => $name;
   static const String $name = 'guests';
   @override
-  VerificationContext validateIntegrity(Insertable<Guest> instance,
-      {bool isInserting = false}) {
+  VerificationContext validateIntegrity(
+    Insertable<Guest> instance, {
+    bool isInserting = false,
+  }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
     if (data.containsKey('qr_payload')) {
-      context.handle(_qrPayloadMeta,
-          qrPayload.isAcceptableOrUnknown(data['qr_payload']!, _qrPayloadMeta));
+      context.handle(
+        _qrPayloadMeta,
+        qrPayload.isAcceptableOrUnknown(data['qr_payload']!, _qrPayloadMeta),
+      );
     } else if (isInserting) {
       context.missing(_qrPayloadMeta);
     }
     if (data.containsKey('nama')) {
       context.handle(
-          _namaMeta, nama.isAcceptableOrUnknown(data['nama']!, _namaMeta));
+        _namaMeta,
+        nama.isAcceptableOrUnknown(data['nama']!, _namaMeta),
+      );
     } else if (isInserting) {
       context.missing(_namaMeta);
     }
     if (data.containsKey('instansi')) {
-      context.handle(_instansiMeta,
-          instansi.isAcceptableOrUnknown(data['instansi']!, _instansiMeta));
+      context.handle(
+        _instansiMeta,
+        instansi.isAcceptableOrUnknown(data['instansi']!, _instansiMeta),
+      );
     }
     if (data.containsKey('no_meja')) {
-      context.handle(_noMejaMeta,
-          noMeja.isAcceptableOrUnknown(data['no_meja']!, _noMejaMeta));
+      context.handle(
+        _noMejaMeta,
+        noMeja.isAcceptableOrUnknown(data['no_meja']!, _noMejaMeta),
+      );
     }
     if (data.containsKey('scanned_at')) {
-      context.handle(_scannedAtMeta,
-          scannedAt.isAcceptableOrUnknown(data['scanned_at']!, _scannedAtMeta));
+      context.handle(
+        _scannedAtMeta,
+        scannedAt.isAcceptableOrUnknown(data['scanned_at']!, _scannedAtMeta),
+      );
     } else if (isInserting) {
       context.missing(_scannedAtMeta);
     }
     if (data.containsKey('created_at')) {
-      context.handle(_createdAtMeta,
-          createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
     } else if (isInserting) {
       context.missing(_createdAtMeta);
     }
@@ -110,20 +162,34 @@ class $GuestsTable extends Guests with TableInfo<$GuestsTable, Guest> {
   Guest map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return Guest(
-      id: attachedDatabase.typeMapping
-          .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
-      qrPayload: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}qr_payload'])!,
-      nama: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}nama'])!,
-      instansi: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}instansi']),
-      noMeja: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}no_meja']),
-      scannedAt: attachedDatabase.typeMapping
-          .read(DriftSqlType.int, data['${effectivePrefix}scanned_at'])!,
-      createdAt: attachedDatabase.typeMapping
-          .read(DriftSqlType.int, data['${effectivePrefix}created_at'])!,
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      qrPayload: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}qr_payload'],
+      )!,
+      nama: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}nama'],
+      )!,
+      instansi: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}instansi'],
+      ),
+      noMeja: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}no_meja'],
+      ),
+      scannedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}scanned_at'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
     );
   }
 
@@ -141,14 +207,15 @@ class Guest extends DataClass implements Insertable<Guest> {
   final String? noMeja;
   final int scannedAt;
   final int createdAt;
-  const Guest(
-      {required this.id,
-      required this.qrPayload,
-      required this.nama,
-      this.instansi,
-      this.noMeja,
-      required this.scannedAt,
-      required this.createdAt});
+  const Guest({
+    required this.id,
+    required this.qrPayload,
+    required this.nama,
+    this.instansi,
+    this.noMeja,
+    required this.scannedAt,
+    required this.createdAt,
+  });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -174,15 +241,18 @@ class Guest extends DataClass implements Insertable<Guest> {
       instansi: instansi == null && nullToAbsent
           ? const Value.absent()
           : Value(instansi),
-      noMeja:
-          noMeja == null && nullToAbsent ? const Value.absent() : Value(noMeja),
+      noMeja: noMeja == null && nullToAbsent
+          ? const Value.absent()
+          : Value(noMeja),
       scannedAt: Value(scannedAt),
       createdAt: Value(createdAt),
     );
   }
 
-  factory Guest.fromJson(Map<String, dynamic> json,
-      {ValueSerializer? serializer}) {
+  factory Guest.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return Guest(
       id: serializer.fromJson<int>(json['id']),
@@ -208,23 +278,23 @@ class Guest extends DataClass implements Insertable<Guest> {
     };
   }
 
-  Guest copyWith(
-          {int? id,
-          String? qrPayload,
-          String? nama,
-          Value<String?> instansi = const Value.absent(),
-          Value<String?> noMeja = const Value.absent(),
-          int? scannedAt,
-          int? createdAt}) =>
-      Guest(
-        id: id ?? this.id,
-        qrPayload: qrPayload ?? this.qrPayload,
-        nama: nama ?? this.nama,
-        instansi: instansi.present ? instansi.value : this.instansi,
-        noMeja: noMeja.present ? noMeja.value : this.noMeja,
-        scannedAt: scannedAt ?? this.scannedAt,
-        createdAt: createdAt ?? this.createdAt,
-      );
+  Guest copyWith({
+    int? id,
+    String? qrPayload,
+    String? nama,
+    Value<String?> instansi = const Value.absent(),
+    Value<String?> noMeja = const Value.absent(),
+    int? scannedAt,
+    int? createdAt,
+  }) => Guest(
+    id: id ?? this.id,
+    qrPayload: qrPayload ?? this.qrPayload,
+    nama: nama ?? this.nama,
+    instansi: instansi.present ? instansi.value : this.instansi,
+    noMeja: noMeja.present ? noMeja.value : this.noMeja,
+    scannedAt: scannedAt ?? this.scannedAt,
+    createdAt: createdAt ?? this.createdAt,
+  );
   Guest copyWithCompanion(GuestsCompanion data) {
     return Guest(
       id: data.id.present ? data.id.value : this.id,
@@ -292,10 +362,10 @@ class GuestsCompanion extends UpdateCompanion<Guest> {
     this.noMeja = const Value.absent(),
     required int scannedAt,
     required int createdAt,
-  })  : qrPayload = Value(qrPayload),
-        nama = Value(nama),
-        scannedAt = Value(scannedAt),
-        createdAt = Value(createdAt);
+  }) : qrPayload = Value(qrPayload),
+       nama = Value(nama),
+       scannedAt = Value(scannedAt),
+       createdAt = Value(createdAt);
   static Insertable<Guest> custom({
     Expression<int>? id,
     Expression<String>? qrPayload,
@@ -316,14 +386,15 @@ class GuestsCompanion extends UpdateCompanion<Guest> {
     });
   }
 
-  GuestsCompanion copyWith(
-      {Value<int>? id,
-      Value<String>? qrPayload,
-      Value<String>? nama,
-      Value<String?>? instansi,
-      Value<String?>? noMeja,
-      Value<int>? scannedAt,
-      Value<int>? createdAt}) {
+  GuestsCompanion copyWith({
+    Value<int>? id,
+    Value<String>? qrPayload,
+    Value<String>? nama,
+    Value<String?>? instansi,
+    Value<String?>? noMeja,
+    Value<int>? scannedAt,
+    Value<int>? createdAt,
+  }) {
     return GuestsCompanion(
       id: id ?? this.id,
       qrPayload: qrPayload ?? this.qrPayload,
@@ -388,24 +459,26 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   List<DatabaseSchemaEntity> get allSchemaEntities => [guests];
 }
 
-typedef $$GuestsTableCreateCompanionBuilder = GuestsCompanion Function({
-  Value<int> id,
-  required String qrPayload,
-  required String nama,
-  Value<String?> instansi,
-  Value<String?> noMeja,
-  required int scannedAt,
-  required int createdAt,
-});
-typedef $$GuestsTableUpdateCompanionBuilder = GuestsCompanion Function({
-  Value<int> id,
-  Value<String> qrPayload,
-  Value<String> nama,
-  Value<String?> instansi,
-  Value<String?> noMeja,
-  Value<int> scannedAt,
-  Value<int> createdAt,
-});
+typedef $$GuestsTableCreateCompanionBuilder =
+    GuestsCompanion Function({
+      Value<int> id,
+      required String qrPayload,
+      required String nama,
+      Value<String?> instansi,
+      Value<String?> noMeja,
+      required int scannedAt,
+      required int createdAt,
+    });
+typedef $$GuestsTableUpdateCompanionBuilder =
+    GuestsCompanion Function({
+      Value<int> id,
+      Value<String> qrPayload,
+      Value<String> nama,
+      Value<String?> instansi,
+      Value<String?> noMeja,
+      Value<int> scannedAt,
+      Value<int> createdAt,
+    });
 
 class $$GuestsTableFilterComposer
     extends Composer<_$AppDatabase, $GuestsTable> {
@@ -417,25 +490,39 @@ class $$GuestsTableFilterComposer
     super.$removeJoinBuilderFromRootComposer,
   });
   ColumnFilters<int> get id => $composableBuilder(
-      column: $table.id, builder: (column) => ColumnFilters(column));
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<String> get qrPayload => $composableBuilder(
-      column: $table.qrPayload, builder: (column) => ColumnFilters(column));
+    column: $table.qrPayload,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<String> get nama => $composableBuilder(
-      column: $table.nama, builder: (column) => ColumnFilters(column));
+    column: $table.nama,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<String> get instansi => $composableBuilder(
-      column: $table.instansi, builder: (column) => ColumnFilters(column));
+    column: $table.instansi,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<String> get noMeja => $composableBuilder(
-      column: $table.noMeja, builder: (column) => ColumnFilters(column));
+    column: $table.noMeja,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<int> get scannedAt => $composableBuilder(
-      column: $table.scannedAt, builder: (column) => ColumnFilters(column));
+    column: $table.scannedAt,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<int> get createdAt => $composableBuilder(
-      column: $table.createdAt, builder: (column) => ColumnFilters(column));
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
 }
 
 class $$GuestsTableOrderingComposer
@@ -448,25 +535,39 @@ class $$GuestsTableOrderingComposer
     super.$removeJoinBuilderFromRootComposer,
   });
   ColumnOrderings<int> get id => $composableBuilder(
-      column: $table.id, builder: (column) => ColumnOrderings(column));
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<String> get qrPayload => $composableBuilder(
-      column: $table.qrPayload, builder: (column) => ColumnOrderings(column));
+    column: $table.qrPayload,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<String> get nama => $composableBuilder(
-      column: $table.nama, builder: (column) => ColumnOrderings(column));
+    column: $table.nama,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<String> get instansi => $composableBuilder(
-      column: $table.instansi, builder: (column) => ColumnOrderings(column));
+    column: $table.instansi,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<String> get noMeja => $composableBuilder(
-      column: $table.noMeja, builder: (column) => ColumnOrderings(column));
+    column: $table.noMeja,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<int> get scannedAt => $composableBuilder(
-      column: $table.scannedAt, builder: (column) => ColumnOrderings(column));
+    column: $table.scannedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<int> get createdAt => $composableBuilder(
-      column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$GuestsTableAnnotationComposer
@@ -500,20 +601,24 @@ class $$GuestsTableAnnotationComposer
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
 }
 
-class $$GuestsTableTableManager extends RootTableManager<
-    _$AppDatabase,
-    $GuestsTable,
-    Guest,
-    $$GuestsTableFilterComposer,
-    $$GuestsTableOrderingComposer,
-    $$GuestsTableAnnotationComposer,
-    $$GuestsTableCreateCompanionBuilder,
-    $$GuestsTableUpdateCompanionBuilder,
-    (Guest, BaseReferences<_$AppDatabase, $GuestsTable, Guest>),
-    Guest,
-    PrefetchHooks Function()> {
+class $$GuestsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $GuestsTable,
+          Guest,
+          $$GuestsTableFilterComposer,
+          $$GuestsTableOrderingComposer,
+          $$GuestsTableAnnotationComposer,
+          $$GuestsTableCreateCompanionBuilder,
+          $$GuestsTableUpdateCompanionBuilder,
+          (Guest, BaseReferences<_$AppDatabase, $GuestsTable, Guest>),
+          Guest,
+          PrefetchHooks Function()
+        > {
   $$GuestsTableTableManager(_$AppDatabase db, $GuestsTable table)
-      : super(TableManagerState(
+    : super(
+        TableManagerState(
           db: db,
           table: table,
           createFilteringComposer: () =>
@@ -522,61 +627,64 @@ class $$GuestsTableTableManager extends RootTableManager<
               $$GuestsTableOrderingComposer($db: db, $table: table),
           createComputedFieldComposer: () =>
               $$GuestsTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback: ({
-            Value<int> id = const Value.absent(),
-            Value<String> qrPayload = const Value.absent(),
-            Value<String> nama = const Value.absent(),
-            Value<String?> instansi = const Value.absent(),
-            Value<String?> noMeja = const Value.absent(),
-            Value<int> scannedAt = const Value.absent(),
-            Value<int> createdAt = const Value.absent(),
-          }) =>
-              GuestsCompanion(
-            id: id,
-            qrPayload: qrPayload,
-            nama: nama,
-            instansi: instansi,
-            noMeja: noMeja,
-            scannedAt: scannedAt,
-            createdAt: createdAt,
-          ),
-          createCompanionCallback: ({
-            Value<int> id = const Value.absent(),
-            required String qrPayload,
-            required String nama,
-            Value<String?> instansi = const Value.absent(),
-            Value<String?> noMeja = const Value.absent(),
-            required int scannedAt,
-            required int createdAt,
-          }) =>
-              GuestsCompanion.insert(
-            id: id,
-            qrPayload: qrPayload,
-            nama: nama,
-            instansi: instansi,
-            noMeja: noMeja,
-            scannedAt: scannedAt,
-            createdAt: createdAt,
-          ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> qrPayload = const Value.absent(),
+                Value<String> nama = const Value.absent(),
+                Value<String?> instansi = const Value.absent(),
+                Value<String?> noMeja = const Value.absent(),
+                Value<int> scannedAt = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+              }) => GuestsCompanion(
+                id: id,
+                qrPayload: qrPayload,
+                nama: nama,
+                instansi: instansi,
+                noMeja: noMeja,
+                scannedAt: scannedAt,
+                createdAt: createdAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String qrPayload,
+                required String nama,
+                Value<String?> instansi = const Value.absent(),
+                Value<String?> noMeja = const Value.absent(),
+                required int scannedAt,
+                required int createdAt,
+              }) => GuestsCompanion.insert(
+                id: id,
+                qrPayload: qrPayload,
+                nama: nama,
+                instansi: instansi,
+                noMeja: noMeja,
+                scannedAt: scannedAt,
+                createdAt: createdAt,
+              ),
           withReferenceMapper: (p0) => p0
               .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
               .toList(),
           prefetchHooksCallback: null,
-        ));
+        ),
+      );
 }
 
-typedef $$GuestsTableProcessedTableManager = ProcessedTableManager<
-    _$AppDatabase,
-    $GuestsTable,
-    Guest,
-    $$GuestsTableFilterComposer,
-    $$GuestsTableOrderingComposer,
-    $$GuestsTableAnnotationComposer,
-    $$GuestsTableCreateCompanionBuilder,
-    $$GuestsTableUpdateCompanionBuilder,
-    (Guest, BaseReferences<_$AppDatabase, $GuestsTable, Guest>),
-    Guest,
-    PrefetchHooks Function()>;
+typedef $$GuestsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $GuestsTable,
+      Guest,
+      $$GuestsTableFilterComposer,
+      $$GuestsTableOrderingComposer,
+      $$GuestsTableAnnotationComposer,
+      $$GuestsTableCreateCompanionBuilder,
+      $$GuestsTableUpdateCompanionBuilder,
+      (Guest, BaseReferences<_$AppDatabase, $GuestsTable, Guest>),
+      Guest,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;

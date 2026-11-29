@@ -30,21 +30,19 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
     });
 
     try {
-      final result = await FilePicker.platform.pickFiles(
+      final files = await FilePicker.pickFiles(
         type: FileType.custom,
         allowedExtensions: ['csv'],
-        withData: true,
       );
 
-      if (result == null || result.files.isEmpty) {
+      if (files.isEmpty) {
         setState(() => _isLoading = false);
         return;
       }
 
-      final file = result.files.first;
-      final csvString = file.bytes != null
-          ? utf8.decode(file.bytes!)
-          : await File(file.path!).readAsString();
+      final file = files.first;
+      final bytes = await file.readAsBytes();
+      final csvString = utf8.decode(bytes);
 
       _parseCsv(csvString);
     } catch (e) {
@@ -57,10 +55,8 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
 
   void _parseCsv(String csvString) {
     try {
-      final rows = const CsvToListConverter(
-        fieldDelimiter: ',',
-        eol: '\n',
-      ).convert(csvString, shouldParseNumbers: false);
+      final csv = Csv(fieldDelimiter: ',', lineDelimiter: '\n');
+      final rows = csv.decode(csvString);
 
       if (rows.isEmpty) {
         setState(() {
@@ -147,10 +143,9 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
       ['2', 'Siti Rahayu', 'CV. Sejahtera', 'B2', 'Tidak'],
       ['3', 'Ahmad Fauzi', 'Perusahaan ABC', 'C3', 'Ya'],
     ];
-
-    final csvString = const ListToCsvConverter().convert([headers, ...sampleRows]);
+    final csv = Csv(fieldDelimiter: ',', lineDelimiter: '\n');
+    final csvString = csv.encode([headers, ...sampleRows]);
     final bytes = utf8.encode(csvString);
-
     await Share.shareXFiles(
       [XFile.fromData(bytes, name: 'template_qr_import.csv', mimeType: 'text/csv')],
       text: 'Template CSV untuk import QR Code',
