@@ -2,9 +2,9 @@
 
 ## Ringkasan Proyek & Tech Stack
 
-Aplikasi Flutter Android untuk registrasi tamu via QR Code (offline-first). QR berisi JSON `{id, nama?, instansi?, noMeja?}`, form pre-filled, simpan ke SQLite (Drift), deteksi duplikat via unique constraint.
+Aplikasi Flutter Android untuk registrasi tamu via QR Code (offline-first). QR berisi JSON `{id, nama?, instansi?, noMeja?, kehadiran?}`, form pre-filled, simpan ke SQLite (Drift), deteksi duplikat via unique constraint. Fitur tambahan: ekspor/impor CSV, generate PDF QR code, detail tamu.
 
-**Stack:** Flutter 3.13+, Dart 3, `mobile_scanner` (QR), `drift` + `sqlite3_flutter_libs` (DB), `go_router` (navigasi), `flutter_riverpod` (DI/state), `intl` (format tanggal).
+**Stack:** Flutter 3.13+, Dart 3, `mobile_scanner` (QR), `drift` + `sqlite3_flutter_libs` (DB), `go_router` (navigasi), `flutter_riverpod` (DI/state), `intl` (format tanggal), `csv` + `file_picker` + `share_plus` (CSV import/export), `pdf` + `qr_flutter` (PDF QR export), `flutter_hooks`.
 
 ## Arsitektur & Struktur Direktori
 
@@ -13,8 +13,11 @@ lib/
 ├── main.dart                      # Entry: ProviderScope + MaterialApp.router
 ├── core/
 │   ├── providers.dart             # Riverpod providers: db, repo, router, guestList
-│   └── router/
-│       └── app_router.dart        # GoRouter: / (home), /scan, /form (extra: qrPayload)
+│   ├── router/
+│   │   └── app_router.dart        # GoRouter: /, /scan, /form, /csv-import, /guest-detail
+│   └── utils/
+│       ├── csv_exporter.dart      # Export GuestModel list ke CSV string
+│       └── qr_pdf_exporter.dart   # Generate PDF A4 dengan QR codes (grid 2×3, 6/halaman)
 ├── data/
 │   ├── database/
 │   │   ├── app_database.dart      # Drift schema: Guests(id, qrPayload UNIQUE, nama, instansi, noMeja, scannedAt, createdAt)
@@ -22,18 +25,20 @@ lib/
 │   └── repositories/
 │       └── guest_repository.dart  # upsertFromQr(QrPayload), getAll(limit,offset), count()
 ├── domain/models/
-│   ├── qr_payload.dart            # QrPayload: id(String), nama?, instansi?, noMeja? + fromJson/toJson/copyWith/isValid
+│   ├── qr_payload.dart            # QrPayload: id, nama?, instansi?, noMeja?, kehadiran? + fromJson/toJson/copyWith/isValid
 │   └── guest.dart                 # GuestModel: wraps Drift row, DateTime conversion (epoch ms)
 └── presentation/
     ├── screens/
-    │   ├── home_screen.dart       # ConsumerWidget: AsyncValue<List<GuestModel>>, ListView + FAB→/scan
+    │   ├── home_screen.dart       # ConsumerWidget: AsyncValue<List<GuestModel>>, ListView + FAB→/scan, AppBar: export/import CSV
     │   ├── scan_screen.dart       # ConsumerStatefulWidget: MobileScannerController, onDetect→parse JSON→push /form
-    │   └── form_screen.dart       # ConsumerStatefulWidget: FormState, TextEditingControllers, validasi, simpan
+    │   ├── form_screen.dart       # ConsumerStatefulWidget: FormState, TextEditingControllers, validasi, simpan, kehadiran radio
+    │   ├── import_screen.dart     # ConsumerStatefulWidget: CSV pick, parse, QR preview dialog, batch save, PDF export
+    │   └── guest_detail_screen.dart # StatelessWidget: detail tamu + QR payload
     └── widgets/
         └── guest_tile.dart        # StatelessWidget: Card/ListTile dengan nama, instansi, noMeja, waktu scan
 
 test/
-├── unit_test.dart                 # QrPayload tests (fromJson, toJson, copyWith, isValid, equality)
+├── unit_test.dart                 # QrPayload, GuestModel, exportGuestsToCsv tests
 └── widget_test.dart               # HomeScreen build test
 
 android/
@@ -46,6 +51,9 @@ android/
 QR Scan (ScanScreen) → QrPayload.fromJson() → context.push('/form', extra: {'qrPayload': payload})
 → FormScreen (pre-filled) → validate → GuestRepository.upsertFromQr() → Drift insert (onConflict: return existing)
 → pop to HomeScreen → guestListProvider.refresh() → ListView update
+
+CSV Import (ImportScreen) → parse CSV → list QrPayload → preview QR dialog → batch save via upsertFromQr
+→ PDF export (optional) → share sheet
 ```
 
 ## Perintah Build, Run, & Test
@@ -98,19 +106,29 @@ flutter test --coverage        # Coverage report (lcov.info)
 - Route di `app_router.dart` only.
 - Pass data via `state.extra` (Map), bukan query params.
 - `context.push('/form', extra: {'qrPayload': payload})` → `FormScreen(qrPayload: extra['qrPayload'])`.
+- `/guest-detail` extra: `{'guest': GuestModel}`.
 
 ### QR & Form
 - `QrPayload.fromJson` tolerant: missing optional fields → null, invalid JSON → throw FormatException.
-- Form validation: `nama` required min 2 char, `noMeja` numeric only (jika diisi), `instansi` free text.
+- Form validation: `nama` required min 2 char, `noMeja` numeric only (jika diisi), `instansi` free text, `kehadiran` radio (Ya/Tidak).
 - Duplicate handling: `GuestRepository` return existing → UI show snackbar "Tamu sudah terdaftar".
 
+### CSV Import/Export
+- Export: `csv_exporter.dart` → header `id,nama,instansi,no_meja,scanned_at` + rows, share via `share_plus`.
+- Import: `file_picker` pick CSV → parse header case-insensitive → `id` & `nama` wajib, `kehadiran` parse `true/false/yes/no/ya/tidak/1/0`.
+- Template CSV download di ImportScreen.
+
+### PDF QR Export
+- `qr_pdf_exporter.dart`: A4, grid 2×3 (6 QR/halaman), each card: QR code + nama + instansi + noMeja.
+- Uses `pdf` + `qr_flutter` (via `pw.BarcodeWidget`).
+
 ### Error Handling
-- `try/catch` di repository & UI action (`_save`, `_onDetect`).
+- `try/catch` di repository & UI action (`_save`, `_onDetect`, `_pickAndParseCsv`, `_saveAll`).
 - UI: `AsyncValue.when(data, loading, error)` di HomeScreen; snackbar untuk user-facing error.
 - Jangan swallow exception tanpa log; minimal `debugPrint` atau `ScaffoldMessenger`.
 
 ### Testing
-- Unit: domain models (`QrPayload`) di `test/unit_test.dart`.
+- Unit: domain models (`QrPayload`, `GuestModel`), utils (`exportGuestsToCsv`) di `test/unit_test.dart`.
 - Widget: screen build + basic interaction di `test/widget_test.dart`.
 - Mock: gunakan `ProviderScope` override untuk repo/db di widget test (belum diimplementasikan).
 
