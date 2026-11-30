@@ -2,9 +2,9 @@
 
 ## Ringkasan Proyek & Tech Stack
 
-Aplikasi Flutter Android untuk registrasi tamu via QR Code (offline-first). QR berisi JSON `{id, nama?, instansi?, noMeja?, kehadiran?}`, form pre-filled, simpan ke SQLite (Drift), deteksi duplikat via unique constraint. Fitur tambahan: ekspor/impor CSV, generate PDF QR code, detail tamu.
+Aplikasi Flutter Android untuk registrasi tamu via QR Code (offline-first). QR berisi JSON `{id, nama?, instansi?, noMeja?, kehadiran?}`, form pre-filled, simpan ke SQLite (Drift), deteksi duplikat via unique constraint. Fitur tambahan: enkripsi payload QR (AES-256-CBC), ekspor/impor CSV, generate PDF QR code, detail tamu.
 
-**Stack:** Flutter 3.13+, Dart 3, `mobile_scanner` (QR), `drift` + `sqlite3_flutter_libs` (DB), `go_router` (navigasi), `flutter_riverpod` (DI/state), `intl` (format tanggal), `csv` + `file_picker` + `share_plus` (CSV import/export), `pdf` + `qr_flutter` (PDF QR export), `flutter_hooks`.
+**Stack:** Flutter 3.13+, Dart 3, `mobile_scanner` (QR), `drift` + `sqlite3_flutter_libs` (DB), `go_router` (navigasi), `flutter_riverpod` + `riverpod_annotation` (DI/state), `intl` (format tanggal), `csv` + `file_picker` + `share_plus` (CSV import/export), `pdf` + `qr_flutter` (PDF QR export), `encrypt` (AES-256-CBC), `flutter_hooks`.
 
 ## Arsitektur & Struktur Direktori
 
@@ -17,11 +17,12 @@ lib/
 │   │   └── app_router.dart        # GoRouter: /, /scan, /form, /csv-import, /guest-detail
 │   └── utils/
 │       ├── csv_exporter.dart      # Export GuestModel list ke CSV string
+│       ├── qr_crypto.dart         # AES-256-CBC encrypt/decrypt QR payload (format: ivBase64:cipherBase64)
 │       └── qr_pdf_exporter.dart   # Generate PDF A4 dengan QR codes (grid 2×3, 6/halaman)
 ├── data/
 │   ├── database/
 │   │   ├── app_database.dart      # Drift schema: Guests(id, qrPayload UNIQUE, nama, instansi, noMeja, scannedAt, createdAt)
-│   │   └── app_database.g.dart    # Generated Drift code (build_runner)
+│   │   └── app_database.g.dart    # Generated Drift code (build_runner) — JANGAN EDIT MANUAL
 │   └── repositories/
 │       └── guest_repository.dart  # upsertFromQr(QrPayload), getAll(limit,offset), count()
 ├── domain/models/
@@ -30,12 +31,12 @@ lib/
 └── presentation/
     ├── screens/
     │   ├── home_screen.dart       # ConsumerWidget: AsyncValue<List<GuestModel>>, ListView + FAB→/scan, AppBar: export/import CSV
-    │   ├── scan_screen.dart       # ConsumerStatefulWidget: MobileScannerController, onDetect→parse JSON→push /form
-    │   ├── form_screen.dart       # ConsumerStatefulWidget: FormState, TextEditingControllers, validasi, simpan, kehadiran radio
-    │   ├── import_screen.dart     # ConsumerStatefulWidget: CSV pick, parse, QR preview dialog, batch save, PDF export
-    │   └── guest_detail_screen.dart # StatelessWidget: detail tamu + QR payload
+    │   ├── scan_screen.dart       # MobileScannerController, onDetect→parse JSON→push /form
+    │   ├── form_screen.dart       # FormState, validasi, simpan, kehadiran radio, duplicate snackbar
+    │   ├── import_screen.dart     # CSV pick, parse, QR preview dialog, batch save, PDF export
+    │   └── guest_detail_screen.dart # Detail tamu + QR payload
     └── widgets/
-        └── guest_tile.dart        # StatelessWidget: Card/ListTile dengan nama, instansi, noMeja, waktu scan
+        └── guest_tile.dart        # Card/ListTile: nama, instansi, noMeja, waktu scan
 
 test/
 ├── unit_test.dart                 # QrPayload, GuestModel, exportGuestsToCsv tests
@@ -43,17 +44,19 @@ test/
 
 android/
 ├── app/src/main/AndroidManifest.xml  # CAMERA permission + hardware features
-└── app/build.gradle.kts           # namespace io.github.adahra.registrasi_tamu, minSdk=flutter.default
+└── app/build.gradle.kts              # namespace io.github.adahra.registrasi_tamu, minSdk=flutter.default
+
+.github/workflows/release.yml     # CI: analyze → test → build APK --split-per-abi → GitHub Release
 ```
 
 **Pola Data Flow:**
 ```
-QR Scan (ScanScreen) → QrPayload.fromJson() → context.push('/form', extra: {'qrPayload': payload})
-→ FormScreen (pre-filled) → validate → GuestRepository.upsertFromQr() → Drift insert (onConflict: return existing)
-→ pop to HomeScreen → guestListProvider.refresh() → ListView update
+QR Scan → (decrypt jika terenkripsi) → QrPayload.fromJson()
+→ FormScreen (pre-filled) → validate → GuestRepository.upsertFromQr()
+→ Drift insert (onConflict: return existing) → pop → guestListProvider.refresh()
 
-CSV Import (ImportScreen) → parse CSV → list QrPayload → preview QR dialog → batch save via upsertFromQr
-→ PDF export (optional) → share sheet
+CSV Import → parse → list QrPayload → preview QR dialog → batch upsertFromQr
+→ PDF export (opsional) → share sheet
 ```
 
 ## Perintah Build, Run, & Test
@@ -64,17 +67,18 @@ flutter pub get
 flutter pub run build_runner build --delete-conflicting-outputs
 
 # Development
-flutter run                    # Debug di device/emulator
-flutter run --release          # Profile/release mode
+flutter run                              # Debug di device/emulator
 
 # Build
-flutter build apk --debug      # APK debug
-flutter build apk --release    # APK release (butuh signing config di build.gradle.kts)
+flutter build apk --debug
+flutter build apk --release              # Butuh signing config di build.gradle.kts
+flutter build apk --release --split-per-abi  # Split per ABI (dipakai CI)
 
 # Quality
-flutter analyze                # Static analysis (lints)
-flutter test                   # Unit + widget tests
-flutter test --coverage        # Coverage report (lcov.info)
+flutter analyze                          # Static analysis (lints)
+flutter test                             # Unit + widget tests
+flutter test --coverage                  # Coverage report (lcov.info)
+dart format .                            # Format kode
 ```
 
 ## Konvensi & Aturan Penulisan Kode
@@ -83,7 +87,7 @@ flutter test --coverage        # Coverage report (lcov.info)
 - **Bahasa:** Dart 3, null-safety wajib, `analysis_options.yaml` = `flutter_lints` (strict).
 - **Format:** `dart format .` sebelum commit.
 - **Naming:** `lowerCamelCase` variabel/fungsi, `UpperCamelCase` class/type, `snake_case` file & package.
-- **Imports:** Urut: `dart:*`, `package:flutter/*`, `package:<pub_deps>`, `package:registrasi_tamu/*` (relatif).
+- **Imports:** Urut: `dart:*`, `package:flutter/*`, `package:<pub_deps>`, `package:registrasi_tamu/*`.
 - **Widget:** Prefer `const` constructor, `ConsumerWidget`/`ConsumerStatefulWidget` untuk Riverpod.
 
 ### Database (Drift)
@@ -100,46 +104,43 @@ flutter test --coverage        # Coverage report (lcov.info)
 ### State Management (Riverpod)
 - Provider di `core/providers.dart` only.
 - Gunakan `Provider` untuk stateless (db, repo, router), `FutureProvider` untuk list.
-- UI watch via `ref.watch(provider)` di `build`, `ref.read(provider)` di callback.
+- UI: `ref.watch(provider)` di `build`, `ref.read(provider)` di callback.
 
 ### Routing (go_router)
 - Route di `app_router.dart` only.
 - Pass data via `state.extra` (Map), bukan query params.
-- `context.push('/form', extra: {'qrPayload': payload})` → `FormScreen(qrPayload: extra['qrPayload'])`.
-- `/guest-detail` extra: `{'guest': GuestModel}`.
+- `/form` extra: `{'qrPayload': QrPayload}` · `/guest-detail` extra: `{'guest': GuestModel}`.
 
-### QR & Form
+### QR & Enkripsi
 - `QrPayload.fromJson` tolerant: missing optional fields → null, invalid JSON → throw FormatException.
-- Form validation: `nama` required min 2 char, `noMeja` numeric only (jika diisi), `instansi` free text, `kehadiran` radio (Ya/Tidak).
-- Duplicate handling: `GuestRepository` return existing → UI show snackbar "Tamu sudah terdaftar".
+- `QrCrypto.encrypt/decrypt` (AES-256-CBC): format output `<ivBase64>:<cipherBase64>`.
+- Deteksi QR terenkripsi vs plain JSON dilakukan sebelum `fromJson`.
+
+### Form Validation
+- `nama` required min 2 char · `noMeja` numeric only jika diisi · `instansi` free text.
+- `kehadiran` radio (Ya/Tidak). Duplicate → snackbar "Tamu sudah terdaftar".
 
 ### CSV Import/Export
-- Export: `csv_exporter.dart` → header `id,nama,instansi,no_meja,scanned_at` + rows, share via `share_plus`.
-- Import: `file_picker` pick CSV → parse header case-insensitive → `id` & `nama` wajib, `kehadiran` parse `true/false/yes/no/ya/tidak/1/0`.
-- Template CSV download di ImportScreen.
+- Export: header `id,nama,instansi,no_meja,scanned_at` + rows, share via `share_plus`.
+- Import: header case-insensitive, `id` & `nama` wajib, `kehadiran` parse `true/false/yes/no/ya/tidak/1/0`.
+- Template CSV tersedia di ImportScreen.
 
 ### PDF QR Export
-- `qr_pdf_exporter.dart`: A4, grid 2×3 (6 QR/halaman), each card: QR code + nama + instansi + noMeja.
-- Uses `pdf` + `qr_flutter` (via `pw.BarcodeWidget`).
+- `qr_pdf_exporter.dart`: A4, grid 2×3 (6 QR/halaman), tiap kartu: QR + nama + instansi + noMeja.
 
 ### Error Handling
 - `try/catch` di repository & UI action (`_save`, `_onDetect`, `_pickAndParseCsv`, `_saveAll`).
 - UI: `AsyncValue.when(data, loading, error)` di HomeScreen; snackbar untuk user-facing error.
-- Jangan swallow exception tanpa log; minimal `debugPrint` atau `ScaffoldMessenger`.
-
-### Testing
-- Unit: domain models (`QrPayload`, `GuestModel`), utils (`exportGuestsToCsv`) di `test/unit_test.dart`.
-- Widget: screen build + basic interaction di `test/widget_test.dart`.
-- Mock: gunakan `ProviderScope` override untuk repo/db di widget test (belum diimplementasikan).
+- Jangan swallow exception tanpa log; minimal `debugPrint`.
 
 ### Hal yang Dihindari
-- ❌ Edit file `.g.dart` (generated) manual.
-- ❌ Business logic di widget `build()`; pindah ke repository/notifier.
-- ❌ `setState` di `ConsumerStatefulWidget` untuk data dari Riverpod; gunakan `ref.watch`.
-- ❌ Hardcode string UI; gunakan `const` atau `AppLocalizations` (jika i18n nanti).
-- ❌ Import `dart:io` di kode shared (platform-specific); wrap di service/platform channel.
+- ❌ Edit `.g.dart` (generated) manual.
+- ❌ Business logic di widget `build()`; pindah ke repository.
+- ❌ `setState` untuk data Riverpod; gunakan `ref.watch`.
+- ❌ Hardcode string UI.
+- ❌ Import `dart:io` di kode shared; wrap di service.
 - ❌ Menambah dependency baru tanpa alasan kuat (YAGNI).
 
 ---
 
-**Catatan:** File ini dibuat otomatis berdasarkan inspeksi kode. Perbarui saat arsitektur/dependency berubah signifikan.
+**Catatan:** Perbarui file ini saat arsitektur atau dependency berubah signifikan.
