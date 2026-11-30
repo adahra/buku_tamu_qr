@@ -14,21 +14,25 @@ class Guests extends Table {
   TextColumn get noMeja => text().nullable()();
   IntColumn get scannedAt => integer()();
   IntColumn get createdAt => integer()();
+  TextColumn get customFields => text().withDefault(const Constant('{}'))();
 }
 
 @DriftDatabase(tables: [Guests])
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection());
 
+  AppDatabase.forTesting(QueryExecutor executor) : super(executor);
+
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
         onCreate: (m) => m.createAll(),
         onUpgrade: (m, from, to) async {
-          await m.deleteTable(guests.actualTableName);
-          await m.createAll();
+          if (from == 1 && to >= 2) {
+            await m.addColumn(guests, guests.customFields);
+          }
         },
       );
 
