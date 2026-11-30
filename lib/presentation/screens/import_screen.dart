@@ -39,9 +39,8 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
       );
 
       if (files.isEmpty) {
-        ref.invalidate(guestListProvider);
-
-    setState(() => _isLoading = false);
+        // User membatalkan — tidak perlu invalidate
+        setState(() => _isLoading = false);
         return;
       }
 
@@ -170,8 +169,12 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
 
     for (final payload in _parsedPayloads) {
       try {
-        await repo.upsertFromQr(payload);
-        success++;
+        final result = await repo.upsertFromQr(payload);
+        if (result.isDuplicate) {
+          duplicate++;
+        } else {
+          success++;
+        }
       } catch (e) {
         duplicate++;
       }

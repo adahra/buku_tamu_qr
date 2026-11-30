@@ -8,16 +8,20 @@ class GuestRepository {
 
   GuestRepository(this._db);
 
-  Future<GuestModel> upsertFromQr(QrPayload payload) async {
+  /// Menyimpan tamu dari QR payload.
+  /// - Jika sudah ada (berdasarkan `qrPayload` JSON), data diperbarui dan
+  ///   `isDuplicate` bernilai `true`.
+  /// - Jika baru, diinsert dan `isDuplicate` bernilai `false`.
+  Future<({GuestModel guest, bool isDuplicate})> upsertFromQr(QrPayload payload) async {
     final now = DateTime.now();
     final epochMs = now.millisecondsSinceEpoch;
     final qrJson = payload.toJson();
 
-    // Check for existing first
+    // Cek apakah sudah ada berdasarkan payload JSON (unique constraint)
     final existing = await (_db.select(_db.guests)
           ..where((t) => t.qrPayload.equals(qrJson)))
         .getSingleOrNull();
-    
+
     if (existing != null) {
       await (_db.update(_db.guests)..where((t) => t.id.equals(existing.id))).write(
         GuestsCompanion(
@@ -28,14 +32,17 @@ class GuestRepository {
           scannedAt: Value(epochMs),
         ),
       );
-      return GuestModel(
-        id: existing.id,
-        qrPayload: qrJson,
-        nama: payload.nama ?? existing.nama,
-        instansi: payload.instansi,
-        noMeja: payload.noMeja,
-        scannedAt: now,
-        createdAt: DateTime.fromMillisecondsSinceEpoch(existing.createdAt),
+      return (
+        guest: GuestModel(
+          id: existing.id,
+          qrPayload: qrJson,
+          nama: payload.nama ?? existing.nama,
+          instansi: payload.instansi,
+          noMeja: payload.noMeja,
+          scannedAt: now,
+          createdAt: DateTime.fromMillisecondsSinceEpoch(existing.createdAt),
+        ),
+        isDuplicate: true,
       );
     }
 
@@ -49,20 +56,24 @@ class GuestRepository {
     );
 
     final id = await _db.into(_db.guests).insert(companion);
-    
-    return GuestModel(
-      id: id,
-      qrPayload: qrJson,
-      nama: payload.nama ?? '',
-      instansi: payload.instansi,
-      noMeja: payload.noMeja,
-      scannedAt: now,
-      createdAt: now,
+
+    return (
+      guest: GuestModel(
+        id: id,
+        qrPayload: qrJson,
+        nama: payload.nama ?? '',
+        instansi: payload.instansi,
+        noMeja: payload.noMeja,
+        scannedAt: now,
+        createdAt: now,
+      ),
+      isDuplicate: false,
     );
   }
 
   Future<List<GuestModel>> getAll({int? limit, int? offset}) async {
-    final query = _db.select(_db.guests)..orderBy([(t) => OrderingTerm.desc(t.scannedAt)]);
+    final query = _db.select(_db.guests)
+      ..orderBy([(t) => OrderingTerm.desc(t.scannedAt)]);
     if (limit != null) query.limit(limit, offset: offset);
     final rows = await query.get();
     return rows.map(GuestModel.fromDrift).toList();

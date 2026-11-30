@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'package:flutter/foundation.dart';
 import 'package:registrasi_tamu/core/utils/qr_crypto.dart';
 
 class QrPayload {
@@ -18,9 +17,16 @@ class QrPayload {
   });
 
   factory QrPayload.fromJson(String encryptedOrJson) {
-    final decoded = (kDebugMode && encryptedOrJson.trimLeft().startsWith('{'))
-        ? encryptedOrJson
-        : QrCrypto.decrypt(encryptedOrJson);
+    // Deteksi plain JSON (terenkripsi berformat "<ivBase64>:<cipherBase64>", tidak diawali '{')
+    final trimmed = encryptedOrJson.trimLeft();
+    final String decoded;
+    if (trimmed.startsWith('{')) {
+      // Plain JSON — tidak perlu dekripsi
+      decoded = encryptedOrJson;
+    } else {
+      // Coba dekripsi; jika gagal lempar FormatException
+      decoded = QrCrypto.decrypt(encryptedOrJson);
+    }
     final Map<String, dynamic> map = jsonDecode(decoded);
     return QrPayload(
       id: map['id']?.toString() ?? '',
@@ -74,17 +80,22 @@ class QrPayload {
 
   QrPayload copyWith({
     String? id,
-    String? nama,
-    String? instansi,
-    String? noMeja,
-    bool? kehadiran,
+    Object? nama = const _Unset(),
+    Object? instansi = const _Unset(),
+    Object? noMeja = const _Unset(),
+    Object? kehadiran = const _Unset(),
   }) {
     return QrPayload(
       id: id ?? this.id,
-      nama: nama ?? this.nama,
-      instansi: instansi ?? this.instansi,
-      noMeja: noMeja ?? this.noMeja,
-      kehadiran: kehadiran ?? this.kehadiran,
+      nama: nama is _Unset ? this.nama : nama as String?,
+      instansi: instansi is _Unset ? this.instansi : instansi as String?,
+      noMeja: noMeja is _Unset ? this.noMeja : noMeja as String?,
+      kehadiran: kehadiran is _Unset ? this.kehadiran : kehadiran as bool?,
     );
   }
+}
+
+/// Sentinel untuk membedakan nilai null yang eksplisit dari "tidak diubah"
+class _Unset {
+  const _Unset();
 }

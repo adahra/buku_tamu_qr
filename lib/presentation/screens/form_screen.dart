@@ -45,12 +45,18 @@ class _FormScreenState extends ConsumerState<FormScreen> {
     setState(() => _isSaving = true);
 
     try {
-      final payload = widget.qrPayload ?? QrPayload(id: DateTime.now().millisecondsSinceEpoch.toString());
-      await ref.read(guestRepositoryProvider).upsertFromQr(
+      final payload = widget.qrPayload ??
+          QrPayload(id: DateTime.now().millisecondsSinceEpoch.toString());
+
+      final result = await ref.read(guestRepositoryProvider).upsertFromQr(
         payload.copyWith(
           nama: _namaController.text.trim(),
-          instansi: _instansiController.text.trim().isEmpty ? null : _instansiController.text.trim(),
-          noMeja: _noMejaController.text.trim().isEmpty ? null : _noMejaController.text.trim(),
+          instansi: _instansiController.text.trim().isEmpty
+              ? null
+              : _instansiController.text.trim(),
+          noMeja: _noMejaController.text.trim().isEmpty
+              ? null
+              : _noMejaController.text.trim(),
           kehadiran: _kehadiran,
         ),
       );
@@ -58,13 +64,12 @@ class _FormScreenState extends ConsumerState<FormScreen> {
 
       if (!mounted) return;
 
-      // Check if it was a duplicate by comparing with what we tried to save
-      final isDuplicate = widget.qrPayload != null; // QR scan duplicates
-      
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(isDuplicate ? 'Tamu sudah terdaftar' : 'Tamu berhasil disimpan'),
-          backgroundColor: isDuplicate ? Colors.orange : Colors.green,
+          content: Text(
+            result.isDuplicate ? 'Tamu sudah terdaftar' : 'Tamu berhasil disimpan',
+          ),
+          backgroundColor: result.isDuplicate ? Colors.orange : Colors.green,
         ),
       );
       context.go('/');
