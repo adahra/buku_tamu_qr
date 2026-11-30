@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:registrasi_tamu/domain/models/guest.dart';
@@ -9,21 +10,50 @@ import 'package:registrasi_tamu/presentation/screens/import_screen.dart';
 import 'package:registrasi_tamu/presentation/screens/guest_detail_screen.dart';
 import 'package:registrasi_tamu/presentation/screens/badge_designer_screen.dart';
 import 'package:registrasi_tamu/presentation/screens/stats_screen.dart';
+import 'package:registrasi_tamu/presentation/screens/more_screen.dart';
+import 'package:registrasi_tamu/presentation/screens/main_navigation_screen.dart';
+
+final rootNavigatorKey = GlobalKey<NavigatorState>();
 
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     initialLocation: '/',
+    navigatorKey: rootNavigatorKey,
     routes: [
-      GoRoute(
-        path: '/',
-        builder: (context, state) => const HomeScreen(),
-      ),
-      GoRoute(
-        path: '/scan',
-        builder: (context, state) => const ScanScreen(),
+      StatefulShellRoute.indexedStack(
+        builder: (BuildContext context, GoRouterState state, StatefulNavigationShell navigationShell) {
+          return MainNavigationScreen(navigationShell: navigationShell);
+        },
+        branches: [
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: '/',
+              builder: (context, state) => const HomeScreen(),
+            ),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: '/scan',
+              builder: (context, state) => const ScanScreen(),
+            ),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: '/stats',
+              builder: (context, state) => const StatsScreen(),
+            ),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: '/more',
+              builder: (context, state) => const MoreScreen(),
+            ),
+          ]),
+        ],
       ),
       GoRoute(
         path: '/form',
+        parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) {
           final extra = state.extra as Map<String, dynamic>?;
           final rawPayload = extra?['qrPayload'];
@@ -42,10 +72,12 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/csv-import',
+        parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) => const ImportScreen(),
       ),
       GoRoute(
         path: '/guest-detail',
+        parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) {
           final extra = state.extra as Map<String, dynamic>?;
           final guest = extra?['guest'];
@@ -57,11 +89,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/badge-designer',
+        parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) => const BadgeDesignerScreen(),
-      ),
-      GoRoute(
-        path: '/stats',
-        builder: (context, state) => const StatsScreen(),
       ),
     ],
   );

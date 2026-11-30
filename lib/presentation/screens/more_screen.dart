@@ -1,0 +1,137 @@
+import 'dart:typed_data';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:registrasi_tamu/core/providers.dart';
+import 'package:registrasi_tamu/core/utils/csv_exporter.dart';
+class MoreScreen extends ConsumerWidget {
+  const MoreScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Lainnya'),
+        centerTitle: true,
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          _buildSectionHeader(context, 'Data'),
+          Card(
+            child: Column(
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.file_upload_outlined),
+                  title: const Text('Impor CSV'),
+                  subtitle: const Text('Impor data tamu dari file CSV'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.push('/csv-import'),
+                ),
+                const Divider(height: 1, indent: 16, endIndent: 16),
+                ListTile(
+                  leading: const Icon(Icons.download_outlined),
+                  title: const Text('Ekspor CSV'),
+                  subtitle: const Text('Ekspor semua data tamu ke file CSV'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => _exportCsv(context, ref),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 24),
+          _buildSectionHeader(context, 'Badge'),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.badge_outlined),
+              title: const Text('Desain Badge'),
+              subtitle: const Text('Konfigurasi dan cetak badge tamu'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push('/badge-designer'),
+            ),
+          ),
+          const SizedBox(height: 24),
+          _buildSectionHeader(context, 'Berbahaya'),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.delete_outline, color: Colors.red),
+              title: const Text(
+                'Kosongkan Semua Data',
+                style: TextStyle(color: Colors.red),
+              ),
+              subtitle: const Text(
+                'Hapus SEMUA data tamu (tidak dapat dibatalkan)',
+                style: TextStyle(color: Colors.red),
+              ),
+              trailing: const Icon(Icons.chevron_right, color: Colors.red),
+              onTap: () => _confirmClearAll(context, ref),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSectionHeader(BuildContext context, String title) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 4, bottom: 8),
+      child: Text(
+        title,
+        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+              color: Theme.of(context).colorScheme.primary,
+            ),
+      ),
+    );
+  }
+
+  Future<void> _exportCsv(BuildContext context, WidgetRef ref) async {
+    final repo = ref.read(guestRepositoryProvider);
+    final guests = await repo.getAll();
+    final csv = exportGuestsToCsv(guests);
+
+    final bytes = Uint8List.fromList(csv.codeUnits);
+    await SharePlus.instance.share(ShareParams(
+      text: 'Data Tamu',
+      files: [XFile.fromData(bytes, name: 'tamu_${DateTime.now().toIso8601String().split('T').first}.csv')],
+    ));
+  }
+
+  Future<void> _confirmClearAll(BuildContext context, WidgetRef ref) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Kosongkan Semua Data?'),
+        content: const Text(
+          'Tindakan ini akan menghapus SEMUA data tamu dan tidak dapat dibatalkan.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Batal'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            style: FilledButton.styleFrom(backgroundColor: Colors.red),
+            child: const Text('Hapus Semua'),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed == true && context.mounted) {
+      final repo = ref.read(guestRepositoryProvider);
+      await repo.deleteAll();
+      ref.invalidate(filteredGuestListProvider);
+      ref.invalidate(filteredGuestCountProvider);
+      ref.invalidate(guestListProvider);
+
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Semua data tamu telah dihapus')),
+        );
+      }
+    }
+  }
+}
