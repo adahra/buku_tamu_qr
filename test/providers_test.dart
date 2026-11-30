@@ -63,6 +63,7 @@ void main() {
       // Insert test data
       final now = DateTime.now();
       final epochMs = now.millisecondsSinceEpoch;
+      final laterMs = epochMs + 1000; // scannedAt > createdAt for attended
 
       await database.into(database.guests).insert(
         GuestsCompanion(
@@ -70,7 +71,7 @@ void main() {
           nama: Value('Budi'),
           instansi: Value('PT ABC'),
           noMeja: Value('5'),
-          scannedAt: Value(epochMs),
+          scannedAt: Value(laterMs), // scannedAt > createdAt = attended
           createdAt: Value(epochMs),
         ),
       );
@@ -82,7 +83,7 @@ void main() {
           instansi: Value('CV XYZ'),
           noMeja: Value('10'),
           scannedAt: Value(epochMs - 1000),
-          createdAt: Value(epochMs - 1000),
+          createdAt: Value(epochMs - 1000), // scannedAt == createdAt = not attended
         ),
       );
 
@@ -90,14 +91,14 @@ void main() {
       final allResult = await container.read(filteredGuestListProvider(const FilterParams()).future);
       expect(allResult.length, 2);
 
-      // Filter with kehadiranFilter = true - should return only Budi
+      // Filter with kehadiranFilter = true - should return only Budi (scannedAt != createdAt)
       final attendedResult = await container.read(
         filteredGuestListProvider(const FilterParams(kehadiranFilter: true)).future
       );
       expect(attendedResult.length, 1);
       expect(attendedResult[0].nama, 'Budi');
 
-      // Filter with kehadiranFilter = false - should return only Siti
+      // Filter with kehadiranFilter = false - should return only Siti (scannedAt == createdAt)
       final notAttendedResult = await container.read(
         filteredGuestListProvider(const FilterParams(kehadiranFilter: false)).future
       );

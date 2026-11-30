@@ -108,9 +108,9 @@ class GuestRepository {
 
     if (params.kehadiranFilter != null) {
       if (params.kehadiranFilter!) {
-        conditions.add((g) => g.scannedAt.isNotValue(g.createdAt));
+        conditions.add((g) => g.scannedAt.equalsExp(g.createdAt).not());
       } else {
-        conditions.add((g) => g.scannedAt.equals(g.createdAt));
+        conditions.add((g) => g.scannedAt.equalsExp(g.createdAt));
       }
     }
 
@@ -160,9 +160,9 @@ class GuestRepository {
 
     if (params.kehadiranFilter != null) {
       if (params.kehadiranFilter!) {
-        conditions.add(_db.guests.scannedAt.equals(_db.guests.createdAt).not());
+        conditions.add(_db.guests.scannedAt.equalsExp(_db.guests.createdAt).not());
       } else {
-        conditions.add(_db.guests.scannedAt.equals(_db.guests.createdAt));
+        conditions.add(_db.guests.scannedAt.equalsExp(_db.guests.createdAt));
       }
     }
 

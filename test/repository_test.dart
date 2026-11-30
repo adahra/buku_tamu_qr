@@ -19,12 +19,7 @@ void main() {
     await database.close();
   });
 
-  Future<void> seedTestData() async {
-    final now = DateTime.now();
-    final yesterday = now.subtract(const Duration(days: 1));
-    final twoDaysAgo = now.subtract(const Duration(days: 2));
-    final lastWeek = now.subtract(const Duration(days: 7));
-
+    Future<void> seedTestData() async {
     // Guest 1: Hadir, punya no meja, instansi PT ABC
     await repository.upsertFromQr(QrPayload(
       id: 'TAMU-001',
@@ -32,10 +27,11 @@ void main() {
       instansi: 'PT ABC',
       noMeja: '5',
     ));
-    // Update scannedAt to be different from createdAt (sudah hadir)
+    // Capture now AFTER insert to ensure different timestamp
+    final now1 = DateTime.now();
     await (database.update(database.guests)
           ..where((t) => t.id.equals(1)))
-        .write(GuestsCompanion(scannedAt: Value(now.millisecondsSinceEpoch)));
+        .write(GuestsCompanion(scannedAt: Value(now1.millisecondsSinceEpoch)));
 
     // Guest 2: Belum hadir, punya no meja, instansi PT ABC
     await repository.upsertFromQr(QrPayload(
@@ -52,9 +48,10 @@ void main() {
       instansi: 'CV XYZ',
       noMeja: null,
     ));
+    final now3 = DateTime.now().subtract(const Duration(days: 1));
     await (database.update(database.guests)
           ..where((t) => t.id.equals(3)))
-        .write(GuestsCompanion(scannedAt: Value(yesterday.millisecondsSinceEpoch)));
+        .write(GuestsCompanion(scannedAt: Value(now3.millisecondsSinceEpoch)));
 
     // Guest 4: Belum hadir, tidak punya no meja, instansi PT DEF
     await repository.upsertFromQr(QrPayload(
@@ -71,13 +68,15 @@ void main() {
       instansi: 'PT ABC',
       noMeja: '10',
     ));
+    final now5 = DateTime.now();
     await (database.update(database.guests)
           ..where((t) => t.id.equals(5)))
         .write(GuestsCompanion(
-      scannedAt: Value(twoDaysAgo.millisecondsSinceEpoch),
-      createdAt: Value(lastWeek.millisecondsSinceEpoch),
+      scannedAt: Value(now5.subtract(const Duration(days: 2)).millisecondsSinceEpoch),
+      createdAt: Value(now5.subtract(const Duration(days: 7)).millisecondsSinceEpoch),
     ));
   }
+
 
   group('GuestRepository - getFiltered', () {
     test('returns all guests when no filters applied', () async {
@@ -114,7 +113,7 @@ void main() {
       await seedTestData();
 
       final result = await repository.getFiltered(
-        FilterParams(searchQuery: 'santi'),
+        FilterParams(searchQuery: 'siti'),
       );
 
       expect(result.length, 1);
