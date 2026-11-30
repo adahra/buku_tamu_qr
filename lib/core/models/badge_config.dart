@@ -1,0 +1,85 @@
+import 'package:flutter/material.dart';
+
+class BadgeConfig {
+  final String? logoPath;
+  final String eventName;
+  final bool showNama;
+  final bool showInstansi;
+  final bool showNoMeja;
+  final bool showQrCode;
+  final double qrSizePercent; // 0.0 - 1.0 of badge width
+  final EdgeInsets margins; // inner margins
+  final TextAlign textAlign;
+
+  const BadgeConfig({
+    this.logoPath,
+    this.eventName = 'Event',
+    this.showNama = true,
+    this.showInstansi = true,
+    this.showNoMeja = true,
+    this.showQrCode = true,
+    this.qrSizePercent = 0.35,
+    this.margins = const EdgeInsets.all(8),
+    this.textAlign = TextAlign.center,
+  });
+
+  BadgeConfig copyWith({
+    String? logoPath,
+    Object? eventName = const _Unset(),
+    bool? showNama,
+    bool? showInstansi,
+    bool? showNoMeja,
+    bool? showQrCode,
+    double? qrSizePercent,
+    EdgeInsets? margins,
+    TextAlign? textAlign,
+  }) {
+    return BadgeConfig(
+      logoPath: logoPath ?? this.logoPath,
+      eventName: eventName is _Unset ? this.eventName : eventName as String,
+      showNama: showNama ?? this.showNama,
+      showInstansi: showInstansi ?? this.showInstansi,
+      showNoMeja: showNoMeja ?? this.showNoMeja,
+      showQrCode: showQrCode ?? this.showQrCode,
+      qrSizePercent: qrSizePercent ?? this.qrSizePercent,
+      margins: margins ?? this.margins,
+      textAlign: textAlign ?? this.textAlign,
+    );
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is BadgeConfig &&
+          runtimeType == other.runtimeType &&
+          logoPath == other.logoPath &&
+          eventName == other.eventName &&
+          showNama == other.showNama &&
+          showInstansi == other.showInstansi &&
+          showNoMeja == other.showNoMeja &&
+          showQrCode == other.showQrCode &&
+          qrSizePercent == other.qrSizePercent &&
+          margins == other.margins &&
+          textAlign == other.textAlign;
+
+  @override
+  int get hashCode => Object.hash(
+        logoPath,
+        eventName,
+        showNama,
+        showInstansi,
+        showNoMeja,
+        showQrCode,
+        qrSizePercent,
+        margins,
+        textAlign,
+      );
+
+  @override
+  String toString() =>
+      'BadgeConfig(logoPath: $logoPath, eventName: $eventName, showNama: $showNama, showInstansi: $showInstansi, showNoMeja: $showNoMeja, showQrCode: $showQrCode, qrSizePercent: $qrSizePercent)';
+}
+
+class _Unset {
+  const _Unset();
+}

@@ -12,7 +12,7 @@ void main() {
     await tester.pumpWidget(const ProviderScope(child: MyApp()));
 
     // Verify that the app bar shows the title.
-    expect(find.text('Daftar Tamu'), findsOneWidget);
+    expect(find.text('Registrasi Tamu'), findsOneWidget);
 
     // Verify FAB is present.
     expect(find.byIcon(Icons.qr_code_scanner), findsOneWidget);

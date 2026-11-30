@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
+import 'package:registrasi_tamu/core/models/badge_config.dart';
 import 'package:registrasi_tamu/core/models/filter_params.dart';
 import 'package:registrasi_tamu/data/database/app_database.dart';
 import 'package:registrasi_tamu/data/repositories/guest_repository.dart';
@@ -13,6 +14,9 @@ final guestRepositoryProvider = Provider<GuestRepository>((ref) {
   final db = ref.watch(databaseProvider);
   return GuestRepository(db);
 });
+
+/// State provider for badge configuration.
+final badgeConfigProvider = StateProvider<BadgeConfig>((ref) => const BadgeConfig());
 
 /// State provider for filter parameters. Defaults to empty filter (show all).
 final filterParamsProvider = StateProvider<FilterParams>((ref) => const FilterParams());
