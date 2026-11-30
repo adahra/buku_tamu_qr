@@ -54,6 +54,7 @@ class _FormScreenState extends ConsumerState<FormScreen> {
           kehadiran: _kehadiran,
         ),
       );
+      ref.invalidate(guestListProvider);
 
       if (!mounted) return;
 
@@ -126,15 +127,7 @@ class _FormScreenState extends ConsumerState<FormScreen> {
                   hintText: 'Masukkan nomor meja (opsional)',
                   prefixIcon: Icon(Icons.table_restaurant),
                 ),
-                keyboardType: TextInputType.number,
-                validator: (value) {
-                  if (value != null && value.trim().isNotEmpty) {
-                    if (int.tryParse(value.trim()) == null) {
-                      return 'Nomor meja harus berupa angka';
-                    }
-                  }
-                  return null;
-                },
+                keyboardType: TextInputType.text,
               ),
               const SizedBox(height: 16),
               DropdownButtonFormField<bool>(

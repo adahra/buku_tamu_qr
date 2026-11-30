@@ -12,7 +12,9 @@ class ScanScreen extends ConsumerStatefulWidget {
 }
 
 class _ScanScreenState extends ConsumerState<ScanScreen> {
-  MobileScannerController controller = MobileScannerController();
+  MobileScannerController controller = MobileScannerController(
+    detectionSpeed: DetectionSpeed.noDuplicates,
+  );
   bool _isProcessing = false;
 
   @override
@@ -41,7 +43,12 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
       }
 
       if (!mounted) return;
-      context.push('/form', extra: {'qrPayload': payload});
+      await controller.stop();
+      if (!mounted) return;
+      await context.push('/form', extra: {'qrPayload': payload});
+      if (mounted) {
+        await controller.start();
+      }
     } catch (e) {
       _showError('QR tidak valid: Format JSON salah');
     } finally {

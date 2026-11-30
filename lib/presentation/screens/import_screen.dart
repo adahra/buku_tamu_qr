@@ -124,7 +124,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
           nama: nama.isEmpty ? null : nama,
           instansi: instansi.isEmpty ? null : instansi,
           noMeja: noMeja.isEmpty ? null : noMeja,
-          kehadiran: kehadiran,
+          kehadiran: kehadiran ?? false,
         ));
       }
 
@@ -207,7 +207,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
                 width: 220,
                 height: 220,
                 child: QrImageView(
-                  data: payload.toJson(),
+                  data: payload.toQrString(),
                   version: QrVersions.auto,
                   size: 220,
                   backgroundColor: Colors.white,
@@ -260,7 +260,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
                     width: 160,
                     height: 160,
                     child: QrImageView(
-                      data: p.toJson(),
+                      data: p.toQrString(),
                       version: QrVersions.auto,
                       size: 160,
                       backgroundColor: Colors.white,

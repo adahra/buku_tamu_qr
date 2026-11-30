@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 import 'package:registrasi_tamu/domain/models/guest.dart';
+import 'package:registrasi_tamu/domain/models/qr_payload.dart';
 
 class GuestDetailScreen extends StatelessWidget {
   final GuestModel guest;
@@ -11,6 +13,12 @@ class GuestDetailScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final dateFormat = DateFormat('dd MMM yyyy, HH:mm', 'id_ID');
+    bool isHadir = false;
+    try {
+      isHadir = QrPayload.fromJson(guest.qrPayload).kehadiran ?? false;
+    } catch (_) {
+      isHadir = false;
+    }
 
     return Scaffold(
       appBar: AppBar(
@@ -79,6 +87,27 @@ class GuestDetailScreen extends StatelessWidget {
                   label: 'Waktu Terdaftar',
                   value: dateFormat.format(guest.createdAt),
                 ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: Icon(
+                    Icons.event_available,
+                    color: theme.colorScheme.primary,
+                  ),
+                  title: Text(
+                    'Kehadiran',
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                  subtitle: Text(
+                    isHadir ? 'Hadir' : 'Tidak Hadir',
+                    style: theme.textTheme.bodyLarge,
+                  ),
+                  trailing: Checkbox(
+                    value: isHadir,
+                    onChanged: null,
+                  ),
+                ),
               ],
             ),
           ),
@@ -87,18 +116,34 @@ class GuestDetailScreen extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'Payload QR',
-                    style: theme.textTheme.labelMedium?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
+                  Center(
+                    child: QrImageView(
+                      data: guest.qrPayload,
+                      version: QrVersions.auto,
+                      size: 180,
+                      backgroundColor: Colors.white,
                     ),
                   ),
                   const SizedBox(height: 8),
-                  SelectableText(
-                    guest.qrPayload,
-                    style: theme.textTheme.bodyMedium?.copyWith(fontFamily: 'monospace'),
+                  ExpansionTile(
+                    tilePadding: EdgeInsets.zero,
+                    childrenPadding: const EdgeInsets.only(top: 8),
+                    title: Text(
+                      'Payload QR',
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                    children: [
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: SelectableText(
+                          guest.qrPayload,
+                          style: theme.textTheme.bodyMedium?.copyWith(fontFamily: 'monospace'),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),

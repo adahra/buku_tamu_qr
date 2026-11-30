@@ -1,4 +1,6 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
+import 'package:registrasi_tamu/core/utils/qr_crypto.dart';
 
 class QrPayload {
   final String id;
@@ -15,15 +17,27 @@ class QrPayload {
     this.kehadiran,
   });
 
-  factory QrPayload.fromJson(String jsonString) {
-    final Map<String, dynamic> map = jsonDecode(jsonString);
+  factory QrPayload.fromJson(String encryptedOrJson) {
+    final decoded = (kDebugMode && encryptedOrJson.trimLeft().startsWith('{'))
+        ? encryptedOrJson
+        : QrCrypto.decrypt(encryptedOrJson);
+    final Map<String, dynamic> map = jsonDecode(decoded);
     return QrPayload(
       id: map['id']?.toString() ?? '',
       nama: map['nama']?.toString(),
       instansi: map['instansi']?.toString(),
       noMeja: map['noMeja']?.toString(),
-      kehadiran: map['kehadiran'] as bool?,
+      kehadiran: _parseKehadiran(map['kehadiran']),
     );
+  }
+
+  static bool? _parseKehadiran(dynamic value) {
+    if (value == null) return null;
+    if (value is bool) return value;
+    final str = value.toString().trim().toLowerCase();
+    if (str == 'ya' || str == 'true' || str == '1' || str == 'yes') return true;
+    if (str == 'tidak' || str == 'false' || str == '0' || str == 'no') return false;
+    return null;
   }
 
   String toJson() {
@@ -35,6 +49,9 @@ class QrPayload {
       if (kehadiran != null) 'kehadiran': kehadiran,
     });
   }
+
+  /// Encrypts the JSON payload with AES-256 for QR code generation.
+  String toQrString() => QrCrypto.encrypt(toJson());
 
   bool get isValid => id.isNotEmpty;
 

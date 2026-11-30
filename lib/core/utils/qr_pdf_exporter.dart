@@ -38,7 +38,7 @@ Future<Uint8List> buildQrPdf(List<QrPayload> payloads) async {
                   children: [
                     pw.BarcodeWidget(
                       barcode: pw.Barcode.qrCode(),
-                      data: p.toJson(),
+                      data: p.toQrString(),
                       width: 115,
                       height: 115,
                     ),

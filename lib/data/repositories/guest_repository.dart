@@ -19,7 +19,24 @@ class GuestRepository {
         .getSingleOrNull();
     
     if (existing != null) {
-      return GuestModel.fromDrift(existing);
+      await (_db.update(_db.guests)..where((t) => t.id.equals(existing.id))).write(
+        GuestsCompanion(
+          qrPayload: Value(qrJson),
+          nama: Value(payload.nama ?? existing.nama),
+          instansi: Value(payload.instansi),
+          noMeja: Value(payload.noMeja),
+          scannedAt: Value(epochMs),
+        ),
+      );
+      return GuestModel(
+        id: existing.id,
+        qrPayload: qrJson,
+        nama: payload.nama ?? existing.nama,
+        instansi: payload.instansi,
+        noMeja: payload.noMeja,
+        scannedAt: now,
+        createdAt: DateTime.fromMillisecondsSinceEpoch(existing.createdAt),
+      );
     }
 
     final companion = GuestsCompanion(
@@ -54,5 +71,13 @@ class GuestRepository {
   Future<int> count() async {
     final rows = await _db.select(_db.guests).get();
     return rows.length;
+  }
+
+  Future<int> deleteById(int id) async {
+    return (_db.delete(_db.guests)..where((t) => t.id.equals(id))).go();
+  }
+
+  Future<int> deleteAll() async {
+    return _db.delete(_db.guests).go();
   }
 }
