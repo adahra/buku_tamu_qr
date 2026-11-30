@@ -60,7 +60,7 @@ void main() {
     });
 
     test('filteredGuestListProvider updates when filterParams changes', () async {
-      // Insert test data
+      // Insert test data with kehadiran column
       final now = DateTime.now();
       final epochMs = now.millisecondsSinceEpoch;
       final laterMs = epochMs + 1000; // scannedAt > createdAt for attended
@@ -73,6 +73,7 @@ void main() {
           noMeja: Value('5'),
           scannedAt: Value(laterMs), // scannedAt > createdAt = attended
           createdAt: Value(epochMs),
+          kehadiran: Value(true),
         ),
       );
 
@@ -84,6 +85,7 @@ void main() {
           noMeja: Value('10'),
           scannedAt: Value(epochMs - 1000),
           createdAt: Value(epochMs - 1000), // scannedAt == createdAt = not attended
+          kehadiran: Value(false),
         ),
       );
 
@@ -91,14 +93,14 @@ void main() {
       final allResult = await container.read(filteredGuestListProvider(const FilterParams()).future);
       expect(allResult.length, 2);
 
-      // Filter with kehadiranFilter = true - should return only Budi (scannedAt != createdAt)
+      // Filter with kehadiranFilter = true - should return only Budi (kehadiran=true)
       final attendedResult = await container.read(
         filteredGuestListProvider(const FilterParams(kehadiranFilter: true)).future
       );
       expect(attendedResult.length, 1);
       expect(attendedResult[0].nama, 'Budi');
 
-      // Filter with kehadiranFilter = false - should return only Siti (scannedAt == createdAt)
+      // Filter with kehadiranFilter = false - should return only Siti (kehadiran=false)
       final notAttendedResult = await container.read(
         filteredGuestListProvider(const FilterParams(kehadiranFilter: false)).future
       );

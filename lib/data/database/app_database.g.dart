@@ -62,6 +62,20 @@ class $GuestsTable extends Guests with TableInfo<$GuestsTable, Guest> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _kehadiranMeta = const VerificationMeta(
+    'kehadiran',
+  );
+  @override
+  late final GeneratedColumn<bool> kehadiran = GeneratedColumn<bool>(
+    'kehadiran',
+    aliasedName,
+    true,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("kehadiran" IN (0, 1))',
+    ),
+  );
   static const VerificationMeta _scannedAtMeta = const VerificationMeta(
     'scannedAt',
   );
@@ -103,6 +117,7 @@ class $GuestsTable extends Guests with TableInfo<$GuestsTable, Guest> {
     nama,
     instansi,
     noMeja,
+    kehadiran,
     scannedAt,
     createdAt,
     customFields,
@@ -148,6 +163,12 @@ class $GuestsTable extends Guests with TableInfo<$GuestsTable, Guest> {
       context.handle(
         _noMejaMeta,
         noMeja.isAcceptableOrUnknown(data['no_meja']!, _noMejaMeta),
+      );
+    }
+    if (data.containsKey('kehadiran')) {
+      context.handle(
+        _kehadiranMeta,
+        kehadiran.isAcceptableOrUnknown(data['kehadiran']!, _kehadiranMeta),
       );
     }
     if (data.containsKey('scanned_at')) {
@@ -204,6 +225,10 @@ class $GuestsTable extends Guests with TableInfo<$GuestsTable, Guest> {
         DriftSqlType.string,
         data['${effectivePrefix}no_meja'],
       ),
+      kehadiran: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}kehadiran'],
+      ),
       scannedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}scanned_at'],
@@ -231,6 +256,7 @@ class Guest extends DataClass implements Insertable<Guest> {
   final String nama;
   final String? instansi;
   final String? noMeja;
+  final bool? kehadiran;
   final int scannedAt;
   final int createdAt;
   final String customFields;
@@ -240,6 +266,7 @@ class Guest extends DataClass implements Insertable<Guest> {
     required this.nama,
     this.instansi,
     this.noMeja,
+    this.kehadiran,
     required this.scannedAt,
     required this.createdAt,
     required this.customFields,
@@ -255,6 +282,9 @@ class Guest extends DataClass implements Insertable<Guest> {
     }
     if (!nullToAbsent || noMeja != null) {
       map['no_meja'] = Variable<String>(noMeja);
+    }
+    if (!nullToAbsent || kehadiran != null) {
+      map['kehadiran'] = Variable<bool>(kehadiran);
     }
     map['scanned_at'] = Variable<int>(scannedAt);
     map['created_at'] = Variable<int>(createdAt);
@@ -273,6 +303,9 @@ class Guest extends DataClass implements Insertable<Guest> {
       noMeja: noMeja == null && nullToAbsent
           ? const Value.absent()
           : Value(noMeja),
+      kehadiran: kehadiran == null && nullToAbsent
+          ? const Value.absent()
+          : Value(kehadiran),
       scannedAt: Value(scannedAt),
       createdAt: Value(createdAt),
       customFields: Value(customFields),
@@ -290,6 +323,7 @@ class Guest extends DataClass implements Insertable<Guest> {
       nama: serializer.fromJson<String>(json['nama']),
       instansi: serializer.fromJson<String?>(json['instansi']),
       noMeja: serializer.fromJson<String?>(json['noMeja']),
+      kehadiran: serializer.fromJson<bool?>(json['kehadiran']),
       scannedAt: serializer.fromJson<int>(json['scannedAt']),
       createdAt: serializer.fromJson<int>(json['createdAt']),
       customFields: serializer.fromJson<String>(json['customFields']),
@@ -304,6 +338,7 @@ class Guest extends DataClass implements Insertable<Guest> {
       'nama': serializer.toJson<String>(nama),
       'instansi': serializer.toJson<String?>(instansi),
       'noMeja': serializer.toJson<String?>(noMeja),
+      'kehadiran': serializer.toJson<bool?>(kehadiran),
       'scannedAt': serializer.toJson<int>(scannedAt),
       'createdAt': serializer.toJson<int>(createdAt),
       'customFields': serializer.toJson<String>(customFields),
@@ -316,6 +351,7 @@ class Guest extends DataClass implements Insertable<Guest> {
     String? nama,
     Value<String?> instansi = const Value.absent(),
     Value<String?> noMeja = const Value.absent(),
+    Value<bool?> kehadiran = const Value.absent(),
     int? scannedAt,
     int? createdAt,
     String? customFields,
@@ -325,6 +361,7 @@ class Guest extends DataClass implements Insertable<Guest> {
     nama: nama ?? this.nama,
     instansi: instansi.present ? instansi.value : this.instansi,
     noMeja: noMeja.present ? noMeja.value : this.noMeja,
+    kehadiran: kehadiran.present ? kehadiran.value : this.kehadiran,
     scannedAt: scannedAt ?? this.scannedAt,
     createdAt: createdAt ?? this.createdAt,
     customFields: customFields ?? this.customFields,
@@ -336,6 +373,7 @@ class Guest extends DataClass implements Insertable<Guest> {
       nama: data.nama.present ? data.nama.value : this.nama,
       instansi: data.instansi.present ? data.instansi.value : this.instansi,
       noMeja: data.noMeja.present ? data.noMeja.value : this.noMeja,
+      kehadiran: data.kehadiran.present ? data.kehadiran.value : this.kehadiran,
       scannedAt: data.scannedAt.present ? data.scannedAt.value : this.scannedAt,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       customFields: data.customFields.present
@@ -352,6 +390,7 @@ class Guest extends DataClass implements Insertable<Guest> {
           ..write('nama: $nama, ')
           ..write('instansi: $instansi, ')
           ..write('noMeja: $noMeja, ')
+          ..write('kehadiran: $kehadiran, ')
           ..write('scannedAt: $scannedAt, ')
           ..write('createdAt: $createdAt, ')
           ..write('customFields: $customFields')
@@ -366,6 +405,7 @@ class Guest extends DataClass implements Insertable<Guest> {
     nama,
     instansi,
     noMeja,
+    kehadiran,
     scannedAt,
     createdAt,
     customFields,
@@ -379,6 +419,7 @@ class Guest extends DataClass implements Insertable<Guest> {
           other.nama == this.nama &&
           other.instansi == this.instansi &&
           other.noMeja == this.noMeja &&
+          other.kehadiran == this.kehadiran &&
           other.scannedAt == this.scannedAt &&
           other.createdAt == this.createdAt &&
           other.customFields == this.customFields);
@@ -390,6 +431,7 @@ class GuestsCompanion extends UpdateCompanion<Guest> {
   final Value<String> nama;
   final Value<String?> instansi;
   final Value<String?> noMeja;
+  final Value<bool?> kehadiran;
   final Value<int> scannedAt;
   final Value<int> createdAt;
   final Value<String> customFields;
@@ -399,6 +441,7 @@ class GuestsCompanion extends UpdateCompanion<Guest> {
     this.nama = const Value.absent(),
     this.instansi = const Value.absent(),
     this.noMeja = const Value.absent(),
+    this.kehadiran = const Value.absent(),
     this.scannedAt = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.customFields = const Value.absent(),
@@ -409,6 +452,7 @@ class GuestsCompanion extends UpdateCompanion<Guest> {
     required String nama,
     this.instansi = const Value.absent(),
     this.noMeja = const Value.absent(),
+    this.kehadiran = const Value.absent(),
     required int scannedAt,
     required int createdAt,
     this.customFields = const Value.absent(),
@@ -422,6 +466,7 @@ class GuestsCompanion extends UpdateCompanion<Guest> {
     Expression<String>? nama,
     Expression<String>? instansi,
     Expression<String>? noMeja,
+    Expression<bool>? kehadiran,
     Expression<int>? scannedAt,
     Expression<int>? createdAt,
     Expression<String>? customFields,
@@ -432,6 +477,7 @@ class GuestsCompanion extends UpdateCompanion<Guest> {
       if (nama != null) 'nama': nama,
       if (instansi != null) 'instansi': instansi,
       if (noMeja != null) 'no_meja': noMeja,
+      if (kehadiran != null) 'kehadiran': kehadiran,
       if (scannedAt != null) 'scanned_at': scannedAt,
       if (createdAt != null) 'created_at': createdAt,
       if (customFields != null) 'custom_fields': customFields,
@@ -444,6 +490,7 @@ class GuestsCompanion extends UpdateCompanion<Guest> {
     Value<String>? nama,
     Value<String?>? instansi,
     Value<String?>? noMeja,
+    Value<bool?>? kehadiran,
     Value<int>? scannedAt,
     Value<int>? createdAt,
     Value<String>? customFields,
@@ -454,6 +501,7 @@ class GuestsCompanion extends UpdateCompanion<Guest> {
       nama: nama ?? this.nama,
       instansi: instansi ?? this.instansi,
       noMeja: noMeja ?? this.noMeja,
+      kehadiran: kehadiran ?? this.kehadiran,
       scannedAt: scannedAt ?? this.scannedAt,
       createdAt: createdAt ?? this.createdAt,
       customFields: customFields ?? this.customFields,
@@ -478,6 +526,9 @@ class GuestsCompanion extends UpdateCompanion<Guest> {
     if (noMeja.present) {
       map['no_meja'] = Variable<String>(noMeja.value);
     }
+    if (kehadiran.present) {
+      map['kehadiran'] = Variable<bool>(kehadiran.value);
+    }
     if (scannedAt.present) {
       map['scanned_at'] = Variable<int>(scannedAt.value);
     }
@@ -498,6 +549,7 @@ class GuestsCompanion extends UpdateCompanion<Guest> {
           ..write('nama: $nama, ')
           ..write('instansi: $instansi, ')
           ..write('noMeja: $noMeja, ')
+          ..write('kehadiran: $kehadiran, ')
           ..write('scannedAt: $scannedAt, ')
           ..write('createdAt: $createdAt, ')
           ..write('customFields: $customFields')
@@ -524,6 +576,7 @@ typedef $$GuestsTableCreateCompanionBuilder =
       required String nama,
       Value<String?> instansi,
       Value<String?> noMeja,
+      Value<bool?> kehadiran,
       required int scannedAt,
       required int createdAt,
       Value<String> customFields,
@@ -535,6 +588,7 @@ typedef $$GuestsTableUpdateCompanionBuilder =
       Value<String> nama,
       Value<String?> instansi,
       Value<String?> noMeja,
+      Value<bool?> kehadiran,
       Value<int> scannedAt,
       Value<int> createdAt,
       Value<String> customFields,
@@ -571,6 +625,11 @@ class $$GuestsTableFilterComposer
 
   ColumnFilters<String> get noMeja => $composableBuilder(
     column: $table.noMeja,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get kehadiran => $composableBuilder(
+    column: $table.kehadiran,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -624,6 +683,11 @@ class $$GuestsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<bool> get kehadiran => $composableBuilder(
+    column: $table.kehadiran,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get scannedAt => $composableBuilder(
     column: $table.scannedAt,
     builder: (column) => ColumnOrderings(column),
@@ -663,6 +727,9 @@ class $$GuestsTableAnnotationComposer
 
   GeneratedColumn<String> get noMeja =>
       $composableBuilder(column: $table.noMeja, builder: (column) => column);
+
+  GeneratedColumn<bool> get kehadiran =>
+      $composableBuilder(column: $table.kehadiran, builder: (column) => column);
 
   GeneratedColumn<int> get scannedAt =>
       $composableBuilder(column: $table.scannedAt, builder: (column) => column);
@@ -709,6 +776,7 @@ class $$GuestsTableTableManager
                 Value<String> nama = const Value.absent(),
                 Value<String?> instansi = const Value.absent(),
                 Value<String?> noMeja = const Value.absent(),
+                Value<bool?> kehadiran = const Value.absent(),
                 Value<int> scannedAt = const Value.absent(),
                 Value<int> createdAt = const Value.absent(),
                 Value<String> customFields = const Value.absent(),
@@ -718,6 +786,7 @@ class $$GuestsTableTableManager
                 nama: nama,
                 instansi: instansi,
                 noMeja: noMeja,
+                kehadiran: kehadiran,
                 scannedAt: scannedAt,
                 createdAt: createdAt,
                 customFields: customFields,
@@ -729,6 +798,7 @@ class $$GuestsTableTableManager
                 required String nama,
                 Value<String?> instansi = const Value.absent(),
                 Value<String?> noMeja = const Value.absent(),
+                Value<bool?> kehadiran = const Value.absent(),
                 required int scannedAt,
                 required int createdAt,
                 Value<String> customFields = const Value.absent(),
@@ -738,6 +808,7 @@ class $$GuestsTableTableManager
                 nama: nama,
                 instansi: instansi,
                 noMeja: noMeja,
+                kehadiran: kehadiran,
                 scannedAt: scannedAt,
                 createdAt: createdAt,
                 customFields: customFields,

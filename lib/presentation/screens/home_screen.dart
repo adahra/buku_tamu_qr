@@ -316,6 +316,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             tooltip: 'Impor CSV',
           ),
           IconButton(
+            icon: const Icon(Icons.analytics_outlined),
+            onPressed: () => context.push('/stats'),
+            tooltip: 'Statistik',
+          ),
+          IconButton(
             icon: const Icon(Icons.badge_outlined),
             onPressed: () => context.push('/badge-designer'),
             tooltip: 'Desain Badge',

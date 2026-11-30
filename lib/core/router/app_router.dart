@@ -8,6 +8,7 @@ import 'package:registrasi_tamu/presentation/screens/form_screen.dart';
 import 'package:registrasi_tamu/presentation/screens/import_screen.dart';
 import 'package:registrasi_tamu/presentation/screens/guest_detail_screen.dart';
 import 'package:registrasi_tamu/presentation/screens/badge_designer_screen.dart';
+import 'package:registrasi_tamu/presentation/screens/stats_screen.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
@@ -57,6 +58,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/badge-designer',
         builder: (context, state) => const BadgeDesignerScreen(),
+      ),
+      GoRoute(
+        path: '/stats',
+        builder: (context, state) => const StatsScreen(),
       ),
     ],
   );

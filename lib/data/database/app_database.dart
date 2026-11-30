@@ -12,6 +12,7 @@ class Guests extends Table {
   TextColumn get nama => text()();
   TextColumn get instansi => text().nullable()();
   TextColumn get noMeja => text().nullable()();
+  BoolColumn get kehadiran => boolean().nullable()();
   IntColumn get scannedAt => integer()();
   IntColumn get createdAt => integer()();
   TextColumn get customFields => text().withDefault(const Constant('{}'))();
@@ -24,7 +25,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(QueryExecutor executor) : super(executor);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -32,6 +33,9 @@ class AppDatabase extends _$AppDatabase {
         onUpgrade: (m, from, to) async {
           if (from == 1 && to >= 2) {
             await m.addColumn(guests, guests.customFields);
+          }
+          if (from <= 2 && to >= 3) {
+            await m.addColumn(guests, guests.kehadiran);
           }
         },
       );

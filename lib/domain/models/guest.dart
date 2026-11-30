@@ -7,6 +7,7 @@ class GuestModel {
   final String nama;
   final String? instansi;
   final String? noMeja;
+  final bool? kehadiran;
   final DateTime scannedAt;
   final DateTime createdAt;
   final Map<String, dynamic>? customFields;
@@ -17,6 +18,7 @@ class GuestModel {
     required this.nama,
     this.instansi,
     this.noMeja,
+    this.kehadiran,
     required this.scannedAt,
     required this.createdAt,
     this.customFields,
@@ -35,6 +37,7 @@ class GuestModel {
       nama: guest.nama,
       instansi: guest.instansi,
       noMeja: guest.noMeja,
+      kehadiran: guest.kehadiran,
       scannedAt: DateTime.fromMillisecondsSinceEpoch(guest.scannedAt),
       createdAt: DateTime.fromMillisecondsSinceEpoch(guest.createdAt),
       customFields: customFields,
@@ -52,6 +55,7 @@ class GuestModel {
       nama: nama,
       instansi: instansi,
       noMeja: noMeja,
+      kehadiran: kehadiran,
       scannedAt: scannedAt.millisecondsSinceEpoch,
       createdAt: createdAt.millisecondsSinceEpoch,
       customFields: customFieldsJson,
@@ -59,7 +63,7 @@ class GuestModel {
   }
 
   @override
-  String toString() => 'GuestModel(id: $id, nama: $nama, instansi: $instansi, noMeja: $noMeja, scannedAt: $scannedAt, customFields: $customFields)';
+  String toString() => 'GuestModel(id: $id, nama: $nama, instansi: $instansi, noMeja: $noMeja, kehadiran: $kehadiran, scannedAt: $scannedAt, customFields: $customFields)';
 
   @override
   bool operator ==(Object other) =>
@@ -71,13 +75,14 @@ class GuestModel {
           nama == other.nama &&
           instansi == other.instansi &&
           noMeja == other.noMeja &&
+          kehadiran == other.kehadiran &&
           scannedAt == other.scannedAt &&
           createdAt == other.createdAt &&
           _mapEquals(customFields, other.customFields);
 
   @override
   int get hashCode =>
-      Object.hash(id, qrPayload, nama, instansi, noMeja, scannedAt, createdAt, _mapHash(customFields));
+      Object.hash(id, qrPayload, nama, instansi, noMeja, kehadiran, scannedAt, createdAt, _mapHash(customFields));
 
   bool _mapEquals(Map<String, dynamic>? a, Map<String, dynamic>? b) {
     if (a == null && b == null) return true;

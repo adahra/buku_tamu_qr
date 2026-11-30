@@ -30,6 +30,7 @@ class GuestRepository {
           nama: Value(payload.nama ?? existing.nama),
           instansi: Value(payload.instansi),
           noMeja: Value(payload.noMeja),
+          kehadiran: Value(payload.kehadiran ?? existing.kehadiran),
           scannedAt: Value(epochMs),
         ),
       );
@@ -40,6 +41,7 @@ class GuestRepository {
           nama: payload.nama ?? existing.nama,
           instansi: payload.instansi,
           noMeja: payload.noMeja,
+          kehadiran: payload.kehadiran ?? existing.kehadiran,
           scannedAt: now,
           createdAt: DateTime.fromMillisecondsSinceEpoch(existing.createdAt),
         ),
@@ -52,6 +54,7 @@ class GuestRepository {
       nama: Value(payload.nama ?? ''),
       instansi: Value(payload.instansi),
       noMeja: Value(payload.noMeja),
+      kehadiran: Value(payload.kehadiran),
       scannedAt: Value(epochMs),
       createdAt: Value(epochMs),
     );
@@ -65,12 +68,14 @@ class GuestRepository {
         nama: payload.nama ?? '',
         instansi: payload.instansi,
         noMeja: payload.noMeja,
+        kehadiran: payload.kehadiran,
         scannedAt: now,
         createdAt: now,
       ),
       isDuplicate: false,
     );
   }
+
 
   Future<List<GuestModel>> getAll({int? limit, int? offset}) async {
     final query = _db.select(_db.guests)
@@ -107,11 +112,7 @@ class GuestRepository {
     }
 
     if (params.kehadiranFilter != null) {
-      if (params.kehadiranFilter!) {
-        conditions.add((g) => g.scannedAt.equalsExp(g.createdAt).not());
-      } else {
-        conditions.add((g) => g.scannedAt.equalsExp(g.createdAt));
-      }
+      conditions.add((g) => g.kehadiran.equals(params.kehadiranFilter!));
     }
 
     if (params.dateRangeStart != null) {
@@ -159,11 +160,7 @@ class GuestRepository {
     }
 
     if (params.kehadiranFilter != null) {
-      if (params.kehadiranFilter!) {
-        conditions.add(_db.guests.scannedAt.equalsExp(_db.guests.createdAt).not());
-      } else {
-        conditions.add(_db.guests.scannedAt.equalsExp(_db.guests.createdAt));
-      }
+      conditions.add(_db.guests.kehadiran.equals(params.kehadiranFilter!));
     }
 
     if (params.dateRangeStart != null) {
@@ -190,5 +187,51 @@ class GuestRepository {
 
     final result = await query.getSingle();
     return result.read(_db.guests.id.count()) ?? 0;
+  }
+
+  /// Returns stats: total, hadir, tidak, rate
+  Future<({int total, int hadir, int tidak, double rate})> getStats() async {
+    final totalQuery = _db.selectOnly(_db.guests)
+      ..addColumns([_db.guests.id.count()]);
+    final totalResult = await totalQuery.getSingle();
+    final total = totalResult.read(_db.guests.id.count()) ?? 0;
+
+    final hadirQuery = _db.selectOnly(_db.guests)
+      ..addColumns([_db.guests.id.count()])
+      ..where(_db.guests.kehadiran.equals(true));
+    final hadirResult = await hadirQuery.getSingle();
+    final hadir = hadirResult.read(_db.guests.id.count()) ?? 0;
+
+    final tidakQuery = _db.selectOnly(_db.guests)
+      ..addColumns([_db.guests.id.count()])
+      ..where(_db.guests.kehadiran.equals(false));
+    final tidakResult = await tidakQuery.getSingle();
+    final tidak = tidakResult.read(_db.guests.id.count()) ?? 0;
+
+    final rate = total > 0 ? (hadir / total) * 100 : 0.0;
+
+    return (total: total, hadir: hadir, tidak: tidak, rate: rate);
+  }
+
+  /// Returns peak hour (0-23) with most scans, or null if no data
+  Future<int?> getPeakHour() async {
+    final query = _db.selectOnly(_db.guests)
+      ..addColumns([
+        _db.guests.scannedAt,
+      ])
+      ..where(_db.guests.scannedAt.isNotNull());
+    final rows = await query.get();
+    if (rows.isEmpty) return null;
+
+    final hourCounts = <int, int>{};
+    for (final row in rows) {
+      final scannedAtMs = row.read(_db.guests.scannedAt);
+      if (scannedAtMs != null) {
+        final hour = DateTime.fromMillisecondsSinceEpoch(scannedAtMs).hour;
+        hourCounts[hour] = (hourCounts[hour] ?? 0) + 1;
+      }
+    }
+    if (hourCounts.isEmpty) return null;
+    return hourCounts.entries.reduce((a, b) => a.value > b.value ? a : b).key;
   }
 }

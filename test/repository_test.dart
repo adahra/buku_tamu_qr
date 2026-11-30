@@ -19,19 +19,24 @@ void main() {
     await database.close();
   });
 
-    Future<void> seedTestData() async {
-    // Guest 1: Hadir, punya no meja, instansi PT ABC
+  Future<void> seedTestData() async {
+    // Use a fixed base time for deterministic tests
+    final baseTime = DateTime(2024, 1, 15, 12, 0, 0);
+
+    // Guest 1: Hadir, punya no meja, instansi PT ABC (scanned today at 10:00)
     await repository.upsertFromQr(QrPayload(
       id: 'TAMU-001',
       nama: 'Budi Santoso',
       instansi: 'PT ABC',
       noMeja: '5',
+      kehadiran: true,
     ));
-    // Capture now AFTER insert to ensure different timestamp
-    final now1 = DateTime.now();
     await (database.update(database.guests)
           ..where((t) => t.id.equals(1)))
-        .write(GuestsCompanion(scannedAt: Value(now1.millisecondsSinceEpoch)));
+        .write(GuestsCompanion(
+      scannedAt: Value(baseTime.copyWith(hour: 10).millisecondsSinceEpoch),
+      createdAt: Value(baseTime.millisecondsSinceEpoch),
+    ));
 
     // Guest 2: Belum hadir, punya no meja, instansi PT ABC
     await repository.upsertFromQr(QrPayload(
@@ -39,19 +44,23 @@ void main() {
       nama: 'Siti Rahayu',
       instansi: 'PT ABC',
       noMeja: '3',
+      kehadiran: false,
     ));
 
-    // Guest 3: Hadir, tidak punya no meja, instansi CV XYZ
+    // Guest 3: Hadir, tidak punya no meja, instansi CV XYZ (scanned 1 day ago at 14:00)
     await repository.upsertFromQr(QrPayload(
       id: 'TAMU-003',
       nama: 'Ahmad Fauzi',
       instansi: 'CV XYZ',
       noMeja: null,
+      kehadiran: true,
     ));
-    final now3 = DateTime.now().subtract(const Duration(days: 1));
     await (database.update(database.guests)
           ..where((t) => t.id.equals(3)))
-        .write(GuestsCompanion(scannedAt: Value(now3.millisecondsSinceEpoch)));
+        .write(GuestsCompanion(
+      scannedAt: Value(baseTime.subtract(const Duration(days: 1)).copyWith(hour: 14).millisecondsSinceEpoch),
+      createdAt: Value(baseTime.subtract(const Duration(days: 1)).millisecondsSinceEpoch),
+    ));
 
     // Guest 4: Belum hadir, tidak punya no meja, instansi PT DEF
     await repository.upsertFromQr(QrPayload(
@@ -59,21 +68,22 @@ void main() {
       nama: 'Dewi Lestari',
       instansi: 'PT DEF',
       noMeja: '',
+      kehadiran: false,
     ));
 
-    // Guest 5: Hadir, punya no meja, instansi PT ABC (created last week)
+    // Guest 5: Hadir, punya no meja, instansi PT ABC (scanned 2 days ago at 09:00, created 7 days ago)
     await repository.upsertFromQr(QrPayload(
       id: 'TAMU-005',
       nama: 'Eko Prasetyo',
       instansi: 'PT ABC',
       noMeja: '10',
+      kehadiran: true,
     ));
-    final now5 = DateTime.now();
     await (database.update(database.guests)
           ..where((t) => t.id.equals(5)))
         .write(GuestsCompanion(
-      scannedAt: Value(now5.subtract(const Duration(days: 2)).millisecondsSinceEpoch),
-      createdAt: Value(now5.subtract(const Duration(days: 7)).millisecondsSinceEpoch),
+      scannedAt: Value(baseTime.subtract(const Duration(days: 2)).copyWith(hour: 9).millisecondsSinceEpoch),
+      createdAt: Value(baseTime.subtract(const Duration(days: 7)).millisecondsSinceEpoch),
     ));
   }
 
@@ -149,7 +159,7 @@ void main() {
       );
 
       expect(result.length, 3);
-      expect(result.every((g) => g.scannedAt != g.createdAt), isTrue);
+      expect(result.every((g) => g.kehadiran == true), isTrue);
     });
 
     test('kehadiranFilter false returns only not attended guests', () async {
@@ -160,13 +170,14 @@ void main() {
       );
 
       expect(result.length, 2);
-      expect(result.every((g) => g.scannedAt == g.createdAt), isTrue);
+      expect(result.every((g) => g.kehadiran == false), isTrue);
     });
 
     test('dateRangeStart filters guests from start date', () async {
       await seedTestData();
 
-      final startDate = DateTime.now().subtract(const Duration(days: 3));
+      final baseTime = DateTime(2024, 1, 15, 12, 0, 0);
+      final startDate = baseTime.subtract(const Duration(days: 3));
       final result = await repository.getFiltered(
         FilterParams(dateRangeStart: startDate),
       );
@@ -177,25 +188,27 @@ void main() {
     test('dateRangeEnd filters guests until end date', () async {
       await seedTestData();
 
-      final endDate = DateTime.now().subtract(const Duration(days: 1));
+      final baseTime = DateTime(2024, 1, 15, 12, 0, 0);
+      final endDate = baseTime.subtract(const Duration(days: 1));
       final result = await repository.getFiltered(
         FilterParams(dateRangeEnd: endDate),
       );
 
-      expect(result.length, 2);
+      expect(result.length, 1);
       expect(result.every((g) => g.scannedAt.isBefore(endDate) || g.scannedAt.isAtSameMomentAs(endDate)), isTrue);
     });
 
     test('dateRangeStart and dateRangeEnd together filter range', () async {
       await seedTestData();
 
-      final startDate = DateTime.now().subtract(const Duration(days: 3));
-      final endDate = DateTime.now().subtract(const Duration(hours: 1));
+      final baseTime = DateTime(2024, 1, 15, 12, 0, 0);
+      final startDate = baseTime.subtract(const Duration(days: 3));
+      final endDate = baseTime.subtract(const Duration(hours: 1));
       final result = await repository.getFiltered(
         FilterParams(dateRangeStart: startDate, dateRangeEnd: endDate),
       );
 
-      expect(result.length, 2);
+      expect(result.length, 3);
     });
 
     test('noMejaFilter true returns guests with table number', () async {
@@ -233,7 +246,7 @@ void main() {
 
       expect(result.length, 2);
       expect(result.every((g) => g.instansi == 'PT ABC'), isTrue);
-      expect(result.every((g) => g.scannedAt != g.createdAt), isTrue);
+      expect(result.every((g) => g.kehadiran == true), isTrue);
       expect(result.every((g) => g.noMeja != null && g.noMeja!.isNotEmpty), isTrue);
     });
 

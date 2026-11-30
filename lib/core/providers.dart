@@ -38,3 +38,17 @@ final filteredGuestCountProvider = FutureProvider.family<int, FilterParams>((ref
 final guestListProvider = FutureProvider<List<GuestModel>>((ref) {
   return ref.watch(filteredGuestListProvider(const FilterParams()).future);
 });
+
+/// Stats provider for dashboard
+final statsProvider = FutureProvider<({int total, int hadir, int tidak, double rate, int? peakHour})>((ref) async {
+  final repo = ref.watch(guestRepositoryProvider);
+  final stats = await repo.getStats();
+  final peakHour = await repo.getPeakHour();
+  return (
+    total: stats.total,
+    hadir: stats.hadir,
+    tidak: stats.tidak,
+    rate: stats.rate,
+    peakHour: peakHour,
+  );
+});
