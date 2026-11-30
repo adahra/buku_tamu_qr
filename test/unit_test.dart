@@ -1,6 +1,9 @@
 // Unit tests for QrPayload
 
-import 'package:flutter_test/flutter_test.dart';
+import 'dart:convert';
+
+ import 'package:flutter_test/flutter_test.dart';
+
 
 import 'package:registrasi_tamu/core/utils/csv_exporter.dart';
 import 'package:registrasi_tamu/data/database/app_database.dart';
@@ -101,6 +104,176 @@ void main() {
       expect(() => QrPayload.fromJson('not-valid-json'), throwsFormatException);
     });
   });
+  group('QrPayload customFields', () {
+    test('fromJson parses customFields from JSON', () {
+      final jsonString = '{"id":"TAMU-001","nama":"Budi","customFields":{"company":"PT ABC","role":"Manager"}}';
+      
+      final payload = QrPayload.fromJson(jsonString);
+      
+      expect(payload.customFields, isNotNull);
+      expect(payload.customFields!['company'], 'PT ABC');
+      expect(payload.customFields!['role'], 'Manager');
+    });
+
+    test('fromJson handles missing customFields', () {
+      final jsonString = '{"id":"TAMU-002","nama":"Siti"}';
+      
+      final payload = QrPayload.fromJson(jsonString);
+      
+      expect(payload.customFields, isNull);
+    });
+
+    test('toJson includes customFields when non-empty', () {
+      final payload = QrPayload(
+        id: 'TAMU-003',
+        nama: 'Ahmad',
+        customFields: {'company': 'CV XYZ', 'department': 'IT'},
+      );
+      
+      final jsonString = payload.toJson();
+      final map = jsonDecode(jsonString);
+      
+      expect(map['customFields'], isNotNull);
+      expect(map['customFields']['company'], 'CV XYZ');
+      expect(map['customFields']['department'], 'IT');
+    });
+
+    test('toJson omits customFields when null or empty', () {
+      final payload1 = QrPayload(id: 'TAMU-004', nama: 'Dewi');
+      final payload2 = QrPayload(id: 'TAMU-005', nama: 'Eko', customFields: {});
+      
+      final json1 = payload1.toJson();
+      final json2 = payload2.toJson();
+      
+      expect(json1, isNot(contains('customFields')));
+      expect(json2, isNot(contains('customFields')));
+    });
+
+    test('copyWith updates customFields', () {
+      final payload = QrPayload(id: 'TAMU-006', nama: 'Test');
+      final updated = payload.copyWith(customFields: {'key': 'value'});
+      
+      expect(updated.customFields, isNotNull);
+      expect(updated.customFields!['key'], 'value');
+    });
+
+    test('equality includes customFields', () {
+      final p1 = QrPayload(id: 'TAMU-007', nama: 'User', customFields: {'a': '1'});
+      final p2 = QrPayload(id: 'TAMU-007', nama: 'User', customFields: {'a': '1'});
+      final p3 = QrPayload(id: 'TAMU-007', nama: 'User', customFields: {'a': '2'});
+      
+      expect(p1, equals(p2));
+      expect(p1, isNot(equals(p3)));
+    });
+  });
+
+  group('GuestModel customFields', () {
+    final scannedAt = DateTime.fromMillisecondsSinceEpoch(1700000000000);
+    final createdAt = DateTime.fromMillisecondsSinceEpoch(1700000001000);
+
+    test('fromDrift parses customFields JSON correctly', () {
+      final driftGuest = Guest(
+        id: 1,
+        qrPayload: '{"id":"TAMU-001","nama":"Budi"}',
+        nama: 'Budi',
+        instansi: 'PT ABC',
+        noMeja: '5',
+        scannedAt: scannedAt.millisecondsSinceEpoch,
+        createdAt: createdAt.millisecondsSinceEpoch,
+        customFields: '{"company":"PT ABC","role":"Manager"}',
+      );
+
+      final model = GuestModel.fromDrift(driftGuest);
+
+      expect(model.customFields, isNotNull);
+      expect(model.customFields!['company'], 'PT ABC');
+      expect(model.customFields!['role'], 'Manager');
+    });
+
+    test('fromDrift handles empty customFields', () {
+      final driftGuest = Guest(
+        id: 2,
+        qrPayload: '{"id":"TAMU-002","nama":"Siti"}',
+        nama: 'Siti',
+        instansi: null,
+        noMeja: null,
+        scannedAt: scannedAt.millisecondsSinceEpoch,
+        createdAt: createdAt.millisecondsSinceEpoch,
+        customFields: '{}',
+      );
+
+      final model = GuestModel.fromDrift(driftGuest);
+
+      expect(model.customFields, isNull);
+    });
+
+    test('toDrift serializes customFields to JSON', () {
+      final model = GuestModel(
+        id: 3,
+        qrPayload: '{"id":"TAMU-003","nama":"Ahmad"}',
+        nama: 'Ahmad',
+        scannedAt: scannedAt,
+        createdAt: createdAt,
+        customFields: {'company': 'CV XYZ', 'department': 'IT'},
+      );
+
+      final driftGuest = model.toDrift();
+
+      expect(driftGuest.customFields, '{"company":"CV XYZ","department":"IT"}');
+    });
+
+    test('toDrift handles null/empty customFields', () {
+      final model1 = GuestModel(
+        id: 4,
+        qrPayload: '{"id":"TAMU-004","nama":"Dewi"}',
+        nama: 'Dewi',
+        scannedAt: scannedAt,
+        createdAt: createdAt,
+        customFields: null,
+      );
+      final model2 = GuestModel(
+        id: 5,
+        qrPayload: '{"id":"TAMU-005","nama":"Eko"}',
+        nama: 'Eko',
+        scannedAt: scannedAt,
+        createdAt: createdAt,
+        customFields: {},
+      );
+
+      expect(model1.toDrift().customFields, '{}');
+      expect(model2.toDrift().customFields, '{}');
+    });
+
+    test('equality includes customFields', () {
+      final g1 = GuestModel(
+        id: 1,
+        qrPayload: '{"id":"TAMU-001"}',
+        nama: 'Budi',
+        scannedAt: scannedAt,
+        createdAt: createdAt,
+        customFields: {'a': '1'},
+      );
+      final g2 = GuestModel(
+        id: 1,
+        qrPayload: '{"id":"TAMU-001"}',
+        nama: 'Budi',
+        scannedAt: scannedAt,
+        createdAt: createdAt,
+        customFields: {'a': '1'},
+      );
+      final g3 = GuestModel(
+        id: 1,
+        qrPayload: '{"id":"TAMU-001"}',
+        nama: 'Budi',
+        scannedAt: scannedAt,
+        createdAt: createdAt,
+        customFields: {'a': '2'},
+      );
+
+      expect(g1, equals(g2));
+      expect(g1, isNot(equals(g3)));
+    });
+  });
 
   group('GuestModel', () {
     final scannedAt = DateTime.fromMillisecondsSinceEpoch(1700000000000);
@@ -115,8 +288,8 @@ void main() {
         noMeja: '5',
         scannedAt: scannedAt.millisecondsSinceEpoch,
         createdAt: createdAt.millisecondsSinceEpoch,
+        customFields: '{}',
       );
-
       final model = GuestModel.fromDrift(driftGuest);
 
       expect(model.id, 1);

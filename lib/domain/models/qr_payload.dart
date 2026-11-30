@@ -7,6 +7,7 @@ class QrPayload {
   final String? instansi;
   final String? noMeja;
   final bool? kehadiran;
+  final Map<String, dynamic>? customFields;
 
   QrPayload({
     required this.id,
@@ -14,6 +15,7 @@ class QrPayload {
     this.instansi,
     this.noMeja,
     this.kehadiran,
+    this.customFields,
   });
 
   factory QrPayload.fromJson(String encryptedOrJson) {
@@ -28,12 +30,17 @@ class QrPayload {
       decoded = QrCrypto.decrypt(encryptedOrJson);
     }
     final Map<String, dynamic> map = jsonDecode(decoded);
+    Map<String, dynamic>? customFields;
+    if (map['customFields'] != null && map['customFields'] is Map) {
+      customFields = Map<String, dynamic>.from(map['customFields'] as Map);
+    }
     return QrPayload(
       id: map['id']?.toString() ?? '',
       nama: map['nama']?.toString(),
       instansi: map['instansi']?.toString(),
       noMeja: map['noMeja']?.toString(),
       kehadiran: _parseKehadiran(map['kehadiran']),
+      customFields: customFields,
     );
   }
 
@@ -47,13 +54,17 @@ class QrPayload {
   }
 
   String toJson() {
-    return jsonEncode({
+    final map = <String, dynamic>{
       'id': id,
       if (nama != null) 'nama': nama,
       if (instansi != null) 'instansi': instansi,
       if (noMeja != null) 'noMeja': noMeja,
       if (kehadiran != null) 'kehadiran': kehadiran,
-    });
+    };
+    if (customFields != null && customFields!.isNotEmpty) {
+      map['customFields'] = customFields;
+    }
+    return jsonEncode(map);
   }
 
   /// Encrypts the JSON payload with AES-256 for QR code generation.
@@ -62,7 +73,7 @@ class QrPayload {
   bool get isValid => id.isNotEmpty;
 
   @override
-  String toString() => 'QrPayload(id: $id, nama: $nama, instansi: $instansi, noMeja: $noMeja, kehadiran: $kehadiran)';
+  String toString() => 'QrPayload(id: $id, nama: $nama, instansi: $instansi, noMeja: $noMeja, kehadiran: $kehadiran, customFields: $customFields)';
 
   @override
   bool operator ==(Object other) =>
@@ -73,10 +84,30 @@ class QrPayload {
           nama == other.nama &&
           instansi == other.instansi &&
           noMeja == other.noMeja &&
-          kehadiran == other.kehadiran;
+          kehadiran == other.kehadiran &&
+          _mapEquals(customFields, other.customFields);
 
   @override
-  int get hashCode => id.hashCode ^ nama.hashCode ^ instansi.hashCode ^ noMeja.hashCode ^ kehadiran.hashCode;
+  int get hashCode => Object.hash(id, nama, instansi, noMeja, kehadiran, _mapHash(customFields));
+
+  bool _mapEquals(Map<String, dynamic>? a, Map<String, dynamic>? b) {
+    if (a == null && b == null) return true;
+    if (a == null || b == null) return false;
+    if (a.length != b.length) return false;
+    for (final key in a.keys) {
+      if (!b.containsKey(key) || a[key] != b[key]) return false;
+    }
+    return true;
+  }
+
+  int _mapHash(Map<String, dynamic>? map) {
+    if (map == null) return 0;
+    int hash = 0;
+    for (final entry in map.entries) {
+      hash = (hash * 31) ^ entry.key.hashCode ^ entry.value.hashCode;
+    }
+    return hash;
+  }
 
   QrPayload copyWith({
     String? id,
@@ -84,6 +115,7 @@ class QrPayload {
     Object? instansi = const _Unset(),
     Object? noMeja = const _Unset(),
     Object? kehadiran = const _Unset(),
+    Object? customFields = const _Unset(),
   }) {
     return QrPayload(
       id: id ?? this.id,
@@ -91,6 +123,7 @@ class QrPayload {
       instansi: instansi is _Unset ? this.instansi : instansi as String?,
       noMeja: noMeja is _Unset ? this.noMeja : noMeja as String?,
       kehadiran: kehadiran is _Unset ? this.kehadiran : kehadiran as bool?,
+      customFields: customFields is _Unset ? this.customFields : customFields as Map<String, dynamic>?,
     );
   }
 }
