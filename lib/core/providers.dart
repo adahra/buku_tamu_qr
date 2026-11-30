@@ -1,4 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
+import 'package:registrasi_tamu/core/models/filter_params.dart';
 import 'package:registrasi_tamu/data/database/app_database.dart';
 import 'package:registrasi_tamu/data/repositories/guest_repository.dart';
 import 'package:registrasi_tamu/domain/models/guest.dart';
@@ -12,7 +14,23 @@ final guestRepositoryProvider = Provider<GuestRepository>((ref) {
   return GuestRepository(db);
 });
 
-final guestListProvider = FutureProvider<List<GuestModel>>((ref) {
+/// State provider for filter parameters. Defaults to empty filter (show all).
+final filterParamsProvider = StateProvider<FilterParams>((ref) => const FilterParams());
+
+/// FutureProvider.family that returns filtered, paginated guest list.
+/// The [FilterParams] family parameter controls search, filters, and pagination.
+final filteredGuestListProvider = FutureProvider.family<List<GuestModel>, FilterParams>((ref, params) {
   final repo = ref.watch(guestRepositoryProvider);
-  return repo.getAll();
+  return repo.getFiltered(params);
+});
+
+/// FutureProvider.family that returns total count of guests matching the filter.
+final filteredGuestCountProvider = FutureProvider.family<int, FilterParams>((ref, params) {
+  final repo = ref.watch(guestRepositoryProvider);
+  return repo.countFiltered(params);
+});
+
+/// Backward compatible provider - delegates to filteredGuestListProvider with default params.
+final guestListProvider = FutureProvider<List<GuestModel>>((ref) {
+  return ref.watch(filteredGuestListProvider(const FilterParams()).future);
 });
