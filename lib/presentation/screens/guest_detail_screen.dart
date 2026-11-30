@@ -1,8 +1,9 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:registrasi_tamu/domain/models/guest.dart';
-import 'package:registrasi_tamu/domain/models/qr_payload.dart';
 
 class GuestDetailScreen extends StatelessWidget {
   final GuestModel guest;
@@ -15,7 +16,8 @@ class GuestDetailScreen extends StatelessWidget {
     final dateFormat = DateFormat('dd MMM yyyy, HH:mm', 'id_ID');
     bool isHadir = false;
     try {
-      isHadir = QrPayload.fromJson(guest.qrPayload).kehadiran ?? false;
+      final decoded = jsonDecode(guest.qrPayload) as Map<String, dynamic>;
+      isHadir = decoded['kehadiran'] == true;
     } catch (_) {
       isHadir = false;
     }

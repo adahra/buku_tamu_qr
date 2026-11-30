@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -12,6 +14,13 @@ class GuestTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final dateFormat = DateFormat('dd MMM yyyy, HH:mm', 'id_ID');
+    bool isHadir = false;
+    try {
+      final decoded = jsonDecode(guest.qrPayload) as Map<String, dynamic>;
+      isHadir = decoded['kehadiran'] == true;
+    } catch (_) {
+      isHadir = false;
+    }
 
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
@@ -44,9 +53,31 @@ class GuestTile extends StatelessWidget {
                 style: TextStyle(fontSize: 13, color: theme.colorScheme.onSurfaceVariant),
               ),
             const SizedBox(height: 4),
-            Text(
-              'Scan: ${dateFormat.format(guest.scannedAt)}',
-              style: TextStyle(fontSize: 12, color: theme.colorScheme.onSurfaceVariant),
+            Row(
+              children: [
+                Text(
+                  'Scan: ${dateFormat.format(guest.scannedAt)}',
+                  style: TextStyle(fontSize: 12, color: theme.colorScheme.onSurfaceVariant),
+                ),
+                const SizedBox(width: 8),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: isHadir
+                        ? Colors.green.withValues(alpha: 0.15)
+                        : Colors.grey.withValues(alpha: 0.15),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    isHadir ? 'Hadir' : 'Tidak Hadir',
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      color: isHadir ? Colors.green.shade700 : Colors.grey.shade700,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ],
         ),
