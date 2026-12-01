@@ -50,3 +50,5 @@ app.*.map.json
 # Android signing keys
 android/key.properties
 *.jks
+
+*.nan

@@ -7,7 +7,10 @@ import 'package:registrasi_tamu/data/database/app_database.dart';
 
 class _TestExecutorUser extends QueryExecutorUser {
   @override
-  Future<void> beforeOpen(QueryExecutor executor, OpeningDetails details) async {}
+  Future<void> beforeOpen(
+    QueryExecutor executor,
+    OpeningDetails details,
+  ) async {}
 
   @override
   int get schemaVersion => 1;
@@ -27,14 +30,18 @@ void main() {
 
     test('customFields column exists with default empty JSON', () async {
       // Insert a guest using v2 schema
-      await database.into(database.guests).insert(GuestsCompanion(
-        qrPayload: Value('{"id":"TAMU-001","nama":"Budi"}'),
-        nama: Value('Budi'),
-        instansi: Value('PT ABC'),
-        noMeja: Value('5'),
-        scannedAt: Value(DateTime.now().millisecondsSinceEpoch),
-        createdAt: Value(DateTime.now().millisecondsSinceEpoch),
-      ));
+      await database
+          .into(database.guests)
+          .insert(
+            GuestsCompanion(
+              qrPayload: Value('{"id":"TAMU-001","nama":"Budi"}'),
+              nama: Value('Budi'),
+              instansi: Value('PT ABC'),
+              noMeja: Value('5'),
+              scannedAt: Value(DateTime.now().millisecondsSinceEpoch),
+              createdAt: Value(DateTime.now().millisecondsSinceEpoch),
+            ),
+          );
 
       final guests = await database.select(database.guests).get();
       expect(guests.length, 1);
@@ -42,15 +49,19 @@ void main() {
     });
 
     test('customFields can be set explicitly', () async {
-      await database.into(database.guests).insert(GuestsCompanion(
-        qrPayload: Value('{"id":"TAMU-002","nama":"Siti"}'),
-        nama: Value('Siti'),
-        instansi: const Value.absent(),
-        noMeja: const Value.absent(),
-        scannedAt: Value(DateTime.now().millisecondsSinceEpoch),
-        createdAt: Value(DateTime.now().millisecondsSinceEpoch),
-        customFields: Value('{"customKey":"customValue"}'),
-      ));
+      await database
+          .into(database.guests)
+          .insert(
+            GuestsCompanion(
+              qrPayload: Value('{"id":"TAMU-002","nama":"Siti"}'),
+              nama: Value('Siti'),
+              instansi: const Value.absent(),
+              noMeja: const Value.absent(),
+              scannedAt: Value(DateTime.now().millisecondsSinceEpoch),
+              createdAt: Value(DateTime.now().millisecondsSinceEpoch),
+              customFields: Value('{"customKey":"customValue"}'),
+            ),
+          );
 
       final guests = await database.select(database.guests).get();
       expect(guests.length, 1);
@@ -58,30 +69,42 @@ void main() {
     });
 
     test('multiple guests all have customFields default', () async {
-      await database.into(database.guests).insert(GuestsCompanion(
-        qrPayload: Value('{"id":"TAMU-001","nama":"Budi"}'),
-        nama: Value('Budi'),
-        instansi: Value('PT ABC'),
-        noMeja: Value('5'),
-        scannedAt: Value(DateTime.now().millisecondsSinceEpoch),
-        createdAt: Value(DateTime.now().millisecondsSinceEpoch),
-      ));
-      await database.into(database.guests).insert(GuestsCompanion(
-        qrPayload: Value('{"id":"TAMU-002","nama":"Siti"}'),
-        nama: Value('Siti'),
-        instansi: const Value.absent(),
-        noMeja: const Value.absent(),
-        scannedAt: Value(DateTime.now().millisecondsSinceEpoch),
-        createdAt: Value(DateTime.now().millisecondsSinceEpoch),
-      ));
-      await database.into(database.guests).insert(GuestsCompanion(
-        qrPayload: Value('{"id":"TAMU-003","nama":"Ahmad"}'),
-        nama: Value('Ahmad'),
-        instansi: Value('CV XYZ'),
-        noMeja: Value('10'),
-        scannedAt: Value(DateTime.now().millisecondsSinceEpoch),
-        createdAt: Value(DateTime.now().millisecondsSinceEpoch),
-      ));
+      await database
+          .into(database.guests)
+          .insert(
+            GuestsCompanion(
+              qrPayload: Value('{"id":"TAMU-001","nama":"Budi"}'),
+              nama: Value('Budi'),
+              instansi: Value('PT ABC'),
+              noMeja: Value('5'),
+              scannedAt: Value(DateTime.now().millisecondsSinceEpoch),
+              createdAt: Value(DateTime.now().millisecondsSinceEpoch),
+            ),
+          );
+      await database
+          .into(database.guests)
+          .insert(
+            GuestsCompanion(
+              qrPayload: Value('{"id":"TAMU-002","nama":"Siti"}'),
+              nama: Value('Siti'),
+              instansi: const Value.absent(),
+              noMeja: const Value.absent(),
+              scannedAt: Value(DateTime.now().millisecondsSinceEpoch),
+              createdAt: Value(DateTime.now().millisecondsSinceEpoch),
+            ),
+          );
+      await database
+          .into(database.guests)
+          .insert(
+            GuestsCompanion(
+              qrPayload: Value('{"id":"TAMU-003","nama":"Ahmad"}'),
+              nama: Value('Ahmad'),
+              instansi: Value('CV XYZ'),
+              noMeja: Value('10'),
+              scannedAt: Value(DateTime.now().millisecondsSinceEpoch),
+              createdAt: Value(DateTime.now().millisecondsSinceEpoch),
+            ),
+          );
 
       final guests = await database.select(database.guests).get();
       expect(guests.length, 3);
@@ -97,32 +120,44 @@ void main() {
       final executor = NativeDatabase.memory();
       final user = _TestExecutorUser();
       await executor.ensureOpen(user);
-      
+
       // Create v1 schema
-      await executor.runCustom('CREATE TABLE guests ('
-          'id INTEGER PRIMARY KEY AUTOINCREMENT,'
-          'qr_payload TEXT UNIQUE NOT NULL,'
-          'nama TEXT NOT NULL,'
-          'instansi TEXT,'
-          'no_meja TEXT,'
-          'scanned_at INTEGER NOT NULL,'
-          'created_at INTEGER NOT NULL'
-          ')');
+      await executor.runCustom(
+        'CREATE TABLE guests ('
+        'id INTEGER PRIMARY KEY AUTOINCREMENT,'
+        'qr_payload TEXT UNIQUE NOT NULL,'
+        'nama TEXT NOT NULL,'
+        'instansi TEXT,'
+        'no_meja TEXT,'
+        'scanned_at INTEGER NOT NULL,'
+        'created_at INTEGER NOT NULL'
+        ')',
+      );
       await executor.runCustom(
         'INSERT INTO guests (qr_payload, nama, instansi, no_meja, scanned_at, created_at) VALUES '
-        '(\'{"id":"TAMU-001","nama":"Budi"}\', \'Budi\', \'PT ABC\', \'5\', \'1000\', \'1000\')'
+        '(\'{"id":"TAMU-001","nama":"Budi"}\', \'Budi\', \'PT ABC\', \'5\', \'1000\', \'1000\')',
       );
-      
+
       // Verify v1 schema - no custom_fields column
-      final columnsBefore = await executor.runSelect('PRAGMA table_info(guests)', []);
-      final hasCustomFieldsBefore = columnsBefore.any((row) => row['name'] == 'custom_fields');
+      final columnsBefore = await executor.runSelect(
+        'PRAGMA table_info(guests)',
+        [],
+      );
+      final hasCustomFieldsBefore = columnsBefore.any(
+        (row) => row['name'] == 'custom_fields',
+      );
       expect(hasCustomFieldsBefore, isFalse);
-      
+
       // Run migration: add customFields column
-      await executor.runCustom('ALTER TABLE guests ADD COLUMN custom_fields TEXT NOT NULL DEFAULT \'{}\'');
-      
+      await executor.runCustom(
+        'ALTER TABLE guests ADD COLUMN custom_fields TEXT NOT NULL DEFAULT \'{}\'',
+      );
+
       // Verify v2 schema - has custom_fields column
-      final columnsAfter = await executor.runSelect('PRAGMA table_info(guests)', []);
+      final columnsAfter = await executor.runSelect(
+        'PRAGMA table_info(guests)',
+        [],
+      );
       Map<String, Object?>? customFieldsColumn;
       for (final row in columnsAfter) {
         if (row['name'] == 'custom_fields') {
@@ -132,12 +167,15 @@ void main() {
       }
       expect(customFieldsColumn, isNot(equals(null)));
       expect(customFieldsColumn!['dflt_value'], '\'{}\'');
-      
+
       // Verify existing data has default
-      final guests = await executor.runSelect('SELECT custom_fields FROM guests', []);
+      final guests = await executor.runSelect(
+        'SELECT custom_fields FROM guests',
+        [],
+      );
       expect(guests.length, 1);
       expect(guests.first['custom_fields'], '{}');
-      
+
       await executor.close();
     });
   });

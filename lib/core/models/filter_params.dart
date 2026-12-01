@@ -1,9 +1,11 @@
 class FilterParams {
   final String? searchQuery;
-  final bool? kehadiranFilter; // true = hadir, false = tidak hadir, null = semua
+  final bool?
+  kehadiranFilter; // true = hadir, false = tidak hadir, null = semua
   final DateTime? dateRangeStart;
   final DateTime? dateRangeEnd;
-  final bool? noMejaFilter; // true = punya no meja, false = tidak punya, null = semua
+  final bool?
+  noMejaFilter; // true = punya no meja, false = tidak punya, null = semua
   final int? limit;
   final int? offset;
 
@@ -52,14 +54,14 @@ class FilterParams {
 
   @override
   int get hashCode => Object.hash(
-        searchQuery,
-        kehadiranFilter,
-        dateRangeStart,
-        dateRangeEnd,
-        noMejaFilter,
-        limit,
-        offset,
-      );
+    searchQuery,
+    kehadiranFilter,
+    dateRangeStart,
+    dateRangeEnd,
+    noMejaFilter,
+    limit,
+    offset,
+  );
 
   @override
   String toString() {

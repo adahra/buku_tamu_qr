@@ -6,16 +6,14 @@ import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:registrasi_tamu/core/providers.dart';
 import 'package:registrasi_tamu/core/utils/csv_exporter.dart';
+
 class MoreScreen extends ConsumerWidget {
   const MoreScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Lainnya'),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: const Text('Lainnya'), centerTitle: true),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -79,9 +77,8 @@ class MoreScreen extends ConsumerWidget {
       padding: const EdgeInsets.only(left: 4, bottom: 8),
       child: Text(
         title,
-        style: Theme.of(context).textTheme.labelLarge?.copyWith(
-              color: Theme.of(context).colorScheme.primary,
-            ),
+        style: Theme.of(context).textTheme.labelLarge
+            ?.copyWith(color: Theme.of(context).colorScheme.primary),
       ),
     );
   }
@@ -92,10 +89,18 @@ class MoreScreen extends ConsumerWidget {
     final csv = exportGuestsToCsv(guests);
 
     final bytes = Uint8List.fromList(csv.codeUnits);
-    await SharePlus.instance.share(ShareParams(
-      text: 'Data Tamu',
-      files: [XFile.fromData(bytes, name: 'tamu_${DateTime.now().toIso8601String().split('T').first}.csv')],
-    ));
+    await SharePlus.instance.share(
+      ShareParams(
+        text: 'Data Tamu',
+        files: [
+          XFile.fromData(
+            bytes,
+            name:
+                'tamu_${DateTime.now().toIso8601String().split('T').first}.csv',
+          ),
+        ],
+      ),
+    );
   }
 
   Future<void> _confirmClearAll(BuildContext context, WidgetRef ref) async {

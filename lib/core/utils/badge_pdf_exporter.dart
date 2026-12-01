@@ -34,7 +34,9 @@ class BadgePdfExporter {
 
     final totalWidth = badgesPerRow * badgeWidth + (badgesPerRow - 1) * gap;
     final startX = (pageWidth - totalWidth) / 2;
-    final startY = (pageHeight - (badgesPerCol * badgeHeight + (badgesPerCol - 1) * gap)) / 2;
+    final startY =
+        (pageHeight - (badgesPerCol * badgeHeight + (badgesPerCol - 1) * gap)) /
+        2;
 
     // Load logo image if provided
     pw.MemoryImage? logoImage;
@@ -73,11 +75,24 @@ class BadgePdfExporter {
                   return pw.Positioned(
                     left: x,
                     top: y,
-                    child: _buildBadgeWidget(guest, config, badgeWidth, badgeHeight, logoImage),
+                    child: _buildBadgeWidget(
+                      guest,
+                      config,
+                      badgeWidth,
+                      badgeHeight,
+                      logoImage,
+                    ),
                   );
                 }),
                 // Cut lines (optional, for print shop)
-                if (false) ..._buildCutLines(startX, startY, badgeWidth, badgeHeight, gap),
+                if (false)
+                  ..._buildCutLines(
+                    startX,
+                    startY,
+                    badgeWidth,
+                    badgeHeight,
+                    gap,
+                  ),
               ],
             );
           },
@@ -142,7 +157,9 @@ class BadgePdfExporter {
     }
 
     // Instansi
-    if (config.showInstansi && guest.instansi != null && guest.instansi!.isNotEmpty) {
+    if (config.showInstansi &&
+        guest.instansi != null &&
+        guest.instansi!.isNotEmpty) {
       children.add(pw.SizedBox(height: 2));
       children.add(
         pw.Text(
@@ -189,10 +206,7 @@ class BadgePdfExporter {
             alignment: pw.Alignment.center,
             child: pw.Text(
               'QR',
-              style: pw.TextStyle(
-                fontSize: 12,
-                color: PdfColors.grey600,
-              ),
+              style: pw.TextStyle(fontSize: 12, color: PdfColors.grey600),
             ),
           ),
         ),
@@ -223,9 +237,7 @@ class BadgePdfExporter {
     double gap,
   ) {
     final lines = <pw.Widget>[];
-    final lineStyle = pw.BoxDecoration(
-      color: PdfColors.grey400,
-    );
+    final lineStyle = pw.BoxDecoration(color: PdfColors.grey400);
 
     // Vertical cut lines
     for (int col = 0; col <= badgesPerRow; col++) {

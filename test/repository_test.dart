@@ -24,69 +24,98 @@ void main() {
     final baseTime = DateTime(2024, 1, 15, 12, 0, 0);
 
     // Guest 1: Hadir, punya no meja, instansi PT ABC (scanned today at 10:00)
-    await repository.upsertFromQr(QrPayload(
-      id: 'TAMU-001',
-      nama: 'Budi Santoso',
-      instansi: 'PT ABC',
-      noMeja: '5',
-      kehadiran: true,
-    ));
-    await (database.update(database.guests)
-          ..where((t) => t.id.equals(1)))
-        .write(GuestsCompanion(
-      scannedAt: Value(baseTime.copyWith(hour: 10).millisecondsSinceEpoch),
-      createdAt: Value(baseTime.millisecondsSinceEpoch),
-    ));
+    await repository.upsertFromQr(
+      QrPayload(
+        id: 'TAMU-001',
+        nama: 'Budi Santoso',
+        instansi: 'PT ABC',
+        noMeja: '5',
+        kehadiran: true,
+      ),
+    );
+    await (database.update(
+      database.guests,
+    )..where((t) => t.id.equals(1))).write(
+      GuestsCompanion(
+        scannedAt: Value(baseTime.copyWith(hour: 10).millisecondsSinceEpoch),
+        createdAt: Value(baseTime.millisecondsSinceEpoch),
+      ),
+    );
 
     // Guest 2: Belum hadir, punya no meja, instansi PT ABC
-    await repository.upsertFromQr(QrPayload(
-      id: 'TAMU-002',
-      nama: 'Siti Rahayu',
-      instansi: 'PT ABC',
-      noMeja: '3',
-      kehadiran: false,
-    ));
+    await repository.upsertFromQr(
+      QrPayload(
+        id: 'TAMU-002',
+        nama: 'Siti Rahayu',
+        instansi: 'PT ABC',
+        noMeja: '3',
+        kehadiran: false,
+      ),
+    );
 
     // Guest 3: Hadir, tidak punya no meja, instansi CV XYZ (scanned 1 day ago at 14:00)
-    await repository.upsertFromQr(QrPayload(
-      id: 'TAMU-003',
-      nama: 'Ahmad Fauzi',
-      instansi: 'CV XYZ',
-      noMeja: null,
-      kehadiran: true,
-    ));
-    await (database.update(database.guests)
-          ..where((t) => t.id.equals(3)))
-        .write(GuestsCompanion(
-      scannedAt: Value(baseTime.subtract(const Duration(days: 1)).copyWith(hour: 14).millisecondsSinceEpoch),
-      createdAt: Value(baseTime.subtract(const Duration(days: 1)).millisecondsSinceEpoch),
-    ));
+    await repository.upsertFromQr(
+      QrPayload(
+        id: 'TAMU-003',
+        nama: 'Ahmad Fauzi',
+        instansi: 'CV XYZ',
+        noMeja: null,
+        kehadiran: true,
+      ),
+    );
+    await (database.update(
+      database.guests,
+    )..where((t) => t.id.equals(3))).write(
+      GuestsCompanion(
+        scannedAt: Value(
+          baseTime
+              .subtract(const Duration(days: 1))
+              .copyWith(hour: 14)
+              .millisecondsSinceEpoch,
+        ),
+        createdAt: Value(
+          baseTime.subtract(const Duration(days: 1)).millisecondsSinceEpoch,
+        ),
+      ),
+    );
 
     // Guest 4: Belum hadir, tidak punya no meja, instansi PT DEF
-    await repository.upsertFromQr(QrPayload(
-      id: 'TAMU-004',
-      nama: 'Dewi Lestari',
-      instansi: 'PT DEF',
-      noMeja: '',
-      kehadiran: false,
-    ));
+    await repository.upsertFromQr(
+      QrPayload(
+        id: 'TAMU-004',
+        nama: 'Dewi Lestari',
+        instansi: 'PT DEF',
+        noMeja: '',
+        kehadiran: false,
+      ),
+    );
 
     // Guest 5: Hadir, punya no meja, instansi PT ABC (scanned 2 days ago at 09:00, created 7 days ago)
-    await repository.upsertFromQr(QrPayload(
-      id: 'TAMU-005',
-      nama: 'Eko Prasetyo',
-      instansi: 'PT ABC',
-      noMeja: '10',
-      kehadiran: true,
-    ));
-    await (database.update(database.guests)
-          ..where((t) => t.id.equals(5)))
-        .write(GuestsCompanion(
-      scannedAt: Value(baseTime.subtract(const Duration(days: 2)).copyWith(hour: 9).millisecondsSinceEpoch),
-      createdAt: Value(baseTime.subtract(const Duration(days: 7)).millisecondsSinceEpoch),
-    ));
+    await repository.upsertFromQr(
+      QrPayload(
+        id: 'TAMU-005',
+        nama: 'Eko Prasetyo',
+        instansi: 'PT ABC',
+        noMeja: '10',
+        kehadiran: true,
+      ),
+    );
+    await (database.update(
+      database.guests,
+    )..where((t) => t.id.equals(5))).write(
+      GuestsCompanion(
+        scannedAt: Value(
+          baseTime
+              .subtract(const Duration(days: 2))
+              .copyWith(hour: 9)
+              .millisecondsSinceEpoch,
+        ),
+        createdAt: Value(
+          baseTime.subtract(const Duration(days: 7)).millisecondsSinceEpoch,
+        ),
+      ),
+    );
   }
-
 
   group('GuestRepository - getFiltered', () {
     test('returns all guests when no filters applied', () async {
@@ -195,7 +224,14 @@ void main() {
       );
 
       expect(result.length, 1);
-      expect(result.every((g) => g.scannedAt.isBefore(endDate) || g.scannedAt.isAtSameMomentAs(endDate)), isTrue);
+      expect(
+        result.every(
+          (g) =>
+              g.scannedAt.isBefore(endDate) ||
+              g.scannedAt.isAtSameMomentAs(endDate),
+        ),
+        isTrue,
+      );
     });
 
     test('dateRangeStart and dateRangeEnd together filter range', () async {
@@ -219,7 +255,10 @@ void main() {
       );
 
       expect(result.length, 3);
-      expect(result.every((g) => g.noMeja != null && g.noMeja!.isNotEmpty), isTrue);
+      expect(
+        result.every((g) => g.noMeja != null && g.noMeja!.isNotEmpty),
+        isTrue,
+      );
     });
 
     test('noMejaFilter false returns guests without table number', () async {
@@ -230,7 +269,10 @@ void main() {
       );
 
       expect(result.length, 2);
-      expect(result.every((g) => g.noMeja == null || g.noMeja!.isEmpty), isTrue);
+      expect(
+        result.every((g) => g.noMeja == null || g.noMeja!.isEmpty),
+        isTrue,
+      );
     });
 
     test('combined filters work together', () async {
@@ -247,15 +289,16 @@ void main() {
       expect(result.length, 2);
       expect(result.every((g) => g.instansi == 'PT ABC'), isTrue);
       expect(result.every((g) => g.kehadiran == true), isTrue);
-      expect(result.every((g) => g.noMeja != null && g.noMeja!.isNotEmpty), isTrue);
+      expect(
+        result.every((g) => g.noMeja != null && g.noMeja!.isNotEmpty),
+        isTrue,
+      );
     });
 
     test('pagination limit returns correct number of items', () async {
       await seedTestData();
 
-      final result = await repository.getFiltered(
-        FilterParams(limit: 2),
-      );
+      final result = await repository.getFiltered(FilterParams(limit: 2));
 
       expect(result.length, 2);
     });
@@ -281,9 +324,11 @@ void main() {
       final result = await repository.getFiltered(const FilterParams());
 
       for (var i = 0; i < result.length - 1; i++) {
-        expect(result[i].scannedAt.isAfter(result[i + 1].scannedAt) ||
-            result[i].scannedAt.isAtSameMomentAs(result[i + 1].scannedAt),
-            isTrue);
+        expect(
+          result[i].scannedAt.isAfter(result[i + 1].scannedAt) ||
+              result[i].scannedAt.isAtSameMomentAs(result[i + 1].scannedAt),
+          isTrue,
+        );
       }
     });
   });
@@ -307,15 +352,18 @@ void main() {
       expect(count, list.length);
     });
 
-    test('countFiltered matches getFiltered count for kehadiranFilter', () async {
-      await seedTestData();
+    test(
+      'countFiltered matches getFiltered count for kehadiranFilter',
+      () async {
+        await seedTestData();
 
-      final params = FilterParams(kehadiranFilter: true);
-      final list = await repository.getFiltered(params);
-      final count = await repository.countFiltered(params);
+        final params = FilterParams(kehadiranFilter: true);
+        final list = await repository.getFiltered(params);
+        final count = await repository.countFiltered(params);
 
-      expect(count, list.length);
-    });
+        expect(count, list.length);
+      },
+    );
 
     test('countFiltered matches getFiltered count for dateRange', () async {
       await seedTestData();
@@ -339,19 +387,22 @@ void main() {
       expect(count, list.length);
     });
 
-    test('countFiltered matches getFiltered count for combined filters', () async {
-      await seedTestData();
+    test(
+      'countFiltered matches getFiltered count for combined filters',
+      () async {
+        await seedTestData();
 
-      final params = FilterParams(
-        searchQuery: 'budi',
-        kehadiranFilter: true,
-        noMejaFilter: true,
-      );
-      final list = await repository.getFiltered(params);
-      final count = await repository.countFiltered(params);
+        final params = FilterParams(
+          searchQuery: 'budi',
+          kehadiranFilter: true,
+          noMejaFilter: true,
+        );
+        final list = await repository.getFiltered(params);
+        final count = await repository.countFiltered(params);
 
-      expect(count, list.length);
-    });
+        expect(count, list.length);
+      },
+    );
 
     test('countFiltered ignores limit and offset', () async {
       await seedTestData();

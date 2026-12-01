@@ -55,14 +55,20 @@ Future<Uint8List> buildQrPdf(List<QrPayload> payloads) async {
                     if (p.instansi != null && p.instansi!.isNotEmpty)
                       pw.Text(
                         p.instansi!,
-                        style: const pw.TextStyle(fontSize: 10, color: PdfColors.grey700),
+                        style: const pw.TextStyle(
+                          fontSize: 10,
+                          color: PdfColors.grey700,
+                        ),
                         textAlign: pw.TextAlign.center,
                         maxLines: 1,
                       ),
                     if (p.noMeja != null && p.noMeja!.isNotEmpty)
                       pw.Text(
                         'Meja: ${p.noMeja}',
-                        style: const pw.TextStyle(fontSize: 10, color: PdfColors.grey700),
+                        style: const pw.TextStyle(
+                          fontSize: 10,
+                          color: PdfColors.grey700,
+                        ),
                         textAlign: pw.TextAlign.center,
                       ),
                   ],

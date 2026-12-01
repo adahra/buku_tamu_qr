@@ -569,30 +569,28 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   List<DatabaseSchemaEntity> get allSchemaEntities => [guests];
 }
 
-typedef $$GuestsTableCreateCompanionBuilder =
-    GuestsCompanion Function({
-      Value<int> id,
-      required String qrPayload,
-      required String nama,
-      Value<String?> instansi,
-      Value<String?> noMeja,
-      Value<bool?> kehadiran,
-      required int scannedAt,
-      required int createdAt,
-      Value<String> customFields,
-    });
-typedef $$GuestsTableUpdateCompanionBuilder =
-    GuestsCompanion Function({
-      Value<int> id,
-      Value<String> qrPayload,
-      Value<String> nama,
-      Value<String?> instansi,
-      Value<String?> noMeja,
-      Value<bool?> kehadiran,
-      Value<int> scannedAt,
-      Value<int> createdAt,
-      Value<String> customFields,
-    });
+typedef $$GuestsTableCreateCompanionBuilder = GuestsCompanion Function({
+  Value<int> id,
+  required String qrPayload,
+  required String nama,
+  Value<String?> instansi,
+  Value<String?> noMeja,
+  Value<bool?> kehadiran,
+  required int scannedAt,
+  required int createdAt,
+  Value<String> customFields,
+});
+typedef $$GuestsTableUpdateCompanionBuilder = GuestsCompanion Function({
+  Value<int> id,
+  Value<String> qrPayload,
+  Value<String> nama,
+  Value<String?> instansi,
+  Value<String?> noMeja,
+  Value<bool?> kehadiran,
+  Value<int> scannedAt,
+  Value<int> createdAt,
+  Value<String> customFields,
+});
 
 class $$GuestsTableFilterComposer
     extends Composer<_$AppDatabase, $GuestsTable> {

@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:registrasi_tamu/core/utils/qr_crypto.dart';
 
 class QrPayload {
@@ -49,7 +50,8 @@ class QrPayload {
     if (value is bool) return value;
     final str = value.toString().trim().toLowerCase();
     if (str == 'ya' || str == 'true' || str == '1' || str == 'yes') return true;
-    if (str == 'tidak' || str == 'false' || str == '0' || str == 'no') return false;
+    if (str == 'tidak' || str == 'false' || str == '0' || str == 'no')
+      return false;
     return null;
   }
 
@@ -73,7 +75,8 @@ class QrPayload {
   bool get isValid => id.isNotEmpty;
 
   @override
-  String toString() => 'QrPayload(id: $id, nama: $nama, instansi: $instansi, noMeja: $noMeja, kehadiran: $kehadiran, customFields: $customFields)';
+  String toString() =>
+      'QrPayload(id: $id, nama: $nama, instansi: $instansi, noMeja: $noMeja, kehadiran: $kehadiran, customFields: $customFields)';
 
   @override
   bool operator ==(Object other) =>
@@ -88,7 +91,14 @@ class QrPayload {
           _mapEquals(customFields, other.customFields);
 
   @override
-  int get hashCode => Object.hash(id, nama, instansi, noMeja, kehadiran, _mapHash(customFields));
+  int get hashCode => Object.hash(
+    id,
+    nama,
+    instansi,
+    noMeja,
+    kehadiran,
+    _mapHash(customFields),
+  );
 
   bool _mapEquals(Map<String, dynamic>? a, Map<String, dynamic>? b) {
     if (a == null && b == null) return true;
@@ -123,7 +133,9 @@ class QrPayload {
       instansi: instansi is _Unset ? this.instansi : instansi as String?,
       noMeja: noMeja is _Unset ? this.noMeja : noMeja as String?,
       kehadiran: kehadiran is _Unset ? this.kehadiran : kehadiran as bool?,
-      customFields: customFields is _Unset ? this.customFields : customFields as Map<String, dynamic>?,
+      customFields: customFields is _Unset
+          ? this.customFields
+          : customFields as Map<String, dynamic>?,
     );
   }
 }

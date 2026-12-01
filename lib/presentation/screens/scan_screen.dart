@@ -1,53 +1,77 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:registrasi_tamu/domain/models/qr_payload.dart';
 
-class ScanScreen extends ConsumerStatefulWidget {
+class ScanScreen extends StatefulWidget {
   const ScanScreen({super.key});
 
   @override
-  ConsumerState<ScanScreen> createState() => _ScanScreenState();
+  State<ScanScreen> createState() => _ScanScreenState();
 }
 
-class _ScanScreenState extends ConsumerState<ScanScreen> {
-  MobileScannerController controller = MobileScannerController(
-    detectionSpeed: DetectionSpeed.noDuplicates,
-  );
+class _ScanScreenState extends State<ScanScreen> {
+  MobileScannerController? controller;
   bool _isProcessing = false;
+  bool _permissionGranted = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _requestPermissionAndInitialize();
+  }
+
+  Future<void> _requestPermissionAndInitialize() async {
+    // Request camera permission (Android 6+)
+    final status = await Permission.camera.request();
+    if (!mounted) return;
+    _permissionGranted = status.isGranted;
+    if (!_permissionGranted) {
+      _showError('Izin kamera diperlukan untuk scan QR');
+      return;
+    }
+    // Initialize camera controller with autoStart=true (default)
+    // MobileScanner widget will manage start/stop
+    controller = MobileScannerController(
+      detectionSpeed: DetectionSpeed.noDuplicates,
+    );
+    if (mounted) setState(() {});
+  }
 
   @override
   void dispose() {
-    controller.dispose();
+    controller?.dispose();
     super.dispose();
   }
 
   void _onDetect(BarcodeCapture capture) async {
+    debugPrint('onDetect called: ${capture.barcodes.length} barcodes');
     if (_isProcessing) return;
-    
+
     final List<Barcode> barcodes = capture.barcodes;
     if (barcodes.isEmpty) return;
 
     final String? rawValue = barcodes.first.rawValue;
+    debugPrint('Barcode rawValue: $rawValue');
     if (rawValue == null || rawValue.isEmpty) return;
 
     _isProcessing = true;
-    
+
     try {
       final payload = QrPayload.fromJson(rawValue);
-      
+
       if (!payload.isValid) {
         _showError('QR tidak valid: ID kosong');
         return;
       }
 
       if (!mounted) return;
-      await controller.stop();
+      await controller?.stop();
       if (!mounted) return;
       await context.push('/form', extra: {'qrPayload': payload});
       if (mounted) {
-        await controller.start();
+        await controller?.start();
       }
     } catch (e) {
       _showError('QR tidak valid: Format JSON salah');
@@ -65,36 +89,48 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (!_permissionGranted) {
+      return Scaffold(
+        appBar: AppBar(
+          title: const Text('Scan QR Code'),
+          leading: IconButton(
+            icon: const Icon(Icons.close),
+            onPressed: () => context.pop(),
+          ),
+        ),
+        body: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Icon(Icons.camera_alt_outlined, size: 64, color: Colors.grey),
+              const SizedBox(height: 16),
+              const Text('Izin kamera diperlukan'),
+              const SizedBox(height: 8),
+              FilledButton(
+                onPressed: _requestPermissionAndInitialize,
+                child: const Text('Minta Izin Kamera'),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Scan QR Code'),
-        centerTitle: true,
+        leading: IconButton(
+          icon: const Icon(Icons.close),
+          onPressed: () => context.pop(),
+        ),
       ),
       body: Stack(
         children: [
           MobileScanner(
-            controller: controller,
+            controller: controller!,
             onDetect: _onDetect,
           ),
           _ScanOverlay(),
-          Positioned(
-            bottom: 80,
-            left: 0,
-            right: 0,
-            child: Center(
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                decoration: BoxDecoration(
-                  color: Colors.black54,
-                  borderRadius: BorderRadius.circular(24),
-                ),
-                child: const Text(
-                  'Arahkan kamera ke QR Code',
-                  style: TextStyle(color: Colors.white, fontSize: 16),
-                ),
-              ),
-            ),
-          ),
         ],
       ),
     );
@@ -104,59 +140,119 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
 class _ScanOverlay extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Container(
-        width: 240,
-        height: 240,
-        decoration: BoxDecoration(
-          border: Border.all(color: Colors.white, width: 3),
-          borderRadius: BorderRadius.circular(16),
+    final size = MediaQuery.of(context).size;
+    final scanAreaSize = size.width * 0.7;
+    final left = (size.width - scanAreaSize) / 2;
+    final top = (size.height - scanAreaSize) / 2;
+
+    return Stack(
+      children: [
+        ColorFiltered(
+          colorFilter: ColorFilter.mode(
+            Colors.black.withValues(alpha: 0.5),
+            BlendMode.srcOut,
+          ),
+          child: Stack(
+            children: [
+              Container(
+                decoration: const BoxDecoration(
+                  color: Colors.black,
+                  backgroundBlendMode: BlendMode.dstOut,
+                ),
+              ),
+              Positioned(
+                left: left,
+                top: top,
+                width: scanAreaSize,
+                height: scanAreaSize,
+                child: Container(),
+              ),
+            ],
+          ),
         ),
-        child: CustomPaint(
-          painter: _CornerPainter(),
+        Positioned(
+          left: left,
+          top: top,
+          width: scanAreaSize,
+          height: scanAreaSize,
+          child: CustomPaint(
+            painter: _CornerPainter(
+              color: Theme.of(context).colorScheme.primary,
+              cornerLength: 30,
+              cornerThickness: 4,
+            ),
+          ),
         ),
-      ),
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: 80,
+          child: Center(
+            child: Text(
+              'Arahkan QR code ke area scanning',
+              style: TextStyle(
+                color: Colors.white.withValues(alpha: 0.9),
+                fontSize: 16,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
 
 class _CornerPainter extends CustomPainter {
+  final Color color;
+  final double cornerLength;
+  final double cornerThickness;
+
+  const _CornerPainter({
+    required this.color,
+    this.cornerLength = 30,
+    this.cornerThickness = 4,
+  });
+
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.white
-      ..strokeWidth = 4
-      ..style = PaintingStyle.stroke;
-    
-    const cornerLength = 40.0;
-    const radius = 16.0;
-    
+      ..color = color
+      ..strokeWidth = cornerThickness
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round;
+
+    final radius = 16.0;
+    final rrect = RRect.fromRectAndRadius(
+      Rect.fromLTWH(0, 0, size.width, size.height),
+      Radius.circular(radius),
+    );
+
+    canvas.drawRRect(rrect, paint..style = PaintingStyle.stroke);
+
     final path = Path();
-    
-    // Top-left
-    path.moveTo(0, cornerLength + radius);
-    path.lineTo(0, radius);
-    path.arcToPoint(Offset(radius, 0), radius: Radius.circular(radius));
-    path.lineTo(cornerLength + radius, 0);
-    
-    // Top-right
-    path.moveTo(size.width - cornerLength - radius, 0);
-    path.lineTo(size.width - radius, 0);
-    path.arcToPoint(Offset(size.width, radius), radius: Radius.circular(radius));
-    path.lineTo(size.width, cornerLength + radius);
-    
-    // Bottom-left
-    path.moveTo(0, size.height - cornerLength - radius);
-    path.lineTo(0, size.height - radius);
-    path.arcToPoint(Offset(radius, size.height), radius: Radius.circular(radius));
-    path.lineTo(cornerLength + radius, size.height);
-    
-    // Bottom-right
-    path.moveTo(size.width - cornerLength - radius, size.height);
-    path.lineTo(size.width - radius, size.height);
-    path.arcToPoint(Offset(size.width, size.height - radius), radius: Radius.circular(radius));
-    path.lineTo(size.width, size.height - cornerLength - radius);
-    
+    final offset = cornerThickness / 2;
+
+    path.moveTo(radius + offset, offset);
+    path.lineTo(cornerLength, offset);
+    path.moveTo(offset, radius + offset);
+    path.lineTo(offset, cornerLength);
+
+    path.moveTo(size.width - radius - offset, offset);
+    path.lineTo(size.width - cornerLength, offset);
+    path.moveTo(size.width - offset, radius + offset);
+    path.lineTo(size.width - offset, cornerLength);
+
+    path.moveTo(radius + offset, size.height - offset);
+    path.lineTo(cornerLength, size.height - offset);
+    path.moveTo(offset, size.height - radius - offset);
+    path.lineTo(offset, size.height - cornerLength);
+
+    path.moveTo(size.width - radius - offset, size.height - offset);
+    path.lineTo(size.width - cornerLength, size.height - offset);
+    path.moveTo(size.width - offset, size.height - radius - offset);
+    path.lineTo(size.width - offset, size.height - cornerLength);
+
     canvas.drawPath(path, paint);
   }
 

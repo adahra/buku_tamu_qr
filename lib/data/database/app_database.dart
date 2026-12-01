@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;
+
 import 'dart:io';
 
 part 'app_database.g.dart';
@@ -29,16 +30,16 @@ class AppDatabase extends _$AppDatabase {
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
-        onCreate: (m) => m.createAll(),
-        onUpgrade: (m, from, to) async {
-          if (from == 1 && to >= 2) {
-            await m.addColumn(guests, guests.customFields);
-          }
-          if (from <= 2 && to >= 3) {
-            await m.addColumn(guests, guests.kehadiran);
-          }
-        },
-      );
+    onCreate: (m) => m.createAll(),
+    onUpgrade: (m, from, to) async {
+      if (from == 1 && to >= 2) {
+        await m.addColumn(guests, guests.customFields);
+      }
+      if (from <= 2 && to >= 3) {
+        await m.addColumn(guests, guests.kehadiran);
+      }
+    },
+  );
 
   static QueryExecutor _openConnection() {
     return LazyDatabase(() async {

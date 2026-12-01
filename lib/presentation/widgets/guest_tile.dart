@@ -1,14 +1,15 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:registrasi_tamu/domain/models/guest.dart';
 
 class GuestTile extends StatelessWidget {
   final GuestModel guest;
+  final VoidCallback? onDelete;
+  final VoidCallback? onTap;
 
-  const GuestTile({super.key, required this.guest});
+  const GuestTile({super.key, required this.guest, this.onDelete, this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -45,23 +46,38 @@ class GuestTile extends StatelessWidget {
             if (guest.instansi != null && guest.instansi!.isNotEmpty)
               Text(
                 guest.instansi!,
-                style: TextStyle(fontSize: 13, color: theme.colorScheme.onSurfaceVariant),
+                style: TextStyle(
+                  fontSize: 13,
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
               ),
             if (guest.noMeja != null && guest.noMeja!.isNotEmpty)
               Text(
                 'Meja: ${guest.noMeja}',
-                style: TextStyle(fontSize: 13, color: theme.colorScheme.onSurfaceVariant),
+                style: TextStyle(
+                  fontSize: 13,
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
               ),
             const SizedBox(height: 4),
             Row(
               children: [
-                Text(
-                  'Scan: ${dateFormat.format(guest.scannedAt)}',
-                  style: TextStyle(fontSize: 12, color: theme.colorScheme.onSurfaceVariant),
+                Expanded(
+                  child: Text(
+                    'Scan: ${dateFormat.format(guest.scannedAt)}',
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
                 ),
                 const SizedBox(width: 8),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 2,
+                  ),
                   decoration: BoxDecoration(
                     color: isHadir
                         ? Colors.green.withValues(alpha: 0.15)
@@ -73,7 +89,9 @@ class GuestTile extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,
-                      color: isHadir ? Colors.green.shade700 : Colors.grey.shade700,
+                      color: isHadir
+                          ? Colors.green.shade700
+                          : Colors.grey.shade700,
                     ),
                   ),
                 ),
@@ -81,10 +99,11 @@ class GuestTile extends StatelessWidget {
             ),
           ],
         ),
-        trailing: const Icon(Icons.chevron_right),
-        onTap: () {
-          context.push('/guest-detail', extra: {'guest': guest});
-        },
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [if (onTap != null) const Icon(Icons.chevron_right)],
+        ),
+        onTap: onTap,
       ),
     );
   }

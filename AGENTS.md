@@ -30,14 +30,15 @@ lib/
 │   └── guest.dart                 # GuestModel: wraps Drift row, DateTime conversion (epoch ms)
 └── presentation/
     ├── screens/
-    │   ├── home_screen.dart       # ConsumerWidget: AsyncValue<List<GuestModel>>, ListView + FAB→/scan, AppBar: export/import CSV
-    │   ├── scan_screen.dart       # MobileScannerController, onDetect→parse JSON→push /form
-    │   ├── form_screen.dart       # FormState, validasi, simpan, kehadiran radio, duplicate snackbar
-    │   ├── import_screen.dart     # CSV pick, parse, QR preview dialog, batch save, PDF export
+    │   ├── home_screen.dart       # ConsumerWidget: AsyncValue<List<GuestModel>>, ListView + FAB→/scan, AppBar: export/import CSV, Dismissible swipe-to-delete
+    │   ├── scan_screen.dart       # MobileScannerController, WidgetsBindingObserver lifecycle, onDetect→parse JSON→push /form
+    │   ├── form_screen.dart       # FormState, validasi, simpan, kehadiran radio, duplicate snackbar, invalidate filtered providers
+    │   ├── import_screen.dart     # CSV pick, parse, QR preview dialog, batch save, PDF export, invalidate filtered providers
+    │   ├── badge_designer_screen.dart # Desain badge, ekspor PDF badge + PDF QR code (grid 2×3)
+    │   ├── stats_screen.dart      # Statistik kehadiran, auto-refresh via guestListProvider watch
     │   └── guest_detail_screen.dart # Detail tamu + QR payload
     └── widgets/
-        └── guest_tile.dart        # Card/ListTile: nama, instansi, noMeja, waktu scan
-
+        └── guest_tile.dart        # Card/ListTile: nama, instansi, noMeja, waktu scan (tanpa delete button)
 test/
 ├── unit_test.dart                 # QrPayload, GuestModel, exportGuestsToCsv tests
 └── widget_test.dart               # HomeScreen build test
@@ -53,10 +54,12 @@ android/
 ```
 QR Scan → (decrypt jika terenkripsi) → QrPayload.fromJson()
 → FormScreen (pre-filled) → validate → GuestRepository.upsertFromQr()
-→ Drift insert (onConflict: return existing) → pop → guestListProvider.refresh()
+→ Drift insert (onConflict: return existing) → pop → invalidate filteredGuestListProvider/filteredGuestCountProvider/guestListProvider
 
 CSV Import → parse → list QrPayload → preview QR dialog → batch upsertFromQr
-→ PDF export (opsional) → share sheet
+→ invalidate filtered providers → PDF export (opsional) → share sheet
+
+Swipe Delete → GuestRepository.delete(id) → invalidate filtered providers
 ```
 
 ## Perintah Build, Run, & Test
@@ -116,9 +119,19 @@ dart format .                            # Format kode
 - `QrCrypto.encrypt/decrypt` (AES-256-CBC): format output `<ivBase64>:<cipherBase64>`.
 - Deteksi QR terenkripsi vs plain JSON dilakukan sebelum `fromJson`.
 
+### Camera Lifecycle (Scan Screen)
+- Gunakan `WidgetsBindingObserver` + `didChangeAppLifecycleState` untuk start/stop camera.
+- Camera start di `initState`, stop di `dispose` dan saat `AppLifecycleState.paused`/`detached`.
+- Scan screen sekarang full-screen overlay (GoRoute dengan `parentNavigatorKey`), bukan tab.
+
 ### Form Validation
 - `nama` required min 2 char · `noMeja` numeric only jika diisi · `instansi` free text.
 - `kehadiran` radio (Ya/Tidak). Duplicate → snackbar "Tamu sudah terdaftar".
+
+### Auto-Refresh Pattern
+- Setelah mutasi data (save, import, delete): invalidate `filteredGuestListProvider`, `filteredGuestCountProvider`, `guestListProvider`.
+- `statsProvider` watch `guestListProvider` untuk auto-refresh statistik.
+- Home screen pakai `filteredGuestListProvider(filterParams)` (family provider), bukan `guestListProvider` langsung.
 
 ### CSV Import/Export
 - Export: header `id,nama,instansi,no_meja,scanned_at` + rows, share via `share_plus`.
@@ -127,7 +140,7 @@ dart format .                            # Format kode
 
 ### PDF QR Export
 - `qr_pdf_exporter.dart`: A4, grid 2×3 (6 QR/halaman), tiap kartu: QR + nama + instansi + noMeja.
-
+- Badge Designer: 2 tombol terpisah — "Ekspor PDF Badge" (badge desain) & "Ekspor QR PDF" (kode QR grid).
 ### Error Handling
 - `try/catch` di repository & UI action (`_save`, `_onDetect`, `_pickAndParseCsv`, `_saveAll`).
 - UI: `AsyncValue.when(data, loading, error)` di HomeScreen; snackbar untuk user-facing error.

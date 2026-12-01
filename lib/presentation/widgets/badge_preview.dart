@@ -98,7 +98,9 @@ class BadgePreview extends StatelessWidget {
     }
 
     // Instansi
-    if (config.showInstansi && guest.instansi != null && guest.instansi!.isNotEmpty) {
+    if (config.showInstansi &&
+        guest.instansi != null &&
+        guest.instansi!.isNotEmpty) {
       final tp = TextPainter(
         text: TextSpan(text: guest.instansi, style: textStyle),
         textDirection: TextDirection.ltr,
@@ -133,11 +135,20 @@ class BadgePreview extends StatelessWidget {
         ..strokeWidth = 1 * pixelRatio;
       canvas.drawRect(Rect.fromLTWH(qrX, y, qrSize, qrSize), qrBorderPaint);
       final tp = TextPainter(
-        text: TextSpan(text: 'QR', style: TextStyle(color: Colors.grey.shade600, fontSize: 12 * pixelRatio)),
+        text: TextSpan(
+          text: 'QR',
+          style: TextStyle(
+            color: Colors.grey.shade600,
+            fontSize: 12 * pixelRatio,
+          ),
+        ),
         textDirection: TextDirection.ltr,
       );
       tp.layout();
-      tp.paint(canvas, Offset(qrX + (qrSize - tp.width) / 2, y + (qrSize - tp.height) / 2));
+      tp.paint(
+        canvas,
+        Offset(qrX + (qrSize - tp.width) / 2, y + (qrSize - tp.height) / 2),
+      );
     }
 
     final picture = recorder.endRecording();
@@ -160,7 +171,9 @@ class BadgePreview extends StatelessWidget {
       height: height,
       decoration: BoxDecoration(
         color: Colors.white,
-        border: showBorder ? Border.all(color: Colors.grey.shade400, width: 1) : null,
+        border: showBorder
+            ? Border.all(color: Colors.grey.shade400, width: 1)
+            : null,
         borderRadius: BorderRadius.circular(4 * scale),
       ),
       padding: EdgeInsets.all(margin),
@@ -172,7 +185,11 @@ class BadgePreview extends StatelessWidget {
             Container(
               height: 40 * scale,
               alignment: Alignment.center,
-              child: Icon(Icons.image, size: 30 * scale, color: Colors.grey.shade400),
+              child: Icon(
+                Icons.image,
+                size: 30 * scale,
+                color: Colors.grey.shade400,
+              ),
             )
           else if (config.eventName.isNotEmpty)
             Text(
@@ -205,7 +222,9 @@ class BadgePreview extends StatelessWidget {
             ),
 
           // Instansi
-          if (config.showInstansi && guest.instansi != null && guest.instansi!.isNotEmpty)
+          if (config.showInstansi &&
+              guest.instansi != null &&
+              guest.instansi!.isNotEmpty)
             Padding(
               padding: EdgeInsets.only(top: 2 * scale),
               child: Text(
@@ -222,7 +241,9 @@ class BadgePreview extends StatelessWidget {
             ),
 
           // No Meja
-          if (config.showNoMeja && guest.noMeja != null && guest.noMeja!.isNotEmpty)
+          if (config.showNoMeja &&
+              guest.noMeja != null &&
+              guest.noMeja!.isNotEmpty)
             Padding(
               padding: EdgeInsets.only(top: 2 * scale),
               child: Text(
@@ -285,7 +306,9 @@ class _BadgeCaptureState extends State<BadgeCapture> {
       RenderRepaintBoundary boundary =
           _badgeKey.currentContext!.findRenderObject() as RenderRepaintBoundary;
       ui.Image image = await boundary.toImage(pixelRatio: 3.0); // ~300 DPI
-      ByteData? byteData = await image.toByteData(format: ui.ImageByteFormat.png);
+      ByteData? byteData = await image.toByteData(
+        format: ui.ImageByteFormat.png,
+      );
       if (byteData != null && widget.onCaptured != null) {
         await widget.onCaptured!(byteData.buffer.asUint8List());
       }

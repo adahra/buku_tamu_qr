@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "installations": {
+    "opencode": {
+      "https://github.com/dart-lang/skills.git": {
+        "skills": []
+      },
+      "https://github.com/flutter/agent-plugins.git": {
+        "skills": []
+      }
+    }
+  },
+  "suggestedRepos": [
+    "https://github.com/dart-lang/skills.git",
+    "https://github.com/flutter/agent-plugins.git"
+  ]
+}

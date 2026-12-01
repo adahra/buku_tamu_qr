@@ -64,16 +64,16 @@ class BadgeConfig {
 
   @override
   int get hashCode => Object.hash(
-        logoPath,
-        eventName,
-        showNama,
-        showInstansi,
-        showNoMeja,
-        showQrCode,
-        qrSizePercent,
-        margins,
-        textAlign,
-      );
+    logoPath,
+    eventName,
+    showNama,
+    showInstansi,
+    showNoMeja,
+    showQrCode,
+    qrSizePercent,
+    margins,
+    textAlign,
+  );
 
   @override
   String toString() =>

@@ -2,8 +2,7 @@
 
 import 'dart:convert';
 
- import 'package:flutter_test/flutter_test.dart';
-
+import 'package:flutter_test/flutter_test.dart';
 
 import 'package:registrasi_tamu/core/utils/csv_exporter.dart';
 import 'package:registrasi_tamu/data/database/app_database.dart';
@@ -13,10 +12,11 @@ import 'package:registrasi_tamu/domain/models/qr_payload.dart';
 void main() {
   group('QrPayload', () {
     test('fromJson creates correct object from valid JSON string', () {
-      final jsonString = '{"id":"TAMU-001","nama":"Budi","instansi":"PT ABC","noMeja":"5"}';
-      
+      final jsonString =
+          '{"id":"TAMU-001","nama":"Budi","instansi":"PT ABC","noMeja":"5"}';
+
       final payload = QrPayload.fromJson(jsonString);
-      
+
       expect(payload.id, 'TAMU-001');
       expect(payload.nama, 'Budi');
       expect(payload.instansi, 'PT ABC');
@@ -25,9 +25,9 @@ void main() {
 
     test('fromJson handles missing optional fields', () {
       final jsonString = '{"id":"TAMU-002","nama":"Siti"}';
-      
+
       final payload = QrPayload.fromJson(jsonString);
-      
+
       expect(payload.id, 'TAMU-002');
       expect(payload.nama, 'Siti');
       expect(payload.instansi, isNull);
@@ -41,9 +41,9 @@ void main() {
         instansi: 'CV XYZ',
         noMeja: '10',
       );
-      
+
       final jsonString = payload.toJson();
-      
+
       expect(jsonString, contains('"id":"TAMU-003"'));
       expect(jsonString, contains('"nama":"Ahmad"'));
       expect(jsonString, contains('"instansi":"CV XYZ"'));
@@ -52,9 +52,9 @@ void main() {
 
     test('toJson omits null optional fields', () {
       final payload = QrPayload(id: 'TAMU-004', nama: 'Dewi');
-      
+
       final jsonString = payload.toJson();
-      
+
       expect(jsonString, contains('"id":"TAMU-004"'));
       expect(jsonString, contains('"nama":"Dewi"'));
       expect(jsonString, isNot(contains('instansi')));
@@ -64,7 +64,7 @@ void main() {
     test('copyWith updates fields', () {
       final payload = QrPayload(id: 'TAMU-005', nama: 'Original');
       final updated = payload.copyWith(instansi: 'PT Test', noMeja: '1');
-      
+
       expect(updated.id, 'TAMU-005');
       expect(updated.nama, 'Original');
       expect(updated.instansi, 'PT Test');
@@ -74,7 +74,7 @@ void main() {
     test('copyWith with no changes returns same values', () {
       final payload = QrPayload(id: 'TAMU-006', nama: 'Test', instansi: 'Corp');
       final same = payload.copyWith();
-      
+
       expect(same.id, payload.id);
       expect(same.nama, payload.nama);
       expect(same.instansi, payload.instansi);
@@ -94,7 +94,7 @@ void main() {
       final p1 = QrPayload(id: 'TAMU-008', nama: 'User');
       final p2 = QrPayload(id: 'TAMU-008', nama: 'User');
       final p3 = QrPayload(id: 'TAMU-009', nama: 'User');
-      
+
       expect(p1, equals(p2));
       expect(p1.hashCode, equals(p2.hashCode));
       expect(p1, isNot(equals(p3)));
@@ -106,10 +106,11 @@ void main() {
   });
   group('QrPayload customFields', () {
     test('fromJson parses customFields from JSON', () {
-      final jsonString = '{"id":"TAMU-001","nama":"Budi","customFields":{"company":"PT ABC","role":"Manager"}}';
-      
+      final jsonString =
+          '{"id":"TAMU-001","nama":"Budi","customFields":{"company":"PT ABC","role":"Manager"}}';
+
       final payload = QrPayload.fromJson(jsonString);
-      
+
       expect(payload.customFields, isNotNull);
       expect(payload.customFields!['company'], 'PT ABC');
       expect(payload.customFields!['role'], 'Manager');
@@ -117,9 +118,9 @@ void main() {
 
     test('fromJson handles missing customFields', () {
       final jsonString = '{"id":"TAMU-002","nama":"Siti"}';
-      
+
       final payload = QrPayload.fromJson(jsonString);
-      
+
       expect(payload.customFields, isNull);
     });
 
@@ -129,10 +130,10 @@ void main() {
         nama: 'Ahmad',
         customFields: {'company': 'CV XYZ', 'department': 'IT'},
       );
-      
+
       final jsonString = payload.toJson();
       final map = jsonDecode(jsonString);
-      
+
       expect(map['customFields'], isNotNull);
       expect(map['customFields']['company'], 'CV XYZ');
       expect(map['customFields']['department'], 'IT');
@@ -141,10 +142,10 @@ void main() {
     test('toJson omits customFields when null or empty', () {
       final payload1 = QrPayload(id: 'TAMU-004', nama: 'Dewi');
       final payload2 = QrPayload(id: 'TAMU-005', nama: 'Eko', customFields: {});
-      
+
       final json1 = payload1.toJson();
       final json2 = payload2.toJson();
-      
+
       expect(json1, isNot(contains('customFields')));
       expect(json2, isNot(contains('customFields')));
     });
@@ -152,16 +153,28 @@ void main() {
     test('copyWith updates customFields', () {
       final payload = QrPayload(id: 'TAMU-006', nama: 'Test');
       final updated = payload.copyWith(customFields: {'key': 'value'});
-      
+
       expect(updated.customFields, isNotNull);
       expect(updated.customFields!['key'], 'value');
     });
 
     test('equality includes customFields', () {
-      final p1 = QrPayload(id: 'TAMU-007', nama: 'User', customFields: {'a': '1'});
-      final p2 = QrPayload(id: 'TAMU-007', nama: 'User', customFields: {'a': '1'});
-      final p3 = QrPayload(id: 'TAMU-007', nama: 'User', customFields: {'a': '2'});
-      
+      final p1 = QrPayload(
+        id: 'TAMU-007',
+        nama: 'User',
+        customFields: {'a': '1'},
+      );
+      final p2 = QrPayload(
+        id: 'TAMU-007',
+        nama: 'User',
+        customFields: {'a': '1'},
+      );
+      final p3 = QrPayload(
+        id: 'TAMU-007',
+        nama: 'User',
+        customFields: {'a': '2'},
+      );
+
       expect(p1, equals(p2));
       expect(p1, isNot(equals(p3)));
     });

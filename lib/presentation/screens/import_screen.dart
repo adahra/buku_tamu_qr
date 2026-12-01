@@ -70,9 +70,13 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
         return;
       }
 
-      final headers = rows.first.map((e) => e.toString().trim().toLowerCase()).toList();
+      final headers = rows.first
+          .map((e) => e.toString().trim().toLowerCase())
+          .toList();
       final requiredHeaders = ['id', 'nama'];
-      final missingHeaders = requiredHeaders.where((h) => !headers.contains(h)).toList();
+      final missingHeaders = requiredHeaders
+          .where((h) => !headers.contains(h))
+          .toList();
 
       if (missingHeaders.isNotEmpty) {
         setState(() {
@@ -99,16 +103,25 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
         }
 
         final id = row[idIndex].toString().trim();
-        final nama = namaIndex >= 0 && row.length > namaIndex ? row[namaIndex].toString().trim() : '';
-        final instansi = instansiIndex >= 0 && row.length > instansiIndex ? row[instansiIndex].toString().trim() : '';
-        final noMeja = noMejaIndex >= 0 && row.length > noMejaIndex ? row[noMejaIndex].toString().trim() : '';
-        
+        final nama = namaIndex >= 0 && row.length > namaIndex
+            ? row[namaIndex].toString().trim()
+            : '';
+        final instansi = instansiIndex >= 0 && row.length > instansiIndex
+            ? row[instansiIndex].toString().trim()
+            : '';
+        final noMeja = noMejaIndex >= 0 && row.length > noMejaIndex
+            ? row[noMejaIndex].toString().trim()
+            : '';
+
         bool? kehadiran;
         if (kehadiranIndex >= 0 && row.length > kehadiranIndex) {
           final val = row[kehadiranIndex].toString().trim().toLowerCase();
           if (val == 'ya' || val == 'true' || val == '1' || val == 'yes') {
             kehadiran = true;
-          } else if (val == 'tidak' || val == 'false' || val == '0' || val == 'no') {
+          } else if (val == 'tidak' ||
+              val == 'false' ||
+              val == '0' ||
+              val == 'no') {
             kehadiran = false;
           }
         }
@@ -118,13 +131,15 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
           continue;
         }
 
-        payloads.add(QrPayload(
-          id: id,
-          nama: nama.isEmpty ? null : nama,
-          instansi: instansi.isEmpty ? null : instansi,
-          noMeja: noMeja.isEmpty ? null : noMeja,
-          kehadiran: kehadiran ?? false,
-        ));
+        payloads.add(
+          QrPayload(
+            id: id,
+            nama: nama.isEmpty ? null : nama,
+            instansi: instansi.isEmpty ? null : instansi,
+            noMeja: noMeja.isEmpty ? null : noMeja,
+            kehadiran: kehadiran ?? false,
+          ),
+        );
       }
 
       setState(() {
@@ -152,7 +167,13 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
     final bytes = utf8.encode(csvString);
     await SharePlus.instance.share(
       ShareParams(
-        files: [XFile.fromData(bytes, name: 'template_qr_import.csv', mimeType: 'text/csv')],
+        files: [
+          XFile.fromData(
+            bytes,
+            name: 'template_qr_import.csv',
+            mimeType: 'text/csv',
+          ),
+        ],
         text: 'Template CSV untuk import QR Code',
       ),
     );
@@ -180,6 +201,9 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
       }
     }
 
+    // Invalidate filtered providers to refresh home screen with current filters
+    ref.invalidate(filteredGuestListProvider);
+    ref.invalidate(filteredGuestCountProvider);
     ref.invalidate(guestListProvider);
 
     setState(() => _isLoading = false);
@@ -217,7 +241,10 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
                 ),
               ),
               const SizedBox(height: 12),
-              Text('ID: ${payload.id}', style: const TextStyle(fontWeight: FontWeight.w600)),
+              Text(
+                'ID: ${payload.id}',
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
               if (payload.instansi != null && payload.instansi!.isNotEmpty)
                 Text('Instansi: ${payload.instansi}'),
               if (payload.noMeja != null && payload.noMeja!.isNotEmpty)
@@ -252,12 +279,18 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
                 children: [
                   Text(
                     '${index + 1}. ${p.nama ?? '-'}',
-                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 15,
+                    ),
                   ),
                   if (p.instansi != null && p.instansi!.isNotEmpty)
                     Text(p.instansi!, style: const TextStyle(fontSize: 13)),
                   if (p.noMeja != null && p.noMeja!.isNotEmpty)
-                    Text('Meja: ${p.noMeja}', style: const TextStyle(fontSize: 13)),
+                    Text(
+                      'Meja: ${p.noMeja}',
+                      style: const TextStyle(fontSize: 13),
+                    ),
                   const SizedBox(height: 8),
                   SizedBox(
                     width: 160,
@@ -296,16 +329,21 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
       final bytes = await compute(buildQrPdf, _parsedPayloads);
       await SharePlus.instance.share(
         ShareParams(
-          files: [XFile.fromData(bytes, name: 'qr_tamu.pdf', mimeType: 'application/pdf')],
+          files: [
+            XFile.fromData(
+              bytes,
+              name: 'qr_tamu.pdf',
+              mimeType: 'application/pdf',
+            ),
+          ],
           text: 'Daftar QR Code Tamu',
         ),
       );
     } catch (e) {
       debugPrint('Error generating QR PDF: $e');
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Gagal membuat PDF: $e')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Gagal membuat PDF: $e')));
     } finally {
       if (mounted) {
         setState(() => _isExportingPdf = false);
@@ -342,14 +380,17 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
                         children: [
                           Text(
                             'Format CSV',
-                            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                                  fontWeight: FontWeight.bold,
-                                ),
+                            style: Theme.of(context).textTheme.titleMedium
+                                ?.copyWith(fontWeight: FontWeight.bold),
                           ),
                           const SizedBox(height: 8),
                           const Text('Header wajib: id, nama'),
-                          const Text('Header opsional: instansi, noMeja, kehadiran'),
-                          const Text('Nilai kehadiran: Ya/Tidak (case-insensitive)'),
+                          const Text(
+                            'Header opsional: instansi, noMeja, kehadiran',
+                          ),
+                          const Text(
+                            'Nilai kehadiran: Ya/Tidak (case-insensitive)',
+                          ),
                           const SizedBox(height: 12),
                           FilledButton.icon(
                             onPressed: _downloadTemplate,
@@ -380,16 +421,22 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
                           children: [
                             Text(
                               'Error (${_errors.length})',
-                              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                              style: Theme.of(context).textTheme.titleMedium
+                                  ?.copyWith(
                                     color: Colors.red,
                                     fontWeight: FontWeight.bold,
                                   ),
                             ),
                             const SizedBox(height: 8),
-                            ..._errors.map((e) => Padding(
-                                  padding: const EdgeInsets.only(bottom: 4),
-                                  child: Text(e, style: const TextStyle(color: Colors.red)),
-                                )),
+                            ..._errors.map(
+                              (e) => Padding(
+                                padding: const EdgeInsets.only(bottom: 4),
+                                child: Text(
+                                  e,
+                                  style: const TextStyle(color: Colors.red),
+                                ),
+                              ),
+                            ),
                           ],
                         ),
                       ),
@@ -405,23 +452,27 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
                           children: [
                             Text(
                               'Data Ditemukan (${_parsedPayloads.length})',
-                              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                                    fontWeight: FontWeight.bold,
-                                  ),
+                              style: Theme.of(context).textTheme.titleMedium
+                                  ?.copyWith(fontWeight: FontWeight.bold),
                             ),
                             const SizedBox(height: 8),
                             SizedBox(
                               height: 300,
                               child: ListView.separated(
                                 itemCount: _parsedPayloads.length,
-                                separatorBuilder: (_, _) => const Divider(height: 1),
+                                separatorBuilder: (_, _) =>
+                                    const Divider(height: 1),
                                 itemBuilder: (context, index) {
                                   final p = _parsedPayloads[index];
                                   return ListTile(
                                     dense: true,
-                                    leading: CircleAvatar(child: Text('${index + 1}')),
+                                    leading: CircleAvatar(
+                                      child: Text('${index + 1}'),
+                                    ),
                                     title: Text(p.nama ?? '-'),
-                                    subtitle: Text('ID: ${p.id}${p.instansi != null ? ' • ${p.instansi}' : ''}${p.noMeja != null ? ' • Meja ${p.noMeja}' : ''}${p.kehadiran != null ? ' • ${p.kehadiran! ? "Ya" : "Tidak"}' : ''}'),
+                                    subtitle: Text(
+                                      'ID: ${p.id}${p.instansi != null ? ' • ${p.instansi}' : ''}${p.noMeja != null ? ' • Meja ${p.noMeja}' : ''}${p.kehadiran != null ? ' • ${p.kehadiran! ? "Ya" : "Tidak"}' : ''}',
+                                    ),
                                     trailing: IconButton(
                                       icon: const Icon(Icons.qr_code),
                                       tooltip: 'Generate QR',
@@ -435,24 +486,32 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
                             OutlinedButton.icon(
                               onPressed: _showAllQrDialog,
                               icon: const Icon(Icons.qr_code_2),
-                              label: Text('Generate Semua QR (${_parsedPayloads.length})'),
+                              label: Text(
+                                'Generate Semua QR (${_parsedPayloads.length})',
+                              ),
                               style: OutlinedButton.styleFrom(
                                 minimumSize: const Size(double.infinity, 48),
                               ),
                             ),
                             const SizedBox(height: 8),
                             OutlinedButton.icon(
-                              onPressed: _isExportingPdf ? null : () => _exportAllQrPdf(),
+                              onPressed: _isExportingPdf
+                                  ? null
+                                  : () => _exportAllQrPdf(),
                               icon: _isExportingPdf
                                   ? const SizedBox(
                                       width: 20,
                                       height: 20,
-                                      child: CircularProgressIndicator(strokeWidth: 2),
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                      ),
                                     )
                                   : const Icon(Icons.picture_as_pdf),
-                              label: Text(_isExportingPdf
-                                  ? 'Membuat PDF...'
-                                  : 'Simpan PDF (${_parsedPayloads.length} QR)'),
+                              label: Text(
+                                _isExportingPdf
+                                    ? 'Membuat PDF...'
+                                    : 'Simpan PDF (${_parsedPayloads.length} QR)',
+                              ),
                               style: OutlinedButton.styleFrom(
                                 minimumSize: const Size(double.infinity, 48),
                               ),
@@ -464,10 +523,17 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
                                   ? const SizedBox(
                                       width: 20,
                                       height: 20,
-                                      child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                        color: Colors.white,
+                                      ),
                                     )
                                   : const Icon(Icons.save),
-                              label: Text(_isLoading ? 'Menyimpan...' : 'Simpan Semua ke Database'),
+                              label: Text(
+                                _isLoading
+                                    ? 'Menyimpan...'
+                                    : 'Simpan Semua ke Database',
+                              ),
                               style: FilledButton.styleFrom(
                                 minimumSize: const Size(double.infinity, 48),
                               ),

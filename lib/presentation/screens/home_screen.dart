@@ -1,26 +1,22 @@
-import 'dart:typed_data';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:share_plus/share_plus.dart';
+import 'package:registrasi_tamu/core/constants/breakpoints.dart';
 import 'package:registrasi_tamu/core/models/filter_params.dart';
 import 'package:registrasi_tamu/core/providers.dart';
-import 'package:registrasi_tamu/core/utils/csv_exporter.dart';
 import 'package:registrasi_tamu/domain/models/guest.dart';
 import 'package:registrasi_tamu/presentation/widgets/guest_tile.dart';
-
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
   @override
   ConsumerState<HomeScreen> createState() => _HomeScreenState();
 }
-
 class _HomeScreenState extends ConsumerState<HomeScreen> {
   final ScrollController _scrollController = ScrollController();
   final TextEditingController _searchController = TextEditingController();
   static const int _pageSize = 20;
+  final Set<int> _deletingIds = {};
 
   @override
   void initState() {
@@ -60,43 +56,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       limit: _pageSize,
       offset: newOffset,
     );
-  }
-
-  Future<void> _exportCsv(BuildContext context, WidgetRef ref) async {
-    final repo = ref.read(guestRepositoryProvider);
-    final guests = await repo.getAll();
-
-    if (guests.isEmpty) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Tidak ada data untuk diekspor')),
-        );
-      }
-      return;
-    }
-
-    final csvString = exportGuestsToCsv(guests);
-    final fileName =
-        'tamu_${DateTime.now().toIso8601String().split('T').first}.csv';
-
-    await SharePlus.instance.share(
-      ShareParams(
-        files: [
-          XFile.fromData(
-            Uint8List.fromList(csvString.codeUnits),
-            name: fileName,
-            mimeType: 'text/csv',
-          ),
-        ],
-        text: 'Data tamu registrasi',
-      ),
-    );
-
-    if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('CSV diekspor: ${guests.length} baris')),
-      );
-    }
   }
 
   Future<void> _confirmClearAll(BuildContext context, WidgetRef ref) async {
@@ -146,192 +105,199 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         padding: EdgeInsets.only(
           bottom: MediaQuery.of(context).viewInsets.bottom,
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 40,
-              height: 4,
-              margin: const EdgeInsets.symmetric(vertical: 12),
-              decoration: BoxDecoration(
-                color: Colors.grey.shade300,
-                borderRadius: BorderRadius.circular(2),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 40,
+                height: 4,
+                margin: const EdgeInsets.symmetric(vertical: 12),
+                decoration: BoxDecoration(
+                  color: Colors.grey.shade300,
+                  borderRadius: BorderRadius.circular(2),
+                ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Filter Tamu',
-                    style: Theme.of(context).textTheme.titleLarge
-                        ?.copyWith(fontWeight: FontWeight.w600),
-                  ),
-                  const SizedBox(height: 16),
-                  // Kehadiran filter
-                  Text(
-                    'Kehadiran',
-                    style: Theme.of(context).textTheme.labelLarge,
-                  ),
-                  const SizedBox(height: 8),
-                  SegmentedButton<bool?>(
-                    segments: const [
-                      ButtonSegment(value: null, label: Text('Semua')),
-                      ButtonSegment(
-                        value: true,
-                        label: Text('Hadir'),
-                        icon: Icon(Icons.check_circle, size: 18),
-                      ),
-                      ButtonSegment(
-                        value: false,
-                        label: Text('Tidak Hadir'),
-                        icon: Icon(Icons.cancel, size: 18),
-                      ),
-                    ],
-                    selected: {currentParams.kehadiranFilter},
-                    onSelectionChanged: (v) {
-                      ref.read(filterParamsProvider.notifier).state =
-                          currentParams.copyWith(kehadiranFilter: v.first);
-                    },
-                    multiSelectionEnabled: false,
-                  ),
-                  const SizedBox(height: 16),
-                  // No Meja filter
-                  Text(
-                    'Nomor Meja',
-                    style: Theme.of(context).textTheme.labelLarge,
-                  ),
-                  const SizedBox(height: 8),
-                  SegmentedButton<bool?>(
-                    segments: const [
-                      ButtonSegment(value: null, label: Text('Semua')),
-                      ButtonSegment(
-                        value: true,
-                        label: Text('Punya Meja'),
-                        icon: Icon(Icons.table_restaurant, size: 18),
-                      ),
-                      ButtonSegment(
-                        value: false,
-                        label: Text('Tanpa Meja'),
-                        icon: Icon(Icons.table_restaurant_outlined, size: 18),
-                      ),
-                    ],
-                    selected: {currentParams.noMejaFilter},
-                    onSelectionChanged: (v) {
-                      ref.read(filterParamsProvider.notifier).state =
-                          currentParams.copyWith(noMejaFilter: v.first);
-                    },
-                    multiSelectionEnabled: false,
-                  ),
-                  const SizedBox(height: 16),
-                  // Date range
-                  Text(
-                    'Rentang Tanggal',
-                    style: Theme.of(context).textTheme.labelLarge,
-                  ),
-                  const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: OutlinedButton.icon(
-                          icon: const Icon(Icons.calendar_today, size: 18),
-                          label: Text(
-                            currentParams.dateRangeStart != null
-                                ? 'Mulai: ${currentParams.dateRangeStart!.day}/${currentParams.dateRangeStart!.month}/${currentParams.dateRangeStart!.year}'
-                                : 'Tanggal Mulai',
-                          ),
-                          onPressed: () async {
-                            final picked = await showDatePicker(
-                              context: context,
-                              initialDate:
-                                  currentParams.dateRangeStart ??
-                                  DateTime.now(),
-                              firstDate: DateTime(2020),
-                              lastDate: DateTime.now().add(
-                                const Duration(days: 365),
-                              ),
-                            );
-                            if (picked != null) {
-                              ref
-                                  .read(filterParamsProvider.notifier)
-                                  .state = currentParams.copyWith(
-                                dateRangeStart: picked,
-                              );
-                            }
-                          },
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: OutlinedButton.icon(
-                          icon: const Icon(Icons.calendar_today, size: 18),
-                          label: Text(
-                            currentParams.dateRangeEnd != null
-                                ? 'Akhir: ${currentParams.dateRangeEnd!.day}/${currentParams.dateRangeEnd!.month}/${currentParams.dateRangeEnd!.year}'
-                                : 'Tanggal Akhir',
-                          ),
-                          onPressed: () async {
-                            final picked = await showDatePicker(
-                              context: context,
-                              initialDate:
-                                  currentParams.dateRangeEnd ?? DateTime.now(),
-                              firstDate: DateTime(2020),
-                              lastDate: DateTime.now().add(
-                                const Duration(days: 365),
-                              ),
-                            );
-                            if (picked != null) {
-                              ref.read(filterParamsProvider.notifier).state =
-                                  currentParams.copyWith(dateRangeEnd: picked);
-                            }
-                          },
-                        ),
-                      ),
-                    ],
-                  ),
-                  if (currentParams.dateRangeStart != null ||
-                      currentParams.dateRangeEnd != null)
-                    TextButton.icon(
-                      icon: const Icon(Icons.clear, size: 18),
-                      label: const Text('Hapus Filter Tanggal'),
-                      onPressed: () {
-                        ref
-                            .read(filterParamsProvider.notifier)
-                            .state = currentParams.copyWith(
-                          dateRangeStart: null,
-                          dateRangeEnd: null,
-                        );
-                      },
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Filter Tamu',
+                      style: Theme.of(context).textTheme.titleLarge
+                          ?.copyWith(fontWeight: FontWeight.w600),
                     ),
-                  const SizedBox(height: 24),
-                  // Apply/Reset buttons
-                  Row(
-                    children: [
-                      Expanded(
-                        child: OutlinedButton(
-                          onPressed: () {
-                            ref.read(filterParamsProvider.notifier).state =
-                                const FilterParams();
-                          },
-                          child: const Text('Reset Semua'),
-                        ),
+                    const SizedBox(height: 16),
+                    // Kehadiran filter
+                    Text(
+                      'Kehadiran',
+                      style: Theme.of(context).textTheme.labelLarge,
+                    ),
+                    const SizedBox(height: 8),
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: SegmentedButton<bool?>(
+                        segments: const [
+                          ButtonSegment(value: null, label: Text('Semua')),
+                          ButtonSegment(
+                            value: true,
+                            label: Text('Hadir'),
+                            icon: Icon(Icons.check_circle, size: 18),
+                          ),
+                          ButtonSegment(
+                            value: false,
+                            label: Text('Tidak Hadir'),
+                            icon: Icon(Icons.cancel, size: 18),
+                          ),
+                        ],
+                        selected: {currentParams.kehadiranFilter},
+                        onSelectionChanged: (v) {
+                          ref.read(filterParamsProvider.notifier).state =
+                              currentParams.copyWith(kehadiranFilter: v.first);
+                        },
+                        multiSelectionEnabled: false,
                       ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: FilledButton(
-                          onPressed: () => Navigator.pop(context),
-                          child: const Text('Terapkan'),
-                        ),
+                    ),
+                    // No Meja filter
+                    Text(
+                      'Nomor Meja',
+                      style: Theme.of(context).textTheme.labelLarge,
+                    ),
+                    const SizedBox(height: 8),
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: SegmentedButton<bool?>(
+                        segments: const [
+                          ButtonSegment(value: null, label: Text('Semua')),
+                          ButtonSegment(
+                            value: true,
+                            label: Text('Punya Meja'),
+                            icon: Icon(Icons.table_restaurant, size: 18),
+                          ),
+                          ButtonSegment(
+                            value: false,
+                            label: Text('Tanpa Meja'),
+                            icon: Icon(Icons.table_restaurant_outlined, size: 18),
+                          ),
+                        ],
+                        selected: {currentParams.noMejaFilter},
+                        onSelectionChanged: (v) {
+                          ref.read(filterParamsProvider.notifier).state =
+                              currentParams.copyWith(noMejaFilter: v.first);
+                        },
+                        multiSelectionEnabled: false,
                       ),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
-                ],
+                    ),
+                    const SizedBox(height: 16),
+                    // Date range
+                    Text(
+                      'Rentang Tanggal',
+                      style: Theme.of(context).textTheme.labelLarge,
+                    ),
+                    const SizedBox(height: 8),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: OutlinedButton.icon(
+                            icon: const Icon(Icons.calendar_today, size: 18),
+                            label: Text(
+                              currentParams.dateRangeStart != null
+                                  ? 'Mulai: ${currentParams.dateRangeStart!.day}/${currentParams.dateRangeStart!.month}/${currentParams.dateRangeStart!.year}'
+                                  : 'Tanggal Mulai',
+                            ),
+                            onPressed: () async {
+                              final picked = await showDatePicker(
+                                context: context,
+                                initialDate:
+                                    currentParams.dateRangeStart ??
+                                    DateTime.now(),
+                                firstDate: DateTime(2020),
+                                lastDate: DateTime.now().add(
+                                  const Duration(days: 365),
+                                ),
+                              );
+                              if (picked != null) {
+                                ref
+                                    .read(filterParamsProvider.notifier)
+                                    .state = currentParams.copyWith(
+                                  dateRangeStart: picked,
+                                );
+                              }
+                            },
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: OutlinedButton.icon(
+                            icon: const Icon(Icons.calendar_today, size: 18),
+                            label: Text(
+                              currentParams.dateRangeEnd != null
+                                  ? 'Akhir: ${currentParams.dateRangeEnd!.day}/${currentParams.dateRangeEnd!.month}/${currentParams.dateRangeEnd!.year}'
+                                  : 'Tanggal Akhir',
+                            ),
+                            onPressed: () async {
+                              final picked = await showDatePicker(
+                                context: context,
+                                initialDate:
+                                    currentParams.dateRangeEnd ?? DateTime.now(),
+                                firstDate: DateTime(2020),
+                                lastDate: DateTime.now().add(
+                                  const Duration(days: 365),
+                                ),
+                              );
+                              if (picked != null) {
+                                ref.read(filterParamsProvider.notifier).state =
+                                    currentParams.copyWith(dateRangeEnd: picked);
+                              }
+                            },
+                          ),
+                        ),
+                      ],
+                    ),
+                    if (currentParams.dateRangeStart != null ||
+                        currentParams.dateRangeEnd != null)
+                      TextButton.icon(
+                        icon: const Icon(Icons.clear, size: 18),
+                        label: const Text('Hapus Filter Tanggal'),
+                        onPressed: () {
+                          ref
+                              .read(filterParamsProvider.notifier)
+                              .state = currentParams.copyWith(
+                            dateRangeStart: null,
+                            dateRangeEnd: null,
+                          );
+                        },
+                      ),
+                    const SizedBox(height: 24),
+                    // Apply/Reset buttons
+                    Row(
+                      children: [
+                        Expanded(
+                          child: OutlinedButton(
+                            onPressed: () {
+                              ref.read(filterParamsProvider.notifier).state =
+                                  const FilterParams();
+                            },
+                            child: const Text('Reset Semua'),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: FilledButton(
+                            onPressed: () => Navigator.pop(context),
+                            child: const Text('Terapkan'),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 16),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(height: 16),
-          ],
+              const SizedBox(height: 16),
+            ],
+          ),
         ),
       ),
     );
@@ -585,7 +551,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     int totalCount,
     AsyncValue<int> countAsync,
   ) {
-    if (guests.isEmpty) {
+    // Filter out guests that are currently being deleted
+    final visibleGuests = guests.where((g) => !_deletingIds.contains(g.id)).toList();
+
+    if (visibleGuests.isEmpty) {
       return Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -615,17 +584,32 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       );
     }
 
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final sizeClass = WindowSizeClass.fromWidth(constraints.maxWidth);
+        if (sizeClass.isMediumOrLarger) {
+          return _buildGuestGrid(visibleGuests, countAsync);
+        }
+        return _buildGuestListView(visibleGuests, countAsync);
+      },
+    );
+  }
+
+  Widget _buildGuestListView(
+    List<GuestModel> visibleGuests,
+    AsyncValue<int> countAsync,
+  ) {
     return ListView.separated(
       controller: _scrollController,
       padding: const EdgeInsets.all(16),
-      itemCount: guests.length + 1, // +1 for load more indicator
+      itemCount: visibleGuests.length + 1, // +1 for load more indicator
       separatorBuilder: (_, __) => const SizedBox(height: 8),
       itemBuilder: (context, index) {
-        if (index == guests.length) {
+        if (index == visibleGuests.length) {
           // Load more indicator
           return countAsync.when(
             data: (total) {
-              if (guests.length >= total) return const SizedBox.shrink();
+              if (visibleGuests.length >= total) return const SizedBox.shrink();
               return const Center(
                 child: Padding(
                   padding: EdgeInsets.all(16),
@@ -642,8 +626,103 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             error: (_, _) => const SizedBox.shrink(),
           );
         }
-        return GuestTile(guest: guests[index]);
+        return _buildGuestItem(context, visibleGuests[index]);
       },
+    );
+  }
+
+  Widget _buildGuestGrid(
+    List<GuestModel> visibleGuests,
+    AsyncValue<int> countAsync,
+  ) {
+    return GridView.builder(
+      controller: _scrollController,
+      padding: const EdgeInsets.all(16),
+      itemCount: visibleGuests.length + 1, // +1 for load more indicator
+      gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+        maxCrossAxisExtent: 420,
+        mainAxisExtent: 120,
+        crossAxisSpacing: 12,
+        mainAxisSpacing: 12,
+      ),
+      itemBuilder: (context, index) {
+        if (index == visibleGuests.length) {
+          // Load more indicator
+          return countAsync.when(
+            data: (total) {
+              if (visibleGuests.length >= total) return const SizedBox.shrink();
+              return const Center(child: CircularProgressIndicator());
+            },
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (_, _) => const SizedBox.shrink(),
+          );
+        }
+        return _buildGuestItem(context, visibleGuests[index]);
+      },
+    );
+  }
+
+  Widget _buildGuestItem(BuildContext context, GuestModel guest) {
+    return Dismissible(
+      key: ValueKey(guest.id),
+      direction: DismissDirection.endToStart,
+      background: Container(
+        alignment: Alignment.centerRight,
+        padding: const EdgeInsets.only(right: 20),
+        color: Colors.red,
+        child: const Icon(Icons.delete, color: Colors.white, size: 28),
+      ),
+      confirmDismiss: (direction) async {
+        final confirmed = await showDialog<bool>(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: const Text('Hapus Tamu?'),
+            content: Text('Hapus "${guest.nama}" dari daftar?'),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context, false),
+                child: const Text('Batal'),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(context, true),
+                style: FilledButton.styleFrom(backgroundColor: Colors.red),
+                child: const Text('Hapus'),
+              ),
+            ],
+          ),
+        );
+        return confirmed == true;
+      },
+      onDismissed: (direction) async {
+        // Mark as deleting immediately so the Dismissible is removed from tree
+        setState(() => _deletingIds.add(guest.id));
+        final repo = ref.read(guestRepositoryProvider);
+        try {
+          await repo.deleteById(guest.id);
+          ref.invalidate(filteredGuestListProvider);
+          ref.invalidate(filteredGuestCountProvider);
+          ref.invalidate(guestListProvider);
+          if (context.mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text('${guest.nama} dihapus')),
+            );
+          }
+        } catch (e) {
+          debugPrint('Failed to delete guest: $e');
+          if (mounted) setState(() => _deletingIds.remove(guest.id));
+          if (context.mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text('Gagal menghapus: $e')),
+            );
+          }
+        }
+      },
+      child: GuestTile(
+        guest: guest,
+        onTap: () {
+          context.push('/guest-detail', extra: {'guest': guest});
+        },
+      ),
     );
   }
 }

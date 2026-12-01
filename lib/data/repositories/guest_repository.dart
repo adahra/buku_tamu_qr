@@ -13,18 +13,22 @@ class GuestRepository {
   /// - Jika sudah ada (berdasarkan `qrPayload` JSON), data diperbarui dan
   ///   `isDuplicate` bernilai `true`.
   /// - Jika baru, diinsert dan `isDuplicate` bernilai `false`.
-  Future<({GuestModel guest, bool isDuplicate})> upsertFromQr(QrPayload payload) async {
+  Future<({GuestModel guest, bool isDuplicate})> upsertFromQr(
+    QrPayload payload,
+  ) async {
     final now = DateTime.now();
     final epochMs = now.millisecondsSinceEpoch;
     final qrJson = payload.toJson();
 
     // Cek apakah sudah ada berdasarkan payload JSON (unique constraint)
-    final existing = await (_db.select(_db.guests)
-          ..where((t) => t.qrPayload.equals(qrJson)))
-        .getSingleOrNull();
+    final existing = await (_db.select(
+      _db.guests,
+    )..where((t) => t.qrPayload.equals(qrJson))).getSingleOrNull();
 
     if (existing != null) {
-      await (_db.update(_db.guests)..where((t) => t.id.equals(existing.id))).write(
+      await (_db.update(
+        _db.guests,
+      )..where((t) => t.id.equals(existing.id))).write(
         GuestsCompanion(
           qrPayload: Value(qrJson),
           nama: Value(payload.nama ?? existing.nama),
@@ -76,7 +80,6 @@ class GuestRepository {
     );
   }
 
-
   Future<List<GuestModel>> getAll({int? limit, int? offset}) async {
     final query = _db.select(_db.guests)
       ..orderBy([(t) => OrderingTerm.desc(t.scannedAt)]);
@@ -107,7 +110,9 @@ class GuestRepository {
     if (params.searchQuery != null && params.searchQuery!.isNotEmpty) {
       final search = params.searchQuery!.toLowerCase();
       conditions.add(
-        (g) => g.nama.lower().like('%$search%') | g.instansi.lower().like('%$search%'),
+        (g) =>
+            g.nama.lower().like('%$search%') |
+            g.instansi.lower().like('%$search%'),
       );
     }
 
@@ -134,7 +139,8 @@ class GuestRepository {
     }
 
     if (conditions.isNotEmpty) {
-      query = query..where((t) => Expression.and(conditions.map((c) => c(t)).toList()));
+      query = query
+        ..where((t) => Expression.and(conditions.map((c) => c(t)).toList()));
     }
 
     if (params.limit != null) {
@@ -146,8 +152,7 @@ class GuestRepository {
   }
 
   Future<int> countFiltered(FilterParams params) async {
-    var query = _db.selectOnly(_db.guests)
-      ..addColumns([_db.guests.id.count()]);
+    var query = _db.selectOnly(_db.guests)..addColumns([_db.guests.id.count()]);
 
     final conditions = <Expression<bool>>[];
 
@@ -155,7 +160,7 @@ class GuestRepository {
       final search = params.searchQuery!.toLowerCase();
       conditions.add(
         (_db.guests.nama).lower().like('%$search%') |
-        (_db.guests.instansi).lower().like('%$search%'),
+            (_db.guests.instansi).lower().like('%$search%'),
       );
     }
 
@@ -175,9 +180,13 @@ class GuestRepository {
 
     if (params.noMejaFilter != null) {
       if (params.noMejaFilter!) {
-        conditions.add(_db.guests.noMeja.isNotNull() & _db.guests.noMeja.isNotValue(''));
+        conditions.add(
+          _db.guests.noMeja.isNotNull() & _db.guests.noMeja.isNotValue(''),
+        );
       } else {
-        conditions.add(_db.guests.noMeja.isNull() | _db.guests.noMeja.equals(''));
+        conditions.add(
+          _db.guests.noMeja.isNull() | _db.guests.noMeja.equals(''),
+        );
       }
     }
 
@@ -216,9 +225,7 @@ class GuestRepository {
   /// Returns peak hour (0-23) with most scans, or null if no data
   Future<int?> getPeakHour() async {
     final query = _db.selectOnly(_db.guests)
-      ..addColumns([
-        _db.guests.scannedAt,
-      ])
+      ..addColumns([_db.guests.scannedAt])
       ..where(_db.guests.scannedAt.isNotNull());
     final rows = await query.get();
     if (rows.isEmpty) return null;

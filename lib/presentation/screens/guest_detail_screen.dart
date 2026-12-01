@@ -23,10 +23,7 @@ class GuestDetailScreen extends StatelessWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Detail Tamu'),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: const Text('Detail Tamu'), centerTitle: true),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -48,7 +45,9 @@ class GuestDetailScreen extends StatelessWidget {
           Center(
             child: Text(
               guest.nama,
-              style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
+              style: theme.textTheme.headlineSmall?.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
               textAlign: TextAlign.center,
             ),
           ),
@@ -105,10 +104,7 @@ class GuestDetailScreen extends StatelessWidget {
                     isHadir ? 'Hadir' : 'Tidak Hadir',
                     style: theme.textTheme.bodyLarge,
                   ),
-                  trailing: Checkbox(
-                    value: isHadir,
-                    onChanged: null,
-                  ),
+                  trailing: Checkbox(value: isHadir, onChanged: null),
                 ),
               ],
             ),
@@ -142,7 +138,9 @@ class GuestDetailScreen extends StatelessWidget {
                         alignment: Alignment.centerLeft,
                         child: SelectableText(
                           guest.qrPayload,
-                          style: theme.textTheme.bodyMedium?.copyWith(fontFamily: 'monospace'),
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            fontFamily: 'monospace',
+                          ),
                         ),
                       ),
                     ],

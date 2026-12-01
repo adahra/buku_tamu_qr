@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:registrasi_tamu/core/constants/breakpoints.dart';
 import 'package:registrasi_tamu/core/providers.dart';
 import 'package:registrasi_tamu/domain/models/qr_payload.dart';
-
 class FormScreen extends ConsumerStatefulWidget {
   final QrPayload? qrPayload;
 
@@ -45,21 +45,27 @@ class _FormScreenState extends ConsumerState<FormScreen> {
     setState(() => _isSaving = true);
 
     try {
-      final payload = widget.qrPayload ??
+      final payload =
+          widget.qrPayload ??
           QrPayload(id: DateTime.now().millisecondsSinceEpoch.toString());
 
-      final result = await ref.read(guestRepositoryProvider).upsertFromQr(
-        payload.copyWith(
-          nama: _namaController.text.trim(),
-          instansi: _instansiController.text.trim().isEmpty
-              ? null
-              : _instansiController.text.trim(),
-          noMeja: _noMejaController.text.trim().isEmpty
-              ? null
-              : _noMejaController.text.trim(),
-          kehadiran: _kehadiran,
-        ),
-      );
+      final result = await ref
+          .read(guestRepositoryProvider)
+          .upsertFromQr(
+            payload.copyWith(
+              nama: _namaController.text.trim(),
+              instansi: _instansiController.text.trim().isEmpty
+                  ? null
+                  : _instansiController.text.trim(),
+              noMeja: _noMejaController.text.trim().isEmpty
+                  ? null
+                  : _noMejaController.text.trim(),
+              kehadiran: _kehadiran,
+            ),
+          );
+      // Invalidate filtered providers to refresh home screen with current filters
+      ref.invalidate(filteredGuestListProvider);
+      ref.invalidate(filteredGuestCountProvider);
       ref.invalidate(guestListProvider);
 
       if (!mounted) return;
@@ -67,7 +73,9 @@ class _FormScreenState extends ConsumerState<FormScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            result.isDuplicate ? 'Tamu sudah terdaftar' : 'Tamu berhasil disimpan',
+            result.isDuplicate
+                ? 'Tamu sudah terdaftar'
+                : 'Tamu berhasil disimpan',
           ),
           backgroundColor: result.isDuplicate ? Colors.orange : Colors.green,
         ),
@@ -83,93 +91,94 @@ class _FormScreenState extends ConsumerState<FormScreen> {
     }
   }
 
-
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Form Registrasi'),
-        centerTitle: true,
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Form(
-          key: _formKey,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              TextFormField(
-                controller: _namaController,
-                decoration: const InputDecoration(
-                  labelText: 'Nama *',
-                  hintText: 'Masukkan nama lengkap',
-                  prefixIcon: Icon(Icons.person),
-                ),
-                validator: (value) {
-                  if (value == null || value.trim().isEmpty) {
-                    return 'Nama wajib diisi';
-                  }
-                  if (value.trim().length < 2) {
-                    return 'Nama minimal 2 karakter';
-                  }
-                  return null;
-                },
-              ),
-              const SizedBox(height: 16),
-              TextFormField(
-                controller: _instansiController,
-                decoration: const InputDecoration(
-                  labelText: 'Instansi',
-                  hintText: 'Masukkan nama instansi (opsional)',
-                  prefixIcon: Icon(Icons.business),
-                ),
-              ),
-              const SizedBox(height: 16),
-              TextFormField(
-                controller: _noMejaController,
-                decoration: const InputDecoration(
-                  labelText: 'No. Meja',
-                  hintText: 'Masukkan nomor meja (opsional)',
-                  prefixIcon: Icon(Icons.table_restaurant),
-                ),
-                keyboardType: TextInputType.text,
-              ),
-              const SizedBox(height: 16),
-              DropdownButtonFormField<bool>(
-                initialValue: _kehadiran,
-                decoration: const InputDecoration(
-                  labelText: 'Kehadiran *',
-                  hintText: 'Pilih kehadiran',
-                  prefixIcon: Icon(Icons.event_available),
-                ),
-                items: const [
-                  DropdownMenuItem(value: true, child: Text('Ya')),
-                  DropdownMenuItem(value: false, child: Text('Tidak')),
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: maxFormWidth),
+        child: Scaffold(
+          appBar: AppBar(title: const Text('Form Registrasi'), centerTitle: true),
+          body: SingleChildScrollView(
+            padding: const EdgeInsets.all(16),
+            child: Form(
+              key: _formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  TextFormField(
+                    controller: _namaController,
+                    decoration: const InputDecoration(
+                      labelText: 'Nama *',
+                      hintText: 'Masukkan nama lengkap',
+                      prefixIcon: Icon(Icons.person),
+                    ),
+                    validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return 'Nama wajib diisi';
+                      }
+                      if (value.trim().length < 2) {
+                        return 'Nama minimal 2 karakter';
+                      }
+                      return null;
+                    },
+                  ),
+                  const SizedBox(height: 16),
+                  TextFormField(
+                    controller: _instansiController,
+                    decoration: const InputDecoration(
+                      labelText: 'Instansi',
+                      hintText: 'Masukkan nama instansi (opsional)',
+                      prefixIcon: Icon(Icons.business),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  TextFormField(
+                    controller: _noMejaController,
+                    decoration: const InputDecoration(
+                      labelText: 'No. Meja',
+                      hintText: 'Masukkan nomor meja (opsional)',
+                      prefixIcon: Icon(Icons.table_restaurant),
+                    ),
+                    keyboardType: TextInputType.text,
+                  ),
+                  const SizedBox(height: 16),
+                  DropdownButtonFormField<bool>(
+                    initialValue: _kehadiran,
+                    decoration: const InputDecoration(
+                      labelText: 'Kehadiran *',
+                      hintText: 'Pilih kehadiran',
+                      prefixIcon: Icon(Icons.event_available),
+                    ),
+                    items: const [
+                      DropdownMenuItem(value: true, child: Text('Ya')),
+                      DropdownMenuItem(value: false, child: Text('Tidak')),
+                    ],
+                    onChanged: (value) => setState(() => _kehadiran = value),
+                    validator: (value) {
+                      if (value == null) {
+                        return 'Kehadiran wajib dipilih';
+                      }
+                      return null;
+                    },
+                  ),
+                  const SizedBox(height: 24),
+                  FilledButton.icon(
+                    onPressed: _isSaving ? null : _save,
+                    icon: _isSaving
+                        ? const SizedBox(
+                            width: 20,
+                            height: 20,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.save),
+                    label: Text(_isSaving ? 'Menyimpan...' : 'Simpan'),
+                    style: FilledButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                    ),
+                  ),
                 ],
-                onChanged: (value) => setState(() => _kehadiran = value),
-                validator: (value) {
-                  if (value == null) {
-                    return 'Kehadiran wajib dipilih';
-                  }
-                  return null;
-                },
               ),
-              const SizedBox(height: 24),
-              FilledButton.icon(
-                onPressed: _isSaving ? null : _save,
-                icon: _isSaving
-                    ? const SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : const Icon(Icons.save),
-                label: Text(_isSaving ? 'Menyimpan...' : 'Simpan'),
-                style: FilledButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                ),
-              ),
-            ],
+            ),
           ),
         ),
       ),

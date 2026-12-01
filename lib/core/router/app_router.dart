@@ -21,34 +21,39 @@ final routerProvider = Provider<GoRouter>((ref) {
     navigatorKey: rootNavigatorKey,
     routes: [
       StatefulShellRoute.indexedStack(
-        builder: (BuildContext context, GoRouterState state, StatefulNavigationShell navigationShell) {
-          return MainNavigationScreen(navigationShell: navigationShell);
-        },
+        builder:
+            (
+              BuildContext context,
+              GoRouterState state,
+              StatefulNavigationShell navigationShell,
+            ) {
+              return MainNavigationScreen(navigationShell: navigationShell);
+            },
         branches: [
-          StatefulShellBranch(routes: [
-            GoRoute(
-              path: '/',
-              builder: (context, state) => const HomeScreen(),
-            ),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(
-              path: '/scan',
-              builder: (context, state) => const ScanScreen(),
-            ),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(
-              path: '/stats',
-              builder: (context, state) => const StatsScreen(),
-            ),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(
-              path: '/more',
-              builder: (context, state) => const MoreScreen(),
-            ),
-          ]),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/',
+                builder: (context, state) => const HomeScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/stats',
+                builder: (context, state) => const StatsScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/more',
+                builder: (context, state) => const MoreScreen(),
+              ),
+            ],
+          ),
         ],
       ),
       GoRoute(
@@ -91,6 +96,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/badge-designer',
         parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) => const BadgeDesignerScreen(),
+      ),
+      GoRoute(
+        path: '/scan',
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => const ScanScreen(),
       ),
     ],
   );

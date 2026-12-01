@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:registrasi_tamu/data/database/app_database.dart';
 
 class GuestModel {
@@ -63,7 +64,8 @@ class GuestModel {
   }
 
   @override
-  String toString() => 'GuestModel(id: $id, nama: $nama, instansi: $instansi, noMeja: $noMeja, kehadiran: $kehadiran, scannedAt: $scannedAt, customFields: $customFields)';
+  String toString() =>
+      'GuestModel(id: $id, nama: $nama, instansi: $instansi, noMeja: $noMeja, kehadiran: $kehadiran, scannedAt: $scannedAt, customFields: $customFields)';
 
   @override
   bool operator ==(Object other) =>
@@ -81,8 +83,17 @@ class GuestModel {
           _mapEquals(customFields, other.customFields);
 
   @override
-  int get hashCode =>
-      Object.hash(id, qrPayload, nama, instansi, noMeja, kehadiran, scannedAt, createdAt, _mapHash(customFields));
+  int get hashCode => Object.hash(
+    id,
+    qrPayload,
+    nama,
+    instansi,
+    noMeja,
+    kehadiran,
+    scannedAt,
+    createdAt,
+    _mapHash(customFields),
+  );
 
   bool _mapEquals(Map<String, dynamic>? a, Map<String, dynamic>? b) {
     if (a == null && b == null) return true;

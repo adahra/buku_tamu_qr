@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:registrasi_tamu/core/constants/breakpoints.dart';
 import 'package:registrasi_tamu/core/providers.dart';
-
 class StatsScreen extends ConsumerWidget {
   const StatsScreen({super.key});
 
@@ -36,35 +36,45 @@ class StatsScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildStatsContent(BuildContext context, ({int total, int hadir, int tidak, double rate, int? peakHour}) stats) {
+  Widget _buildStatsContent(
+    BuildContext context,
+    ({int total, int hadir, int tidak, double rate, int? peakHour}) stats,
+  ) {
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: maxContentWidth),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Summary cards
+              _buildSummaryCards(context, stats),
+              const SizedBox(height: 24),
 
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Summary cards
-          _buildSummaryCards(context, stats),
-          const SizedBox(height: 24),
+              // Attendance rate
+              _buildRateCard(context, stats),
+              const SizedBox(height: 24),
 
-          // Attendance rate
-          _buildRateCard(context, stats),
-          const SizedBox(height: 24),
+              // Peak hour
+              if (stats.peakHour != null) ...[
+                _buildPeakHourCard(context, stats),
+                const SizedBox(height: 24),
+              ],
 
-          // Peak hour
-          if (stats.peakHour != null) ...[
-            _buildPeakHourCard(context, stats),
-            const SizedBox(height: 24),
-          ],
-
-          // Details
-          _buildDetailsCard(context, stats),
-        ],
+              // Details
+              _buildDetailsCard(context, stats),
+            ],
+          ),
+        ),
       ),
     );
   }
 
-  Widget _buildSummaryCards(BuildContext context, ({int total, int hadir, int tidak, double rate, int? peakHour}) stats) {
+  Widget _buildSummaryCards(
+    BuildContext context,
+    ({int total, int hadir, int tidak, double rate, int? peakHour}) stats,
+  ) {
     return Row(
       children: [
         Expanded(
@@ -97,7 +107,10 @@ class StatsScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildRateCard(BuildContext context, ({int total, int hadir, int tidak, double rate, int? peakHour}) stats) {
+  Widget _buildRateCard(
+    BuildContext context,
+    ({int total, int hadir, int tidak, double rate, int? peakHour}) stats,
+  ) {
     final colorScheme = Theme.of(context).colorScheme;
 
     return Card(
@@ -115,9 +128,8 @@ class StatsScreen extends ConsumerWidget {
                 const SizedBox(width: 8),
                 Text(
                   'Persentase Kehadiran',
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
+                  style: Theme.of(context).textTheme.titleMedium
+                      ?.copyWith(fontWeight: FontWeight.w600),
                 ),
               ],
             ),
@@ -133,21 +145,21 @@ class StatsScreen extends ConsumerWidget {
                     color: stats.rate >= 75
                         ? Colors.green
                         : stats.rate >= 50
-                            ? Colors.orange
-                            : Colors.red,
+                        ? Colors.orange
+                        : Colors.red,
                   ),
                 ),
                 const SizedBox(width: 16),
                 Text(
                   '${stats.rate.toStringAsFixed(1)}%',
                   style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.w700,
-                        color: stats.rate >= 75
-                            ? Colors.green
-                            : stats.rate >= 50
-                                ? Colors.orange
-                                : Colors.red,
-                      ),
+                    fontWeight: FontWeight.w700,
+                    color: stats.rate >= 75
+                        ? Colors.green
+                        : stats.rate >= 50
+                        ? Colors.orange
+                        : Colors.red,
+                  ),
                 ),
               ],
             ),
@@ -156,9 +168,8 @@ class StatsScreen extends ConsumerWidget {
               stats.total > 0
                   ? '${stats.hadir} dari ${stats.total} tamu hadir'
                   : 'Belum ada data tamu',
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: colorScheme.onSurfaceVariant,
-                  ),
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(color: colorScheme.onSurfaceVariant),
             ),
           ],
         ),
@@ -166,7 +177,10 @@ class StatsScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildPeakHourCard(BuildContext context, ({int total, int hadir, int tidak, double rate, int? peakHour}) stats) {
+  Widget _buildPeakHourCard(
+    BuildContext context,
+    ({int total, int hadir, int tidak, double rate, int? peakHour}) stats,
+  ) {
     final colorScheme = Theme.of(context).colorScheme;
 
     return Card(
@@ -196,24 +210,22 @@ class StatsScreen extends ConsumerWidget {
                 children: [
                   Text(
                     'Jam Sibuk',
-                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                          color: colorScheme.onSurfaceVariant,
-                        ),
+                    style: Theme.of(context).textTheme.labelLarge
+                        ?.copyWith(color: colorScheme.onSurfaceVariant),
                   ),
                   const SizedBox(height: 4),
                   Text(
                     '${stats.peakHour!.toString().padLeft(2, '0')}:00',
                     style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: colorScheme.onSurface,
-                        ),
+                      fontWeight: FontWeight.w700,
+                      color: colorScheme.onSurface,
+                    ),
                   ),
                   const SizedBox(height: 4),
                   Text(
                     'Jam dengan scan terbanyak',
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: colorScheme.onSurfaceVariant,
-                        ),
+                    style: Theme.of(context).textTheme.bodyMedium
+                        ?.copyWith(color: colorScheme.onSurfaceVariant),
                   ),
                 ],
               ),
@@ -224,7 +236,10 @@ class StatsScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildDetailsCard(BuildContext context, ({int total, int hadir, int tidak, double rate, int? peakHour}) stats) {
+  Widget _buildDetailsCard(
+    BuildContext context,
+    ({int total, int hadir, int tidak, double rate, int? peakHour}) stats,
+  ) {
     final colorScheme = Theme.of(context).colorScheme;
 
     return Card(
@@ -238,15 +253,11 @@ class StatsScreen extends ConsumerWidget {
           children: [
             Text(
               'Detail',
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
+              style: Theme.of(context).textTheme.titleMedium
+                  ?.copyWith(fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 16),
-            _DetailRow(
-              label: 'Total terdaftar',
-              value: stats.total.toString(),
-            ),
+            _DetailRow(label: 'Total terdaftar', value: stats.total.toString()),
             const Divider(height: 24),
             _DetailRow(
               label: 'Kehadiran tercatat',
@@ -318,16 +329,18 @@ class _StatCard extends StatelessWidget {
             Text(
               value,
               style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: colorScheme.onSurface,
-                  ),
+                fontWeight: FontWeight.w700,
+                color: colorScheme.onSurface,
+              ),
             ),
             const SizedBox(height: 4),
-            Text(
-              label,
-              style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                    color: colorScheme.onSurfaceVariant,
-                  ),
+            Flexible(
+              child: Text(
+                label,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.labelLarge
+                    ?.copyWith(color: colorScheme.onSurfaceVariant),
+              ),
             ),
           ],
         ),
@@ -349,16 +362,15 @@ class _DetailRow extends StatelessWidget {
       children: [
         Text(
           label,
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-              ),
+          style: Theme.of(context).textTheme.bodyMedium
+              ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
         ),
         Text(
           value,
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                fontWeight: FontWeight.w600,
-                color: Theme.of(context).colorScheme.onSurface,
-              ),
+            fontWeight: FontWeight.w600,
+            color: Theme.of(context).colorScheme.onSurface,
+          ),
         ),
       ],
     );

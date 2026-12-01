@@ -13,8 +13,5 @@ void main() {
 
     // Verify that the app bar shows the title.
     expect(find.text('Registrasi Tamu'), findsOneWidget);
-
-    // Verify FAB is present.
-    expect(find.byIcon(Icons.qr_code_scanner), findsOneWidget);
   });
 }

@@ -16,20 +16,28 @@ final guestRepositoryProvider = Provider<GuestRepository>((ref) {
 });
 
 /// State provider for badge configuration.
-final badgeConfigProvider = StateProvider<BadgeConfig>((ref) => const BadgeConfig());
+final badgeConfigProvider = StateProvider<BadgeConfig>(
+  (ref) => const BadgeConfig(),
+);
 
 /// State provider for filter parameters. Defaults to empty filter (show all).
-final filterParamsProvider = StateProvider<FilterParams>((ref) => const FilterParams());
+final filterParamsProvider = StateProvider<FilterParams>(
+  (ref) => const FilterParams(),
+);
 
 /// FutureProvider.family that returns filtered, paginated guest list.
 /// The [FilterParams] family parameter controls search, filters, and pagination.
-final filteredGuestListProvider = FutureProvider.family<List<GuestModel>, FilterParams>((ref, params) {
-  final repo = ref.watch(guestRepositoryProvider);
-  return repo.getFiltered(params);
-});
+final filteredGuestListProvider =
+    FutureProvider.family<List<GuestModel>, FilterParams>((ref, params) {
+      final repo = ref.watch(guestRepositoryProvider);
+      return repo.getFiltered(params);
+    });
 
 /// FutureProvider.family that returns total count of guests matching the filter.
-final filteredGuestCountProvider = FutureProvider.family<int, FilterParams>((ref, params) {
+final filteredGuestCountProvider = FutureProvider.family<int, FilterParams>((
+  ref,
+  params,
+) {
   final repo = ref.watch(guestRepositoryProvider);
   return repo.countFiltered(params);
 });
@@ -40,15 +48,21 @@ final guestListProvider = FutureProvider<List<GuestModel>>((ref) {
 });
 
 /// Stats provider for dashboard
-final statsProvider = FutureProvider<({int total, int hadir, int tidak, double rate, int? peakHour})>((ref) async {
-  final repo = ref.watch(guestRepositoryProvider);
-  final stats = await repo.getStats();
-  final peakHour = await repo.getPeakHour();
-  return (
-    total: stats.total,
-    hadir: stats.hadir,
-    tidak: stats.tidak,
-    rate: stats.rate,
-    peakHour: peakHour,
-  );
-});
+/// Watches guestListProvider to auto-refresh when guest data changes
+final statsProvider =
+    FutureProvider<
+      ({int total, int hadir, int tidak, double rate, int? peakHour})
+    >((ref) async {
+      // Watch guestListProvider to trigger refresh when guests change
+      ref.watch(guestListProvider);
+      final repo = ref.watch(guestRepositoryProvider);
+      final stats = await repo.getStats();
+      final peakHour = await repo.getPeakHour();
+      return (
+        total: stats.total,
+        hadir: stats.hadir,
+        tidak: stats.tidak,
+        rate: stats.rate,
+        peakHour: peakHour,
+      );
+    });
