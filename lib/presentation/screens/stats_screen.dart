@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:registrasi_tamu/core/constants/breakpoints.dart';
 import 'package:registrasi_tamu/core/providers.dart';
+
 class StatsScreen extends ConsumerWidget {
   const StatsScreen({super.key});
 
@@ -334,13 +335,11 @@ class _StatCard extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 4),
-            Flexible(
-              child: Text(
-                label,
-                overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.labelLarge
-                    ?.copyWith(color: colorScheme.onSurfaceVariant),
-              ),
+            Text(
+              label,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.labelLarge
+                  ?.copyWith(color: colorScheme.onSurfaceVariant),
             ),
           ],
         ),

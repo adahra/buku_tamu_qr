@@ -1,3 +1,4 @@
+import 'package:registrasi_tamu/core/constants/breakpoints.dart';
 import 'dart:convert';
 
 import 'package:csv/csv.dart';
@@ -367,11 +368,14 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
       ),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
-          : SingleChildScrollView(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
+          : Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: maxContentWidth),
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
                   Card(
                     child: Padding(
                       padding: const EdgeInsets.all(16),
@@ -543,9 +547,11 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
                       ),
                     ),
                   ],
-                ],
+                  ],
+                ),
               ),
             ),
+          ),
     );
   }
 }

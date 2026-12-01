@@ -1,3 +1,4 @@
+import 'package:registrasi_tamu/core/constants/breakpoints.dart';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -14,9 +15,12 @@ class MoreScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       appBar: AppBar(title: const Text('Lainnya'), centerTitle: true),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: maxContentWidth),
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
           _buildSectionHeader(context, 'Data'),
           Card(
             child: Column(
@@ -67,7 +71,9 @@ class MoreScreen extends ConsumerWidget {
               onTap: () => _confirmClearAll(context, ref),
             ),
           ),
-        ],
+            ],
+          ),
+        ),
       ),
     );
   }
