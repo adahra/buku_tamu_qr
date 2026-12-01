@@ -236,4 +236,4 @@ android/
 
 ## Lisensi
 
-Proyek pribadi / internal. Belum ditentukan lisensi publik.
+Proyek internal. Belum ditentukan lisensi publik.
