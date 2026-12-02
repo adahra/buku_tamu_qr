@@ -21,9 +21,9 @@ const double maxBadgePreviewWidth = 400.0;
 
 /// Window size class enum for semantic layout decisions
 enum WindowSizeClass {
-  compact,   // < 600dp - phones
-  medium,    // 600-839dp - tablets, foldables
-  expanded;  // >= 840dp - desktop, large tablets
+  compact, // < 600dp - phones
+  medium, // 600-839dp - tablets, foldables
+  expanded; // >= 840dp - desktop, large tablets
 
   static WindowSizeClass fromWidth(double width) {
     if (width >= expandedBreakpoint) return WindowSizeClass.expanded;

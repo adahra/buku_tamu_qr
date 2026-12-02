@@ -3,7 +3,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
-import 'package:registrasi_tamu/data/database/app_database.dart';
+import 'package:hadir/data/database/app_database.dart';
 
 class _TestExecutorUser extends QueryExecutorUser {
   @override

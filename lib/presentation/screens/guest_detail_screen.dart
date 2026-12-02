@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:qr_flutter/qr_flutter.dart';
-import 'package:registrasi_tamu/core/constants/breakpoints.dart';
-import 'package:registrasi_tamu/domain/models/guest.dart';
+import 'package:hadir/core/constants/breakpoints.dart';
+import 'package:hadir/domain/models/guest.dart';
 
 class GuestDetailScreen extends StatelessWidget {
   final GuestModel guest;
@@ -68,7 +68,8 @@ class GuestDetailScreen extends StatelessWidget {
                     _DetailRow(
                       icon: Icons.business_outlined,
                       label: 'Instansi',
-                      value: (guest.instansi != null && guest.instansi!.isNotEmpty)
+                      value:
+                          (guest.instansi != null && guest.instansi!.isNotEmpty)
                           ? guest.instansi!
                           : '-',
                     ),

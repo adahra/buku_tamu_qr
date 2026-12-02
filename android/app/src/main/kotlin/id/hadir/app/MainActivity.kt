@@ -1,4 +1,4 @@
-package io.github.adahra.registrasi_tamu
+package id.hadir.app
 
 import io.flutter.embedding.android.FlutterActivity
 

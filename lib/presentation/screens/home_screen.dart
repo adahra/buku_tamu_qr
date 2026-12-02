@@ -1,17 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:registrasi_tamu/core/constants/breakpoints.dart';
-import 'package:registrasi_tamu/core/models/filter_params.dart';
-import 'package:registrasi_tamu/core/providers.dart';
-import 'package:registrasi_tamu/domain/models/guest.dart';
-import 'package:registrasi_tamu/presentation/widgets/guest_tile.dart';
+import 'package:hadir/core/constants/breakpoints.dart';
+import 'package:hadir/core/models/filter_params.dart';
+import 'package:hadir/core/providers.dart';
+import 'package:hadir/domain/models/guest.dart';
+import 'package:hadir/presentation/widgets/guest_tile.dart';
+
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
   @override
   ConsumerState<HomeScreen> createState() => _HomeScreenState();
 }
+
 class _HomeScreenState extends ConsumerState<HomeScreen> {
   final ScrollController _scrollController = ScrollController();
   final TextEditingController _searchController = TextEditingController();
@@ -178,7 +180,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           ButtonSegment(
                             value: false,
                             label: Text('Tanpa Meja'),
-                            icon: Icon(Icons.table_restaurant_outlined, size: 18),
+                            icon: Icon(
+                              Icons.table_restaurant_outlined,
+                              size: 18,
+                            ),
                           ),
                         ],
                         selected: {currentParams.noMejaFilter},
@@ -240,15 +245,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                               final picked = await showDatePicker(
                                 context: context,
                                 initialDate:
-                                    currentParams.dateRangeEnd ?? DateTime.now(),
+                                    currentParams.dateRangeEnd ??
+                                    DateTime.now(),
                                 firstDate: DateTime(2020),
                                 lastDate: DateTime.now().add(
                                   const Duration(days: 365),
                                 ),
                               );
                               if (picked != null) {
-                                ref.read(filterParamsProvider.notifier).state =
-                                    currentParams.copyWith(dateRangeEnd: picked);
+                                ref
+                                    .read(filterParamsProvider.notifier)
+                                    .state = currentParams.copyWith(
+                                  dateRangeEnd: picked,
+                                );
                               }
                             },
                           ),
@@ -552,7 +561,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     AsyncValue<int> countAsync,
   ) {
     // Filter out guests that are currently being deleted
-    final visibleGuests = guests.where((g) => !_deletingIds.contains(g.id)).toList();
+    final visibleGuests = guests
+        .where((g) => !_deletingIds.contains(g.id))
+        .toList();
 
     if (visibleGuests.isEmpty) {
       return Center(
@@ -703,17 +714,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ref.invalidate(filteredGuestCountProvider);
           ref.invalidate(guestListProvider);
           if (context.mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text('${guest.nama} dihapus')),
-            );
+            ScaffoldMessenger.of(context)
+                .showSnackBar(SnackBar(content: Text('${guest.nama} dihapus')));
           }
         } catch (e) {
           debugPrint('Failed to delete guest: $e');
           if (mounted) setState(() => _deletingIds.remove(guest.id));
           if (context.mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text('Gagal menghapus: $e')),
-            );
+            ScaffoldMessenger.of(context)
+                .showSnackBar(SnackBar(content: Text('Gagal menghapus: $e')));
           }
         }
       },

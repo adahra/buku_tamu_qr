@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:registrasi_tamu/domain/models/guest.dart';
+import 'package:hadir/domain/models/guest.dart';
 
 class GuestTile extends StatelessWidget {
   final GuestModel guest;

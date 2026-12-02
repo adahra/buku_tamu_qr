@@ -1,12 +1,13 @@
-import 'package:registrasi_tamu/core/constants/breakpoints.dart';
+import 'package:hadir/core/constants/breakpoints.dart';
+
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:registrasi_tamu/core/providers.dart';
-import 'package:registrasi_tamu/core/utils/csv_exporter.dart';
+import 'package:hadir/core/providers.dart';
+import 'package:hadir/core/utils/csv_exporter.dart';
 
 class MoreScreen extends ConsumerWidget {
   const MoreScreen({super.key});
@@ -21,56 +22,58 @@ class MoreScreen extends ConsumerWidget {
           child: ListView(
             padding: const EdgeInsets.all(16),
             children: [
-          _buildSectionHeader(context, 'Data'),
-          Card(
-            child: Column(
-              children: [
-                ListTile(
-                  leading: const Icon(Icons.file_upload_outlined),
-                  title: const Text('Impor CSV'),
-                  subtitle: const Text('Impor data tamu dari file CSV'),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => context.push('/csv-import'),
+              _buildSectionHeader(context, 'Data'),
+              Card(
+                child: Column(
+                  children: [
+                    ListTile(
+                      leading: const Icon(Icons.file_upload_outlined),
+                      title: const Text('Impor CSV'),
+                      subtitle: const Text('Impor data tamu dari file CSV'),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => context.push('/csv-import'),
+                    ),
+                    const Divider(height: 1, indent: 16, endIndent: 16),
+                    ListTile(
+                      leading: const Icon(Icons.download_outlined),
+                      title: const Text('Ekspor CSV'),
+                      subtitle: const Text(
+                        'Ekspor semua data tamu ke file CSV',
+                      ),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => _exportCsv(context, ref),
+                    ),
+                  ],
                 ),
-                const Divider(height: 1, indent: 16, endIndent: 16),
-                ListTile(
-                  leading: const Icon(Icons.download_outlined),
-                  title: const Text('Ekspor CSV'),
-                  subtitle: const Text('Ekspor semua data tamu ke file CSV'),
+              ),
+              const SizedBox(height: 24),
+              _buildSectionHeader(context, 'Badge'),
+              Card(
+                child: ListTile(
+                  leading: const Icon(Icons.badge_outlined),
+                  title: const Text('Desain Badge'),
+                  subtitle: const Text('Konfigurasi dan cetak badge tamu'),
                   trailing: const Icon(Icons.chevron_right),
-                  onTap: () => _exportCsv(context, ref),
+                  onTap: () => context.push('/badge-designer'),
                 ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 24),
-          _buildSectionHeader(context, 'Badge'),
-          Card(
-            child: ListTile(
-              leading: const Icon(Icons.badge_outlined),
-              title: const Text('Desain Badge'),
-              subtitle: const Text('Konfigurasi dan cetak badge tamu'),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => context.push('/badge-designer'),
-            ),
-          ),
-          const SizedBox(height: 24),
-          _buildSectionHeader(context, 'Berbahaya'),
-          Card(
-            child: ListTile(
-              leading: const Icon(Icons.delete_outline, color: Colors.red),
-              title: const Text(
-                'Kosongkan Semua Data',
-                style: TextStyle(color: Colors.red),
               ),
-              subtitle: const Text(
-                'Hapus SEMUA data tamu (tidak dapat dibatalkan)',
-                style: TextStyle(color: Colors.red),
+              const SizedBox(height: 24),
+              _buildSectionHeader(context, 'Berbahaya'),
+              Card(
+                child: ListTile(
+                  leading: const Icon(Icons.delete_outline, color: Colors.red),
+                  title: const Text(
+                    'Kosongkan Semua Data',
+                    style: TextStyle(color: Colors.red),
+                  ),
+                  subtitle: const Text(
+                    'Hapus SEMUA data tamu (tidak dapat dibatalkan)',
+                    style: TextStyle(color: Colors.red),
+                  ),
+                  trailing: const Icon(Icons.chevron_right, color: Colors.red),
+                  onTap: () => _confirmClearAll(context, ref),
+                ),
               ),
-              trailing: const Icon(Icons.chevron_right, color: Colors.red),
-              onTap: () => _confirmClearAll(context, ref),
-            ),
-          ),
             ],
           ),
         ),

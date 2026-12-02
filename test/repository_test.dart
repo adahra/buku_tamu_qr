@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
-import 'package:registrasi_tamu/core/models/filter_params.dart';
-import 'package:registrasi_tamu/data/database/app_database.dart';
-import 'package:registrasi_tamu/data/repositories/guest_repository.dart';
-import 'package:registrasi_tamu/domain/models/qr_payload.dart';
+import 'package:hadir/core/models/filter_params.dart';
+import 'package:hadir/data/database/app_database.dart';
+import 'package:hadir/data/repositories/guest_repository.dart';
+import 'package:hadir/domain/models/qr_payload.dart';
 
 void main() {
   late AppDatabase database;

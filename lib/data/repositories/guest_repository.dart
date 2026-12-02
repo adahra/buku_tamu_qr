@@ -1,8 +1,8 @@
 import 'package:drift/drift.dart';
-import 'package:registrasi_tamu/core/models/filter_params.dart';
-import 'package:registrasi_tamu/data/database/app_database.dart';
-import 'package:registrasi_tamu/domain/models/guest.dart';
-import 'package:registrasi_tamu/domain/models/qr_payload.dart';
+import 'package:hadir/core/models/filter_params.dart';
+import 'package:hadir/data/database/app_database.dart';
+import 'package:hadir/domain/models/guest.dart';
+import 'package:hadir/domain/models/qr_payload.dart';
 
 class GuestRepository {
   final AppDatabase _db;

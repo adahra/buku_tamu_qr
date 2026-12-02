@@ -3,9 +3,9 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
-import 'package:registrasi_tamu/core/models/badge_config.dart';
-import 'package:registrasi_tamu/core/utils/qr_layout.dart';
-import 'package:registrasi_tamu/domain/models/guest.dart';
+import 'package:hadir/core/models/badge_config.dart';
+import 'package:hadir/core/utils/qr_layout.dart';
+import 'package:hadir/domain/models/guest.dart';
 
 /// Exports badges to PDF (A4, 2×5 grid = 10 badges per page).
 /// Each badge: 90×54mm (credit card size).

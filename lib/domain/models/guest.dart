@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:registrasi_tamu/data/database/app_database.dart';
+import 'package:hadir/data/database/app_database.dart';
 
 class GuestModel {
   final int id;

@@ -2,7 +2,7 @@ import 'dart:typed_data';
 
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
-import 'package:registrasi_tamu/domain/models/qr_payload.dart';
+import 'package:hadir/domain/models/qr_payload.dart';
 
 /// Builds an A4 PDF document containing QR codes for all [payloads],
 /// arranged in a 2-column by 3-row grid (6 QR codes per page).

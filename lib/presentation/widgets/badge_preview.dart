@@ -4,9 +4,9 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:qr_flutter/qr_flutter.dart';
-import 'package:registrasi_tamu/core/models/badge_config.dart';
-import 'package:registrasi_tamu/core/utils/qr_layout.dart';
-import 'package:registrasi_tamu/domain/models/guest.dart';
+import 'package:hadir/core/models/badge_config.dart';
+import 'package:hadir/core/utils/qr_layout.dart';
+import 'package:hadir/domain/models/guest.dart';
 
 /// Reusable badge preview widget (90×54mm credit card size).
 /// Used in designer screen, PDF export, and thermal printing.

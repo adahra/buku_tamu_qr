@@ -32,7 +32,7 @@ Aplikasi Flutter Android untuk registrasi tamu berbasis QR Code dengan penyimpan
 
 ```bash
 # 1. Clone repositori
-git clone https://github.com/adahra/buku_tamu_qr.git && cd registrasi_tamu
+git clone https://github.com/adahra/buku_tamu_qr.git && cd buku_tamu_qr
 
 # 2. Install dependencies
 flutter pub get
@@ -227,7 +227,7 @@ android/
 
 | Item | Nilai |
 |------|-------|
-| Package name | `io.github.adahra.registrasi_tamu` |
+| Package name | `id.hadir.app` |
 | Min SDK | 21 (default Flutter) |
 | App Icon | `assets/icon/app_icon.png` |
 | Adaptive icon bg | `#5E35B1` (deep purple) |

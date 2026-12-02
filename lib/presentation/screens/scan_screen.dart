@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:registrasi_tamu/domain/models/qr_payload.dart';
+import 'package:hadir/domain/models/qr_payload.dart';
 
 class ScanScreen extends StatefulWidget {
   const ScanScreen({super.key});
@@ -102,7 +102,11 @@ class _ScanScreenState extends State<ScanScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(Icons.camera_alt_outlined, size: 64, color: Colors.grey),
+              const Icon(
+                Icons.camera_alt_outlined,
+                size: 64,
+                color: Colors.grey,
+              ),
               const SizedBox(height: 16),
               const Text('Izin kamera diperlukan'),
               const SizedBox(height: 8),
@@ -126,10 +130,7 @@ class _ScanScreenState extends State<ScanScreen> {
       ),
       body: Stack(
         children: [
-          MobileScanner(
-            controller: controller!,
-            onDetect: _onDetect,
-          ),
+          MobileScanner(controller: controller!, onDetect: _onDetect),
           _ScanOverlay(),
         ],
       ),

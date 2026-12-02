@@ -1,4 +1,5 @@
-import 'package:registrasi_tamu/core/constants/breakpoints.dart';
+import 'package:hadir/core/constants/breakpoints.dart';
+
 import 'dart:convert';
 
 import 'package:csv/csv.dart';
@@ -9,9 +10,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:registrasi_tamu/core/providers.dart';
-import 'package:registrasi_tamu/core/utils/qr_pdf_exporter.dart';
-import 'package:registrasi_tamu/domain/models/qr_payload.dart';
+import 'package:hadir/core/providers.dart';
+import 'package:hadir/core/utils/qr_pdf_exporter.dart';
+import 'package:hadir/domain/models/qr_payload.dart';
 
 class ImportScreen extends ConsumerStatefulWidget {
   const ImportScreen({super.key});
@@ -376,182 +377,192 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                  Card(
-                    child: Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'Format CSV',
-                            style: Theme.of(context).textTheme.titleMedium
-                                ?.copyWith(fontWeight: FontWeight.bold),
+                      Card(
+                        child: Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Format CSV',
+                                style: Theme.of(context).textTheme.titleMedium
+                                    ?.copyWith(fontWeight: FontWeight.bold),
+                              ),
+                              const SizedBox(height: 8),
+                              const Text('Header wajib: id, nama'),
+                              const Text(
+                                'Header opsional: instansi, noMeja, kehadiran',
+                              ),
+                              const Text(
+                                'Nilai kehadiran: Ya/Tidak (case-insensitive)',
+                              ),
+                              const SizedBox(height: 12),
+                              FilledButton.icon(
+                                onPressed: _downloadTemplate,
+                                icon: const Icon(Icons.file_download),
+                                label: const Text('Download Template CSV'),
+                              ),
+                            ],
                           ),
-                          const SizedBox(height: 8),
-                          const Text('Header wajib: id, nama'),
-                          const Text(
-                            'Header opsional: instansi, noMeja, kehadiran',
-                          ),
-                          const Text(
-                            'Nilai kehadiran: Ya/Tidak (case-insensitive)',
-                          ),
-                          const SizedBox(height: 12),
-                          FilledButton.icon(
-                            onPressed: _downloadTemplate,
-                            icon: const Icon(Icons.file_download),
-                            label: const Text('Download Template CSV'),
-                          ),
-                        ],
+                        ),
                       ),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  FilledButton.icon(
-                    onPressed: _pickAndParseCsv,
-                    icon: const Icon(Icons.upload_file),
-                    label: const Text('Pilih File CSV'),
-                    style: FilledButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                    ),
-                  ),
-                  if (_errors.isNotEmpty) ...[
-                    const SizedBox(height: 16),
-                    Card(
-                      color: Colors.red.shade50,
-                      child: Padding(
-                        padding: const EdgeInsets.all(16),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Error (${_errors.length})',
-                              style: Theme.of(context).textTheme.titleMedium
-                                  ?.copyWith(
-                                    color: Colors.red,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                            ),
-                            const SizedBox(height: 8),
-                            ..._errors.map(
-                              (e) => Padding(
-                                padding: const EdgeInsets.only(bottom: 4),
-                                child: Text(
-                                  e,
-                                  style: const TextStyle(color: Colors.red),
+                      const SizedBox(height: 16),
+                      FilledButton.icon(
+                        onPressed: _pickAndParseCsv,
+                        icon: const Icon(Icons.upload_file),
+                        label: const Text('Pilih File CSV'),
+                        style: FilledButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(vertical: 16),
+                        ),
+                      ),
+                      if (_errors.isNotEmpty) ...[
+                        const SizedBox(height: 16),
+                        Card(
+                          color: Colors.red.shade50,
+                          child: Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'Error (${_errors.length})',
+                                  style: Theme.of(context).textTheme.titleMedium
+                                      ?.copyWith(
+                                        color: Colors.red,
+                                        fontWeight: FontWeight.bold,
+                                      ),
                                 ),
-                              ),
+                                const SizedBox(height: 8),
+                                ..._errors.map(
+                                  (e) => Padding(
+                                    padding: const EdgeInsets.only(bottom: 4),
+                                    child: Text(
+                                      e,
+                                      style: const TextStyle(color: Colors.red),
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
-                          ],
+                          ),
                         ),
-                      ),
-                    ),
-                  ],
-                  if (_parsedPayloads.isNotEmpty) ...[
-                    const SizedBox(height: 16),
-                    Card(
-                      child: Padding(
-                        padding: const EdgeInsets.all(16),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Data Ditemukan (${_parsedPayloads.length})',
-                              style: Theme.of(context).textTheme.titleMedium
-                                  ?.copyWith(fontWeight: FontWeight.bold),
-                            ),
-                            const SizedBox(height: 8),
-                            SizedBox(
-                              height: 300,
-                              child: ListView.separated(
-                                itemCount: _parsedPayloads.length,
-                                separatorBuilder: (_, _) =>
-                                    const Divider(height: 1),
-                                itemBuilder: (context, index) {
-                                  final p = _parsedPayloads[index];
-                                  return ListTile(
-                                    dense: true,
-                                    leading: CircleAvatar(
-                                      child: Text('${index + 1}'),
+                      ],
+                      if (_parsedPayloads.isNotEmpty) ...[
+                        const SizedBox(height: 16),
+                        Card(
+                          child: Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'Data Ditemukan (${_parsedPayloads.length})',
+                                  style: Theme.of(context).textTheme.titleMedium
+                                      ?.copyWith(fontWeight: FontWeight.bold),
+                                ),
+                                const SizedBox(height: 8),
+                                SizedBox(
+                                  height: 300,
+                                  child: ListView.separated(
+                                    itemCount: _parsedPayloads.length,
+                                    separatorBuilder: (_, _) =>
+                                        const Divider(height: 1),
+                                    itemBuilder: (context, index) {
+                                      final p = _parsedPayloads[index];
+                                      return ListTile(
+                                        dense: true,
+                                        leading: CircleAvatar(
+                                          child: Text('${index + 1}'),
+                                        ),
+                                        title: Text(p.nama ?? '-'),
+                                        subtitle: Text(
+                                          'ID: ${p.id}${p.instansi != null ? ' • ${p.instansi}' : ''}${p.noMeja != null ? ' • Meja ${p.noMeja}' : ''}${p.kehadiran != null ? ' • ${p.kehadiran! ? "Ya" : "Tidak"}' : ''}',
+                                        ),
+                                        trailing: IconButton(
+                                          icon: const Icon(Icons.qr_code),
+                                          tooltip: 'Generate QR',
+                                          onPressed: () =>
+                                              _showSingleQrDialog(p),
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                ),
+                                const SizedBox(height: 16),
+                                OutlinedButton.icon(
+                                  onPressed: _showAllQrDialog,
+                                  icon: const Icon(Icons.qr_code_2),
+                                  label: Text(
+                                    'Generate Semua QR (${_parsedPayloads.length})',
+                                  ),
+                                  style: OutlinedButton.styleFrom(
+                                    minimumSize: const Size(
+                                      double.infinity,
+                                      48,
                                     ),
-                                    title: Text(p.nama ?? '-'),
-                                    subtitle: Text(
-                                      'ID: ${p.id}${p.instansi != null ? ' • ${p.instansi}' : ''}${p.noMeja != null ? ' • Meja ${p.noMeja}' : ''}${p.kehadiran != null ? ' • ${p.kehadiran! ? "Ya" : "Tidak"}' : ''}',
+                                  ),
+                                ),
+                                const SizedBox(height: 8),
+                                OutlinedButton.icon(
+                                  onPressed: _isExportingPdf
+                                      ? null
+                                      : () => _exportAllQrPdf(),
+                                  icon: _isExportingPdf
+                                      ? const SizedBox(
+                                          width: 20,
+                                          height: 20,
+                                          child: CircularProgressIndicator(
+                                            strokeWidth: 2,
+                                          ),
+                                        )
+                                      : const Icon(Icons.picture_as_pdf),
+                                  label: Text(
+                                    _isExportingPdf
+                                        ? 'Membuat PDF...'
+                                        : 'Simpan PDF (${_parsedPayloads.length} QR)',
+                                  ),
+                                  style: OutlinedButton.styleFrom(
+                                    minimumSize: const Size(
+                                      double.infinity,
+                                      48,
                                     ),
-                                    trailing: IconButton(
-                                      icon: const Icon(Icons.qr_code),
-                                      tooltip: 'Generate QR',
-                                      onPressed: () => _showSingleQrDialog(p),
+                                  ),
+                                ),
+                                const SizedBox(height: 8),
+                                FilledButton.icon(
+                                  onPressed: _isLoading ? null : _saveAll,
+                                  icon: _isLoading
+                                      ? const SizedBox(
+                                          width: 20,
+                                          height: 20,
+                                          child: CircularProgressIndicator(
+                                            strokeWidth: 2,
+                                            color: Colors.white,
+                                          ),
+                                        )
+                                      : const Icon(Icons.save),
+                                  label: Text(
+                                    _isLoading
+                                        ? 'Menyimpan...'
+                                        : 'Simpan Semua ke Database',
+                                  ),
+                                  style: FilledButton.styleFrom(
+                                    minimumSize: const Size(
+                                      double.infinity,
+                                      48,
                                     ),
-                                  );
-                                },
-                              ),
+                                  ),
+                                ),
+                              ],
                             ),
-                            const SizedBox(height: 16),
-                            OutlinedButton.icon(
-                              onPressed: _showAllQrDialog,
-                              icon: const Icon(Icons.qr_code_2),
-                              label: Text(
-                                'Generate Semua QR (${_parsedPayloads.length})',
-                              ),
-                              style: OutlinedButton.styleFrom(
-                                minimumSize: const Size(double.infinity, 48),
-                              ),
-                            ),
-                            const SizedBox(height: 8),
-                            OutlinedButton.icon(
-                              onPressed: _isExportingPdf
-                                  ? null
-                                  : () => _exportAllQrPdf(),
-                              icon: _isExportingPdf
-                                  ? const SizedBox(
-                                      width: 20,
-                                      height: 20,
-                                      child: CircularProgressIndicator(
-                                        strokeWidth: 2,
-                                      ),
-                                    )
-                                  : const Icon(Icons.picture_as_pdf),
-                              label: Text(
-                                _isExportingPdf
-                                    ? 'Membuat PDF...'
-                                    : 'Simpan PDF (${_parsedPayloads.length} QR)',
-                              ),
-                              style: OutlinedButton.styleFrom(
-                                minimumSize: const Size(double.infinity, 48),
-                              ),
-                            ),
-                            const SizedBox(height: 8),
-                            FilledButton.icon(
-                              onPressed: _isLoading ? null : _saveAll,
-                              icon: _isLoading
-                                  ? const SizedBox(
-                                      width: 20,
-                                      height: 20,
-                                      child: CircularProgressIndicator(
-                                        strokeWidth: 2,
-                                        color: Colors.white,
-                                      ),
-                                    )
-                                  : const Icon(Icons.save),
-                              label: Text(
-                                _isLoading
-                                    ? 'Menyimpan...'
-                                    : 'Simpan Semua ke Database',
-                              ),
-                              style: FilledButton.styleFrom(
-                                minimumSize: const Size(double.infinity, 48),
-                              ),
-                            ),
-                          ],
+                          ),
                         ),
-                      ),
-                    ),
-                  ],
-                  ],
+                      ],
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
     );
   }
 }

@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
-import 'package:registrasi_tamu/core/models/badge_config.dart';
-import 'package:registrasi_tamu/core/models/filter_params.dart';
-import 'package:registrasi_tamu/data/database/app_database.dart';
-import 'package:registrasi_tamu/data/repositories/guest_repository.dart';
-import 'package:registrasi_tamu/domain/models/guest.dart';
+import 'package:hadir/core/models/badge_config.dart';
+import 'package:hadir/core/models/filter_params.dart';
+import 'package:hadir/data/database/app_database.dart';
+import 'package:hadir/data/repositories/guest_repository.dart';
+import 'package:hadir/domain/models/guest.dart';
 
 final databaseProvider = Provider<AppDatabase>((ref) {
   return AppDatabase();

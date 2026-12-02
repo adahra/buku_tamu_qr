@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:registrasi_tamu/core/constants/breakpoints.dart';
-import 'package:registrasi_tamu/core/providers.dart';
+import 'package:hadir/core/constants/breakpoints.dart';
+import 'package:hadir/core/providers.dart';
 
 class StatsScreen extends ConsumerWidget {
   const StatsScreen({super.key});

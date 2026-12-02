@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:registrasi_tamu/core/utils/qr_crypto.dart';
+import 'package:hadir/core/utils/qr_crypto.dart';
 
 class QrPayload {
   final String id;

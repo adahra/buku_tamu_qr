@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:registrasi_tamu/core/constants/breakpoints.dart';
-import 'package:registrasi_tamu/core/providers.dart';
-import 'package:registrasi_tamu/domain/models/qr_payload.dart';
+import 'package:hadir/core/constants/breakpoints.dart';
+import 'package:hadir/core/providers.dart';
+import 'package:hadir/domain/models/qr_payload.dart';
+
 class FormScreen extends ConsumerStatefulWidget {
   final QrPayload? qrPayload;
 
@@ -97,7 +98,10 @@ class _FormScreenState extends ConsumerState<FormScreen> {
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: maxFormWidth),
         child: Scaffold(
-          appBar: AppBar(title: const Text('Form Registrasi'), centerTitle: true),
+          appBar: AppBar(
+            title: const Text('Form Registrasi'),
+            centerTitle: true,
+          ),
           body: SingleChildScrollView(
             padding: const EdgeInsets.all(16),
             child: Form(

@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:registrasi_tamu/domain/models/guest.dart';
-import 'package:registrasi_tamu/domain/models/qr_payload.dart';
-import 'package:registrasi_tamu/presentation/screens/home_screen.dart';
-import 'package:registrasi_tamu/presentation/screens/scan_screen.dart';
-import 'package:registrasi_tamu/presentation/screens/form_screen.dart';
-import 'package:registrasi_tamu/presentation/screens/import_screen.dart';
-import 'package:registrasi_tamu/presentation/screens/guest_detail_screen.dart';
-import 'package:registrasi_tamu/presentation/screens/badge_designer_screen.dart';
-import 'package:registrasi_tamu/presentation/screens/stats_screen.dart';
-import 'package:registrasi_tamu/presentation/screens/more_screen.dart';
-import 'package:registrasi_tamu/presentation/screens/main_navigation_screen.dart';
+import 'package:hadir/domain/models/guest.dart';
+import 'package:hadir/domain/models/qr_payload.dart';
+import 'package:hadir/presentation/screens/home_screen.dart';
+import 'package:hadir/presentation/screens/scan_screen.dart';
+import 'package:hadir/presentation/screens/form_screen.dart';
+import 'package:hadir/presentation/screens/import_screen.dart';
+import 'package:hadir/presentation/screens/guest_detail_screen.dart';
+import 'package:hadir/presentation/screens/badge_designer_screen.dart';
+import 'package:hadir/presentation/screens/stats_screen.dart';
+import 'package:hadir/presentation/screens/more_screen.dart';
+import 'package:hadir/presentation/screens/main_navigation_screen.dart';
 
 final rootNavigatorKey = GlobalKey<NavigatorState>();
 

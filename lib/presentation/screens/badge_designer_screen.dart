@@ -2,7 +2,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 // Adaptive layout breakpoints
-import 'package:registrasi_tamu/core/constants/breakpoints.dart';
+import 'package:hadir/core/constants/breakpoints.dart';
 
 import 'package:flutter/foundation.dart';
 import 'package:file_picker/file_picker.dart';
@@ -11,13 +11,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:share_plus/share_plus.dart';
-import 'package:registrasi_tamu/core/models/badge_config.dart';
-import 'package:registrasi_tamu/core/providers.dart';
-import 'package:registrasi_tamu/core/utils/qr_pdf_exporter.dart';
-import 'package:registrasi_tamu/core/utils/qr_layout.dart';
-import 'package:registrasi_tamu/domain/models/guest.dart';
-import 'package:registrasi_tamu/domain/models/qr_payload.dart';
-import 'package:registrasi_tamu/presentation/widgets/badge_preview.dart';
+import 'package:hadir/core/models/badge_config.dart';
+import 'package:hadir/core/providers.dart';
+import 'package:hadir/core/utils/qr_pdf_exporter.dart';
+import 'package:hadir/core/utils/qr_layout.dart';
+import 'package:hadir/domain/models/guest.dart';
+import 'package:hadir/domain/models/qr_payload.dart';
+import 'package:hadir/presentation/widgets/badge_preview.dart';
+
 class BadgeDesignerScreen extends ConsumerStatefulWidget {
   const BadgeDesignerScreen({super.key});
 
@@ -461,7 +462,10 @@ class _BadgeDesignerScreenState extends ConsumerState<BadgeDesignerScreen> {
     );
   }
 
-  Widget _buildSinglePaneLayout(BuildContext context, AsyncValue<List<GuestModel>> guestsAsync) {
+  Widget _buildSinglePaneLayout(
+    BuildContext context,
+    AsyncValue<List<GuestModel>> guestsAsync,
+  ) {
     return Column(
       children: [
         // Preview section
@@ -535,7 +539,9 @@ class _BadgeDesignerScreenState extends ConsumerState<BadgeDesignerScreen> {
             padding: const EdgeInsets.all(24),
             child: Center(
               child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: maxBadgePreviewWidth),
+                constraints: const BoxConstraints(
+                  maxWidth: maxBadgePreviewWidth,
+                ),
                 child: Column(
                   children: [
                     // Live preview
@@ -642,8 +648,7 @@ class _BadgeDesignerScreenState extends ConsumerState<BadgeDesignerScreen> {
           max: 0.5,
           divisions: 6,
           label: '${(_config.qrSizePercent * 100).round()}%',
-          onChanged: (v) =>
-              _updateConfig(_config.copyWith(qrSizePercent: v)),
+          onChanged: (v) => _updateConfig(_config.copyWith(qrSizePercent: v)),
         ),
         Text(
           '${(_config.qrSizePercent * 100).round()}% lebar badge',

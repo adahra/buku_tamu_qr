@@ -4,10 +4,10 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:registrasi_tamu/core/utils/csv_exporter.dart';
-import 'package:registrasi_tamu/data/database/app_database.dart';
-import 'package:registrasi_tamu/domain/models/guest.dart';
-import 'package:registrasi_tamu/domain/models/qr_payload.dart';
+import 'package:hadir/core/utils/csv_exporter.dart';
+import 'package:hadir/data/database/app_database.dart';
+import 'package:hadir/domain/models/guest.dart';
+import 'package:hadir/domain/models/qr_payload.dart';
 
 void main() {
   group('QrPayload', () {

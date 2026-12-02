@@ -45,7 +45,7 @@ test/
 
 android/
 ├── app/src/main/AndroidManifest.xml  # CAMERA permission + hardware features
-└── app/build.gradle.kts              # namespace io.github.adahra.registrasi_tamu, minSdk=flutter.default
+└── app/build.gradle.kts              # namespace id.hadir.app, minSdk=flutter.default
 
 .github/workflows/release.yml     # CI: analyze → test → build APK --split-per-abi → GitHub Release
 ```
@@ -90,7 +90,7 @@ dart format .                            # Format kode
 - **Bahasa:** Dart 3, null-safety wajib, `analysis_options.yaml` = `flutter_lints` (strict).
 - **Format:** `dart format .` sebelum commit.
 - **Naming:** `lowerCamelCase` variabel/fungsi, `UpperCamelCase` class/type, `snake_case` file & package.
-- **Imports:** Urut: `dart:*`, `package:flutter/*`, `package:<pub_deps>`, `package:registrasi_tamu/*`.
+- **Imports:** Urut: `dart:*`, `package:flutter/*`, `package:<pub_deps>`, `package:hadir/*`.
 - **Widget:** Prefer `const` constructor, `ConsumerWidget`/`ConsumerStatefulWidget` untuk Riverpod.
 
 ### Database (Drift)

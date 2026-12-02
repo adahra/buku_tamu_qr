@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:registrasi_tamu/main.dart';
+import 'package:hadir/main.dart';
 
 void main() {
   testWidgets('Home screen builds without error', (WidgetTester tester) async {
