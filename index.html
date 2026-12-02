@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Hadir — Scan QR undangan, catat tamu, cetak badge. 100% offline, tanpa internet, tanpa login. Cocok untuk pernikahan, seminar, dan acara kecil.">
+<meta name="theme-color" content="#3F51B5">
+<title>Hadir — Scan. Simpan. Selesai.</title>
+<link rel="preconnect" href="https://play.google.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
+<style>
+  :root {
+    --indigo: #3F51B5;
+    --indigo-dark: #303F9F;
+    --amber: #FFB300;
+    --amber-dark: #FFA000;
+    --white: #FFFFFF;
+    --gray-50: #FAFAFA;
+    --gray-100: #F5F5F5;
+    --gray-200: #EEEEEE;
+    --gray-600: #757575;
+    --gray-800: #424242;
+    --gray-900: #212121;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    margin: 0;
+    color: var(--gray-900);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--indigo); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  .hero {
+    padding: 64px 0;
+    text-align: center;
+    background: linear-gradient(180deg, var(--gray-50) 0%, var(--white) 100%);
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    color: var(--indigo);
+    margin: 0 0 16px;
+    line-height: 1.2;
+  }
+  .hero .sub {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: var(--gray-600);
+    max-width: 640px;
+    margin: 0 auto 32px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--amber);
+    color: var(--gray-900);
+    padding: 16px 32px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    text-decoration: none;
+  }
+  .btn:hover { background: var(--amber-dark); transform: translateY(-1px); text-decoration: none; }
+  .btn:active { transform: translateY(0); }
+  .btn svg { width: 24px; height: 24px; }
+  .features {
+    padding: 64px 0;
+  }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+  .feature {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 16px;
+    padding: 32px;
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+  .feature:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.08); border-color: var(--indigo); }
+  .feature-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--indigo), var(--indigo-dark));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+  .feature-icon svg { width: 24px; height: 24px; stroke: var(--white); }
+  .feature h3 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--indigo);
+    margin: 0 0 8px;
+  }
+  .feature p {
+    color: var(--gray-600);
+    margin: 0;
+    font-size: 0.95rem;
+  }
+  .screenshots {
+    padding: 64px 0;
+    background: var(--gray-50);
+  }
+  .screenshots h2 {
+    text-align: center;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin: 0 0 8px;
+  }
+  .screenshots .sub { text-align: center; color: var(--gray-600); margin: 0 0 32px; }
+  .screenshots-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+  }
+  .screenshot {
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--gray-200);
+    aspect-ratio: 9 / 16;
+  }
+  .screenshot img { width: 100%; height: 100%; object-fit: cover; }
+  .screenshot.placeholder { background: var(--gray-100); display: flex; align-items: center; justify-content: center; color: var(--gray-600); font-size: 0.875rem; }
+  .footer {
+    padding: 48px 0 32px;
+    text-align: center;
+    color: var(--gray-600);
+    font-size: 0.875rem;
+    border-top: 1px solid var(--gray-200);
+  }
+  .footer a { color: var(--indigo); margin: 0 8px; }
+  .badge-google-play {
+    height: 48px;
+    vertical-align: middle;
+  }
+  @media (max-width: 640px) {
+    .hero { padding: 48px 0; }
+    .features, .screenshots { padding: 48px 0; }
+    .feature { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="container">
+    <h1>Hadir — Check-in Acara Tanpa Ribet</h1>
+    <p class="sub">Scan QR undangan, catat tamu, cetak badge — tanpa internet, tanpa login, tanpa setup. Cocok untuk pernikahan, seminar, dan acara kecil.</p>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=id.hadir.app" target="_blank" rel="noopener">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12.545,10.239v3.821h5.445c-0.712,2.315-2.647,3.972-5.445,3.972c-3.327,0-6.033-2.706-6.033-6.033s2.706-6.033,6.033-6.033c1.518,0,2.818,0.493,3.839,1.293l2.818-2.818C17.563,1.342,15.113,0,12.545,0C7.008,0,2.545,4.463,2.545,10s4.463,10,10,10c3.112,0,5.647-1.134,7.591-3.036l-2.745-2.727z"/></svg>
+      Unduh di Play Store
+    </a>
+  </div>
+</header>
+
+<main>
+  <section class="features">
+    <div class="container">
+      <div class="features-grid">
+        <article class="feature">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          </div>
+          <h3>100% Offline-First</h3>
+          <p>Semua data tersimpan di HP (SQLite). Scan QR dan catat tamu tanpa butuh WiFi atau sinyal di venue. Sinkron manual via ShareSheet saat butuh.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          </div>
+          <h3>Badge & Name Tag Cetak</h3>
+          <p>Desain badge di aplikasi (logo, warna, field dinamis), cetak langsung ke printer thermal Bluetooth (58mm/80mm) — ESC/POS ready.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <h3>Laporan Per Event</h3>
+          <p>Export PDF/CSV laporan kehadiran (ringkasan + detail tamu) satu tap. Siap kirim ke klien via WhatsApp/Email.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+          </div>
+          <h3>Multi-Event & QR Custom</h3>
+          <p>Kelola banyak acara sekaligus. QR per event bisa custom warna & logo. Payload terenkripsi (AES-256) anti-duplikat.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v6M12 23v-6M4.22 4.22l4.24 4.24M15.54 15.54l4.24 4.24M1 12h6M23 12h-6M4.22 19.78l4.24-4.24M15.54 8.46l4.24-4.24"/></svg>
+          </div>
+          <h3>Import/Export CSV</h3>
+          <p>Import daftar tamu dari Excel/CSV, export kembali untuk backup. Template CSV tersedia di aplikasi.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <h3>Backup & Restore</h3>
+          <p>Backup database ke file ZIP (di Downloads), restore ke HP lain. Aman saat ganti HP atau update aplikasi.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="screenshots">
+    <div class="container">
+      <h2>Tampilan Aplikasi</h2>
+      <p class="sub">Ringkas, cepat, dan siap pakai dalam hitungan menit.</p>
+      <div class="screenshots-grid">
+        <div class="screenshot placeholder">Home — Daftar Acara</div>
+        <div class="screenshot placeholder">Scan QR — Kamera</div>
+        <div class="screenshot placeholder">Form Tamu — Pre-filled</div>
+        <div class="screenshot placeholder">Designer Badge</div>
+        <div class="screenshot placeholder">Laporan PDF</div>
+        <div class="screenshot placeholder">Pengaturan</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>Hadir — Scan. Simpan. Selesai.</p>
+    <p>
+      <a href="https://github.com/adahra/buku_tamu_qr" target="_blank" rel="noopener">GitHub</a>
+      ·
+      <a href="mailto:support@hadir.id">support@hadir.id</a>
+      ·
+      <a href="privacy.html">Kebijakan Privasi</a>
+    </p>
+    <p>Dibangun dengan Flutter • Offline-first • Indonesia</p>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('a[href*="play.google.com"]').forEach(function(link) {
+    link.addEventListener('click', function() {
+      if (window.gtag) { gtag('event', 'play_store_click', { 'app_id': 'id.hadir.app' }); }
+    });
+  });
+</script>
+</body>
+</html>

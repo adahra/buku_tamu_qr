@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3F51B5">
+<title>Kebijakan Privasi — Hadir</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
+<style>
+  :root {
+    --indigo: #3F51B5;
+    --indigo-dark: #303F9F;
+    --white: #FFFFFF;
+    --gray-50: #FAFAFA;
+    --gray-100: #F5F5F5;
+    --gray-200: #EEEEEE;
+    --gray-600: #757575;
+    --gray-800: #424242;
+    --gray-900: #212121;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    margin: 0;
+    color: var(--gray-900);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--indigo); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .container { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+  header {
+    padding: 48px 0 24px;
+    border-bottom: 1px solid var(--gray-200);
+    text-align: center;
+  }
+  header h1 {
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    font-weight: 700;
+    color: var(--indigo);
+    margin: 0 0 12px;
+  }
+  header p { color: var(--gray-600); margin: 0; font-size: 1rem; }
+  main { padding: 40px 0; }
+  h2 { font-size: 1.25rem; font-weight: 700; color: var(--indigo-dark); margin-top: 32px; margin-bottom: 12px; border-bottom: 1px solid var(--gray-200); padding-bottom: 8px; }
+  h3 { font-size: 1rem; font-weight: 700; color: var(--gray-900); margin: 20px 0 8px; }
+  p { margin: 0 0 16px; color: var(--gray-600); font-size: 0.95rem; }
+  ul { margin: 0 0 16px; padding-left: 20px; color: var(--gray-600); font-size: 0.95rem; }
+  li { margin-bottom: 8px; }
+  .back { display: inline-block; margin-top: 32px; padding: 12px 24px; background: var(--gray-100); color: var(--gray-900); border-radius: 8px; font-weight: 600; text-decoration: none; }
+  .back:hover { background: var(--gray-200); text-decoration: none; }
+  footer { padding: 32px 0; text-align: center; color: var(--gray-600); font-size: 0.875rem; border-top: 1px solid var(--gray-200); }
+  .effective-date { font-style: italic; color: var(--gray-600); font-size: 0.875rem; margin-top: 40px; }
+  @media (max-width: 640px) { main { padding: 32px 0; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <h1>Kebijakan Privasi</h1>
+    <p>Hadir — Scan. Simpan. Selesai.</p>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <p>Kebijakan privasi ini menjelaskan bagaimana aplikasi <strong>Hadir</strong> ("kami", "aplikasi") mengelola data pribadi Anda. Aplikasi ini dirancang untuk penyelenggara acara, organisator acara skala kecil, dan calon pengantin yang perlu mencatat kehadiran tamu melalui QR Code.</p>
+
+    <h2>1. Data yang Kami Kumpulkan</h2>
+    <p>Aplikasi hanya menyimpan data yang Anda masukkan atau scan secara lokal di perangkat Anda:</p>
+    <ul>
+      <li>Data event: nama acara, tanggal, lokasi, kapasitas.</li>
+      <li>Data tamu: nama, instansi, nomor meja, status kehadiran, waktu scan.</li>
+      <li>Payload QR: data yang tercantum di QR code yang Anda scan atau generate.</li>
+      <li>Konfigurasi badge: warna, logo, ukuran QR, template yang Anda desain.</li>
+    </ul>
+
+    <h2>2. Penyimpanan Data (Offline-First)</h2>
+    <p>Semua data disimpan <strong>lokal di perangkat Anda</strong> menggunakan database SQLite. Aplikasi ini <strong>tidak</strong> mengirim data ke server kami, <strong>tidak</strong> menggunakan cloud sync, dan <strong>tidak</strong> memerlukan koneksi internet untuk berfungsi. Data Anda tidak pernah meninggalkan HP Anda kecuali Anda sengaja mengekspor atau membagikannya.</p>
+
+    <h2>3. Penggunaan Data</h2>
+    <p>Data yang Anda masukkan digunakan hanya untuk:</p>
+    <ul>
+      <li>Mencatat dan menampilkan kehadiran tamu dalam aplikasi.</li>
+      <li>Mencetak badge dan nama tag melalui printer thermal Bluetooth.</li>
+      <td>Mengekspor laporan kehadiran ke file CSV/PDF yang Anda bagikan sendiri.</td>
+    </ul>
+
+    <h2>4. Berbagi Data</h2>
+    <p>Kami <strong>tidak membagikan</strong> data Anda dengan pihak ketiga. Data tidak pernah ditransmisikan melalui jaringan kami. Jika Anda memilih mengekspor atau membagikan file (CSV/PDF) melalui WhatsApp, Email, atau aplikasi lainnya, itu adalah tindakan sengaja Anda dan data akan diproses oleh aplikasi pihak ketiga tersebut, bukan oleh kami.</p>
+
+    <h2>5. Keamanan</h2>
+    <p>Karena data disimpan secara lokal, keamanan data bergantung pada kunci layar dan enkripsi perangkat Anda. Kami menyarankan mengaktifkan kunci layar HP dan enkripsi penyimpanan untuk melindungi data tamu yang tersimpan.</p>
+
+    <h2>6. Hak Anda</h2>
+    <p>Anda memiliki kendalian penuh atas data:</p>
+    <ul>
+      <li>Menghapus event atau tamu kapan saja dari dalam aplikasi.</li>
+      <li>Mengekspor data Anda ke file CSV/PDF kapan saja.</li>
+      <li>Me-restart atau menghapus aplikasi untuk menghapus semua data lokal (pastikan sudah backup terlebih dahulu).</li>
+    </ul>
+
+    <h2>7. Anak-Anak</h2>
+    <p>Aplikasi ini tidak sengaja mengumpulkan data dari anak-anak di bawah 13 tahun. Jika Anda adalah orang tua atau wali dan mengetahui bahwa anak Anda memberikan data pribadi tanpa persetujuan, silakan hubungi kami.</p>
+
+    <h2>8. Perubahan Kebijakan</h2>
+    <p>Kami dapat memperbarui kebijakan privasi ini dari waktu ke waktu. Perubahan akan dimuat di halaman ini dengan tanggal pembaruan terbaru.</p>
+
+    <p class="effective-date">Terakhir diperbarui: Desember 2025</p>
+
+    <h2>9. Kontak</h2>
+    <p>Jika Anda memiliki pertanyaan tentang kebijakan privasi ini, silakan hubungi kami di <a href="mailto:support@hadir.id">support@hadir.id</a>.</p>
+
+    <a class="back" href="index.html">← Kembali ke Halaman Utama</a>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <p>Hadir — Scan. Simpan. Selesai. &nbsp;|&nbsp; Offline-first • Indonesia</p>
+  </div>
+</footer>
+</body>
+</html>
