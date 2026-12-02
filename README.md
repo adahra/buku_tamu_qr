@@ -32,7 +32,7 @@ Aplikasi Flutter Android untuk registrasi tamu berbasis QR Code dengan penyimpan
 
 ```bash
 # 1. Clone repositori
-git clone https://github.com/adahra/expert-dollop.git && cd registrasi_tamu
+git clone https://github.com/adahra/buku_tamu_qr.git && cd registrasi_tamu
 
 # 2. Install dependencies
 flutter pub get
