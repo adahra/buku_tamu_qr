@@ -14,6 +14,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:registrasi_tamu/core/models/badge_config.dart';
 import 'package:registrasi_tamu/core/providers.dart';
 import 'package:registrasi_tamu/core/utils/qr_pdf_exporter.dart';
+import 'package:registrasi_tamu/core/utils/qr_layout.dart';
 import 'package:registrasi_tamu/domain/models/guest.dart';
 import 'package:registrasi_tamu/domain/models/qr_payload.dart';
 import 'package:registrasi_tamu/presentation/widgets/badge_preview.dart';
@@ -376,11 +377,12 @@ class _BadgeDesignerScreenState extends ConsumerState<BadgeDesignerScreen> {
 
     if (_config.showQrCode) {
       children.add(pw.Spacer());
+      final qrSize = computeQrSize(badgeWidth, _config.qrSizePercent);
       children.add(
         pw.Center(
           child: pw.Container(
-            width: badgeWidth * _config.qrSizePercent,
-            height: badgeWidth * _config.qrSizePercent,
+            width: qrSize,
+            height: qrSize,
             decoration: pw.BoxDecoration(
               border: pw.Border.all(color: PdfColors.grey400),
               color: PdfColors.grey100,

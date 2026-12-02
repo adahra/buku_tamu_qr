@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:registrasi_tamu/core/models/badge_config.dart';
+import 'package:registrasi_tamu/core/utils/qr_layout.dart';
 import 'package:registrasi_tamu/domain/models/guest.dart';
 
 /// Exports badges to PDF (A4, 2×5 grid = 10 badges per page).
@@ -191,14 +192,15 @@ class BadgePdfExporter {
       );
     }
 
-    // QR Code placeholder (actual QR would need barcode widget)
+    // QR Code
     if (config.showQrCode) {
       children.add(pw.Spacer());
+      final qrSize = computeQrSize(badgeWidth, config.qrSizePercent);
       children.add(
         pw.Center(
           child: pw.Container(
-            width: badgeWidth * config.qrSizePercent,
-            height: badgeWidth * config.qrSizePercent,
+            width: qrSize,
+            height: qrSize,
             decoration: pw.BoxDecoration(
               border: pw.Border.all(color: PdfColors.grey400),
               color: PdfColors.grey100,

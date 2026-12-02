@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:registrasi_tamu/core/models/badge_config.dart';
+import 'package:registrasi_tamu/core/utils/qr_layout.dart';
 import 'package:registrasi_tamu/domain/models/guest.dart';
 
 /// Reusable badge preview widget (90×54mm credit card size).
@@ -123,31 +124,19 @@ class BadgePreview extends StatelessWidget {
       y += tp.height + 6 * pixelRatio;
     }
 
-    // QR Code placeholder (actual QR would need qr_flutter painter)
+    // QR Code (real scannable code)
     if (config.showQrCode) {
-      final qrSize = width * config.qrSizePercent;
+      final qrSize = computeQrSize(width, config.qrSizePercent);
       final qrX = (width - qrSize) / 2;
-      final qrPaint = Paint()..color = Colors.grey.shade300;
-      canvas.drawRect(Rect.fromLTWH(qrX, y, qrSize, qrSize), qrPaint);
-      final qrBorderPaint = Paint()
-        ..color = Colors.grey.shade500
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1 * pixelRatio;
-      canvas.drawRect(Rect.fromLTWH(qrX, y, qrSize, qrSize), qrBorderPaint);
-      final tp = TextPainter(
-        text: TextSpan(
-          text: 'QR',
-          style: TextStyle(
-            color: Colors.grey.shade600,
-            fontSize: 12 * pixelRatio,
-          ),
-        ),
-        textDirection: TextDirection.ltr,
-      );
-      tp.layout();
-      tp.paint(
+      drawQrOnCanvas(
         canvas,
-        Offset(qrX + (qrSize - tp.width) / 2, y + (qrSize - tp.height) / 2),
+        Offset(qrX, y),
+        qrSize,
+        guest.qrPayload,
+        version: QrVersions.auto,
+        errorCorrectionLevel: QrErrorCorrectLevel.M,
+        gapless: false,
+        darkColor: Colors.black,
       );
     }
 
@@ -200,6 +189,8 @@ class BadgePreview extends StatelessWidget {
                 fontWeight: FontWeight.w500,
               ),
               textAlign: config.textAlign,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
           if (config.logoPath != null || config.eventName.isNotEmpty)
             SizedBox(height: 6 * scale),
@@ -254,24 +245,41 @@ class BadgePreview extends StatelessWidget {
                   height: 1.3,
                 ),
                 textAlign: config.textAlign,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
               ),
             ),
 
-          const Spacer(),
-
           // QR Code
           if (config.showQrCode)
-            Center(
-              child: SizedBox(
-                width: width * config.qrSizePercent,
-                height: width * config.qrSizePercent,
-                child: QrImageView(
-                  data: guest.qrPayload,
-                  version: QrVersions.auto,
-                  size: width * config.qrSizePercent,
-                  backgroundColor: Colors.white,
-                  gapless: false,
-                  errorCorrectionLevel: QrErrorCorrectLevel.M,
+            Expanded(
+              child: Padding(
+                padding: EdgeInsets.only(top: 4 * scale),
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final qrSize = computeQrSize(
+                      width,
+                      config.qrSizePercent,
+                      maxHeight: constraints.maxHeight.isFinite
+                          ? constraints.maxHeight
+                          : null,
+                    );
+                    return Align(
+                      alignment: Alignment.bottomCenter,
+                      child: SizedBox(
+                        width: qrSize,
+                        height: qrSize,
+                        child: QrImageView(
+                          data: guest.qrPayload,
+                          version: QrVersions.auto,
+                          size: qrSize,
+                          backgroundColor: Colors.white,
+                          gapless: false,
+                          errorCorrectionLevel: QrErrorCorrectLevel.M,
+                        ),
+                      ),
+                    );
+                  },
                 ),
               ),
             ),
