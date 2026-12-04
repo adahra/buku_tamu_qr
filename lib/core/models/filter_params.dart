@@ -1,3 +1,6 @@
+/// Field used to order the guest list.
+enum SortField { scannedAt, nama, instansi, noMeja, createdAt }
+
 class FilterParams {
   final String? searchQuery;
   final bool?
@@ -8,6 +11,8 @@ class FilterParams {
   noMejaFilter; // true = punya no meja, false = tidak punya, null = semua
   final int? limit;
   final int? offset;
+  final SortField sortBy;
+  final bool sortAsc;
 
   const FilterParams({
     this.searchQuery,
@@ -17,6 +22,8 @@ class FilterParams {
     this.noMejaFilter,
     this.limit,
     this.offset,
+    this.sortBy = SortField.scannedAt,
+    this.sortAsc = false,
   });
 
   FilterParams copyWith({
@@ -27,6 +34,8 @@ class FilterParams {
     bool? noMejaFilter,
     int? limit,
     int? offset,
+    SortField? sortBy,
+    bool? sortAsc,
   }) {
     return FilterParams(
       searchQuery: searchQuery ?? this.searchQuery,
@@ -36,6 +45,8 @@ class FilterParams {
       noMejaFilter: noMejaFilter ?? this.noMejaFilter,
       limit: limit ?? this.limit,
       offset: offset ?? this.offset,
+      sortBy: sortBy ?? this.sortBy,
+      sortAsc: sortAsc ?? this.sortAsc,
     );
   }
 
@@ -50,7 +61,9 @@ class FilterParams {
           dateRangeEnd == other.dateRangeEnd &&
           noMejaFilter == other.noMejaFilter &&
           limit == other.limit &&
-          offset == other.offset;
+          offset == other.offset &&
+          sortBy == other.sortBy &&
+          sortAsc == other.sortAsc;
 
   @override
   int get hashCode => Object.hash(
@@ -61,12 +74,15 @@ class FilterParams {
     noMejaFilter,
     limit,
     offset,
+    sortBy,
+    sortAsc,
   );
 
   @override
   String toString() {
     return 'FilterParams(searchQuery: $searchQuery, kehadiranFilter: $kehadiranFilter, '
         'dateRangeStart: $dateRangeStart, dateRangeEnd: $dateRangeEnd, '
-        'noMejaFilter: $noMejaFilter, limit: $limit, offset: $offset)';
+        'noMejaFilter: $noMejaFilter, limit: $limit, offset: $offset, '
+        'sortBy: $sortBy, sortAsc: $sortAsc)';
   }
 }

@@ -8,8 +8,19 @@ class GuestTile extends StatelessWidget {
   final GuestModel guest;
   final VoidCallback? onDelete;
   final VoidCallback? onTap;
+  final bool selected;
+  final bool selectionMode;
+  final VoidCallback? onLongPress;
 
-  const GuestTile({super.key, required this.guest, this.onDelete, this.onTap});
+  const GuestTile({
+    super.key,
+    required this.guest,
+    this.onDelete,
+    this.onTap,
+    this.selected = false,
+    this.selectionMode = false,
+    this.onLongPress,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -25,8 +36,11 @@ class GuestTile extends StatelessWidget {
 
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
+      color: selected ? theme.colorScheme.primaryContainer : null,
       child: ListTile(
-        leading: CircleAvatar(
+        leading: selectionMode
+            ? Checkbox(value: selected, onChanged: (_) => onTap?.call())
+            : CircleAvatar(
           backgroundColor: theme.colorScheme.primaryContainer,
           child: Text(
             guest.nama.isNotEmpty ? guest.nama[0].toUpperCase() : '?',
@@ -104,6 +118,7 @@ class GuestTile extends StatelessWidget {
           children: [if (onTap != null) const Icon(Icons.chevron_right)],
         ),
         onTap: onTap,
+        onLongPress: onLongPress,
       ),
     );
   }

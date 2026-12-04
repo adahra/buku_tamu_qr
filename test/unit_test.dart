@@ -4,6 +4,7 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:hadir/core/models/filter_params.dart';
 import 'package:hadir/core/utils/csv_exporter.dart';
 import 'package:hadir/data/database/app_database.dart';
 import 'package:hadir/domain/models/guest.dart';
@@ -362,6 +363,31 @@ void main() {
       expect(g1, equals(g2));
       expect(g1.hashCode, equals(g2.hashCode));
       expect(g1, isNot(equals(g3)));
+    });
+  });
+
+  group('FilterParams - sort', () {
+    test('defaults to scannedAt descending', () {
+      const params = FilterParams();
+      expect(params.sortBy, SortField.scannedAt);
+      expect(params.sortAsc, isFalse);
+    });
+
+    test('copyWith updates sort fields', () {
+      const params = FilterParams();
+      final updated = params.copyWith(sortBy: SortField.nama, sortAsc: true);
+      expect(updated.sortBy, SortField.nama);
+      expect(updated.sortAsc, isTrue);
+      expect(updated.searchQuery, isNull);
+    });
+
+    test('equality and hashCode include sort', () {
+      const a = FilterParams(sortBy: SortField.instansi, sortAsc: true);
+      const b = FilterParams(sortBy: SortField.instansi, sortAsc: true);
+      const c = FilterParams(sortBy: SortField.instansi, sortAsc: false);
+      expect(a, equals(b));
+      expect(a.hashCode, equals(b.hashCode));
+      expect(a, isNot(equals(c)));
     });
   });
 

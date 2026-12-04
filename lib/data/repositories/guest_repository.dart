@@ -9,6 +9,27 @@ class GuestRepository {
 
   GuestRepository(this._db);
 
+  /// Returns the ordering closure for [params.sortBy] in the requested direction.
+  OrderingTerm Function($GuestsTable) buildOrderTerm(FilterParams params) {
+    final asc = params.sortAsc;
+    switch (params.sortBy) {
+      case SortField.scannedAt:
+        return (t) =>
+            asc ? OrderingTerm.asc(t.scannedAt) : OrderingTerm.desc(t.scannedAt);
+      case SortField.nama:
+        return (t) => asc ? OrderingTerm.asc(t.nama) : OrderingTerm.desc(t.nama);
+      case SortField.instansi:
+        return (t) =>
+            asc ? OrderingTerm.asc(t.instansi) : OrderingTerm.desc(t.instansi);
+      case SortField.noMeja:
+        return (t) =>
+            asc ? OrderingTerm.asc(t.noMeja) : OrderingTerm.desc(t.noMeja);
+      case SortField.createdAt:
+        return (t) =>
+            asc ? OrderingTerm.asc(t.createdAt) : OrderingTerm.desc(t.createdAt);
+    }
+  }
+
   /// Menyimpan tamu dari QR payload.
   /// - Jika sudah ada (berdasarkan `qrPayload` JSON), data diperbarui dan
   ///   `isDuplicate` bernilai `true`.
@@ -101,9 +122,27 @@ class GuestRepository {
     return _db.delete(_db.guests).go();
   }
 
+  /// Returns guests whose id is in [ids] (empty list → empty result).
+  Future<List<GuestModel>> getByIds(List<int> ids) async {
+    if (ids.isEmpty) return [];
+    final rows = await (_db.select(
+      _db.guests,
+    )..where((t) => t.id.isIn(ids))).get();
+    return rows.map(GuestModel.fromDrift).toList();
+  }
+
+  /// Sets [kehadiran] for every guest whose id is in [ids].
+  /// Returns the number of rows updated.
+  Future<int> updateKehadiranForIds(List<int> ids, bool value) async {
+    if (ids.isEmpty) return 0;
+    return (_db.update(
+      _db.guests,
+    )..where((t) => t.id.isIn(ids))).write(GuestsCompanion(kehadiran: Value(value)));
+  }
+
   Future<List<GuestModel>> getFiltered(FilterParams params) async {
     var query = _db.select(_db.guests)
-      ..orderBy([(t) => OrderingTerm.desc(t.scannedAt)]);
+      ..orderBy([buildOrderTerm(params)]);
 
     final conditions = <Expression<bool> Function(Guests)>[];
 

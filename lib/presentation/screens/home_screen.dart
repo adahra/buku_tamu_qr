@@ -1,9 +1,13 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:hadir/core/constants/breakpoints.dart';
 import 'package:hadir/core/models/filter_params.dart';
 import 'package:hadir/core/providers.dart';
+import 'package:hadir/core/utils/csv_exporter.dart';
 import 'package:hadir/domain/models/guest.dart';
 import 'package:hadir/presentation/widgets/guest_tile.dart';
 
@@ -19,6 +23,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   final TextEditingController _searchController = TextEditingController();
   static const int _pageSize = 20;
   final Set<int> _deletingIds = {};
+  final Set<int> _selectedIds = {};
+  bool _selectionMode = false;
 
   @override
   void initState() {
@@ -95,6 +101,53 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         );
       }
     }
+  }
+
+  void _showSortSheet(BuildContext context) {
+    final current = ref.read(filterParamsProvider);
+    const fields = {
+      SortField.scannedAt: 'Waktu Scan',
+      SortField.nama: 'Nama',
+      SortField.instansi: 'Instansi',
+      SortField.noMeja: 'No. Meja',
+      SortField.createdAt: 'Waktu Daftar',
+    };
+    showDialog(
+      context: context,
+      builder: (context) => Dialog(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text(
+                'Urutkan',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 8),
+              for (final entry in fields.entries)
+                ListTile(
+                  title: Text(entry.value),
+                  trailing: current.sortBy == entry.key
+                      ? Text(current.sortAsc ? 'A→Z' : 'Z→A')
+                      : null,
+                  onTap: () {
+                    final isSame = current.sortBy == entry.key;
+                    final nextAsc = isSame ? !current.sortAsc : true;
+                    final updated = current.copyWith(
+                      sortBy: entry.key,
+                      sortAsc: nextAsc,
+                      offset: 0,
+                    );
+                    ref.read(filterParamsProvider.notifier).state = updated;
+                    Navigator.pop(context);
+                  },
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   void _showFilterBottomSheet(BuildContext context) {
@@ -322,33 +375,81 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       appBar: AppBar(
         title: _buildAppBarTitle(filterParams),
         centerTitle: true,
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.filter_list),
-            onPressed: () => _showFilterBottomSheet(context),
-            tooltip: 'Filter',
-          ),
-          PopupMenuButton<String>(
-            onSelected: (value) {
-              if (value == 'clear') _confirmClearAll(context, ref);
-            },
-            itemBuilder: (context) => [
-              const PopupMenuItem(
-                value: 'clear',
-                child: Row(
-                  children: [
-                    Icon(Icons.delete_outline, color: Colors.red, size: 20),
-                    SizedBox(width: 8),
-                    Text(
-                      'Kosongkan Semua',
-                      style: TextStyle(color: Colors.red),
+        actions: _selectionMode
+            ? [
+                IconButton(
+                  icon: const Icon(Icons.select_all),
+                  tooltip: 'Pilih Semua',
+                  onPressed: () => _selectAllVisible(guestsAsync),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.done),
+                  tooltip: 'Tandai Hadir',
+                  onPressed: _bulkMarkHadir,
+                ),
+                IconButton(
+                  icon: const Icon(Icons.ios_share),
+                  tooltip: 'Ekspor Terpilih',
+                  onPressed: _bulkExport,
+                ),
+                IconButton(
+                  icon: const Icon(Icons.delete),
+                  tooltip: 'Hapus Terpilih',
+                  onPressed: _bulkDelete,
+                ),
+                IconButton(
+                  icon: const Icon(Icons.close),
+                  tooltip: 'Batal',
+                  onPressed: _exitSelection,
+                ),
+              ]
+            : [
+                IconButton(
+                  icon: const Icon(Icons.sort),
+                  onPressed: () => _showSortSheet(context),
+                  tooltip: 'Urutkan',
+                ),
+                IconButton(
+                  icon: const Icon(Icons.filter_list),
+                  onPressed: () => _showFilterBottomSheet(context),
+                  tooltip: 'Filter',
+                ),
+                PopupMenuButton<String>(
+                  onSelected: (value) {
+                    if (value == 'clear') _confirmClearAll(context, ref);
+                    if (value == 'export-filtered') _exportFiltered();
+                  },
+                  itemBuilder: (context) => [
+                    const PopupMenuItem(
+                      value: 'export-filtered',
+                      child: Row(
+                        children: [
+                          Icon(Icons.ios_share, size: 20),
+                          SizedBox(width: 8),
+                          Text('Ekspor CSV (Filter)'),
+                        ],
+                      ),
+                    ),
+                    const PopupMenuItem(
+                      value: 'clear',
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.delete_outline,
+                            color: Colors.red,
+                            size: 20,
+                          ),
+                          SizedBox(width: 8),
+                          Text(
+                            'Kosongkan Semua',
+                            style: TextStyle(color: Colors.red),
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ),
-              ),
-            ],
-          ),
-        ],
+              ],
         bottom: _buildSearchBar(filterParams),
       ),
       body: Column(
@@ -470,6 +571,169 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         ],
       ],
     );
+  }
+
+  void _exitSelection() {
+    setState(() {
+      _selectionMode = false;
+      _selectedIds.clear();
+    });
+  }
+
+  void _invalidateListProviders() {
+    ref.invalidate(filteredGuestListProvider);
+    ref.invalidate(filteredGuestCountProvider);
+    ref.invalidate(guestListProvider);
+  }
+
+  void _toggleSelection(int id) {
+    setState(() {
+      if (_selectedIds.contains(id)) {
+        _selectedIds.remove(id);
+      } else {
+        _selectedIds.add(id);
+      }
+      _selectionMode = _selectedIds.isNotEmpty;
+    });
+  }
+
+  void _selectAllVisible(AsyncValue<List<GuestModel>> guestsAsync) {
+    final list = guestsAsync.asData?.value ?? const <GuestModel>[];
+    setState(() {
+      _selectedIds
+        ..clear()
+        ..addAll(list.map((g) => g.id));
+      _selectionMode = _selectedIds.isNotEmpty;
+    });
+  }
+
+  Future<void> _bulkMarkHadir() async {
+    final ids = _selectedIds.toList();
+    if (ids.isEmpty) return;
+    try {
+      final n = await ref
+          .read(guestRepositoryProvider)
+          .updateKehadiranForIds(ids, true);
+      _invalidateListProviders();
+      _exitSelection();
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('$n tamu ditandai hadir')),
+        );
+      }
+    } catch (e) {
+      debugPrint(e.toString());
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error: $e')),
+        );
+      }
+    }
+  }
+
+  Future<void> _bulkExport() async {
+    final ids = _selectedIds.toList();
+    if (ids.isEmpty) return;
+    try {
+      final guests = await ref.read(guestRepositoryProvider).getByIds(ids);
+      final csv = exportGuestsToCsv(guests);
+      final bytes = Uint8List.fromList(csv.codeUnits);
+      await SharePlus.instance.share(
+        ShareParams(
+          text: 'Data Tamu Terpilih',
+          files: [
+            XFile.fromData(
+              bytes,
+              name:
+                  'tamu_terpilih_${DateTime.now().toIso8601String().split('T').first}.csv',
+            ),
+          ],
+        ),
+      );
+    } catch (e) {
+      debugPrint(e.toString());
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error: $e')),
+        );
+      }
+    }
+  }
+
+  Future<void> _exportFiltered() async {
+    final params = ref.read(filterParamsProvider);
+    try {
+      final guests = await ref
+          .read(guestRepositoryProvider)
+          .getFiltered(params);
+      final csv = exportGuestsToCsv(guests);
+      final bytes = Uint8List.fromList(csv.codeUnits);
+      await SharePlus.instance.share(
+        ShareParams(
+          text: 'Data Tamu (Filter)',
+          files: [
+            XFile.fromData(
+              bytes,
+              name:
+                  'tamu_filtered_${DateTime.now().toIso8601String().split('T').first}.csv',
+            ),
+          ],
+        ),
+      );
+    } catch (e) {
+      debugPrint(e.toString());
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error: $e')),
+        );
+      }
+    }
+  }
+
+  Future<void> _bulkDelete() async {
+    final ids = _selectedIds.toList();
+    if (ids.isEmpty) return;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text('Hapus ${ids.length} Tamu?'),
+        content: const Text(
+          'Data tamu yang dipilih akan dihapus permanen.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Batal'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: Colors.red),
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Hapus'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    try {
+      final repo = ref.read(guestRepositoryProvider);
+      for (final id in ids) {
+        await repo.deleteById(id);
+      }
+      _invalidateListProviders();
+      _exitSelection();
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('${ids.length} tamu dihapus')),
+        );
+      }
+    } catch (e) {
+      debugPrint(e.toString());
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error: $e')),
+        );
+      }
+    }
   }
 
   Widget _buildFilterChips(FilterParams params) {
@@ -674,6 +938,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   }
 
   Widget _buildGuestItem(BuildContext context, GuestModel guest) {
+    final isDeleting = _deletingIds.contains(guest.id);
+    if (isDeleting) return const SizedBox.shrink();
+
+    if (_selectionMode) {
+      return GuestTile(
+        guest: guest,
+        selected: _selectedIds.contains(guest.id),
+        selectionMode: true,
+        onTap: () => _toggleSelection(guest.id),
+        onLongPress: () => _toggleSelection(guest.id),
+      );
+    }
+
     return Dismissible(
       key: ValueKey(guest.id),
       direction: DismissDirection.endToStart,
@@ -730,6 +1007,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         guest: guest,
         onTap: () {
           context.push('/guest-detail', extra: {'guest': guest});
+        },
+        onLongPress: () {
+          setState(() {
+            _selectionMode = true;
+            _selectedIds.add(guest.id);
+          });
         },
       ),
     );

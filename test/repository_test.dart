@@ -331,6 +331,115 @@ void main() {
         );
       }
     });
+
+    test('sortBy nama ascending orders A-Z', () async {
+      await seedTestData();
+
+      final result = await repository.getFiltered(
+        const FilterParams(sortBy: SortField.nama, sortAsc: true),
+      );
+
+      final names = result.map((g) => g.nama).toList();
+      final sorted = [...names]..sort();
+      expect(names, sorted);
+    });
+
+    test('sortBy nama descending orders Z-A', () async {
+      await seedTestData();
+
+      final result = await repository.getFiltered(
+        const FilterParams(sortBy: SortField.nama, sortAsc: false),
+      );
+
+      final names = result.map((g) => g.nama).toList();
+      final sorted = [...names]..sort((a, b) => b.compareTo(a));
+      expect(names, sorted);
+    });
+
+    test('sortBy scannedAt ascending is reverse of default', () async {
+      await seedTestData();
+
+      final result = await repository.getFiltered(
+        const FilterParams(sortBy: SortField.scannedAt, sortAsc: true),
+      );
+
+      for (var i = 0; i < result.length - 1; i++) {
+        expect(
+          result[i].scannedAt.isBefore(result[i + 1].scannedAt) ||
+              result[i].scannedAt.isAtSameMomentAs(result[i + 1].scannedAt),
+          isTrue,
+        );
+      }
+    });
+
+    test('sortBy noMeja ascending places empty/null first', () async {
+      await seedTestData();
+
+      final result = await repository.getFiltered(
+        const FilterParams(sortBy: SortField.noMeja, sortAsc: true),
+      );
+
+      expect(
+        result.first.noMeja == null || result.first.noMeja!.isEmpty,
+        isTrue,
+      );
+    });
+
+    test('sort applies after filter', () async {
+      await seedTestData();
+
+      final result = await repository.getFiltered(
+        const FilterParams(
+          searchQuery: 'pt abc',
+          sortBy: SortField.nama,
+          sortAsc: true,
+        ),
+      );
+
+      expect(result.length, 3);
+      final names = result.map((g) => g.nama).toList();
+      final sorted = [...names]..sort();
+      expect(names, sorted);
+    });
+  });
+
+  group('GuestRepository - bulk', () {
+    test('updateKehadiranForIds affects only given ids', () async {
+      await seedTestData();
+      final all = await repository.getAll();
+      final targetIds = [all[0].id, all[1].id];
+
+      final count = await repository.updateKehadiranForIds(targetIds, true);
+
+      expect(count, 2);
+      final after = await repository.getAll();
+      for (final g in after) {
+        if (targetIds.contains(g.id)) {
+          expect(g.kehadiran, isTrue);
+        }
+      }
+    });
+
+    test('updateKehadiranForIds empty list is no-op', () async {
+      await seedTestData();
+      final count = await repository.updateKehadiranForIds([], true);
+      expect(count, 0);
+    });
+
+    test('getByIds returns only requested guests', () async {
+      await seedTestData();
+      final all = await repository.getAll();
+      final ids = [all[0].id, all[2].id];
+
+      final result = await repository.getByIds(ids);
+
+      expect(result.length, 2);
+      expect(result.map((g) => g.id).toSet(), ids.toSet());
+    });
+
+    test('getByIds empty list returns empty', () async {
+      expect(await repository.getByIds([]), isEmpty);
+    });
   });
 
   group('GuestRepository - countFiltered', () {

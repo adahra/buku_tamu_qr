@@ -75,7 +75,7 @@ class _FormScreenState extends ConsumerState<FormScreen> {
         SnackBar(
           content: Text(
             result.isDuplicate
-                ? 'Tamu sudah terdaftar'
+                ? 'Re-check-in: ${result.guest.nama}'
                 : 'Tamu berhasil disimpan',
           ),
           backgroundColor: result.isDuplicate ? Colors.orange : Colors.green,
