@@ -95,7 +95,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       ref.invalidate(filteredGuestCountProvider);
       ref.invalidate(guestListProvider);
 
-      if (mounted) {
+      if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Semua data tamu telah dihapus')),
         );
@@ -878,7 +878,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       controller: _scrollController,
       padding: const EdgeInsets.all(16),
       itemCount: visibleGuests.length + 1, // +1 for load more indicator
-      separatorBuilder: (_, __) => const SizedBox(height: 8),
+      separatorBuilder: (_, _) => const SizedBox(height: 8),
       itemBuilder: (context, index) {
         if (index == visibleGuests.length) {
           // Load more indicator

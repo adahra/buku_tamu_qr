@@ -50,8 +50,9 @@ class QrPayload {
     if (value is bool) return value;
     final str = value.toString().trim().toLowerCase();
     if (str == 'ya' || str == 'true' || str == '1' || str == 'yes') return true;
-    if (str == 'tidak' || str == 'false' || str == '0' || str == 'no')
+    if (str == 'tidak' || str == 'false' || str == '0' || str == 'no') {
       return false;
+    }
     return null;
   }
 
