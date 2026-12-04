@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:hadir/core/models/badge_config.dart';
-import 'package:hadir/core/utils/qr_layout.dart';
+import 'package:hadir/core/layout/badge_layout.dart';
 import 'package:hadir/domain/models/guest.dart';
 
 /// Exports badges to PDF (A4, 2×5 grid = 10 badges per page).
@@ -86,14 +86,6 @@ class BadgePdfExporter {
                   );
                 }),
                 // Cut lines (optional, for print shop)
-                if (false)
-                  ..._buildCutLines(
-                    startX,
-                    startY,
-                    badgeWidth,
-                    badgeHeight,
-                    gap,
-                  ),
               ],
             );
           },
@@ -195,7 +187,7 @@ class BadgePdfExporter {
     // QR Code
     if (config.showQrCode) {
       children.add(pw.Spacer());
-      final qrSize = computeQrSize(badgeWidth, config.qrSizePercent);
+      final qrSize = BadgeLayout.qrPixels(config, badgeWidth);
       children.add(
         pw.Center(
           child: pw.Container(
@@ -228,52 +220,6 @@ class BadgePdfExporter {
         children: children,
       ),
     );
-  }
-
-  /// Build cut lines for print shop (optional).
-  static List<pw.Widget> _buildCutLines(
-    double startX,
-    double startY,
-    double badgeWidth,
-    double badgeHeight,
-    double gap,
-  ) {
-    final lines = <pw.Widget>[];
-    final lineStyle = pw.BoxDecoration(color: PdfColors.grey400);
-
-    // Vertical cut lines
-    for (int col = 0; col <= badgesPerRow; col++) {
-      final x = startX + col * (badgeWidth + gap) - gap / 2;
-      lines.add(
-        pw.Positioned(
-          left: x,
-          top: startY - 5,
-          child: pw.Container(
-            width: 1,
-            height: badgesPerCol * badgeHeight + (badgesPerCol - 1) * gap + 10,
-            decoration: lineStyle,
-          ),
-        ),
-      );
-    }
-
-    // Horizontal cut lines
-    for (int row = 0; row <= badgesPerCol; row++) {
-      final y = startY + row * (badgeHeight + gap) - gap / 2;
-      lines.add(
-        pw.Positioned(
-          left: startX - 5,
-          top: y,
-          child: pw.Container(
-            width: badgesPerRow * badgeWidth + (badgesPerRow - 1) * gap + 10,
-            height: 1,
-            decoration: lineStyle,
-          ),
-        ),
-      );
-    }
-
-    return lines;
   }
 
   static double _mmToPt(double mm) => mm * 72 / 25.4;

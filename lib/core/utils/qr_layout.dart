@@ -12,16 +12,6 @@ const double mmToDp = 72.0 / 25.4;
 /// 72 DPI → 1mm = 72/25.4 pt (for PDF)
 const double mmToPt = 72.0 / 25.4;
 
-/// Compute QR pixel size from badge width and config percentage.
-/// If [maxHeight] is provided (e.g., available vertical space in layout),
-/// the QR size is clamped to not exceed it.
-double computeQrSize(double width, double qrSizePercent, {double? maxHeight}) {
-  final targetSize = width * qrSizePercent;
-  if (maxHeight != null && maxHeight < targetSize) {
-    return maxHeight;
-  }
-  return targetSize;
-}
 
 /// Draw a real QR code on [canvas] at [position] with size [qrSize].
 /// Uses [QrPainter] internally so output matches [QrImageView] exactly.

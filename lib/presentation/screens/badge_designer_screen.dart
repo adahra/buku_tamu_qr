@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'dart:typed_data';
 
 // Adaptive layout breakpoints
 import 'package:hadir/core/constants/breakpoints.dart';
@@ -7,6 +6,7 @@ import 'package:hadir/core/constants/breakpoints.dart';
 import 'package:flutter/foundation.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:hadir/core/layout/badge_layout.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
@@ -14,7 +14,6 @@ import 'package:share_plus/share_plus.dart';
 import 'package:hadir/core/models/badge_config.dart';
 import 'package:hadir/core/providers.dart';
 import 'package:hadir/core/utils/qr_pdf_exporter.dart';
-import 'package:hadir/core/utils/qr_layout.dart';
 import 'package:hadir/domain/models/guest.dart';
 import 'package:hadir/domain/models/qr_payload.dart';
 import 'package:hadir/presentation/widgets/badge_preview.dart';
@@ -378,7 +377,7 @@ class _BadgeDesignerScreenState extends ConsumerState<BadgeDesignerScreen> {
 
     if (_config.showQrCode) {
       children.add(pw.Spacer());
-      final qrSize = computeQrSize(badgeWidth, _config.qrSizePercent);
+      final qrSize = BadgeLayout.qrPixels(_config, badgeWidth);
       children.add(
         pw.Center(
           child: pw.Container(
@@ -504,7 +503,7 @@ class _BadgeDesignerScreenState extends ConsumerState<BadgeDesignerScreen> {
                       ),
                     ),
                     loading: () => const SizedBox.shrink(),
-                    error: (_, __) => const SizedBox.shrink(),
+                    error: (_, _) => const SizedBox.shrink(),
                   ),
                 ],
               ),
@@ -572,7 +571,7 @@ class _BadgeDesignerScreenState extends ConsumerState<BadgeDesignerScreen> {
                         ),
                       ),
                       loading: () => const SizedBox.shrink(),
-                      error: (_, __) => const SizedBox.shrink(),
+                      error: (_, _) => const SizedBox.shrink(),
                     ),
                   ],
                 ),

@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:qr_flutter/qr_flutter.dart';
+import 'package:hadir/core/layout/badge_layout.dart';
 import 'package:hadir/core/models/badge_config.dart';
 import 'package:hadir/core/utils/qr_layout.dart';
 import 'package:hadir/domain/models/guest.dart';
@@ -31,11 +32,9 @@ class BadgePreview extends StatelessWidget {
     required BadgeConfig config,
     double dpi = 300,
   }) async {
-    const double badgeWidthMm = 90;
-    const double badgeHeightMm = 54;
-    final double pixelRatio = dpi / 72.0;
-    final double width = badgeWidthMm / 25.4 * dpi;
-    final double height = badgeHeightMm / 25.4 * dpi;
+    final double pixelRatio = BadgeLayout.pixelRatioForDpi(dpi);
+    final double width = BadgeLayout.badgeWidthDp() * pixelRatio;
+    final double height = BadgeLayout.badgeHeightDp() * pixelRatio;
 
     final recorder = ui.PictureRecorder();
     final canvas = Canvas(recorder);
@@ -56,23 +55,10 @@ class BadgePreview extends StatelessWidget {
     final contentWidth = width - 2 * marginPx;
     double y = marginPx;
 
-    // Text styles
-    final textStyle = TextStyle(
-      color: Colors.black,
-      fontSize: 12 * pixelRatio,
-      height: 1.3,
-    );
-    final nameStyle = TextStyle(
-      color: Colors.black,
-      fontSize: 16 * pixelRatio,
-      fontWeight: FontWeight.bold,
-      height: 1.2,
-    );
-    final smallStyle = TextStyle(
-      color: Colors.grey.shade700,
-      fontSize: 10 * pixelRatio,
-      height: 1.3,
-    );
+    // Text styles (single source of truth via BadgeLayout)
+    final textStyle = BadgeLayout.textStyle(pixelRatio: pixelRatio);
+    final nameStyle = BadgeLayout.nameStyle(pixelRatio: pixelRatio);
+    final smallStyle = BadgeLayout.smallStyle(pixelRatio: pixelRatio);
 
     // Event name
     if (config.eventName.isNotEmpty) {
@@ -125,20 +111,18 @@ class BadgePreview extends StatelessWidget {
     }
 
     // QR Code (real scannable code)
-    if (config.showQrCode) {
-      final qrSize = computeQrSize(width, config.qrSizePercent);
-      final qrX = (width - qrSize) / 2;
-      drawQrOnCanvas(
-        canvas,
-        Offset(qrX, y),
-        qrSize,
-        guest.qrPayload,
-        version: QrVersions.auto,
-        errorCorrectionLevel: QrErrorCorrectLevel.M,
-        gapless: false,
-        darkColor: Colors.black,
-      );
-    }
+    final qrSize = BadgeLayout.qrPixels(config, width);
+    final qrX = (width - qrSize) / 2;
+    drawQrOnCanvas(
+      canvas,
+      Offset(qrX, y),
+      qrSize,
+      guest.qrPayload,
+      version: QrVersions.auto,
+      errorCorrectionLevel: QrErrorCorrectLevel.M,
+      gapless: false,
+      darkColor: Colors.black,
+    );
 
     final picture = recorder.endRecording();
     final img = await picture.toImage(width.toInt(), height.toInt());
@@ -148,11 +132,8 @@ class BadgePreview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const double badgeWidthMm = 90;
-    const double badgeHeightMm = 54;
-    const double mmToDp = 72.0 / 25.4; // 1mm = 72/25.4 dp at 72 DPI
-    final double width = badgeWidthMm * mmToDp * scale;
-    final double height = badgeHeightMm * mmToDp * scale;
+    final double width = BadgeLayout.badgeWidthDp(scale: scale);
+    final double height = BadgeLayout.badgeHeightDp(scale: scale);
     final double margin = 8 * scale;
 
     return Container(
@@ -183,10 +164,9 @@ class BadgePreview extends StatelessWidget {
           else if (config.eventName.isNotEmpty)
             Text(
               config.eventName,
-              style: TextStyle(
-                fontSize: 10 * scale,
-                color: Colors.grey.shade600,
+              style: BadgeLayout.smallStyle(pixelRatio: scale).copyWith(
                 fontWeight: FontWeight.w500,
+                color: Colors.grey.shade600,
               ),
               textAlign: config.textAlign,
               maxLines: 1,
@@ -200,11 +180,8 @@ class BadgePreview extends StatelessWidget {
             Flexible(
               child: Text(
                 guest.nama,
-                style: TextStyle(
-                  fontSize: 14 * scale,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black,
-                  height: 1.2,
+                style: BadgeLayout.nameStyle(pixelRatio: scale).copyWith(
+                  fontSize: 14 * scale, // widget tree uses 14 for nama
                 ),
                 textAlign: config.textAlign,
                 maxLines: 2,
@@ -220,11 +197,7 @@ class BadgePreview extends StatelessWidget {
               padding: EdgeInsets.only(top: 2 * scale),
               child: Text(
                 guest.instansi!,
-                style: TextStyle(
-                  fontSize: 10 * scale,
-                  color: Colors.grey.shade700,
-                  height: 1.3,
-                ),
+                style: BadgeLayout.smallStyle(pixelRatio: scale),
                 textAlign: config.textAlign,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -239,11 +212,7 @@ class BadgePreview extends StatelessWidget {
               padding: EdgeInsets.only(top: 2 * scale),
               child: Text(
                 'Meja: ${guest.noMeja}',
-                style: TextStyle(
-                  fontSize: 10 * scale,
-                  color: Colors.grey.shade700,
-                  height: 1.3,
-                ),
+                style: BadgeLayout.smallStyle(pixelRatio: scale),
                 textAlign: config.textAlign,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -257,9 +226,9 @@ class BadgePreview extends StatelessWidget {
                 padding: EdgeInsets.only(top: 4 * scale),
                 child: LayoutBuilder(
                   builder: (context, constraints) {
-                    final qrSize = computeQrSize(
+                    final qrSize = BadgeLayout.qrPixels(
+                      config,
                       width,
-                      config.qrSizePercent,
                       maxHeight: constraints.maxHeight.isFinite
                           ? constraints.maxHeight
                           : null,
@@ -313,7 +282,9 @@ class _BadgeCaptureState extends State<BadgeCapture> {
     try {
       RenderRepaintBoundary boundary =
           _badgeKey.currentContext!.findRenderObject() as RenderRepaintBoundary;
-      ui.Image image = await boundary.toImage(pixelRatio: 3.0); // ~300 DPI
+      ui.Image image = await boundary.toImage(
+        pixelRatio: BadgeLayout.pixelRatioForDpi(BadgeLayout.exportDpi),
+      );
       ByteData? byteData = await image.toByteData(
         format: ui.ImageByteFormat.png,
       );
