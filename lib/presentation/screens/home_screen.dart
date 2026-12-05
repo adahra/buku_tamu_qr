@@ -29,15 +29,20 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   final Set<int> _deletingIds = {};
   final Set<int> _selectedIds = {};
   bool _selectionMode = false;
+  int _pageLimit = 20;
+  bool _isLoadingMore = false;
+  FilterParams _prevFilterParams = const FilterParams();
 
   @override
   void initState() {
     super.initState();
     _searchController.addListener(_onSearchControllerChanged);
+    _scrollController.addListener(_onScroll);
   }
 
   @override
   void dispose() {
+    _scrollController.removeListener(_onScroll);
     _scrollController.dispose();
     _searchController.removeListener(_onSearchControllerChanged);
     _searchController.dispose();
@@ -46,6 +51,28 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   void _onSearchControllerChanged() {
     setState(() {});
+  }
+
+  void _onScroll() {
+    if (!_scrollController.hasClients || _isLoadingMore) return;
+    final maxScroll = _scrollController.position.maxScrollExtent;
+    final currentScroll = _scrollController.position.pixels;
+    if (currentScroll >= maxScroll - 200) {
+      _loadMore();
+    }
+  }
+
+  void _loadMore() {
+    // Ensure we have a listener to ref to call setState
+    if (!mounted) return;
+    setState(() {
+      _isLoadingMore = true;
+      _pageLimit += 20;
+    });
+    // Give the new FutureProvider.family key a moment to start fetching
+    Future.delayed(const Duration(milliseconds: 100), () {
+      if (mounted) setState(() => _isLoadingMore = false);
+    });
   }
 
   Future<void> _confirmClearAll(BuildContext context, WidgetRef ref) async {
@@ -499,7 +526,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final filterParams = ref.watch(filterParamsProvider);
-    final guestsAsync = ref.watch(filteredGuestListProvider(filterParams));
+    final shouldResetLimit = _prevFilterParams != filterParams;
+    _prevFilterParams = filterParams;
+    final effectiveParams = filterParams.copyWith(
+      limit: shouldResetLimit ? 20 : _pageLimit,
+      offset: 0,
+    );
+    final guestsAsync = ref.watch(filteredGuestListProvider(effectiveParams));
     final countAsync = ref.watch(filteredGuestCountProvider(filterParams));
 
     return Scaffold(
