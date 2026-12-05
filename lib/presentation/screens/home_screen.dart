@@ -14,6 +14,7 @@ import 'package:hadir/presentation/widgets/home_app_bar_title.dart';
 import 'package:hadir/presentation/widgets/home_search_bar.dart';
 import 'package:hadir/presentation/widgets/guest_grid_view.dart';
 import 'package:hadir/presentation/widgets/guest_list_view.dart';
+import 'package:hadir/presentation/widgets/pin_verification_dialog.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -70,6 +71,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   }
 
   Future<void> _confirmClearAll(BuildContext context, WidgetRef ref) async {
+    final pinOk = await showDialog<bool>(
+      context: context,
+      builder: (context) => const PinVerificationDialog(),
+    );
+
+    if (pinOk != true || !context.mounted) return;
+
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -91,7 +99,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       ),
     );
 
-    if (confirmed == true) {
+    if (confirmed == true && context.mounted) {
       final repo = ref.read(guestRepositoryProvider);
       await repo.deleteAll();
       ref.invalidateGuestLists();

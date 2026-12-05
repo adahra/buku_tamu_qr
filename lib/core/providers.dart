@@ -85,6 +85,8 @@ extension GuestProviders on WidgetRef {
     invalidate(filteredGuestListProvider);
     invalidate(filteredGuestCountProvider);
     invalidate(guestListProvider);
+    invalidate(statsProvider);
+    invalidate(statsByInstansiProvider);
   }
 }
 

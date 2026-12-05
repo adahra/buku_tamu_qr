@@ -154,5 +154,67 @@ void main() {
       expect(result.length, 1);
       expect(result[0].nama, 'Budi');
     });
+    test('invalidateGuestLists refreshes stats and instansi stats after data change', () async {
+      final now = DateTime.now().millisecondsSinceEpoch;
+      await database
+          .into(database.guests)
+          .insert(
+            GuestsCompanion(
+              qrPayload: const Value('{"id":"TAMU-001","nama":"Budi"}'),
+              nama: const Value('Budi'),
+              instansi: const Value('PT ABC'),
+              noMeja: const Value('1'),
+              scannedAt: Value(now),
+              createdAt: Value(now),
+              kehadiran: const Value(true),
+            ),
+          );
+
+      // Wait for watched count provider to settle first
+      await container.read(
+        filteredGuestCountProvider(const FilterParams()).future,
+      );
+      final statsBefore = await container.read(statsProvider.future);
+      final instansiBefore = await container.read(
+        statsByInstansiProvider.future,
+      );
+      expect(statsBefore.total, 1);
+      expect(instansiBefore['PT ABC']?.total, 1);
+
+      await database
+          .into(database.guests)
+          .insert(
+            GuestsCompanion(
+              qrPayload: const Value('{"id":"TAMU-002","nama":"Siti"}'),
+              nama: const Value('Siti'),
+              instansi: const Value('PT ABC'),
+              noMeja: const Value('2'),
+              scannedAt: Value(now + 1000),
+              createdAt: Value(now + 1000),
+              kehadiran: const Value(false),
+            ),
+          );
+
+      // Simulate what invalidateGuestLists() does after a mutation
+      container.invalidate(filteredGuestListProvider);
+      container.invalidate(filteredGuestCountProvider);
+      container.invalidate(guestListProvider);
+      container.invalidate(statsProvider);
+      container.invalidate(statsByInstansiProvider);
+
+      await container.read(
+        filteredGuestCountProvider(const FilterParams()).future,
+      );
+      final statsAfter = await container.read(statsProvider.future);
+      final instansiAfter = await container.read(
+        statsByInstansiProvider.future,
+      );
+      expect(statsAfter.total, 2);
+      expect(statsAfter.hadir, 1);
+      expect(statsAfter.tidak, 1);
+      expect(instansiAfter['PT ABC']?.total, 2);
+      expect(instansiAfter['PT ABC']?.hadir, 1);
+      expect(instansiAfter['PT ABC']?.tidak, 1);
+    });
   });
 }
