@@ -45,7 +45,7 @@ Future<Uint8List> buildQrPdf(List<QrPayload> payloads) async {
                     pw.SizedBox(height: 8),
                     pw.Text(
                       p.nama ?? '-',
-                      style: pw.TextStyle(
+                      style: const pw.TextStyle(
                         fontSize: 12,
                         fontWeight: pw.FontWeight.bold,
                       ),

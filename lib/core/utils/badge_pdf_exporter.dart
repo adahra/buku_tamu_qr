@@ -121,7 +121,7 @@ class BadgePdfExporter {
       children.add(
         pw.Text(
           config.eventName,
-          style: pw.TextStyle(
+          style: const pw.TextStyle(
             fontSize: 10,
             color: PdfColors.grey600,
             fontWeight: pw.FontWeight.bold,
@@ -137,7 +137,7 @@ class BadgePdfExporter {
       children.add(
         pw.Text(
           guest.nama,
-          style: pw.TextStyle(
+          style: const pw.TextStyle(
             fontSize: 14,
             fontWeight: pw.FontWeight.bold,
             color: PdfColors.black,
@@ -157,7 +157,7 @@ class BadgePdfExporter {
       children.add(
         pw.Text(
           guest.instansi!,
-          style: pw.TextStyle(
+          style: const pw.TextStyle(
             fontSize: 10,
             color: PdfColors.grey700,
             lineSpacing: 1.3,
@@ -174,7 +174,7 @@ class BadgePdfExporter {
       children.add(
         pw.Text(
           'Meja: ${guest.noMeja}',
-          style: pw.TextStyle(
+          style: const pw.TextStyle(
             fontSize: 10,
             color: PdfColors.grey700,
             lineSpacing: 1.3,
@@ -200,7 +200,7 @@ class BadgePdfExporter {
             alignment: pw.Alignment.center,
             child: pw.Text(
               'QR',
-              style: pw.TextStyle(fontSize: 12, color: PdfColors.grey600),
+              style: const pw.TextStyle(fontSize: 12, color: PdfColors.grey600),
             ),
           ),
         ),
@@ -214,7 +214,7 @@ class BadgePdfExporter {
         border: pw.Border.all(color: PdfColors.grey300, width: 1),
         color: PdfColors.white,
       ),
-      padding: pw.EdgeInsets.all(8),
+      padding: const pw.EdgeInsets.all(8),
       child: pw.Column(
         crossAxisAlignment: pw.CrossAxisAlignment.stretch,
         children: children,
