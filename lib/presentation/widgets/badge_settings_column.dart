@@ -1,0 +1,156 @@
+import 'dart:typed_data';
+
+import 'package:flutter/material.dart';
+import 'package:hadir/core/models/badge_config.dart';
+import 'package:hadir/presentation/widgets/badge_logo_picker.dart';
+
+class BadgeSettingsColumn extends StatelessWidget {
+  const BadgeSettingsColumn({
+    super.key,
+    required this.config,
+    required this.onUpdateConfig,
+    required this.logoBytes,
+    required this.logoName,
+    required this.onPickLogo,
+    required this.onRemoveLogo,
+  });
+
+  final BadgeConfig config;
+  final void Function(BadgeConfig) onUpdateConfig;
+  final Uint8List? logoBytes;
+  final String? logoName;
+  final VoidCallback onPickLogo;
+  final VoidCallback onRemoveLogo;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(
+          'Logo Event',
+          style: TextStyle(fontWeight: FontWeight.w600, fontSize: 18),
+        ),
+        BadgeLogoPicker(
+          logoBytes: logoBytes,
+          logoName: logoName,
+          onPickLogo: onPickLogo,
+          onRemoveLogo: onRemoveLogo,
+        ),
+        const SizedBox(height: 16),
+
+        const Text(
+          'Nama Event',
+          style: TextStyle(fontWeight: FontWeight.w600, fontSize: 18),
+        ),
+        TextField(
+          decoration: const InputDecoration(
+            labelText: 'Nama Event',
+            hintText: 'Contoh: Seminar Flutter 2024',
+            border: OutlineInputBorder(),
+          ),
+          onChanged: (value) =>
+              onUpdateConfig(config.copyWith(eventName: value)),
+        ),
+        const SizedBox(height: 16),
+
+        const Text(
+          'Tampilkan Field',
+          style: TextStyle(fontWeight: FontWeight.w600, fontSize: 18),
+        ),
+        _ToggleTile(
+          title: 'Nama Tamu',
+          value: config.showNama,
+          onChanged: (v) => onUpdateConfig(config.copyWith(showNama: v)),
+        ),
+        _ToggleTile(
+          title: 'Instansi',
+          value: config.showInstansi,
+          onChanged: (v) => onUpdateConfig(config.copyWith(showInstansi: v)),
+        ),
+        _ToggleTile(
+          title: 'Nomor Meja',
+          value: config.showNoMeja,
+          onChanged: (v) => onUpdateConfig(config.copyWith(showNoMeja: v)),
+        ),
+        _ToggleTile(
+          title: 'QR Code',
+          value: config.showQrCode,
+          onChanged: (v) => onUpdateConfig(config.copyWith(showQrCode: v)),
+        ),
+        const SizedBox(height: 16),
+
+        const Text(
+          'Ukuran QR Code',
+          style: TextStyle(fontWeight: FontWeight.w600, fontSize: 18),
+        ),
+        Slider(
+          value: config.qrSizePercent,
+          min: 0.2,
+          max: 0.5,
+          divisions: 6,
+          label: '${(config.qrSizePercent * 100).round()}%',
+          onChanged: (v) => onUpdateConfig(config.copyWith(qrSizePercent: v)),
+        ),
+        Text(
+          '${(config.qrSizePercent * 100).round()}% lebar badge',
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+        const SizedBox(height: 16),
+
+        const Text(
+          'Perataan Teks',
+          style: TextStyle(fontWeight: FontWeight.w600, fontSize: 18),
+        ),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: SegmentedButton<TextAlign>(
+            segments: const [
+              ButtonSegment(
+                value: TextAlign.left,
+                label: Text('Kiri'),
+                icon: Icon(Icons.format_align_left),
+              ),
+              ButtonSegment(
+                value: TextAlign.center,
+                label: Text('Tengah'),
+                icon: Icon(Icons.format_align_center),
+              ),
+              ButtonSegment(
+                value: TextAlign.right,
+                label: Text('Kanan'),
+                icon: Icon(Icons.format_align_right),
+              ),
+            ],
+            selected: {config.textAlign},
+            onSelectionChanged: (v) =>
+                onUpdateConfig(config.copyWith(textAlign: v.first)),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _ToggleTile extends StatelessWidget {
+  const _ToggleTile({
+    required this.title,
+    required this.value,
+    required this.onChanged,
+  });
+
+  final String title;
+  final bool value;
+  final void Function(bool) onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return SwitchListTile(
+      title: Text(title),
+      value: value,
+      onChanged: onChanged,
+      contentPadding: EdgeInsets.zero,
+      dense: true,
+    );
+  }
+}
