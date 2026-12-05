@@ -113,6 +113,8 @@ class GuestListItem extends StatelessWidget {
         color: Colors.red,
         child: const Icon(Icons.delete, color: Colors.white, size: 28),
       ),
+      confirmDismiss: (direction) async => true,
+      onDismissed: (direction) {},
       child: GuestTile(guest: guest, onTap: onTap, onLongPress: onLongPress),
     );
   }
