@@ -26,7 +26,6 @@ class HomeScreen extends ConsumerStatefulWidget {
 class _HomeScreenState extends ConsumerState<HomeScreen> {
   final ScrollController _scrollController = ScrollController();
   final TextEditingController _searchController = TextEditingController();
-  static const int _pageSize = 20;
   final Set<int> _deletingIds = {};
   final Set<int> _selectedIds = {};
   bool _selectionMode = false;
@@ -34,40 +33,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    _scrollController.addListener(_onScroll);
     _searchController.addListener(_onSearchControllerChanged);
   }
 
   @override
   void dispose() {
-    _scrollController.removeListener(_onScroll);
-    _searchController.removeListener(_onSearchControllerChanged);
     _scrollController.dispose();
+    _searchController.removeListener(_onSearchControllerChanged);
     _searchController.dispose();
     super.dispose();
   }
 
   void _onSearchControllerChanged() {
     setState(() {});
-  }
-
-  void _onScroll() {
-    if (!_scrollController.hasClients) return;
-    if (_scrollController.position.pixels >=
-        _scrollController.position.maxScrollExtent - 200) {
-      _loadMore();
-    }
-  }
-
-  void _loadMore() {
-    final currentParams = ref.read(filterParamsProvider);
-    final currentOffset = currentParams.offset ?? 0;
-    final newOffset = currentOffset + _pageSize;
-
-    ref.read(filterParamsProvider.notifier).state = currentParams.copyWith(
-      limit: _pageSize,
-      offset: newOffset,
-    );
   }
 
   Future<void> _confirmClearAll(BuildContext context, WidgetRef ref) async {
