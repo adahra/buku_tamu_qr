@@ -52,3 +52,8 @@ android/key.properties
 *.jks
 
 *.nan
+
+video_capture/
+video_studio/
+
+*mp4
