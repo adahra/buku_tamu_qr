@@ -34,10 +34,10 @@ void main() {
             .into(database.guests)
             .insert(
               GuestsCompanion(
-                qrPayload: Value('{"id":"TAMU-001","nama":"Budi"}'),
-                nama: Value('Budi'),
-                instansi: Value('PT ABC'),
-                noMeja: Value('5'),
+                qrPayload: const Value('{"id":"TAMU-001","nama":"Budi"}'),
+                nama: const Value('Budi'),
+                instansi: const Value('PT ABC'),
+                noMeja: const Value('5'),
                 scannedAt: Value(epochMs),
                 createdAt: Value(epochMs),
               ),
@@ -47,10 +47,10 @@ void main() {
             .into(database.guests)
             .insert(
               GuestsCompanion(
-                qrPayload: Value('{"id":"TAMU-002","nama":"Siti"}'),
-                nama: Value('Siti'),
-                instansi: Value('CV XYZ'),
-                noMeja: Value('10'),
+                qrPayload: const Value('{"id":"TAMU-002","nama":"Siti"}'),
+                nama: const Value('Siti'),
+                instansi: const Value('CV XYZ'),
+                noMeja: const Value('10'),
                 scannedAt: Value(epochMs - 1000),
                 createdAt: Value(epochMs - 1000),
               ),
@@ -78,15 +78,15 @@ void main() {
             .into(database.guests)
             .insert(
               GuestsCompanion(
-                qrPayload: Value(
+                qrPayload: const Value(
                   '{"id":"TAMU-001","nama":"Budi","kehadiran":true}',
                 ),
-                nama: Value('Budi'),
-                instansi: Value('PT ABC'),
-                noMeja: Value('5'),
+                nama: const Value('Budi'),
+                instansi: const Value('PT ABC'),
+                noMeja: const Value('5'),
                 scannedAt: Value(laterMs), // scannedAt > createdAt = attended
                 createdAt: Value(epochMs),
-                kehadiran: Value(true),
+                kehadiran: const Value(true),
               ),
             );
 
@@ -94,17 +94,17 @@ void main() {
             .into(database.guests)
             .insert(
               GuestsCompanion(
-                qrPayload: Value(
+                qrPayload: const Value(
                   '{"id":"TAMU-002","nama":"Siti","kehadiran":false}',
                 ),
-                nama: Value('Siti'),
-                instansi: Value('CV XYZ'),
-                noMeja: Value('10'),
+                nama: const Value('Siti'),
+                instansi: const Value('CV XYZ'),
+                noMeja: const Value('10'),
                 scannedAt: Value(epochMs - 1000),
                 createdAt: Value(
                   epochMs - 1000,
                 ), // scannedAt == createdAt = not attended
-                kehadiran: Value(false),
+                kehadiran: const Value(false),
               ),
             );
 
@@ -140,10 +140,10 @@ void main() {
           .into(database.guests)
           .insert(
             GuestsCompanion(
-              qrPayload: Value('{"id":"TAMU-001","nama":"Budi"}'),
-              nama: Value('Budi'),
-              instansi: Value('PT ABC'),
-              noMeja: Value('5'),
+              qrPayload: const Value('{"id":"TAMU-001","nama":"Budi"}'),
+              nama: const Value('Budi'),
+              instansi: const Value('PT ABC'),
+              noMeja: const Value('5'),
               scannedAt: Value(epochMs),
               createdAt: Value(epochMs),
             ),

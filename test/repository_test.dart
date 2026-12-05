@@ -130,7 +130,7 @@ void main() {
       await seedTestData();
 
       final result = await repository.getFiltered(
-        FilterParams(searchQuery: 'budi'),
+        const FilterParams(searchQuery: 'budi'),
       );
 
       expect(result.length, 1);
@@ -141,7 +141,7 @@ void main() {
       await seedTestData();
 
       final result = await repository.getFiltered(
-        FilterParams(searchQuery: 'xyz'),
+        const FilterParams(searchQuery: 'xyz'),
       );
 
       expect(result.length, 1);
@@ -152,7 +152,7 @@ void main() {
       await seedTestData();
 
       final result = await repository.getFiltered(
-        FilterParams(searchQuery: 'siti'),
+        const FilterParams(searchQuery: 'siti'),
       );
 
       expect(result.length, 1);
@@ -163,7 +163,7 @@ void main() {
       await seedTestData();
 
       final result = await repository.getFiltered(
-        FilterParams(searchQuery: 'pt abc'),
+        const FilterParams(searchQuery: 'pt abc'),
       );
 
       expect(result.length, 3);
@@ -174,7 +174,7 @@ void main() {
       await seedTestData();
 
       final result = await repository.getFiltered(
-        FilterParams(searchQuery: ''),
+        const FilterParams(searchQuery: ''),
       );
 
       expect(result.length, 5);
@@ -184,7 +184,7 @@ void main() {
       await seedTestData();
 
       final result = await repository.getFiltered(
-        FilterParams(kehadiranFilter: true),
+        const FilterParams(kehadiranFilter: true),
       );
 
       expect(result.length, 3);
@@ -195,7 +195,7 @@ void main() {
       await seedTestData();
 
       final result = await repository.getFiltered(
-        FilterParams(kehadiranFilter: false),
+        const FilterParams(kehadiranFilter: false),
       );
 
       expect(result.length, 2);
@@ -251,7 +251,7 @@ void main() {
       await seedTestData();
 
       final result = await repository.getFiltered(
-        FilterParams(noMejaFilter: true),
+        const FilterParams(noMejaFilter: true),
       );
 
       expect(result.length, 3);
@@ -265,7 +265,7 @@ void main() {
       await seedTestData();
 
       final result = await repository.getFiltered(
-        FilterParams(noMejaFilter: false),
+        const FilterParams(noMejaFilter: false),
       );
 
       expect(result.length, 2);
@@ -279,7 +279,7 @@ void main() {
       await seedTestData();
 
       final result = await repository.getFiltered(
-        FilterParams(
+        const FilterParams(
           searchQuery: 'pt abc',
           kehadiranFilter: true,
           noMejaFilter: true,
@@ -298,7 +298,7 @@ void main() {
     test('pagination limit returns correct number of items', () async {
       await seedTestData();
 
-      final result = await repository.getFiltered(FilterParams(limit: 2));
+      final result = await repository.getFiltered(const FilterParams(limit: 2));
 
       expect(result.length, 2);
     });
@@ -307,10 +307,10 @@ void main() {
       await seedTestData();
 
       final page1 = await repository.getFiltered(
-        FilterParams(limit: 2, offset: 0),
+        const FilterParams(limit: 2, offset: 0),
       );
       final page2 = await repository.getFiltered(
-        FilterParams(limit: 2, offset: 2),
+        const FilterParams(limit: 2, offset: 2),
       );
 
       expect(page1.length, 2);
@@ -454,7 +454,7 @@ void main() {
     test('countFiltered matches getFiltered count for searchQuery', () async {
       await seedTestData();
 
-      final params = FilterParams(searchQuery: 'pt abc');
+      const params = FilterParams(searchQuery: 'pt abc');
       final list = await repository.getFiltered(params);
       final count = await repository.countFiltered(params);
 
@@ -466,7 +466,7 @@ void main() {
       () async {
         await seedTestData();
 
-        final params = FilterParams(kehadiranFilter: true);
+        const params = FilterParams(kehadiranFilter: true);
         final list = await repository.getFiltered(params);
         final count = await repository.countFiltered(params);
 
@@ -489,7 +489,7 @@ void main() {
     test('countFiltered matches getFiltered count for noMejaFilter', () async {
       await seedTestData();
 
-      final params = FilterParams(noMejaFilter: true);
+      const params = FilterParams(noMejaFilter: true);
       final list = await repository.getFiltered(params);
       final count = await repository.countFiltered(params);
 
@@ -501,7 +501,7 @@ void main() {
       () async {
         await seedTestData();
 
-        final params = FilterParams(
+        const params = FilterParams(
           searchQuery: 'budi',
           kehadiranFilter: true,
           noMejaFilter: true,
@@ -516,7 +516,7 @@ void main() {
     test('countFiltered ignores limit and offset', () async {
       await seedTestData();
 
-      final params = FilterParams(limit: 2, offset: 1);
+      const params = FilterParams(limit: 2, offset: 1);
       final count = await repository.countFiltered(params);
 
       expect(count, 5);

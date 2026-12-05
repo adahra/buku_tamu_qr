@@ -13,7 +13,7 @@ import 'package:hadir/domain/models/qr_payload.dart';
 void main() {
   group('QrPayload', () {
     test('fromJson creates correct object from valid JSON string', () {
-      final jsonString =
+      const jsonString =
           '{"id":"TAMU-001","nama":"Budi","instansi":"PT ABC","noMeja":"5"}';
 
       final payload = QrPayload.fromJson(jsonString);
@@ -25,7 +25,7 @@ void main() {
     });
 
     test('fromJson handles missing optional fields', () {
-      final jsonString = '{"id":"TAMU-002","nama":"Siti"}';
+      const jsonString = '{"id":"TAMU-002","nama":"Siti"}';
 
       final payload = QrPayload.fromJson(jsonString);
 
@@ -104,10 +104,23 @@ void main() {
     test('fromJson throws FormatException on invalid JSON', () {
       expect(() => QrPayload.fromJson('not-valid-json'), throwsFormatException);
     });
+
+    test('fromJson throws FormatException for malformed payload', () {
+      const malformed = 'some random string without braces';
+      expect(() => QrPayload.fromJson(malformed), throwsFormatException);
+    });
+
+    test('fromJson throws FormatException when decryption fails', () {
+      const invalidEncrypted = 'not-valid-base64:more-not-valid';
+      expect(
+        () => QrPayload.fromJson(invalidEncrypted),
+        throwsA(isA<FormatException>()),
+      );
+    });
   });
   group('QrPayload customFields', () {
     test('fromJson parses customFields from JSON', () {
-      final jsonString =
+      const jsonString =
           '{"id":"TAMU-001","nama":"Budi","customFields":{"company":"PT ABC","role":"Manager"}}';
 
       final payload = QrPayload.fromJson(jsonString);
@@ -118,7 +131,7 @@ void main() {
     });
 
     test('fromJson handles missing customFields', () {
-      final jsonString = '{"id":"TAMU-002","nama":"Siti"}';
+      const jsonString = '{"id":"TAMU-002","nama":"Siti"}';
 
       final payload = QrPayload.fromJson(jsonString);
 
