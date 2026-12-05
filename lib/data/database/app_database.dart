@@ -19,14 +19,22 @@ class Guests extends Table {
   TextColumn get customFields => text().withDefault(const Constant('{}'))();
 }
 
-@DriftDatabase(tables: [Guests])
+class AppSettings extends Table {
+  TextColumn get key => text()();
+  TextColumn get value => text()();
+
+  @override
+  Set<Column> get primaryKey => {key};
+}
+
+@DriftDatabase(tables: [Guests, AppSettings])
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection());
 
   AppDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -37,6 +45,9 @@ class AppDatabase extends _$AppDatabase {
       }
       if (from <= 2 && to >= 3) {
         await m.addColumn(guests, guests.kehadiran);
+      }
+      if (from <= 3 && to >= 4) {
+        await m.createAll();
       }
     },
   );

@@ -74,6 +74,17 @@ class MoreScreen extends ConsumerWidget {
                   onTap: () => _confirmClearAll(context, ref),
                 ),
               ),
+              const SizedBox(height: 24),
+              _buildSectionHeader(context, 'Keamanan'),
+              Card(
+                child: ListTile(
+                  leading: const Icon(Icons.lock_outline),
+                  title: const Text('Ubah PIN'),
+                  subtitle: const Text('Ubah PIN akses aplikasi'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.push('/pin-change'),
+                ),
+              ),
             ],
           ),
         ),

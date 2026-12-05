@@ -282,4 +282,21 @@ class GuestRepository {
     if (hourCounts.isEmpty) return null;
     return hourCounts.entries.reduce((a, b) => a.value > b.value ? a : b).key;
   }
+
+  /// Save PIN to AppSettings
+  Future<void> savePin(String pin) async {
+    await _db
+        .into(_db.appSettings)
+        .insertOnConflictUpdate(
+          AppSettingsCompanion.insert(key: 'app_pin', value: pin),
+        );
+  }
+
+  /// Get PIN from AppSettings, returns default '123456' if not set
+  Future<String> getPin() async {
+    final query = _db.select(_db.appSettings)
+      ..where((t) => t.key.equals('app_pin'));
+    final result = await query.getSingleOrNull();
+    return result?.value ?? '123456';
+  }
 }

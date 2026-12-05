@@ -12,6 +12,7 @@ import 'package:hadir/presentation/screens/badge_designer_screen.dart';
 import 'package:hadir/presentation/screens/stats_screen.dart';
 import 'package:hadir/presentation/screens/more_screen.dart';
 import 'package:hadir/presentation/screens/main_navigation_screen.dart';
+import 'package:hadir/presentation/screens/pin_change_screen.dart';
 
 final rootNavigatorKey = GlobalKey<NavigatorState>();
 
@@ -101,6 +102,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/scan',
         parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) => const ScanScreen(),
+      ),
+      GoRoute(
+        path: '/pin-change',
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => const PinChangeScreen(),
       ),
     ],
   );

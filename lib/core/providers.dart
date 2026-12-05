@@ -83,3 +83,32 @@ extension GuestProviders on WidgetRef {
 final fileServiceProvider = Provider<FileService>((ref) {
   return const FileService();
 });
+final pinProvider = StateNotifierProvider<PinNotifier, String>((ref) {
+  final repo = ref.watch(guestRepositoryProvider);
+  return PinNotifier(repo);
+});
+
+class PinNotifier extends StateNotifier<String> {
+  final GuestRepository _repo;
+  PinNotifier(this._repo) : super('') {
+    _init();
+  }
+
+  Future<void> _init() async {
+    state = await _repo.getPin();
+  }
+
+  Future<bool> changePin(
+    String oldPin,
+    String newPin,
+    String confirmNewPin,
+  ) async {
+    if (state != oldPin) return false;
+    if (newPin != confirmNewPin) return false;
+    if (newPin.length < 6) return false;
+    if (newPin == oldPin) return false;
+    await _repo.savePin(newPin);
+    state = newPin;
+    return true;
+  }
+}

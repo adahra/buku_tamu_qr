@@ -7,8 +7,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hadir/core/models/filter_params.dart';
 import 'package:hadir/core/utils/csv_exporter.dart';
 import 'package:hadir/data/database/app_database.dart';
-import 'package:hadir/domain/models/guest.dart';
+import 'package:drift/native.dart';
+import 'package:hadir/data/repositories/guest_repository.dart';
 import 'package:hadir/domain/models/qr_payload.dart';
+import 'package:hadir/domain/models/guest.dart';
 
 void main() {
   group('QrPayload', () {
@@ -440,6 +442,37 @@ void main() {
       expect(lines[0], 'id,nama,instansi,no_meja,scanned_at');
       expect(lines[1], '1,Budi,PT ABC,5,2026-11-30 10:30:00');
       expect(lines[2], '2,Siti,,,2026-11-30 10:30:00');
+    });
+  });
+  group('GuestRepository PIN', () {
+    late AppDatabase db;
+    late GuestRepository repo;
+
+    setUp(() {
+      db = AppDatabase.forTesting(NativeDatabase.memory());
+      repo = GuestRepository(db);
+    });
+
+    tearDown(() async {
+      await db.close();
+    });
+
+    test('getPin returns default 123456 when not set', () async {
+      final pin = await repo.getPin();
+      expect(pin, '123456');
+    });
+
+    test('savePin and getPin roundtrip', () async {
+      await repo.savePin('654321');
+      final pin = await repo.getPin();
+      expect(pin, '654321');
+    });
+
+    test('savePin overwrites existing PIN', () async {
+      await repo.savePin('111111');
+      await repo.savePin('222222');
+      final pin = await repo.getPin();
+      expect(pin, '222222');
     });
   });
 }
