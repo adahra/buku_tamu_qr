@@ -25,6 +25,8 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
   MobileScannerController? controller;
   bool _isProcessing = false;
   bool _permissionGranted = false;
+  bool _torchOn = false;
+  double _zoom = 1.0;
 
   @override
   void initState() {
@@ -62,7 +64,25 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
     controller =
         widget.controllerFactory?.call() ??
         MobileScannerController(detectionSpeed: DetectionSpeed.noDuplicates);
+    // Seed the zoom slider with the controller's current zoom scale.
+    _zoom = (controller?.value.zoomScale ?? 1.0).clamp(0.0, 1.0);
     if (mounted) setState(() {});
+  }
+
+  Future<void> _toggleTorch() async {
+    try {
+      await controller?.toggleTorch();
+      if (mounted) setState(() => _torchOn = !_torchOn);
+    } catch (_) {
+      // Torch unsupported on this device; keep UI state unchanged.
+    }
+  }
+
+  void _switchCamera() => controller?.switchCamera();
+
+  void _setZoom(double v) {
+    controller?.setZoomScale(v);
+    if (mounted) setState(() => _zoom = v.clamp(0.0, 1.0));
   }
 
   @override
@@ -153,11 +173,33 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
           icon: const Icon(Icons.close),
           onPressed: () => context.pop(),
         ),
+        actions: [
+          IconButton(
+            icon: Icon(_torchOn ? Icons.flash_on : Icons.flash_off),
+            tooltip: _torchOn ? 'Matikan flash' : 'Nyalakan flash',
+            onPressed: _toggleTorch,
+          ),
+          IconButton(
+            icon: const Icon(Icons.cameraswitch),
+            tooltip: 'Ganti kamera',
+            onPressed: _switchCamera,
+          ),
+        ],
       ),
       body: Stack(
         children: [
           MobileScanner(controller: controller!, onDetect: _onDetect),
           _ScanOverlay(),
+          Positioned(
+            left: 24,
+            right: 24,
+            bottom: 24,
+            child: Slider(
+              value: _zoom,
+              onChanged: _setZoom,
+              activeColor: Theme.of(context).colorScheme.primary,
+            ),
+          ),
         ],
       ),
     );
