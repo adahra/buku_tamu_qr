@@ -75,6 +75,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     });
   }
 
+  Future<void> _onRefresh() async {
+    ref.invalidate(filteredGuestListProvider);
+    ref.invalidate(filteredGuestCountProvider);
+    ref.invalidate(guestListProvider);
+  }
+
   Future<void> _confirmClearAll(BuildContext context, WidgetRef ref) async {
     final pinOk = await showDialog<bool>(
       context: context,
@@ -714,6 +720,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               _selectedIds.add(guest.id);
             }),
             onToggleSelection: _toggleSelection,
+            onRefresh: _onRefresh,
           );
         }
         return GuestListView(
@@ -730,6 +737,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             _selectedIds.add(guest.id);
           }),
           onToggleSelection: _toggleSelection,
+          onRefresh: _onRefresh,
         );
       },
     );

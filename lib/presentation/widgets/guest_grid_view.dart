@@ -15,6 +15,7 @@ class GuestGridView extends ConsumerWidget {
     required this.onGuestTap,
     required this.onGuestLongPress,
     required this.onToggleSelection,
+    this.onRefresh,
   });
 
   final List<GuestModel> visibleGuests;
@@ -26,10 +27,11 @@ class GuestGridView extends ConsumerWidget {
   final void Function(GuestModel) onGuestTap;
   final void Function(GuestModel) onGuestLongPress;
   final void Function(int) onToggleSelection;
+  final Future<void> Function()? onRefresh;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return GridView.builder(
+    final child = GridView.builder(
       controller: scrollController,
       padding: const EdgeInsets.all(16),
       itemCount: visibleGuests.length + 1,
@@ -62,6 +64,9 @@ class GuestGridView extends ConsumerWidget {
         );
       },
     );
+
+    if (onRefresh == null) return child;
+    return RefreshIndicator(onRefresh: onRefresh!, child: child);
   }
 }
 
