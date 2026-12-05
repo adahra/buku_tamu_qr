@@ -22,13 +22,19 @@ class BadgeLayout {
   static double mmToPt(double mm) => mm * 72.0 / 25.4;
 
   // Badge size in logical pixels (dp) at given scale
-  static double badgeWidthDp({double scale = 1.0}) => mmToDp(badgeWidthMm) * scale;
-  static double badgeHeightDp({double scale = 1.0}) => mmToDp(badgeHeightMm) * scale;
+  static double badgeWidthDp({double scale = 1.0}) =>
+      mmToDp(badgeWidthMm) * scale;
+  static double badgeHeightDp({double scale = 1.0}) =>
+      mmToDp(badgeHeightMm) * scale;
 
   /// QR pixel size from badge width and config percentage.
   /// If [maxHeight] is provided, QR size is clamped to not exceed it.
   /// Used by widget preview, renderToImage, and PDF export.
-  static double qrPixels(BadgeConfig config, double badgeWidth, {double? maxHeight}) {
+  static double qrPixels(
+    BadgeConfig config,
+    double badgeWidth, {
+    double? maxHeight,
+  }) {
     final targetSize = badgeWidth * config.qrSizePercent;
     if (maxHeight != null && maxHeight < targetSize) {
       return maxHeight;
@@ -37,7 +43,8 @@ class BadgeLayout {
   }
 
   /// Default inner margins (8 dp each side).
-  static EdgeInsets contentMargins({double scale = 1.0}) => EdgeInsets.all(8 * scale);
+  static EdgeInsets contentMargins({double scale = 1.0}) =>
+      EdgeInsets.all(8 * scale);
 
   /// Content width = badge width minus both inner margins (8 dp each side), in dp.
   /// Caller must multiply by pixelRatio to get pixels if needed.
@@ -47,7 +54,11 @@ class BadgeLayout {
   }
 
   /// Content width in pixels: converts dp-based width to pixels using pixelRatio.
-  static double contentWidthPixels(BadgeConfig config, double badgeWidthDp, double pixelRatio) {
+  static double contentWidthPixels(
+    BadgeConfig config,
+    double badgeWidthDp,
+    double pixelRatio,
+  ) {
     final dpWidth = contentWidth(config, badgeWidthDp);
     return dpWidth * pixelRatio;
   }

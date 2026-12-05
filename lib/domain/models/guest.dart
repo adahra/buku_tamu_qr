@@ -26,7 +26,7 @@ class GuestModel {
   });
 
   factory GuestModel.fromDrift(Guest guest) {
-  Map<String, dynamic>? customFields;
+    Map<String, dynamic>? customFields;
     if (guest.customFields.isNotEmpty && guest.customFields != '{}') {
       customFields = jsonDecode(guest.customFields) as Map<String, dynamic>;
     }

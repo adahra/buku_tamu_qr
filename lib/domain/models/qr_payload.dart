@@ -20,16 +20,30 @@ class QrPayload {
   });
 
   factory QrPayload.fromJson(String encryptedOrJson) {
-    // Deteksi plain JSON (terenkripsi berformat "<ivBase64>:<cipherBase64>", tidak diawali '{')
-    final trimmed = encryptedOrJson.trimLeft();
+    final trimmed = encryptedOrJson.trim();
     final String decoded;
-    if (trimmed.startsWith('{')) {
-      // Plain JSON — tidak perlu dekripsi
-      decoded = encryptedOrJson;
+
+    // Explicit encrypted format check before attempting decryption.
+    final RegExp encryptedPattern = RegExp(
+      r'^[A-Za-z0-9+/]+={0,2}:[A-Za-z0-9+/]+={0,2}$',
+    );
+
+    if (encryptedPattern.hasMatch(trimmed)) {
+      // Encrypted payload - attempt decryption.
+      try {
+        decoded = QrCrypto.decrypt(trimmed);
+      } on FormatException catch (e) {
+        throw FormatException('Gagal mendekripsi payload QR: ${e.message}');
+      }
+    } else if (trimmed.startsWith('{')) {
+      // Plain JSON
+      decoded = trimmed;
     } else {
-      // Coba dekripsi; jika gagal lempar FormatException
-      decoded = QrCrypto.decrypt(encryptedOrJson);
+      throw const FormatException(
+        'Payload QR tidak valid: bukan JSON atau format terenkripsi',
+      );
     }
+
     final Map<String, dynamic> map = jsonDecode(decoded);
     Map<String, dynamic>? customFields;
     if (map['customFields'] != null && map['customFields'] is Map) {

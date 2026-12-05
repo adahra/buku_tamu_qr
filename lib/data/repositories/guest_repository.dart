@@ -14,10 +14,12 @@ class GuestRepository {
     final asc = params.sortAsc;
     switch (params.sortBy) {
       case SortField.scannedAt:
-        return (t) =>
-            asc ? OrderingTerm.asc(t.scannedAt) : OrderingTerm.desc(t.scannedAt);
+        return (t) => asc
+            ? OrderingTerm.asc(t.scannedAt)
+            : OrderingTerm.desc(t.scannedAt);
       case SortField.nama:
-        return (t) => asc ? OrderingTerm.asc(t.nama) : OrderingTerm.desc(t.nama);
+        return (t) =>
+            asc ? OrderingTerm.asc(t.nama) : OrderingTerm.desc(t.nama);
       case SortField.instansi:
         return (t) =>
             asc ? OrderingTerm.asc(t.instansi) : OrderingTerm.desc(t.instansi);
@@ -25,8 +27,9 @@ class GuestRepository {
         return (t) =>
             asc ? OrderingTerm.asc(t.noMeja) : OrderingTerm.desc(t.noMeja);
       case SortField.createdAt:
-        return (t) =>
-            asc ? OrderingTerm.asc(t.createdAt) : OrderingTerm.desc(t.createdAt);
+        return (t) => asc
+            ? OrderingTerm.asc(t.createdAt)
+            : OrderingTerm.desc(t.createdAt);
     }
   }
 
@@ -135,14 +138,13 @@ class GuestRepository {
   /// Returns the number of rows updated.
   Future<int> updateKehadiranForIds(List<int> ids, bool value) async {
     if (ids.isEmpty) return 0;
-    return (_db.update(
-      _db.guests,
-    )..where((t) => t.id.isIn(ids))).write(GuestsCompanion(kehadiran: Value(value)));
+    return (_db.update(_db.guests)..where((t) => t.id.isIn(ids))).write(
+      GuestsCompanion(kehadiran: Value(value)),
+    );
   }
 
   Future<List<GuestModel>> getFiltered(FilterParams params) async {
-    var query = _db.select(_db.guests)
-      ..orderBy([buildOrderTerm(params)]);
+    var query = _db.select(_db.guests)..orderBy([buildOrderTerm(params)]);
 
     final conditions = <Expression<bool> Function(Guests)>[];
 

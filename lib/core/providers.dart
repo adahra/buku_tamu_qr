@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hadir/core/services/file_service.dart';
 import 'package:flutter_riverpod/legacy.dart';
 import 'package:hadir/core/models/badge_config.dart';
 import 'package:hadir/core/models/filter_params.dart';
@@ -7,7 +8,9 @@ import 'package:hadir/data/repositories/guest_repository.dart';
 import 'package:hadir/domain/models/guest.dart';
 
 final databaseProvider = Provider<AppDatabase>((ref) {
-  return AppDatabase();
+  final db = AppDatabase();
+  ref.onDispose(() => db.close());
+  return db;
 });
 
 final guestRepositoryProvider = Provider<GuestRepository>((ref) {
@@ -48,13 +51,13 @@ final guestListProvider = FutureProvider<List<GuestModel>>((ref) {
 });
 
 /// Stats provider for dashboard
-/// Watches guestListProvider to auto-refresh when guest data changes
+/// Watches filteredGuestCountProvider to trigger refresh when guest count changes
 final statsProvider =
     FutureProvider<
       ({int total, int hadir, int tidak, double rate, int? peakHour})
     >((ref) async {
-      // Watch guestListProvider to trigger refresh when guests change
-      ref.watch(guestListProvider);
+      // Watch filteredGuestCountProvider (lighter than full guest list)
+      ref.watch(filteredGuestCountProvider(const FilterParams()));
       final repo = ref.watch(guestRepositoryProvider);
       final stats = await repo.getStats();
       final peakHour = await repo.getPeakHour();
@@ -66,3 +69,17 @@ final statsProvider =
         peakHour: peakHour,
       );
     });
+
+/// Extension on WidgetRef to invalidate all guest-related list providers.
+extension GuestProviders on WidgetRef {
+  void invalidateGuestLists() {
+    invalidate(filteredGuestListProvider);
+    invalidate(filteredGuestCountProvider);
+    invalidate(guestListProvider);
+  }
+}
+
+/// File service for platform-agnostic file I/O (wraps dart:io).
+final fileServiceProvider = Provider<FileService>((ref) {
+  return const FileService();
+});
