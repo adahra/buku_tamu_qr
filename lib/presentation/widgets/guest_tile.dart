@@ -41,15 +41,15 @@ class GuestTile extends StatelessWidget {
         leading: selectionMode
             ? Checkbox(value: selected, onChanged: (_) => onTap?.call())
             : CircleAvatar(
-          backgroundColor: theme.colorScheme.primaryContainer,
-          child: Text(
-            guest.nama.isNotEmpty ? guest.nama[0].toUpperCase() : '?',
-            style: TextStyle(
-              color: theme.colorScheme.onPrimaryContainer,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ),
+                backgroundColor: theme.colorScheme.primaryContainer,
+                child: Text(
+                  guest.nama.isNotEmpty ? guest.nama[0].toUpperCase() : '?',
+                  style: TextStyle(
+                    color: theme.colorScheme.onPrimaryContainer,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
         title: Text(
           guest.nama,
           style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16),

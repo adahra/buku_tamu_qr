@@ -1,5 +1,3 @@
-import 'package:hadir/core/constants/breakpoints.dart';
-
 import 'dart:convert';
 
 import 'package:csv/csv.dart';
@@ -10,9 +8,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:hadir/core/constants/breakpoints.dart';
 import 'package:hadir/core/providers.dart';
 import 'package:hadir/core/utils/qr_pdf_exporter.dart';
 import 'package:hadir/domain/models/qr_payload.dart';
+import 'package:hadir/presentation/widgets/import_action_buttons.dart';
+import 'package:hadir/presentation/widgets/import_error_card.dart';
+import 'package:hadir/presentation/widgets/import_export_actions.dart';
+import 'package:hadir/presentation/widgets/import_format_card.dart';
+import 'package:hadir/presentation/widgets/import_parsed_list.dart';
 
 class ImportScreen extends ConsumerStatefulWidget {
   const ImportScreen({super.key});
@@ -41,7 +45,6 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
       );
 
       if (files.isEmpty) {
-        // User membatalkan — tidak perlu invalidate
         setState(() => _isLoading = false);
         return;
       }
@@ -72,8 +75,15 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
         return;
       }
 
+      String cell(List<dynamic> row, int index) {
+        if (index < 0 || index >= row.length) return '';
+        return row[index]?.toString().replaceAll('\ufeff', '').trim() ?? '';
+      }
+
       final headers = rows.first
-          .map((e) => e.toString().trim().toLowerCase())
+          .map(
+            (e) => e.toString().replaceAll('\ufeff', '').trim().toLowerCase(),
+          )
           .toList();
       final requiredHeaders = ['id', 'nama'];
       final missingHeaders = requiredHeaders
@@ -98,50 +108,54 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
       final errors = <String>[];
 
       for (int i = 1; i < rows.length; i++) {
-        final row = rows[i];
-        if (row.length <= idIndex || row[idIndex].toString().trim().isEmpty) {
-          errors.add('Baris ${i + 1}: ID kosong');
-          continue;
-        }
-
-        final id = row[idIndex].toString().trim();
-        final nama = namaIndex >= 0 && row.length > namaIndex
-            ? row[namaIndex].toString().trim()
-            : '';
-        final instansi = instansiIndex >= 0 && row.length > instansiIndex
-            ? row[instansiIndex].toString().trim()
-            : '';
-        final noMeja = noMejaIndex >= 0 && row.length > noMejaIndex
-            ? row[noMejaIndex].toString().trim()
-            : '';
-
-        bool? kehadiran;
-        if (kehadiranIndex >= 0 && row.length > kehadiranIndex) {
-          final val = row[kehadiranIndex].toString().trim().toLowerCase();
-          if (val == 'ya' || val == 'true' || val == '1' || val == 'yes') {
-            kehadiran = true;
-          } else if (val == 'tidak' ||
-              val == 'false' ||
-              val == '0' ||
-              val == 'no') {
-            kehadiran = false;
+        try {
+          final row = rows[i];
+          final id = cell(row, idIndex);
+          if (id.isEmpty) {
+            errors.add('Baris ${i + 1}: ID kosong');
+            continue;
           }
-        }
 
-        if (nama.isEmpty) {
-          errors.add('Baris ${i + 1} (ID: $id): Nama kosong');
-          continue;
-        }
+          final nama = cell(row, namaIndex);
+          if (nama.isEmpty) {
+            errors.add('Baris ${i + 1} (ID: $id): Nama kosong');
+            continue;
+          }
 
-        payloads.add(
-          QrPayload(
-            id: id,
-            nama: nama.isEmpty ? null : nama,
-            instansi: instansi.isEmpty ? null : instansi,
-            noMeja: noMeja.isEmpty ? null : noMeja,
-            kehadiran: kehadiran ?? false,
-          ),
-        );
+          final instansi = cell(row, instansiIndex);
+          final noMeja = cell(row, noMejaIndex);
+          final kehadiranRaw = cell(row, kehadiranIndex);
+
+          bool? kehadiran;
+          if (kehadiranRaw.isNotEmpty) {
+            final val = kehadiranRaw.toLowerCase();
+            if (val == 'ya' || val == 'true' || val == '1' || val == 'yes') {
+              kehadiran = true;
+            } else if (val == 'tidak' ||
+                val == 'false' ||
+                val == '0' ||
+                val == 'no') {
+              kehadiran = false;
+            } else {
+              errors.add(
+                'Baris ${i + 1} (ID: $id): Nilai kehadiran tidak valid ($kehadiranRaw)',
+              );
+              continue;
+            }
+          }
+
+          payloads.add(
+            QrPayload(
+              id: id,
+              nama: nama,
+              instansi: instansi.isEmpty ? null : instansi,
+              noMeja: noMeja.isEmpty ? null : noMeja,
+              kehadiran: kehadiran ?? false,
+            ),
+          );
+        } catch (e) {
+          errors.add('Baris ${i + 1}: Error parsing - $e');
+        }
       }
 
       setState(() {
@@ -203,10 +217,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
       }
     }
 
-    // Invalidate filtered providers to refresh home screen with current filters
-    ref.invalidate(filteredGuestListProvider);
-    ref.invalidate(filteredGuestCountProvider);
-    ref.invalidate(guestListProvider);
+    ref.invalidateGuestLists();
 
     setState(() => _isLoading = false);
 
@@ -377,184 +388,49 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Card(
-                        child: Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'Format CSV',
-                                style: Theme.of(context).textTheme.titleMedium
-                                    ?.copyWith(fontWeight: FontWeight.bold),
-                              ),
-                              const SizedBox(height: 8),
-                              const Text('Header wajib: id, nama'),
-                              const Text(
-                                'Header opsional: instansi, noMeja, kehadiran',
-                              ),
-                              const Text(
-                                'Nilai kehadiran: Ya/Tidak (case-insensitive)',
-                              ),
-                              const SizedBox(height: 12),
-                              FilledButton.icon(
-                                onPressed: _downloadTemplate,
-                                icon: const Icon(Icons.file_download),
-                                label: const Text('Download Template CSV'),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
+                      ImportFormatCard(onDownloadTemplate: _downloadTemplate),
                       const SizedBox(height: 16),
-                      FilledButton.icon(
-                        onPressed: _pickAndParseCsv,
-                        icon: const Icon(Icons.upload_file),
-                        label: const Text('Pilih File CSV'),
-                        style: FilledButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(vertical: 16),
-                        ),
+                      ImportActionButtons(
+                        onPickCsv: _pickAndParseCsv,
+                        onDownloadTemplate: _downloadTemplate,
                       ),
                       if (_errors.isNotEmpty) ...[
                         const SizedBox(height: 16),
-                        Card(
-                          color: Colors.red.shade50,
-                          child: Padding(
-                            padding: const EdgeInsets.all(16),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'Error (${_errors.length})',
-                                  style: Theme.of(context).textTheme.titleMedium
-                                      ?.copyWith(
-                                        color: Colors.red,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                ),
-                                const SizedBox(height: 8),
-                                ..._errors.map(
-                                  (e) => Padding(
-                                    padding: const EdgeInsets.only(bottom: 4),
-                                    child: Text(
-                                      e,
-                                      style: const TextStyle(color: Colors.red),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
+                        ImportErrorCard(errors: _errors),
                       ],
                       if (_parsedPayloads.isNotEmpty) ...[
                         const SizedBox(height: 16),
-                        Card(
-                          child: Padding(
-                            padding: const EdgeInsets.all(16),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'Data Ditemukan (${_parsedPayloads.length})',
-                                  style: Theme.of(context).textTheme.titleMedium
-                                      ?.copyWith(fontWeight: FontWeight.bold),
-                                ),
-                                const SizedBox(height: 8),
-                                SizedBox(
-                                  height: 300,
-                                  child: ListView.separated(
-                                    itemCount: _parsedPayloads.length,
-                                    separatorBuilder: (_, _) =>
-                                        const Divider(height: 1),
-                                    itemBuilder: (context, index) {
-                                      final p = _parsedPayloads[index];
-                                      return ListTile(
-                                        dense: true,
-                                        leading: CircleAvatar(
-                                          child: Text('${index + 1}'),
-                                        ),
-                                        title: Text(p.nama ?? '-'),
-                                        subtitle: Text(
-                                          'ID: ${p.id}${p.instansi != null ? ' • ${p.instansi}' : ''}${p.noMeja != null ? ' • Meja ${p.noMeja}' : ''}${p.kehadiran != null ? ' • ${p.kehadiran! ? "Ya" : "Tidak"}' : ''}',
-                                        ),
-                                        trailing: IconButton(
-                                          icon: const Icon(Icons.qr_code),
-                                          tooltip: 'Generate QR',
-                                          onPressed: () =>
-                                              _showSingleQrDialog(p),
-                                        ),
-                                      );
-                                    },
+                        ImportParsedList(
+                          payloads: _parsedPayloads,
+                          onViewQr: _showSingleQrDialog,
+                        ),
+                        const SizedBox(height: 16),
+                        ImportExportActions(
+                          payloadCount: _parsedPayloads.length,
+                          isExporting: _isExportingPdf,
+                          onGenerateAllQr: _showAllQrDialog,
+                          onExportPdf: _exportAllQrPdf,
+                        ),
+                        const SizedBox(height: 8),
+                        FilledButton.icon(
+                          onPressed: _isLoading ? null : _saveAll,
+                          icon: _isLoading
+                              ? const SizedBox(
+                                  width: 20,
+                                  height: 20,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    color: Colors.white,
                                   ),
-                                ),
-                                const SizedBox(height: 16),
-                                OutlinedButton.icon(
-                                  onPressed: _showAllQrDialog,
-                                  icon: const Icon(Icons.qr_code_2),
-                                  label: Text(
-                                    'Generate Semua QR (${_parsedPayloads.length})',
-                                  ),
-                                  style: OutlinedButton.styleFrom(
-                                    minimumSize: const Size(
-                                      double.infinity,
-                                      48,
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(height: 8),
-                                OutlinedButton.icon(
-                                  onPressed: _isExportingPdf
-                                      ? null
-                                      : () => _exportAllQrPdf(),
-                                  icon: _isExportingPdf
-                                      ? const SizedBox(
-                                          width: 20,
-                                          height: 20,
-                                          child: CircularProgressIndicator(
-                                            strokeWidth: 2,
-                                          ),
-                                        )
-                                      : const Icon(Icons.picture_as_pdf),
-                                  label: Text(
-                                    _isExportingPdf
-                                        ? 'Membuat PDF...'
-                                        : 'Simpan PDF (${_parsedPayloads.length} QR)',
-                                  ),
-                                  style: OutlinedButton.styleFrom(
-                                    minimumSize: const Size(
-                                      double.infinity,
-                                      48,
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(height: 8),
-                                FilledButton.icon(
-                                  onPressed: _isLoading ? null : _saveAll,
-                                  icon: _isLoading
-                                      ? const SizedBox(
-                                          width: 20,
-                                          height: 20,
-                                          child: CircularProgressIndicator(
-                                            strokeWidth: 2,
-                                            color: Colors.white,
-                                          ),
-                                        )
-                                      : const Icon(Icons.save),
-                                  label: Text(
-                                    _isLoading
-                                        ? 'Menyimpan...'
-                                        : 'Simpan Semua ke Database',
-                                  ),
-                                  style: FilledButton.styleFrom(
-                                    minimumSize: const Size(
-                                      double.infinity,
-                                      48,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
+                                )
+                              : const Icon(Icons.save),
+                          label: Text(
+                            _isLoading
+                                ? 'Menyimpan...'
+                                : 'Simpan Semua ke Database',
+                          ),
+                          style: FilledButton.styleFrom(
+                            minimumSize: const Size(double.infinity, 48),
                           ),
                         ),
                       ],

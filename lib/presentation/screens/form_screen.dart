@@ -4,6 +4,9 @@ import 'package:go_router/go_router.dart';
 import 'package:hadir/core/constants/breakpoints.dart';
 import 'package:hadir/core/providers.dart';
 import 'package:hadir/domain/models/qr_payload.dart';
+import 'package:hadir/presentation/widgets/form_kehadiran_dropdown.dart';
+import 'package:hadir/presentation/widgets/form_save_button.dart';
+import 'package:hadir/presentation/widgets/form_text_fields.dart';
 
 class FormScreen extends ConsumerStatefulWidget {
   final QrPayload? qrPayload;
@@ -43,6 +46,7 @@ class _FormScreenState extends ConsumerState<FormScreen> {
   Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
 
+    if (!mounted) return;
     setState(() => _isSaving = true);
 
     try {
@@ -64,10 +68,7 @@ class _FormScreenState extends ConsumerState<FormScreen> {
               kehadiran: _kehadiran,
             ),
           );
-      // Invalidate filtered providers to refresh home screen with current filters
-      ref.invalidate(filteredGuestListProvider);
-      ref.invalidate(filteredGuestCountProvider);
-      ref.invalidate(guestListProvider);
+      ref.invalidateGuestLists();
 
       if (!mounted) return;
 
@@ -109,77 +110,18 @@ class _FormScreenState extends ConsumerState<FormScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  TextFormField(
-                    controller: _namaController,
-                    decoration: const InputDecoration(
-                      labelText: 'Nama *',
-                      hintText: 'Masukkan nama lengkap',
-                      prefixIcon: Icon(Icons.person),
-                    ),
-                    validator: (value) {
-                      if (value == null || value.trim().isEmpty) {
-                        return 'Nama wajib diisi';
-                      }
-                      if (value.trim().length < 2) {
-                        return 'Nama minimal 2 karakter';
-                      }
-                      return null;
-                    },
+                  FormTextFields(
+                    namaController: _namaController,
+                    instansiController: _instansiController,
+                    noMejaController: _noMejaController,
                   ),
                   const SizedBox(height: 16),
-                  TextFormField(
-                    controller: _instansiController,
-                    decoration: const InputDecoration(
-                      labelText: 'Instansi',
-                      hintText: 'Masukkan nama instansi (opsional)',
-                      prefixIcon: Icon(Icons.business),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  TextFormField(
-                    controller: _noMejaController,
-                    decoration: const InputDecoration(
-                      labelText: 'No. Meja',
-                      hintText: 'Masukkan nomor meja (opsional)',
-                      prefixIcon: Icon(Icons.table_restaurant),
-                    ),
-                    keyboardType: TextInputType.text,
-                  ),
-                  const SizedBox(height: 16),
-                  DropdownButtonFormField<bool>(
-                    initialValue: _kehadiran,
-                    decoration: const InputDecoration(
-                      labelText: 'Kehadiran *',
-                      hintText: 'Pilih kehadiran',
-                      prefixIcon: Icon(Icons.event_available),
-                    ),
-                    items: const [
-                      DropdownMenuItem(value: true, child: Text('Ya')),
-                      DropdownMenuItem(value: false, child: Text('Tidak')),
-                    ],
+                  FormKehadiranDropdown(
+                    value: _kehadiran,
                     onChanged: (value) => setState(() => _kehadiran = value),
-                    validator: (value) {
-                      if (value == null) {
-                        return 'Kehadiran wajib dipilih';
-                      }
-                      return null;
-                    },
                   ),
                   const SizedBox(height: 24),
-                  FilledButton.icon(
-                    onPressed: _isSaving ? null : _save,
-                    icon: _isSaving
-                        ? const SizedBox(
-                            width: 20,
-                            height: 20,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : const Icon(Icons.save),
-                    label: Text(_isSaving ? 'Menyimpan...' : 'Simpan'),
-                    style: FilledButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                    ),
-                  ),
+                  FormSaveButton(isSaving: _isSaving, onPressed: _save),
                 ],
               ),
             ),

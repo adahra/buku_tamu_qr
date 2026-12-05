@@ -4,14 +4,24 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:hadir/domain/models/qr_payload.dart';
 
+typedef PermissionRequester = Future<PermissionStatus> Function();
+typedef CameraControllerFactory = MobileScannerController Function();
+
 class ScanScreen extends StatefulWidget {
-  const ScanScreen({super.key});
+  const ScanScreen({
+    super.key,
+    this.permissionRequester,
+    this.controllerFactory,
+  });
+
+  final PermissionRequester? permissionRequester;
+  final CameraControllerFactory? controllerFactory;
 
   @override
   State<ScanScreen> createState() => _ScanScreenState();
 }
 
-class _ScanScreenState extends State<ScanScreen> {
+class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
   MobileScannerController? controller;
   bool _isProcessing = false;
   bool _permissionGranted = false;
@@ -19,12 +29,28 @@ class _ScanScreenState extends State<ScanScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _requestPermissionAndInitialize();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    switch (state) {
+      case AppLifecycleState.paused:
+      case AppLifecycleState.detached:
+        controller?.stop();
+        break;
+      case AppLifecycleState.resumed:
+        controller?.start();
+      default:
+        break;
+    }
   }
 
   Future<void> _requestPermissionAndInitialize() async {
     // Request camera permission (Android 6+)
-    final status = await Permission.camera.request();
+    final requester = widget.permissionRequester ?? Permission.camera.request;
+    final status = await requester();
     if (!mounted) return;
     _permissionGranted = status.isGranted;
     if (!_permissionGranted) {
@@ -33,14 +59,15 @@ class _ScanScreenState extends State<ScanScreen> {
     }
     // Initialize camera controller with autoStart=true (default)
     // MobileScanner widget will manage start/stop
-    controller = MobileScannerController(
-      detectionSpeed: DetectionSpeed.noDuplicates,
-    );
+    controller =
+        widget.controllerFactory?.call() ??
+        MobileScannerController(detectionSpeed: DetectionSpeed.noDuplicates);
     if (mounted) setState(() {});
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     controller?.dispose();
     super.dispose();
   }
@@ -70,9 +97,8 @@ class _ScanScreenState extends State<ScanScreen> {
       await controller?.stop();
       if (!mounted) return;
       await context.push('/form', extra: {'qrPayload': payload});
-      if (mounted) {
-        await controller?.start();
-      }
+      if (!mounted) return;
+      await controller?.start();
     } catch (e) {
       _showError('QR tidak valid: Format JSON salah');
     } finally {
@@ -223,10 +249,10 @@ class _CornerPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;
 
-    final radius = 16.0;
+    const radius = 16.0;
     final rrect = RRect.fromRectAndRadius(
       Rect.fromLTWH(0, 0, size.width, size.height),
-      Radius.circular(radius),
+      const Radius.circular(radius),
     );
 
     canvas.drawRRect(rrect, paint..style = PaintingStyle.stroke);

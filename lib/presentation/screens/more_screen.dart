@@ -137,9 +137,7 @@ class MoreScreen extends ConsumerWidget {
     if (confirmed == true && context.mounted) {
       final repo = ref.read(guestRepositoryProvider);
       await repo.deleteAll();
-      ref.invalidate(filteredGuestListProvider);
-      ref.invalidate(filteredGuestCountProvider);
-      ref.invalidate(guestListProvider);
+      ref.invalidateGuestLists();
 
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(

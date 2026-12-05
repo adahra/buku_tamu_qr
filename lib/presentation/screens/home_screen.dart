@@ -9,7 +9,11 @@ import 'package:hadir/core/models/filter_params.dart';
 import 'package:hadir/core/providers.dart';
 import 'package:hadir/core/utils/csv_exporter.dart';
 import 'package:hadir/domain/models/guest.dart';
-import 'package:hadir/presentation/widgets/guest_tile.dart';
+import 'package:hadir/presentation/widgets/filter_chips.dart';
+import 'package:hadir/presentation/widgets/home_app_bar_title.dart';
+import 'package:hadir/presentation/widgets/home_search_bar.dart';
+import 'package:hadir/presentation/widgets/guest_grid_view.dart';
+import 'package:hadir/presentation/widgets/guest_list_view.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -43,7 +47,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   }
 
   void _onSearchControllerChanged() {
-    // Sync suffixIcon visibility without triggering filter update
     setState(() {});
   }
 
@@ -91,9 +94,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     if (confirmed == true) {
       final repo = ref.read(guestRepositoryProvider);
       await repo.deleteAll();
-      ref.invalidate(filteredGuestListProvider);
-      ref.invalidate(filteredGuestCountProvider);
-      ref.invalidate(guestListProvider);
+      ref.invalidateGuestLists();
 
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -184,7 +185,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           ?.copyWith(fontWeight: FontWeight.w600),
                     ),
                     const SizedBox(height: 16),
-                    // Kehadiran filter
                     Text(
                       'Kehadiran',
                       style: Theme.of(context).textTheme.labelLarge,
@@ -214,7 +214,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         multiSelectionEnabled: false,
                       ),
                     ),
-                    // No Meja filter
+                    const SizedBox(height: 16),
                     Text(
                       'Nomor Meja',
                       style: Theme.of(context).textTheme.labelLarge,
@@ -248,7 +248,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       ),
                     ),
                     const SizedBox(height: 16),
-                    // Date range
                     Text(
                       'Rentang Tanggal',
                       style: Theme.of(context).textTheme.labelLarge,
@@ -332,7 +331,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         },
                       ),
                     const SizedBox(height: 24),
-                    // Apply/Reset buttons
                     Row(
                       children: [
                         Expanded(
@@ -365,6 +363,153 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     );
   }
 
+  void _exitSelection() {
+    setState(() {
+      _selectionMode = false;
+      _selectedIds.clear();
+    });
+  }
+
+  void _toggleSelection(int id) {
+    setState(() {
+      if (_selectedIds.contains(id)) {
+        _selectedIds.remove(id);
+      } else {
+        _selectedIds.add(id);
+      }
+      _selectionMode = _selectedIds.isNotEmpty;
+    });
+  }
+
+  void _selectAllVisible(AsyncValue<List<GuestModel>> guestsAsync) {
+    final list = guestsAsync.asData?.value ?? const <GuestModel>[];
+    setState(() {
+      _selectedIds
+        ..clear()
+        ..addAll(list.map((g) => g.id));
+      _selectionMode = _selectedIds.isNotEmpty;
+    });
+  }
+
+  Future<void> _bulkMarkHadir() async {
+    final ids = _selectedIds.toList();
+    if (ids.isEmpty) return;
+    try {
+      final n = await ref
+          .read(guestRepositoryProvider)
+          .updateKehadiranForIds(ids, true);
+      _invalidateListProviders();
+      _exitSelection();
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('$n tamu ditandai hadir')));
+      }
+    } catch (e) {
+      debugPrint(e.toString());
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Error: $e')));
+      }
+    }
+  }
+
+  Future<void> _bulkExport() async {
+    final ids = _selectedIds.toList();
+    if (ids.isEmpty) return;
+    try {
+      final guests = await ref.read(guestRepositoryProvider).getByIds(ids);
+      final csv = exportGuestsToCsv(guests);
+      final bytes = Uint8List.fromList(csv.codeUnits);
+      await SharePlus.instance.share(
+        ShareParams(
+          text: 'Data Tamu Terpilih',
+          files: [
+            XFile.fromData(
+              bytes,
+              name:
+                  'tamu_terpilih_${DateTime.now().toIso8601String().split('T').first}.csv',
+            ),
+          ],
+        ),
+      );
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Error: $e')));
+    }
+  }
+
+  Future<void> _exportFiltered() async {
+    final params = ref.read(filterParamsProvider);
+    try {
+      final guests = await ref
+          .read(guestRepositoryProvider)
+          .getFiltered(params);
+      final csv = exportGuestsToCsv(guests);
+      final bytes = Uint8List.fromList(csv.codeUnits);
+      await SharePlus.instance.share(
+        ShareParams(
+          text: 'Data Tamu (Filter)',
+          files: [
+            XFile.fromData(
+              bytes,
+              name:
+                  'tamu_filtered_${DateTime.now().toIso8601String().split('T').first}.csv',
+            ),
+          ],
+        ),
+      );
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Error: $e')));
+    }
+  }
+
+  Future<void> _bulkDelete() async {
+    final ids = _selectedIds.toList();
+    if (ids.isEmpty) return;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text('Hapus ${ids.length} Tamu?'),
+        content: const Text('Data tamu yang dipilih akan dihapus permanen.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Batal'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: Colors.red),
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Hapus'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    try {
+      final repo = ref.read(guestRepositoryProvider);
+      for (final id in ids) {
+        await repo.deleteById(id);
+      }
+      _invalidateListProviders();
+      _exitSelection();
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('${ids.length} tamu dihapus')));
+    } catch (e) {
+      debugPrint(e.toString());
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Error: $e')));
+    }
+  }
+
+  void _invalidateListProviders() {
+    ref.invalidateGuestLists();
+  }
+
   @override
   Widget build(BuildContext context) {
     final filterParams = ref.watch(filterParamsProvider);
@@ -373,7 +518,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: _buildAppBarTitle(filterParams),
+        title: HomeAppBarTitle(filterParams: filterParams),
         centerTitle: true,
         actions: _selectionMode
             ? [
@@ -450,18 +595,20 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   ],
                 ),
               ],
-        bottom: _buildSearchBar(filterParams),
+        bottom: HomeSearchBar(
+          controller: _searchController,
+          filterParams: filterParams,
+        ),
       ),
       body: Column(
         children: [
-          _buildFilterChips(filterParams),
+          FilterChips(params: filterParams),
           Expanded(
             child: guestsAsync.when(
               data: (guests) => countAsync.when(
-                data: (totalCount) =>
-                    _buildGuestList(guests, totalCount, countAsync),
-                loading: () => _buildGuestList(guests, 0, countAsync),
-                error: (_, _) => _buildGuestList(guests, 0, countAsync),
+                data: (totalCount) => _buildGuestList(guests, totalCount),
+                loading: () => _buildGuestList(guests, 0),
+                error: (_, _) => _buildGuestList(guests, 0),
               ),
               loading: () => const Center(child: CircularProgressIndicator()),
               error: (err, stack) => Center(
@@ -477,8 +624,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     Text('Gagal memuat daftar tamu: $err'),
                     const SizedBox(height: 16),
                     FilledButton(
-                      onPressed: () =>
-                          ref.invalidate(filteredGuestListProvider),
+                      onPressed: () => ref.invalidateGuestLists(),
                       child: const Text('Coba Lagi'),
                     ),
                   ],
@@ -496,335 +642,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     );
   }
 
-  PreferredSizeWidget _buildSearchBar(FilterParams filterParams) {
-    return PreferredSize(
-      preferredSize: const Size.fromHeight(56),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-        child: TextField(
-          controller: _searchController,
-          decoration: InputDecoration(
-            hintText: 'Cari nama, instansi, meja...',
-            prefixIcon: const Icon(Icons.search),
-            suffixIcon: _searchController.text.isNotEmpty
-                ? IconButton(
-                    icon: const Icon(Icons.clear),
-                    onPressed: () {
-                      _searchController.clear();
-                      ref.read(filterParamsProvider.notifier).state =
-                          filterParams.copyWith(searchQuery: '');
-                    },
-                  )
-                : null,
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide.none,
-            ),
-            filled: true,
-            fillColor: Theme.of(context).colorScheme.surfaceContainerHighest,
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 16,
-              vertical: 0,
-            ),
-          ),
-          onChanged: (value) {
-            ref.read(filterParamsProvider.notifier).state = filterParams
-                .copyWith(searchQuery: value.isEmpty ? null : value);
-          },
-        ),
-      ),
-    );
-  }
-
-  Widget _buildAppBarTitle(FilterParams filterParams) {
-    final hasActiveFilter =
-        filterParams.searchQuery != null ||
-        filterParams.kehadiranFilter != null ||
-        filterParams.noMejaFilter != null ||
-        filterParams.dateRangeStart != null ||
-        filterParams.dateRangeEnd != null;
-
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(
-          'Registrasi Tamu',
-          style: Theme.of(context).textTheme.titleLarge
-              ?.copyWith(fontWeight: FontWeight.w600),
-        ),
-        if (hasActiveFilter) ...[
-          const SizedBox(width: 8),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-            decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.primaryContainer,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Text(
-              'Filter aktif',
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                color: Theme.of(context).colorScheme.onPrimaryContainer,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ),
-        ],
-      ],
-    );
-  }
-
-  void _exitSelection() {
-    setState(() {
-      _selectionMode = false;
-      _selectedIds.clear();
-    });
-  }
-
-  void _invalidateListProviders() {
-    ref.invalidate(filteredGuestListProvider);
-    ref.invalidate(filteredGuestCountProvider);
-    ref.invalidate(guestListProvider);
-  }
-
-  void _toggleSelection(int id) {
-    setState(() {
-      if (_selectedIds.contains(id)) {
-        _selectedIds.remove(id);
-      } else {
-        _selectedIds.add(id);
-      }
-      _selectionMode = _selectedIds.isNotEmpty;
-    });
-  }
-
-  void _selectAllVisible(AsyncValue<List<GuestModel>> guestsAsync) {
-    final list = guestsAsync.asData?.value ?? const <GuestModel>[];
-    setState(() {
-      _selectedIds
-        ..clear()
-        ..addAll(list.map((g) => g.id));
-      _selectionMode = _selectedIds.isNotEmpty;
-    });
-  }
-
-  Future<void> _bulkMarkHadir() async {
-    final ids = _selectedIds.toList();
-    if (ids.isEmpty) return;
-    try {
-      final n = await ref
-          .read(guestRepositoryProvider)
-          .updateKehadiranForIds(ids, true);
-      _invalidateListProviders();
-      _exitSelection();
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('$n tamu ditandai hadir')),
-        );
-      }
-    } catch (e) {
-      debugPrint(e.toString());
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error: $e')),
-        );
-      }
-    }
-  }
-
-  Future<void> _bulkExport() async {
-    final ids = _selectedIds.toList();
-    if (ids.isEmpty) return;
-    try {
-      final guests = await ref.read(guestRepositoryProvider).getByIds(ids);
-      final csv = exportGuestsToCsv(guests);
-      final bytes = Uint8List.fromList(csv.codeUnits);
-      await SharePlus.instance.share(
-        ShareParams(
-          text: 'Data Tamu Terpilih',
-          files: [
-            XFile.fromData(
-              bytes,
-              name:
-                  'tamu_terpilih_${DateTime.now().toIso8601String().split('T').first}.csv',
-            ),
-          ],
-        ),
-      );
-    } catch (e) {
-      debugPrint(e.toString());
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error: $e')),
-        );
-      }
-    }
-  }
-
-  Future<void> _exportFiltered() async {
-    final params = ref.read(filterParamsProvider);
-    try {
-      final guests = await ref
-          .read(guestRepositoryProvider)
-          .getFiltered(params);
-      final csv = exportGuestsToCsv(guests);
-      final bytes = Uint8List.fromList(csv.codeUnits);
-      await SharePlus.instance.share(
-        ShareParams(
-          text: 'Data Tamu (Filter)',
-          files: [
-            XFile.fromData(
-              bytes,
-              name:
-                  'tamu_filtered_${DateTime.now().toIso8601String().split('T').first}.csv',
-            ),
-          ],
-        ),
-      );
-    } catch (e) {
-      debugPrint(e.toString());
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error: $e')),
-        );
-      }
-    }
-  }
-
-  Future<void> _bulkDelete() async {
-    final ids = _selectedIds.toList();
-    if (ids.isEmpty) return;
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text('Hapus ${ids.length} Tamu?'),
-        content: const Text(
-          'Data tamu yang dipilih akan dihapus permanen.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('Batal'),
-          ),
-          FilledButton(
-            style: FilledButton.styleFrom(backgroundColor: Colors.red),
-            onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text('Hapus'),
-          ),
-        ],
-      ),
-    );
-    if (confirmed != true) return;
-    try {
-      final repo = ref.read(guestRepositoryProvider);
-      for (final id in ids) {
-        await repo.deleteById(id);
-      }
-      _invalidateListProviders();
-      _exitSelection();
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('${ids.length} tamu dihapus')),
-        );
-      }
-    } catch (e) {
-      debugPrint(e.toString());
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error: $e')),
-        );
-      }
-    }
-  }
-
-  Widget _buildFilterChips(FilterParams params) {
-    final chips = <Widget>[];
-
-    if (params.searchQuery != null && params.searchQuery!.isNotEmpty) {
-      chips.add(
-        _FilterChip(
-          label: 'Cari: ${params.searchQuery}',
-          onDeleted: () {
-            ref.read(filterParamsProvider.notifier).state = params.copyWith(
-              searchQuery: null,
-            );
-          },
-        ),
-      );
-    }
-
-    if (params.kehadiranFilter != null) {
-      chips.add(
-        _FilterChip(
-          label: params.kehadiranFilter! ? 'Hadir' : 'Tidak Hadir',
-          onDeleted: () {
-            ref.read(filterParamsProvider.notifier).state = params.copyWith(
-              kehadiranFilter: null,
-            );
-          },
-        ),
-      );
-    }
-
-    if (params.noMejaFilter != null) {
-      chips.add(
-        _FilterChip(
-          label: params.noMejaFilter! ? 'Punya Meja' : 'Tanpa Meja',
-          onDeleted: () {
-            ref.read(filterParamsProvider.notifier).state = params.copyWith(
-              noMejaFilter: null,
-            );
-          },
-        ),
-      );
-    }
-
-    if (params.dateRangeStart != null || params.dateRangeEnd != null) {
-      String label = 'Tanggal';
-      if (params.dateRangeStart != null && params.dateRangeEnd != null) {
-        label +=
-            ': ${params.dateRangeStart!.day}/${params.dateRangeStart!.month} - ${params.dateRangeEnd!.day}/${params.dateRangeEnd!.month}';
-      } else if (params.dateRangeStart != null) {
-        label +=
-            ': dari ${params.dateRangeStart!.day}/${params.dateRangeStart!.month}';
-      } else if (params.dateRangeEnd != null) {
-        label +=
-            ': sampai ${params.dateRangeEnd!.day}/${params.dateRangeEnd!.month}';
-      }
-      chips.add(
-        _FilterChip(
-          label: label,
-          onDeleted: () {
-            ref.read(filterParamsProvider.notifier).state = params.copyWith(
-              dateRangeStart: null,
-              dateRangeEnd: null,
-            );
-          },
-        ),
-      );
-    }
-
-    if (chips.isEmpty) return const SizedBox.shrink();
-
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      child: Row(
-        children: chips
-            .map(
-              (c) =>
-                  Padding(padding: const EdgeInsets.only(right: 8), child: c),
-            )
-            .toList(),
-      ),
-    );
-  }
-
-  Widget _buildGuestList(
-    List<GuestModel> guests,
-    int totalCount,
-    AsyncValue<int> countAsync,
-  ) {
-    // Filter out guests that are currently being deleted
+  Widget _buildGuestList(List<GuestModel> guests, int totalCount) {
     final visibleGuests = guests
         .where((g) => !_deletingIds.contains(g.id))
         .toList();
@@ -863,175 +681,38 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       builder: (context, constraints) {
         final sizeClass = WindowSizeClass.fromWidth(constraints.maxWidth);
         if (sizeClass.isMediumOrLarger) {
-          return _buildGuestGrid(visibleGuests, countAsync);
-        }
-        return _buildGuestListView(visibleGuests, countAsync);
-      },
-    );
-  }
-
-  Widget _buildGuestListView(
-    List<GuestModel> visibleGuests,
-    AsyncValue<int> countAsync,
-  ) {
-    return ListView.separated(
-      controller: _scrollController,
-      padding: const EdgeInsets.all(16),
-      itemCount: visibleGuests.length + 1, // +1 for load more indicator
-      separatorBuilder: (_, _) => const SizedBox(height: 8),
-      itemBuilder: (context, index) {
-        if (index == visibleGuests.length) {
-          // Load more indicator
-          return countAsync.when(
-            data: (total) {
-              if (visibleGuests.length >= total) return const SizedBox.shrink();
-              return const Center(
-                child: Padding(
-                  padding: EdgeInsets.all(16),
-                  child: CircularProgressIndicator(),
-                ),
-              );
-            },
-            loading: () => const Center(
-              child: Padding(
-                padding: EdgeInsets.all(16),
-                child: CircularProgressIndicator(),
-              ),
-            ),
-            error: (_, _) => const SizedBox.shrink(),
+          return GuestGridView(
+            visibleGuests: visibleGuests,
+            countAsync: AsyncValue.data(totalCount),
+            scrollController: _scrollController,
+            isDeleting: _deletingIds,
+            selectionMode: _selectionMode,
+            selectedIds: _selectedIds,
+            onGuestTap: (guest) =>
+                context.push('/guest-detail', extra: {'guest': guest}),
+            onGuestLongPress: (guest) => setState(() {
+              _selectionMode = true;
+              _selectedIds.add(guest.id);
+            }),
+            onToggleSelection: _toggleSelection,
           );
         }
-        return _buildGuestItem(context, visibleGuests[index]);
-      },
-    );
-  }
-
-  Widget _buildGuestGrid(
-    List<GuestModel> visibleGuests,
-    AsyncValue<int> countAsync,
-  ) {
-    return GridView.builder(
-      controller: _scrollController,
-      padding: const EdgeInsets.all(16),
-      itemCount: visibleGuests.length + 1, // +1 for load more indicator
-      gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-        maxCrossAxisExtent: 420,
-        mainAxisExtent: 120,
-        crossAxisSpacing: 12,
-        mainAxisSpacing: 12,
-      ),
-      itemBuilder: (context, index) {
-        if (index == visibleGuests.length) {
-          // Load more indicator
-          return countAsync.when(
-            data: (total) {
-              if (visibleGuests.length >= total) return const SizedBox.shrink();
-              return const Center(child: CircularProgressIndicator());
-            },
-            loading: () => const Center(child: CircularProgressIndicator()),
-            error: (_, _) => const SizedBox.shrink(),
-          );
-        }
-        return _buildGuestItem(context, visibleGuests[index]);
-      },
-    );
-  }
-
-  Widget _buildGuestItem(BuildContext context, GuestModel guest) {
-    final isDeleting = _deletingIds.contains(guest.id);
-    if (isDeleting) return const SizedBox.shrink();
-
-    if (_selectionMode) {
-      return GuestTile(
-        guest: guest,
-        selected: _selectedIds.contains(guest.id),
-        selectionMode: true,
-        onTap: () => _toggleSelection(guest.id),
-        onLongPress: () => _toggleSelection(guest.id),
-      );
-    }
-
-    return Dismissible(
-      key: ValueKey(guest.id),
-      direction: DismissDirection.endToStart,
-      background: Container(
-        alignment: Alignment.centerRight,
-        padding: const EdgeInsets.only(right: 20),
-        color: Colors.red,
-        child: const Icon(Icons.delete, color: Colors.white, size: 28),
-      ),
-      confirmDismiss: (direction) async {
-        final confirmed = await showDialog<bool>(
-          context: context,
-          builder: (context) => AlertDialog(
-            title: const Text('Hapus Tamu?'),
-            content: Text('Hapus "${guest.nama}" dari daftar?'),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(context, false),
-                child: const Text('Batal'),
-              ),
-              FilledButton(
-                onPressed: () => Navigator.pop(context, true),
-                style: FilledButton.styleFrom(backgroundColor: Colors.red),
-                child: const Text('Hapus'),
-              ),
-            ],
-          ),
-        );
-        return confirmed == true;
-      },
-      onDismissed: (direction) async {
-        // Mark as deleting immediately so the Dismissible is removed from tree
-        setState(() => _deletingIds.add(guest.id));
-        final repo = ref.read(guestRepositoryProvider);
-        try {
-          await repo.deleteById(guest.id);
-          ref.invalidate(filteredGuestListProvider);
-          ref.invalidate(filteredGuestCountProvider);
-          ref.invalidate(guestListProvider);
-          if (context.mounted) {
-            ScaffoldMessenger.of(context)
-                .showSnackBar(SnackBar(content: Text('${guest.nama} dihapus')));
-          }
-        } catch (e) {
-          debugPrint('Failed to delete guest: $e');
-          if (mounted) setState(() => _deletingIds.remove(guest.id));
-          if (context.mounted) {
-            ScaffoldMessenger.of(context)
-                .showSnackBar(SnackBar(content: Text('Gagal menghapus: $e')));
-          }
-        }
-      },
-      child: GuestTile(
-        guest: guest,
-        onTap: () {
-          context.push('/guest-detail', extra: {'guest': guest});
-        },
-        onLongPress: () {
-          setState(() {
+        return GuestListView(
+          visibleGuests: visibleGuests,
+          countAsync: AsyncValue.data(totalCount),
+          scrollController: _scrollController,
+          isDeleting: _deletingIds,
+          selectionMode: _selectionMode,
+          selectedIds: _selectedIds,
+          onGuestTap: (guest) =>
+              context.push('/guest-detail', extra: {'guest': guest}),
+          onGuestLongPress: (guest) => setState(() {
             _selectionMode = true;
             _selectedIds.add(guest.id);
-          });
-        },
-      ),
-    );
-  }
-}
-
-class _FilterChip extends StatelessWidget {
-  final String label;
-  final VoidCallback onDeleted;
-
-  const _FilterChip({required this.label, required this.onDeleted});
-
-  @override
-  Widget build(BuildContext context) {
-    return InputChip(
-      label: Text(label),
-      onDeleted: onDeleted,
-      deleteIcon: const Icon(Icons.close, size: 16),
-      visualDensity: VisualDensity.compact,
+          }),
+          onToggleSelection: _toggleSelection,
+        );
+      },
     );
   }
 }
