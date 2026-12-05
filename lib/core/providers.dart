@@ -70,6 +70,15 @@ final statsProvider =
       );
     });
 
+/// Stats provider for instansi breakdown
+final statsByInstansiProvider =
+    FutureProvider<
+      Map<String, ({int total, int hadir, int tidak, double rate})>
+    >((ref) async {
+      final repo = ref.watch(guestRepositoryProvider);
+      return repo.getStatsByInstansi();
+    });
+
 /// Extension on WidgetRef to invalidate all guest-related list providers.
 extension GuestProviders on WidgetRef {
   void invalidateGuestLists() {
@@ -97,6 +106,9 @@ class PinNotifier extends StateNotifier<String> {
   Future<void> _init() async {
     state = await _repo.getPin();
   }
+
+  /// Verifies the provided PIN against stored PIN.
+  bool verifyPin(String pin) => state == pin;
 
   Future<bool> changePin(
     String oldPin,

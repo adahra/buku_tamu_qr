@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:hadir/core/providers.dart';
 import 'package:hadir/core/utils/csv_exporter.dart';
+import 'package:hadir/presentation/widgets/pin_verification_dialog.dart';
 
 class MoreScreen extends ConsumerWidget {
   const MoreScreen({super.key});
@@ -124,36 +125,43 @@ class MoreScreen extends ConsumerWidget {
   }
 
   Future<void> _confirmClearAll(BuildContext context, WidgetRef ref) async {
-    final confirmed = await showDialog<bool>(
+    final pinOk = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Kosongkan Semua Data?'),
-        content: const Text(
-          'Tindakan ini akan menghapus SEMUA data tamu dan tidak dapat dibatalkan.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Batal'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            style: FilledButton.styleFrom(backgroundColor: Colors.red),
-            child: const Text('Hapus Semua'),
-          ),
-        ],
-      ),
+      builder: (context) => const PinVerificationDialog(),
     );
 
-    if (confirmed == true && context.mounted) {
-      final repo = ref.read(guestRepositoryProvider);
-      await repo.deleteAll();
-      ref.invalidateGuestLists();
+    if (pinOk == true && context.mounted) {
+      final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Kosongkan Semua Data?'),
+          content: const Text(
+            'Tindakan ini akan menghapus SEMUA data tamu dan tidak dapat dibatalkan.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Batal'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              style: FilledButton.styleFrom(backgroundColor: Colors.red),
+              child: const Text('Hapus Semua'),
+            ),
+          ],
+        ),
+      );
 
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Semua data tamu telah dihapus')),
-        );
+      if (confirmed == true && context.mounted) {
+        final repo = ref.read(guestRepositoryProvider);
+        await repo.deleteAll();
+        ref.invalidateGuestLists();
+
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Semua data tamu telah dihapus')),
+          );
+        }
       }
     }
   }

@@ -263,6 +263,33 @@ class GuestRepository {
     return (total: total, hadir: hadir, tidak: tidak, rate: rate);
   }
 
+  /// Returns stats grouped by instansi (company).
+  /// Null/empty instansi is grouped under "Tanpa Instansi".
+  Future<Map<String, ({int total, int hadir, int tidak, double rate})>>
+  getStatsByInstansi() async {
+    final rows = await _db.select(_db.guests).get();
+    final byInstansi = <String, List<GuestModel>>{};
+    for (final row in rows) {
+      final instansi = row.instansi ?? 'Tanpa Instansi';
+      byInstansi.putIfAbsent(instansi, () => []).add(GuestModel.fromDrift(row));
+    }
+    final result = <String, ({int total, int hadir, int tidak, double rate})>{};
+    for (final entry in byInstansi.entries) {
+      final guests = entry.value;
+      final hadir = guests.where((g) => g.kehadiran == true).length;
+      final tidak = guests.where((g) => g.kehadiran == false).length;
+      final total = guests.length;
+      final rate = total > 0 ? (hadir / total) * 100 : 0.0;
+      result[entry.key] = (
+        total: total,
+        hadir: hadir,
+        tidak: tidak,
+        rate: rate,
+      );
+    }
+    return result;
+  }
+
   /// Returns peak hour (0-23) with most scans, or null if no data
   Future<int?> getPeakHour() async {
     final query = _db.selectOnly(_db.guests)

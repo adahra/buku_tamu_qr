@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hadir/domain/models/guest.dart';
 import 'package:hadir/presentation/widgets/guest_tile.dart';
+import 'package:hadir/presentation/widgets/pin_verification_dialog.dart';
 import 'package:hadir/core/providers.dart';
 
 class GuestListView extends ConsumerWidget {
@@ -66,6 +67,12 @@ class GuestListView extends ConsumerWidget {
           onLongPress: () => onGuestLongPress(guest),
           onToggleSelection: () => onToggleSelection(guest.id),
           confirmDismiss: (direction) async {
+            final pinOk = await showDialog<bool>(
+              context: context,
+              builder: (context) => const PinVerificationDialog(),
+            );
+            if (pinOk != true || !context.mounted) return false;
+
             final confirmed = await showDialog<bool>(
               context: context,
               builder: (context) => AlertDialog(

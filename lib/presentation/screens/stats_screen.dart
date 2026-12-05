@@ -1,7 +1,12 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:hadir/core/constants/breakpoints.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:hadir/core/utils/csv_exporter.dart';
 import 'package:hadir/core/providers.dart';
+import 'package:hadir/core/constants/breakpoints.dart';
+import 'package:hadir/core/utils/stats_pdf_exporter.dart';
 
 class StatsScreen extends ConsumerWidget {
   const StatsScreen({super.key});
@@ -9,14 +14,27 @@ class StatsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final statsAsync = ref.watch(statsProvider);
+    final instansiStatsAsync = ref.watch(statsByInstansiProvider);
 
     return Scaffold(
       appBar: AppBar(
         title: const Text('Statistik Kehadiran'),
         centerTitle: true,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.share),
+            tooltip: 'Ekspor Statistik CSV',
+            onPressed: () => _exportStatsCsv(context, ref),
+          ),
+          IconButton(
+            icon: const Icon(Icons.picture_as_pdf),
+            tooltip: 'Ekspor Statistik PDF',
+            onPressed: () => _exportStatsPdf(context, ref),
+          ),
+        ],
       ),
       body: statsAsync.when(
-        data: (stats) => _buildStatsContent(context, stats),
+        data: (stats) => _buildStatsContent(context, stats, instansiStatsAsync),
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (err, stack) => Center(
           child: Column(
@@ -37,9 +55,60 @@ class StatsScreen extends ConsumerWidget {
     );
   }
 
+  Future<void> _exportStatsCsv(BuildContext context, WidgetRef ref) async {
+    final instansiStats = await ref.read(statsByInstansiProvider.future);
+    if (!context.mounted) return;
+    if (instansiStats.isEmpty) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Belum ada data statistik')));
+      return;
+    }
+    final csv = exportStatsToCsv(instansiStats);
+    final bytes = Uint8List.fromList(csv.codeUnits);
+    await SharePlus.instance.share(
+      ShareParams(
+        text: 'Statistik Kehadiran per Instansi',
+        files: [
+          XFile.fromData(
+            bytes,
+            name:
+                'statistik_kehadiran_${DateTime.now().toIso8601String().split('T').first}.csv',
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _exportStatsPdf(BuildContext context, WidgetRef ref) async {
+    final instansiStats = await ref.read(statsByInstansiProvider.future);
+    if (!context.mounted) return;
+    if (instansiStats.isEmpty) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Belum ada data statistik')));
+      return;
+    }
+    final bytes = await buildStatsPdf(instansiStats);
+    await SharePlus.instance.share(
+      ShareParams(
+        text: 'Statistik Kehadiran per Instansi',
+        files: [
+          XFile.fromData(
+            bytes,
+            name:
+                'statistik_kehadiran_${DateTime.now().toIso8601String().split('T').first}.pdf',
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildStatsContent(
     BuildContext context,
     ({int total, int hadir, int tidak, double rate, int? peakHour}) stats,
+    AsyncValue<Map<String, ({int total, int hadir, int tidak, double rate})>>
+    instansiStatsAsync,
   ) {
     return Center(
       child: ConstrainedBox(
@@ -65,6 +134,10 @@ class StatsScreen extends ConsumerWidget {
 
               // Details
               _buildDetailsCard(context, stats),
+              const SizedBox(height: 24),
+
+              // Instansi breakdown
+              _buildInstansiBreakdown(context, instansiStatsAsync),
             ],
           ),
         ),
@@ -282,6 +355,106 @@ class StatsScreen extends ConsumerWidget {
               ),
             ],
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildInstansiBreakdown(
+    BuildContext context,
+    AsyncValue<Map<String, ({int total, int hadir, int tidak, double rate})>>
+    instansiStatsAsync,
+  ) {
+    return instansiStatsAsync.when(
+      data: (instansiStats) {
+        if (instansiStats.isEmpty) return const SizedBox.shrink();
+        final colorScheme = Theme.of(context).colorScheme;
+        final entries = instansiStats.entries.toList()
+          ..sort((a, b) => b.value.total.compareTo(a.value.total));
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Statistik per Instansi',
+              style: Theme.of(context).textTheme.titleMedium
+                  ?.copyWith(fontWeight: FontWeight.w600),
+            ),
+            const SizedBox(height: 12),
+            Card(
+              elevation: 0,
+              color: colorScheme.surfaceContainerHighest,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: ListView.separated(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: entries.length,
+                separatorBuilder: (context, index) =>
+                    const Divider(height: 1, color: Colors.transparent),
+                itemBuilder: (context, index) {
+                  final entry = entries[index];
+                  final stat = entry.value;
+                  final rateColor = stat.rate >= 75
+                      ? Colors.green
+                      : stat.rate >= 50
+                      ? Colors.orange
+                      : Colors.red;
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 12,
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                entry.key,
+                                style: Theme.of(context).textTheme.titleSmall
+                                    ?.copyWith(fontWeight: FontWeight.w600),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                'Total: ${stat.total} | Hadir: ${stat.hadir} | Tidak: ${stat.tidak}',
+                                style: Theme.of(context).textTheme.bodySmall
+                                    ?.copyWith(
+                                      color: colorScheme.onSurfaceVariant,
+                                    ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Text(
+                          '${stat.rate.toStringAsFixed(1)}%',
+                          style: Theme.of(context).textTheme.titleMedium
+                              ?.copyWith(
+                                fontWeight: FontWeight.w700,
+                                color: rateColor,
+                              ),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
+            ),
+          ],
+        );
+      },
+      loading: () => const Center(
+        child: Padding(
+          padding: EdgeInsets.all(16),
+          child: CircularProgressIndicator(),
+        ),
+      ),
+      error: (err, _) => Padding(
+        padding: const EdgeInsets.all(16),
+        child: Text(
+          'Gagal memuat statistik instansi: $err',
+          style: TextStyle(color: Theme.of(context).colorScheme.error),
         ),
       ),
     );
