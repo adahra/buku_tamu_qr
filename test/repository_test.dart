@@ -522,4 +522,56 @@ void main() {
       expect(count, 5);
     });
   });
+
+  group('GuestRepository - getStats', () {
+    test('returns todayCount, thisWeekCount, uniqueInstansiCount', () async {
+      final now = DateTime.now();
+      final startOfToday = DateTime(now.year, now.month, now.day);
+      final startOfWeek = startOfToday.subtract(
+        Duration(days: startOfToday.weekday - DateTime.monday),
+      );
+
+      final scannedAts = <int>[
+        now.millisecondsSinceEpoch, // today, PT ABC
+        startOfWeek.millisecondsSinceEpoch, // week start, CV XYZ
+        startOfWeek
+            .subtract(const Duration(days: 1))
+            .millisecondsSinceEpoch, // last week, PT ABC
+        now.millisecondsSinceEpoch, // today, null instansi
+      ];
+      final instansis = <String?>['PT ABC', 'CV XYZ', 'PT ABC', null];
+
+      for (var i = 0; i < scannedAts.length; i++) {
+        await database.into(database.guests).insert(
+          GuestsCompanion(
+            qrPayload: Value('{"id":"T$i"}'),
+            nama: Value('Guest $i'),
+            instansi: Value(instansis[i]),
+            scannedAt: Value(scannedAts[i]),
+            createdAt: Value(scannedAts[i]),
+            kehadiran: Value(i.isEven),
+          ),
+        );
+      }
+
+      final stats = await repository.getStats();
+
+      final expectedToday = scannedAts
+          .where((ms) => ms >= startOfToday.millisecondsSinceEpoch)
+          .length;
+      final expectedWeek = scannedAts
+          .where((ms) => ms >= startOfWeek.millisecondsSinceEpoch)
+          .length;
+      final expectedInstansi = instansis
+          .where((s) => s != null && s.isNotEmpty)
+          .toSet()
+          .length;
+
+      expect(stats.total, 4);
+      expect(stats.todayCount, expectedToday);
+      expect(stats.thisWeekCount, expectedWeek);
+      expect(stats.uniqueInstansiCount, expectedInstansi);
+      expect(stats.uniqueInstansiCount, 2);
+    });
+  });
 }

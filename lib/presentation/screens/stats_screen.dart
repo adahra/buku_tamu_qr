@@ -106,7 +106,7 @@ class StatsScreen extends ConsumerWidget {
 
   Widget _buildStatsContent(
     BuildContext context,
-    ({int total, int hadir, int tidak, double rate, int? peakHour}) stats,
+    ({int total, int hadir, int tidak, double rate, int? peakHour, int todayCount, int thisWeekCount, int uniqueInstansiCount}) stats,
     AsyncValue<Map<String, ({int total, int hadir, int tidak, double rate})>>
     instansiStatsAsync,
   ) {
@@ -120,6 +120,8 @@ class StatsScreen extends ConsumerWidget {
             children: [
               // Summary cards
               _buildSummaryCards(context, stats),
+              const SizedBox(height: 12),
+              _buildAdditionalStatsCards(context, stats),
               const SizedBox(height: 24),
 
               // Attendance rate
@@ -147,7 +149,7 @@ class StatsScreen extends ConsumerWidget {
 
   Widget _buildSummaryCards(
     BuildContext context,
-    ({int total, int hadir, int tidak, double rate, int? peakHour}) stats,
+    ({int total, int hadir, int tidak, double rate, int? peakHour, int todayCount, int thisWeekCount, int uniqueInstansiCount}) stats,
   ) {
     return Row(
       children: [
@@ -181,9 +183,44 @@ class StatsScreen extends ConsumerWidget {
     );
   }
 
+  Widget _buildAdditionalStatsCards(
+    BuildContext context,
+    ({int total, int hadir, int tidak, double rate, int? peakHour, int todayCount, int thisWeekCount, int uniqueInstansiCount}) stats,
+  ) {
+    return Row(
+      children: [
+        Expanded(
+          child: _StatCard(
+            label: 'Hari Ini',
+            value: stats.todayCount.toString(),
+            icon: Icons.today,
+            color: Colors.blue,
+          ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: _StatCard(
+            label: 'Minggu Ini',
+            value: stats.thisWeekCount.toString(),
+            icon: Icons.date_range,
+            color: Colors.teal,
+          ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: _StatCard(
+            label: 'Instansi',
+            value: stats.uniqueInstansiCount.toString(),
+            icon: Icons.business,
+            color: Colors.indigo,
+          ),
+        ),
+      ],
+    );
+  }
   Widget _buildRateCard(
     BuildContext context,
-    ({int total, int hadir, int tidak, double rate, int? peakHour}) stats,
+    ({int total, int hadir, int tidak, double rate, int? peakHour, int todayCount, int thisWeekCount, int uniqueInstansiCount}) stats,
   ) {
     final colorScheme = Theme.of(context).colorScheme;
 
@@ -253,7 +290,7 @@ class StatsScreen extends ConsumerWidget {
 
   Widget _buildPeakHourCard(
     BuildContext context,
-    ({int total, int hadir, int tidak, double rate, int? peakHour}) stats,
+    ({int total, int hadir, int tidak, double rate, int? peakHour, int todayCount, int thisWeekCount, int uniqueInstansiCount}) stats,
   ) {
     final colorScheme = Theme.of(context).colorScheme;
 
@@ -312,7 +349,7 @@ class StatsScreen extends ConsumerWidget {
 
   Widget _buildDetailsCard(
     BuildContext context,
-    ({int total, int hadir, int tidak, double rate, int? peakHour}) stats,
+    ({int total, int hadir, int tidak, double rate, int? peakHour, int todayCount, int thisWeekCount, int uniqueInstansiCount}) stats,
   ) {
     final colorScheme = Theme.of(context).colorScheme;
 

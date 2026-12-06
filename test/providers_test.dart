@@ -180,6 +180,9 @@ void main() {
       );
       expect(statsBefore.total, 1);
       expect(instansiBefore['PT ABC']?.total, 1);
+      expect(statsBefore.todayCount, 1);
+      expect(statsBefore.thisWeekCount, 1);
+      expect(statsBefore.uniqueInstansiCount, 1);
 
       await database
           .into(database.guests)
@@ -215,6 +218,9 @@ void main() {
       expect(instansiAfter['PT ABC']?.total, 2);
       expect(instansiAfter['PT ABC']?.hadir, 1);
       expect(instansiAfter['PT ABC']?.tidak, 1);
+      expect(statsAfter.todayCount, 2);
+      expect(statsAfter.thisWeekCount, 2);
+      expect(statsAfter.uniqueInstansiCount, 1);
     });
   });
 }
