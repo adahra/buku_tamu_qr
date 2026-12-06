@@ -575,6 +575,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               ]
             : [
                 IconButton(
+                  icon: const Icon(Icons.desktop_windows_outlined),
+                  tooltip: 'Mode Kiosk',
+                  onPressed: () => context.push('/kiosk'),
+                ),
+                IconButton(
                   icon: const Icon(Icons.sort),
                   onPressed: () => _showSortSheet(context),
                   tooltip: 'Urutkan',

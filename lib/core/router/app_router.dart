@@ -5,6 +5,7 @@ import 'package:hadir/domain/models/guest.dart';
 import 'package:hadir/domain/models/qr_payload.dart';
 import 'package:hadir/presentation/screens/home_screen.dart';
 import 'package:hadir/presentation/screens/scan_screen.dart';
+import 'package:hadir/presentation/screens/kiosk_screen.dart';
 import 'package:hadir/presentation/screens/form_screen.dart';
 import 'package:hadir/presentation/screens/import_screen.dart';
 import 'package:hadir/presentation/screens/guest_detail_screen.dart';
@@ -63,6 +64,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) {
           final extra = state.extra as Map<String, dynamic>?;
           final rawPayload = extra?['qrPayload'];
+          final kioskMode = extra?['kioskMode'] == true;
           QrPayload? qrPayload;
           if (rawPayload is QrPayload) {
             qrPayload = rawPayload;
@@ -73,7 +75,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               qrPayload = null;
             }
           }
-          return FormScreen(qrPayload: qrPayload);
+          return FormScreen(qrPayload: qrPayload, kioskMode: kioskMode);
         },
       ),
       GoRoute(
@@ -102,6 +104,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/scan',
         parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) => const ScanScreen(),
+      ),
+      GoRoute(
+        path: '/kiosk',
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => const KioskScreen(),
       ),
       GoRoute(
         path: '/pin-change',
