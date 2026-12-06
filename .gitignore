@@ -57,3 +57,5 @@ video_capture/
 video_studio/
 
 *mp4
+
+*.wav
