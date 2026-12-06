@@ -1,4 +1,5 @@
 import 'package:hadir/core/constants/breakpoints.dart';
+import 'package:hadir/core/models/filter_params.dart';
 
 import 'dart:typed_data';
 
@@ -43,6 +44,16 @@ class MoreScreen extends ConsumerWidget {
                       ),
                       trailing: const Icon(Icons.chevron_right),
                       onTap: () => _exportCsv(context, ref),
+                    ),
+                    const Divider(height: 1, indent: 16, endIndent: 16),
+                    ListTile(
+                      leading: const Icon(Icons.filter_alt_outlined),
+                      title: const Text('Ekspor CSV (Filter)'),
+                      subtitle: const Text(
+                        'Ekspor data tamu sesuai filter aktif',
+                      ),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => _exportFilteredCsv(context, ref),
                     ),
                   ],
                 ),
@@ -122,6 +133,45 @@ class MoreScreen extends ConsumerWidget {
         ],
       ),
     );
+  }
+
+  Future<void> _exportFilteredCsv(BuildContext context, WidgetRef ref) async {
+    final params = ref.read(filterParamsProvider);
+    final exportParams = FilterParams(
+      searchQuery: params.searchQuery,
+      kehadiranFilter: params.kehadiranFilter,
+      dateRangeStart: params.dateRangeStart,
+      dateRangeEnd: params.dateRangeEnd,
+      noMejaFilter: params.noMejaFilter,
+      sortBy: params.sortBy,
+      sortAsc: params.sortAsc,
+      limit: null,
+      offset: null,
+    );
+    try {
+      final guests = await ref
+          .read(guestRepositoryProvider)
+          .getFiltered(exportParams);
+      final csv = exportGuestsToCsv(guests);
+      final bytes = Uint8List.fromList(csv.codeUnits);
+      await SharePlus.instance.share(
+        ShareParams(
+          text: 'Data Tamu (Filter Aktif)',
+          files: [
+            XFile.fromData(
+              bytes,
+              name:
+                  'tamu_filter_${DateTime.now().toIso8601String().split('T').first}.csv',
+            ),
+          ],
+        ),
+      );
+    } catch (e) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Error: $e'), backgroundColor: Colors.red),
+      );
+    }
   }
 
   Future<void> _confirmClearAll(BuildContext context, WidgetRef ref) async {

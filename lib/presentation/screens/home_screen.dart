@@ -460,10 +460,21 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   Future<void> _exportFiltered() async {
     final params = ref.read(filterParamsProvider);
+    final exportParams = FilterParams(
+      searchQuery: params.searchQuery,
+      kehadiranFilter: params.kehadiranFilter,
+      dateRangeStart: params.dateRangeStart,
+      dateRangeEnd: params.dateRangeEnd,
+      noMejaFilter: params.noMejaFilter,
+      sortBy: params.sortBy,
+      sortAsc: params.sortAsc,
+      limit: null,
+      offset: null,
+    );
     try {
       final guests = await ref
           .read(guestRepositoryProvider)
-          .getFiltered(params);
+          .getFiltered(exportParams);
       final csv = exportGuestsToCsv(guests);
       final bytes = Uint8List.fromList(csv.codeUnits);
       await SharePlus.instance.share(
