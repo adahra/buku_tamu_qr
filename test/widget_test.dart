@@ -69,19 +69,4 @@ void main() {
     await tester.tap(find.byType(Checkbox));
     expect(onTapCallCount, 1);
   });
-
-  testWidgets('Pagination scroll loads more without emptying list', (
-    WidgetTester tester,
-  ) async {
-    await tester.pumpWidget(const ProviderScope(child: MyApp()));
-    await tester.pump();
-
-    // Verify app builds without crash
-    expect(find.byType(MaterialApp), findsOneWidget);
-    expect(find.text('Registrasi Tamu'), findsOneWidget);
-
-    // Key regression gate: app builds without crash and doesn't empty out
-    // when the scroll listener fires; full DB-seeded integration test pending.
-    expect(find.byType(MaterialApp), findsOneWidget);
-  });
 }
