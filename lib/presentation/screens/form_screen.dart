@@ -10,8 +10,9 @@ import 'package:hadir/presentation/widgets/form_text_fields.dart';
 
 class FormScreen extends ConsumerStatefulWidget {
   final QrPayload? qrPayload;
+  final bool kioskMode;
 
-  const FormScreen({super.key, this.qrPayload});
+  const FormScreen({super.key, this.qrPayload, this.kioskMode = false});
 
   @override
   ConsumerState<FormScreen> createState() => _FormScreenState();
@@ -75,14 +76,22 @@ class _FormScreenState extends ConsumerState<FormScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            result.isDuplicate
-                ? 'Re-check-in: ${result.guest.nama}'
-                : 'Tamu berhasil disimpan',
+            widget.kioskMode
+                ? (result.isDuplicate
+                    ? 'Re-check-in: ${result.guest.nama}'
+                    : 'Tamu berhasil disimpan — siap scan berikutnya')
+                : (result.isDuplicate
+                    ? 'Re-check-in: ${result.guest.nama}'
+                    : 'Tamu berhasil disimpan'),
           ),
           backgroundColor: result.isDuplicate ? Colors.orange : Colors.green,
         ),
       );
-      context.go('/');
+      if (widget.kioskMode) {
+        context.pop();
+      } else {
+        context.go('/');
+      }
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
