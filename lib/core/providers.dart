@@ -54,7 +54,16 @@ final guestListProvider = FutureProvider<List<GuestModel>>((ref) {
 /// Watches filteredGuestCountProvider to trigger refresh when guest count changes
 final statsProvider =
     FutureProvider<
-      ({int total, int hadir, int tidak, double rate, int? peakHour, int todayCount, int thisWeekCount, int uniqueInstansiCount})
+      ({
+        int total,
+        int hadir,
+        int tidak,
+        double rate,
+        int? peakHour,
+        int todayCount,
+        int thisWeekCount,
+        int uniqueInstansiCount,
+      })
     >((ref) async {
       // Watch filteredGuestCountProvider (lighter than full guest list)
       ref.watch(filteredGuestCountProvider(const FilterParams()));

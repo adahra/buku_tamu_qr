@@ -78,11 +78,11 @@ class _FormScreenState extends ConsumerState<FormScreen> {
           content: Text(
             widget.kioskMode
                 ? (result.isDuplicate
-                    ? 'Re-check-in: ${result.guest.nama}'
-                    : 'Tamu berhasil disimpan — siap scan berikutnya')
+                      ? 'Re-check-in: ${result.guest.nama}'
+                      : 'Tamu berhasil disimpan — siap scan berikutnya')
                 : (result.isDuplicate
-                    ? 'Re-check-in: ${result.guest.nama}'
-                    : 'Tamu berhasil disimpan'),
+                      ? 'Re-check-in: ${result.guest.nama}'
+                      : 'Tamu berhasil disimpan'),
           ),
           backgroundColor: result.isDuplicate ? Colors.orange : Colors.green,
         ),

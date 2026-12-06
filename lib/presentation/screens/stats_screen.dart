@@ -106,7 +106,17 @@ class StatsScreen extends ConsumerWidget {
 
   Widget _buildStatsContent(
     BuildContext context,
-    ({int total, int hadir, int tidak, double rate, int? peakHour, int todayCount, int thisWeekCount, int uniqueInstansiCount}) stats,
+    ({
+      int total,
+      int hadir,
+      int tidak,
+      double rate,
+      int? peakHour,
+      int todayCount,
+      int thisWeekCount,
+      int uniqueInstansiCount,
+    })
+    stats,
     AsyncValue<Map<String, ({int total, int hadir, int tidak, double rate})>>
     instansiStatsAsync,
   ) {
@@ -149,7 +159,17 @@ class StatsScreen extends ConsumerWidget {
 
   Widget _buildSummaryCards(
     BuildContext context,
-    ({int total, int hadir, int tidak, double rate, int? peakHour, int todayCount, int thisWeekCount, int uniqueInstansiCount}) stats,
+    ({
+      int total,
+      int hadir,
+      int tidak,
+      double rate,
+      int? peakHour,
+      int todayCount,
+      int thisWeekCount,
+      int uniqueInstansiCount,
+    })
+    stats,
   ) {
     return Row(
       children: [
@@ -185,7 +205,17 @@ class StatsScreen extends ConsumerWidget {
 
   Widget _buildAdditionalStatsCards(
     BuildContext context,
-    ({int total, int hadir, int tidak, double rate, int? peakHour, int todayCount, int thisWeekCount, int uniqueInstansiCount}) stats,
+    ({
+      int total,
+      int hadir,
+      int tidak,
+      double rate,
+      int? peakHour,
+      int todayCount,
+      int thisWeekCount,
+      int uniqueInstansiCount,
+    })
+    stats,
   ) {
     return Row(
       children: [
@@ -218,9 +248,20 @@ class StatsScreen extends ConsumerWidget {
       ],
     );
   }
+
   Widget _buildRateCard(
     BuildContext context,
-    ({int total, int hadir, int tidak, double rate, int? peakHour, int todayCount, int thisWeekCount, int uniqueInstansiCount}) stats,
+    ({
+      int total,
+      int hadir,
+      int tidak,
+      double rate,
+      int? peakHour,
+      int todayCount,
+      int thisWeekCount,
+      int uniqueInstansiCount,
+    })
+    stats,
   ) {
     final colorScheme = Theme.of(context).colorScheme;
 
@@ -290,7 +331,17 @@ class StatsScreen extends ConsumerWidget {
 
   Widget _buildPeakHourCard(
     BuildContext context,
-    ({int total, int hadir, int tidak, double rate, int? peakHour, int todayCount, int thisWeekCount, int uniqueInstansiCount}) stats,
+    ({
+      int total,
+      int hadir,
+      int tidak,
+      double rate,
+      int? peakHour,
+      int todayCount,
+      int thisWeekCount,
+      int uniqueInstansiCount,
+    })
+    stats,
   ) {
     final colorScheme = Theme.of(context).colorScheme;
 
@@ -349,7 +400,17 @@ class StatsScreen extends ConsumerWidget {
 
   Widget _buildDetailsCard(
     BuildContext context,
-    ({int total, int hadir, int tidak, double rate, int? peakHour, int todayCount, int thisWeekCount, int uniqueInstansiCount}) stats,
+    ({
+      int total,
+      int hadir,
+      int tidak,
+      double rate,
+      int? peakHour,
+      int todayCount,
+      int thisWeekCount,
+      int uniqueInstansiCount,
+    })
+    stats,
   ) {
     final colorScheme = Theme.of(context).colorScheme;
 

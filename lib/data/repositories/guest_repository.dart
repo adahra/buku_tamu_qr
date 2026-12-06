@@ -240,7 +240,18 @@ class GuestRepository {
   }
 
   /// Returns stats: total, hadir, tidak, rate, todayCount, thisWeekCount, uniqueInstansiCount
-  Future<({int total, int hadir, int tidak, double rate, int todayCount, int thisWeekCount, int uniqueInstansiCount})> getStats() async {
+  Future<
+    ({
+      int total,
+      int hadir,
+      int tidak,
+      double rate,
+      int todayCount,
+      int thisWeekCount,
+      int uniqueInstansiCount,
+    })
+  >
+  getStats() async {
     final totalQuery = _db.selectOnly(_db.guests)
       ..addColumns([_db.guests.id.count()]);
     final totalResult = await totalQuery.getSingle();
@@ -260,25 +271,39 @@ class GuestRepository {
 
     final now = DateTime.now();
     final startOfToday = DateTime(now.year, now.month, now.day);
-    final startOfWeek = startOfToday.subtract(Duration(days: startOfToday.weekday - DateTime.monday));
+    final startOfWeek = startOfToday.subtract(
+      Duration(days: startOfToday.weekday - DateTime.monday),
+    );
 
     final todayQuery = _db.selectOnly(_db.guests)
       ..addColumns([_db.guests.id.count()])
-      ..where(_db.guests.scannedAt.isBiggerOrEqualValue(startOfToday.millisecondsSinceEpoch));
+      ..where(
+        _db.guests.scannedAt.isBiggerOrEqualValue(
+          startOfToday.millisecondsSinceEpoch,
+        ),
+      );
     final todayResult = await todayQuery.getSingle();
     final todayCount = todayResult.read(_db.guests.id.count()) ?? 0;
 
     final thisWeekQuery = _db.selectOnly(_db.guests)
       ..addColumns([_db.guests.id.count()])
-      ..where(_db.guests.scannedAt.isBiggerOrEqualValue(startOfWeek.millisecondsSinceEpoch));
+      ..where(
+        _db.guests.scannedAt.isBiggerOrEqualValue(
+          startOfWeek.millisecondsSinceEpoch,
+        ),
+      );
     final thisWeekResult = await thisWeekQuery.getSingle();
     final thisWeekCount = thisWeekResult.read(_db.guests.id.count()) ?? 0;
 
     final uniqueInstansiQuery = _db.selectOnly(_db.guests)
       ..addColumns([_db.guests.instansi.count(distinct: true)])
-      ..where(_db.guests.instansi.isNotNull() & _db.guests.instansi.isNotValue(''));
+      ..where(
+        _db.guests.instansi.isNotNull() & _db.guests.instansi.isNotValue(''),
+      );
     final uniqueInstansiResult = await uniqueInstansiQuery.getSingle();
-    final uniqueInstansiCount = uniqueInstansiResult.read(_db.guests.instansi.count(distinct: true)) ?? 0;
+    final uniqueInstansiCount =
+        uniqueInstansiResult.read(_db.guests.instansi.count(distinct: true)) ??
+        0;
 
     final rate = total > 0 ? (hadir / total) * 100 : 0.0;
 

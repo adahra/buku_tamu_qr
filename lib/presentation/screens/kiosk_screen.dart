@@ -110,7 +110,10 @@ class _KioskScreenState extends State<KioskScreen> with WidgetsBindingObserver {
       HapticFeedback.mediumImpact();
       SystemSound.play(SystemSoundType.click);
       if (!mounted) return;
-      await context.push('/form', extra: {'qrPayload': payload, 'kioskMode': true});
+      await context.push(
+        '/form',
+        extra: {'qrPayload': payload, 'kioskMode': true},
+      );
       if (!mounted) return;
       await controller?.start();
     } catch (e) {

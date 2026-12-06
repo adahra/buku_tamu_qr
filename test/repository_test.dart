@@ -542,16 +542,18 @@ void main() {
       final instansis = <String?>['PT ABC', 'CV XYZ', 'PT ABC', null];
 
       for (var i = 0; i < scannedAts.length; i++) {
-        await database.into(database.guests).insert(
-          GuestsCompanion(
-            qrPayload: Value('{"id":"T$i"}'),
-            nama: Value('Guest $i'),
-            instansi: Value(instansis[i]),
-            scannedAt: Value(scannedAts[i]),
-            createdAt: Value(scannedAts[i]),
-            kehadiran: Value(i.isEven),
-          ),
-        );
+        await database
+            .into(database.guests)
+            .insert(
+              GuestsCompanion(
+                qrPayload: Value('{"id":"T$i"}'),
+                nama: Value('Guest $i'),
+                instansi: Value(instansis[i]),
+                scannedAt: Value(scannedAts[i]),
+                createdAt: Value(scannedAts[i]),
+                kehadiran: Value(i.isEven),
+              ),
+            );
       }
 
       final stats = await repository.getStats();
