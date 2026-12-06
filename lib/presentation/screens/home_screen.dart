@@ -545,10 +545,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final filterParams = ref.watch(filterParamsProvider);
     final shouldResetLimit = _prevFilterParams != filterParams;
     _prevFilterParams = filterParams;
-    final effectiveParams = filterParams.copyWith(
-      limit: shouldResetLimit ? 20 : _pageLimit,
-      offset: 0,
-    );
+    if (shouldResetLimit) _pageLimit = 20;
+    final effectiveParams = filterParams.copyWith(limit: _pageLimit, offset: 0);
     final guestsAsync = ref.watch(filteredGuestListProvider(effectiveParams));
     final countAsync = ref.watch(filteredGuestCountProvider(filterParams));
 
