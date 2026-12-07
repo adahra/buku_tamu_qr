@@ -91,6 +91,12 @@ final statsByInstansiProvider =
       return repo.getStatsByInstansi();
     });
 
+/// Hourly scan counts map (hour -> scan count, 0-23) for timeline.
+final hourlyScanCountProvider = FutureProvider<Map<int, int>>((ref) async {
+  final repo = ref.watch(guestRepositoryProvider);
+  return repo.getHourlyScanCounts();
+});
+
 /// Extension on WidgetRef to invalidate all guest-related list providers.
 extension GuestProviders on WidgetRef {
   void invalidateGuestLists() {

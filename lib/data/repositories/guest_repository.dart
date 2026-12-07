@@ -365,6 +365,24 @@ class GuestRepository {
     return hourCounts.entries.reduce((a, b) => a.value > b.value ? a : b).key;
   }
 
+  /// Returns map of hour (0-23) -> scan count for all guests.
+  /// Useful for hourly timeline and peak hour analysis.
+  Future<Map<int, int>> getHourlyScanCounts() async {
+    final query = _db.selectOnly(_db.guests)
+      ..addColumns([_db.guests.scannedAt])
+      ..where(_db.guests.scannedAt.isNotNull());
+    final rows = await query.get();
+    final hourCounts = <int, int>{};
+    for (final row in rows) {
+      final scannedAtMs = row.read(_db.guests.scannedAt);
+      if (scannedAtMs != null) {
+        final hour = DateTime.fromMillisecondsSinceEpoch(scannedAtMs).hour;
+        hourCounts[hour] = (hourCounts[hour] ?? 0) + 1;
+      }
+    }
+    return hourCounts;
+  }
+
   /// Save PIN to AppSettings
   Future<void> savePin(String pin) async {
     await _db

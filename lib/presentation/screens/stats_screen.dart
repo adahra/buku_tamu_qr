@@ -15,6 +15,7 @@ class StatsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final statsAsync = ref.watch(statsProvider);
     final instansiStatsAsync = ref.watch(statsByInstansiProvider);
+    final hourlyCountsAsync = ref.watch(hourlyScanCountProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -28,13 +29,18 @@ class StatsScreen extends ConsumerWidget {
           ),
           IconButton(
             icon: const Icon(Icons.picture_as_pdf),
-            tooltip: 'Ekspor Statistik PDF',
+            tooltip: 'Ekspor Laporan PDF',
             onPressed: () => _exportStatsPdf(context, ref),
           ),
         ],
       ),
       body: statsAsync.when(
-        data: (stats) => _buildStatsContent(context, stats, instansiStatsAsync),
+        data: (stats) => _buildStatsContent(
+          context,
+          stats,
+          instansiStatsAsync,
+          hourlyCountsAsync,
+        ),
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (err, stack) => Center(
           child: Column(
@@ -45,7 +51,10 @@ class StatsScreen extends ConsumerWidget {
               Text('Gagal memuat statistik: $err'),
               const SizedBox(height: 16),
               FilledButton(
-                onPressed: () => ref.invalidate(statsProvider),
+                onPressed: () {
+                  ref.invalidate(statsProvider);
+                  ref.invalidate(hourlyScanCountProvider);
+                },
                 child: const Text('Coba Lagi'),
               ),
             ],
@@ -55,25 +64,107 @@ class StatsScreen extends ConsumerWidget {
     );
   }
 
+  Future<_ReportMeta?> _showReportMetaDialog(BuildContext context) async {
+    final nameCtrl = TextEditingController();
+    final dateCtrl = TextEditingController(
+      text: DateTime.now().toIso8601String().split('T').first,
+    );
+    final locationCtrl = TextEditingController();
+    final result = await showDialog<_ReportMeta>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Info Laporan Acara'),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: nameCtrl,
+                decoration: const InputDecoration(
+                  labelText: 'Nama acara *',
+                  hintText: 'Contoh: Resepsi Pernikahan',
+                ),
+                textCapitalization: TextCapitalization.words,
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: dateCtrl,
+                decoration: const InputDecoration(
+                  labelText: 'Tanggal',
+                  hintText: 'YYYY-MM-DD',
+                ),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: locationCtrl,
+                decoration: const InputDecoration(
+                  labelText: 'Lokasi / Catatan (opsional)',
+                ),
+                textCapitalization: TextCapitalization.sentences,
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Batal'),
+          ),
+          FilledButton(
+            onPressed: () {
+              final name = nameCtrl.text.trim();
+              if (name.isEmpty) return;
+              Navigator.pop(
+                ctx,
+                _ReportMeta(
+                  eventName: name,
+                  eventDate: dateCtrl.text.trim(),
+                  eventLocation: locationCtrl.text.trim(),
+                ),
+              );
+            },
+            child: const Text('Lanjut'),
+          ),
+        ],
+      ),
+    );
+    nameCtrl.dispose();
+    dateCtrl.dispose();
+    locationCtrl.dispose();
+    return result;
+  }
+
   Future<void> _exportStatsCsv(BuildContext context, WidgetRef ref) async {
+    final meta = await _showReportMetaDialog(context);
+    if (meta == null || !context.mounted) return;
     final instansiStats = await ref.read(statsByInstansiProvider.future);
+    final stats = await ref.read(statsProvider.future);
+    final hourlyCounts = await ref.read(hourlyScanCountProvider.future);
+    final guests = await ref.read(guestListProvider.future);
     if (!context.mounted) return;
-    if (instansiStats.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Belum ada data statistik')));
+    if (guests.isEmpty) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Belum ada data tamu')));
       return;
     }
-    final csv = exportStatsToCsv(instansiStats);
+    final csv = exportFinalReportCsv(
+      eventName: meta.eventName,
+      eventDate: meta.eventDate,
+      eventLocation: meta.eventLocation,
+      stats: stats,
+      instansiStats: instansiStats,
+      hourlyCounts: hourlyCounts,
+      guests: guests,
+    );
     final bytes = Uint8List.fromList(csv.codeUnits);
     await SharePlus.instance.share(
       ShareParams(
-        text: 'Statistik Kehadiran per Instansi',
+        text: 'Laporan Kehadiran - ${meta.eventName}',
         files: [
           XFile.fromData(
             bytes,
             name:
-                'statistik_kehadiran_${DateTime.now().toIso8601String().split('T').first}.csv',
+                'laporan_${_slug(meta.eventName)}_${DateTime.now().toIso8601String().split('T').first}.csv',
           ),
         ],
       ),
@@ -81,28 +172,46 @@ class StatsScreen extends ConsumerWidget {
   }
 
   Future<void> _exportStatsPdf(BuildContext context, WidgetRef ref) async {
+    final meta = await _showReportMetaDialog(context);
+    if (meta == null || !context.mounted) return;
     final instansiStats = await ref.read(statsByInstansiProvider.future);
+    final stats = await ref.read(statsProvider.future);
+    final hourlyCounts = await ref.read(hourlyScanCountProvider.future);
+    final guests = await ref.read(guestListProvider.future);
     if (!context.mounted) return;
-    if (instansiStats.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Belum ada data statistik')));
+    if (guests.isEmpty) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Belum ada data tamu')));
       return;
     }
-    final bytes = await buildStatsPdf(instansiStats);
+    final bytes = await buildFinalReportPdf(
+      eventName: meta.eventName,
+      eventDate: meta.eventDate,
+      eventLocation: meta.eventLocation,
+      stats: stats,
+      instansiStats: instansiStats,
+      hourlyCounts: hourlyCounts,
+      guests: guests,
+    );
     await SharePlus.instance.share(
       ShareParams(
-        text: 'Statistik Kehadiran per Instansi',
+        text: 'Laporan Kehadiran - ${meta.eventName}',
         files: [
           XFile.fromData(
             bytes,
             name:
-                'statistik_kehadiran_${DateTime.now().toIso8601String().split('T').first}.pdf',
+                'laporan_${_slug(meta.eventName)}_${DateTime.now().toIso8601String().split('T').first}.pdf',
           ),
         ],
       ),
     );
   }
+
+  String _slug(String s) => s
+      .toLowerCase()
+      .replaceAll(RegExp(r'[^a-z0-9]+'), '_')
+      .replaceAll(RegExp(r'_+'), '_')
+      .replaceAll(RegExp(r'^_|_$'), '');
 
   Widget _buildStatsContent(
     BuildContext context,
@@ -119,6 +228,7 @@ class StatsScreen extends ConsumerWidget {
     stats,
     AsyncValue<Map<String, ({int total, int hadir, int tidak, double rate})>>
     instansiStatsAsync,
+    AsyncValue<Map<int, int>> hourlyCountsAsync,
   ) {
     return Center(
       child: ConstrainedBox(
@@ -133,6 +243,14 @@ class StatsScreen extends ConsumerWidget {
               const SizedBox(height: 12),
               _buildAdditionalStatsCards(context, stats),
               const SizedBox(height: 24),
+
+              // Hourly timeline
+              hourlyCountsAsync.when(
+                data: (hourCounts) =>
+                    _buildHourlyTimelineCard(context, hourCounts),
+                loading: () => const SizedBox.shrink(),
+                error: (_, _) => const SizedBox.shrink(),
+              ),
 
               // Attendance rate
               _buildRateCard(context, stats),
@@ -246,6 +364,87 @@ class StatsScreen extends ConsumerWidget {
           ),
         ),
       ],
+    );
+  }
+
+  /// Card showing per-hour scan counts (0-23) sorted by hour.
+  Widget _buildHourlyTimelineCard(
+    BuildContext context,
+    Map<int, int> hourCounts,
+  ) {
+    if (hourCounts.isEmpty) return const SizedBox.shrink();
+    final colorScheme = Theme.of(context).colorScheme;
+    final maxCount = hourCounts.values.fold<int>(0, (a, b) => a > b ? a : b);
+    final hours = hourCounts.keys.toList()..sort();
+    return Card(
+      elevation: 0,
+      color: colorScheme.surfaceContainerHighest,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(Icons.schedule, color: colorScheme.primary, size: 24),
+                const SizedBox(width: 8),
+                Text(
+                  'Timeline Kedatangan per Jam',
+                  style: Theme.of(context).textTheme.titleMedium
+                      ?.copyWith(fontWeight: FontWeight.w600),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            ...hours.map((hour) {
+              final count = hourCounts[hour] ?? 0;
+              final frac = maxCount > 0 ? count / maxCount : 0.0;
+              return Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Row(
+                  children: [
+                    SizedBox(
+                      width: 44,
+                      child: Text(
+                        '${hour.toString().padLeft(2, '0')}:00',
+                        style: Theme.of(context).textTheme.bodySmall
+                            ?.copyWith(fontWeight: FontWeight.w600),
+                      ),
+                    ),
+                    Expanded(
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(4),
+                        child: LinearProgressIndicator(
+                          value: frac,
+                          minHeight: 10,
+                          backgroundColor: colorScheme.surfaceContainer,
+                          color: colorScheme.primary,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    SizedBox(
+                      width: 28,
+                      child: Text(
+                        '$count',
+                        textAlign: TextAlign.right,
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            }),
+            const SizedBox(height: 4),
+            Text(
+              'Total scan tercatat: ${hourCounts.values.fold<int>(0, (a, b) => a + b)}',
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: colorScheme.onSurfaceVariant),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
@@ -645,4 +844,15 @@ class _DetailRow extends StatelessWidget {
       ],
     );
   }
+}
+
+class _ReportMeta {
+  final String eventName;
+  final String eventDate;
+  final String eventLocation;
+  const _ReportMeta({
+    required this.eventName,
+    required this.eventDate,
+    required this.eventLocation,
+  });
 }
