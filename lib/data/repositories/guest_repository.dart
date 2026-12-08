@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 import 'package:hadir/core/models/filter_params.dart';
 import 'package:hadir/data/database/app_database.dart';
 import 'package:hadir/domain/models/guest.dart';
+import 'package:hadir/core/utils/backup_service.dart';
 import 'package:hadir/domain/models/qr_payload.dart';
 
 class GuestRepository {
@@ -398,5 +399,61 @@ class GuestRepository {
       ..where((t) => t.key.equals('app_pin'));
     final result = await query.getSingleOrNull();
     return result?.value ?? '123456';
+  }
+
+  /// Returns raw guest rows for backup (id included).
+  Future<List<Guest>> getAllGuestRows() async {
+    final rows = await _db.select(_db.guests).get();
+    return rows;
+  }
+
+  /// Returns raw settings rows for backup.
+  Future<List<AppSetting>> getAllSettingRows() async {
+    final rows = await _db.select(_db.appSettings).get();
+    return rows;
+  }
+
+  /// Saves key/value in AppSettings.
+  Future<void> setSetting(String key, String value) async {
+    await _db
+        .into(_db.appSettings)
+        .insertOnConflictUpdate(AppSettingsCompanion(key: Value<String>(key), value: Value<String>(value)));
+  }
+
+  /// Returns stored value for key, or null when absent.
+  Future<String?> getSetting(String key) async {
+    final query = _db.select(_db.appSettings)..where((t) => t.key.equals(key));
+    final result = await query.getSingleOrNull();
+    return result?.value;
+  }
+
+  /// Atomically replaces all guests and settings with [payload] data.
+  /// Validation must happen before calling this (parseBackupJson).
+  Future<void> restoreFromBackup(BackupPayload payload) async {
+    await _db.transaction(() async {
+      await _db.delete(_db.guests).go();
+      await _db.delete(_db.appSettings).go();
+
+      for (final s in payload.settings) {
+        await _db
+            .into(_db.appSettings)
+            .insert(AppSettingsCompanion(key: Value<String>(s.key), value: Value<String>(s.value)));
+      }
+
+      for (final g in payload.guests) {
+        await _db
+            .into(_db.guests)
+            .insert(GuestsCompanion.insert(
+              qrPayload: g.qrPayload,
+              nama: g.nama,
+              instansi: Value<String?>(g.instansi),
+              noMeja: Value<String?>(g.noMeja),
+              kehadiran: Value<bool?>(g.kehadiran),
+              scannedAt: g.scannedAt,
+              createdAt: g.createdAt,
+              customFields: Value<String>(g.customFields),
+            ));
+      }
+    });
   }
 }
