@@ -115,8 +115,8 @@
 - **Acceptance**: All assets uploaded to Play Console, no policy violations
 
 ### ISSUE-012: In-App Help & Feedback
-- [ ] "Bantuan" menu: FAQ (offline mode, QR format, printer pairing, backup)
-- [ ] "Kirim Masukan" → opens email intent with device info pre-filled
+- [x] "Bantuan" menu: FAQ (offline mode, QR format, printer pairing, backup)
+- [x] "Kirim Masukan" → opens email intent with device info pre-filled
 - [ ] Version info + changelog link in Settings
 - **Acceptance**: Help accessible from all screens, email works
 
