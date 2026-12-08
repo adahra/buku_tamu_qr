@@ -94,6 +94,9 @@ class _BadgeDesignerScreenState extends ConsumerState<BadgeDesignerScreen> {
   void _updateConfig(BadgeConfig newConfig) {
     setState(() => _config = newConfig);
     ref.read(badgeConfigProvider.notifier).state = newConfig;
+    if (_eventNameController.text != newConfig.eventName) {
+      _eventNameController.text = newConfig.eventName;
+    }
   }
 
   Future<void> _exportPdf() async {
@@ -432,6 +435,7 @@ class _BadgeDesignerScreenState extends ConsumerState<BadgeDesignerScreen> {
                         logoName: _logoName,
                         onPickLogo: _pickLogo,
                         onRemoveLogo: _removeLogo,
+                        eventNameController: _eventNameController,
                       ),
                     ),
                   ),
@@ -463,6 +467,7 @@ class _BadgeDesignerScreenState extends ConsumerState<BadgeDesignerScreen> {
                     logoName: _logoName,
                     onPickLogo: _pickLogo,
                     onRemoveLogo: _removeLogo,
+                    eventNameController: _eventNameController,
                   ),
                 ),
               ),

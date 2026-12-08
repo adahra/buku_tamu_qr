@@ -13,6 +13,7 @@ class BadgeSettingsColumn extends StatelessWidget {
     required this.logoName,
     required this.onPickLogo,
     required this.onRemoveLogo,
+    this.eventNameController,
   });
 
   final BadgeConfig config;
@@ -21,12 +22,31 @@ class BadgeSettingsColumn extends StatelessWidget {
   final String? logoName;
   final VoidCallback onPickLogo;
   final VoidCallback onRemoveLogo;
+  final TextEditingController? eventNameController;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        const Text(
+          'Template Preset',
+          style: TextStyle(fontWeight: FontWeight.w600, fontSize: 18),
+        ),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final name in BadgePreset.names)
+              ActionChip(
+                label: Text(name),
+                onPressed: () => onUpdateConfig(BadgePreset.fromName(name)),
+              ),
+          ],
+        ),
+        const SizedBox(height: 16),
+
         const Text(
           'Logo Event',
           style: TextStyle(fontWeight: FontWeight.w600, fontSize: 18),
@@ -44,6 +64,7 @@ class BadgeSettingsColumn extends StatelessWidget {
           style: TextStyle(fontWeight: FontWeight.w600, fontSize: 18),
         ),
         TextField(
+          controller: eventNameController,
           decoration: const InputDecoration(
             labelText: 'Nama Event',
             hintText: 'Contoh: Seminar Flutter 2024',
