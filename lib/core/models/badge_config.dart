@@ -83,3 +83,34 @@ class BadgeConfig {
 class _Unset {
   const _Unset();
 }
+
+/// Registry of built-in badge design presets. Pure config factory, no IO.
+class BadgePreset {
+  static const List<String> names = [
+    'Pernikahan Classic',
+    'Seminar Corporate',
+    'Ultah Minimalis',
+  ];
+
+  static BadgeConfig fromName(String name) => switch (name) {
+    'Pernikahan Classic' => const BadgeConfig(
+      eventName: 'Pernikahan Classic',
+      qrSizePercent: 0.30,
+      margins: EdgeInsets.all(10),
+      textAlign: TextAlign.center,
+    ),
+    'Seminar Corporate' => const BadgeConfig(
+      eventName: 'Seminar Corporate',
+      qrSizePercent: 0.35,
+      margins: EdgeInsets.all(8),
+      textAlign: TextAlign.start,
+    ),
+    'Ultah Minimalis' => const BadgeConfig(
+      eventName: 'Ultah Minimalis',
+      qrSizePercent: 0.40,
+      margins: EdgeInsets.all(6),
+      textAlign: TextAlign.center,
+    ),
+    _ => const BadgeConfig(),
+  };
+}
