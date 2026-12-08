@@ -51,7 +51,7 @@
 ### ISSUE-005: Badge Designer Polish
 - [ ] Fix QR size slider: persist to `BadgeConfig`, real-time preview update
 - [ ] Add logo upload (gallery/camera) → store as base64 in config
-- [ ] Template presets: "Pernikahan Classic", "Seminar Corporate", "Ultah Minimalis"
+- [x] Template presets: "Pernikahan Classic", "Seminar Corporate", "Ultah Minimalis"
 - [ ] Validate: text overflow handling (ellipsis, maxLines) on all fields
 - [ ] Export badge PDF: A4 2×5 grid (10 badges/page) with cut lines
 - **Acceptance**: Designer produces print-ready PDF, preview matches output
