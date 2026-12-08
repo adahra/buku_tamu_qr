@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:drift/drift.dart';
 import 'package:hadir/data/database/app_database.dart';
 
 class BackupPayload {

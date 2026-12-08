@@ -617,13 +617,7 @@ void main() {
 
     test('invalid payload does not mutate', () async {
       await repository.upsertFromQr(QrPayload(id: 'KEEP', nama: 'Keep'));
-      final invalid = BackupPayload(
-        guests: [],
-        settings: [],
-        appVersion: '',
-        schemaVersion: 4,
-      );
-      // restoreFromBackup with empty payload still wipes; simulate validation error instead
+      // simulate validation error at parse layer before any delete
       expect(() => parseBackupJson('not json'), throwsA(isA<FormatException>()));
       expect(await repository.count(), 1);
     });

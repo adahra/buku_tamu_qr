@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hadir/core/utils/backup_service.dart';
 import 'package:hadir/data/database/app_database.dart';

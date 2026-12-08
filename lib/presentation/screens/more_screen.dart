@@ -2,6 +2,10 @@ import 'package:hadir/core/constants/breakpoints.dart';
 import 'package:hadir/core/models/filter_params.dart';
 
 import 'dart:typed_data';
+import 'dart:convert';
+import 'package:file_picker/file_picker.dart';
+import 'package:hadir/core/constants/app_info.dart';
+import 'package:hadir/core/utils/backup_service.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -56,6 +60,22 @@ class MoreScreen extends ConsumerWidget {
                       ),
                       trailing: const Icon(Icons.chevron_right),
                       onTap: () => _exportFilteredCsv(context, ref),
+                    ),
+                    const Divider(height: 1, indent: 16, endIndent: 16),
+                    ListTile(
+                      leading: const Icon(Icons.backup_outlined),
+                      title: const Text('Backup Data'),
+                      subtitle: const Text('Ekspor semua data ke file JSON'),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => _backupData(context, ref),
+                    ),
+                    const Divider(height: 1, indent: 16, endIndent: 16),
+                    ListTile(
+                      leading: const Icon(Icons.restore_outlined),
+                      title: const Text('Restore Data'),
+                      subtitle: const Text('Ganti semua data dari file backup'),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => _restoreData(context, ref),
                     ),
                   ],
                 ),
@@ -247,6 +267,95 @@ class MoreScreen extends ConsumerWidget {
     final msg = buildFeedbackMessage(version: version, operatingSystem: os);
     SharePlus.instance.share(ShareParams(text: msg));
   }
+
+  Future<void> _backupData(BuildContext context, WidgetRef ref) async {
+    try {
+      final repo = ref.read(guestRepositoryProvider);
+      final db = ref.read(databaseProvider);
+      final guests = await repo.getAllGuestRows();
+      final settings = await repo.getAllSettingRows();
+      final json = buildBackupJson(
+        appVersion: kAppVersion,
+        schemaVersion: db.schemaVersion,
+        guests: guests,
+        settings: settings,
+      );
+      final stamp = DateTime.now()
+          .toIso8601String()
+          .replaceAll(':', '-')
+          .split('.')
+          .first;
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [
+            XFile.fromData(
+              utf8.encode(json),
+              name: 'backup_hadir_$stamp.json',
+              mimeType: 'application/json',
+            ),
+          ],
+          text: 'Backup data Hadir',
+        ),
+      );
+    } catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Gagal backup: $e')));
+      }
+    }
+  }
+
+  Future<void> _restoreData(BuildContext context, WidgetRef ref) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Restore Data'),
+        content: const Text(
+          'Semua data tamu dan pengaturan saat ini akan DIHAPUS lalu diganti isi file backup. Lanjut?',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('Batal'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text('Lanjut'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+
+    try {
+      final files = await FilePicker.pickFiles(
+        type: FileType.custom,
+        allowedExtensions: ['json'],
+      );
+      if (files.isEmpty) return;
+      final file = files.first;
+      final bytes = await file.readAsBytes();
+      if (bytes.isEmpty) {
+        throw const FormatException('File tidak dapat dibaca');
+      }
+      final payload = parseBackupJson(utf8.decode(bytes));
+      await ref.read(guestRepositoryProvider).restoreFromBackup(payload);
+      ref.invalidateGuestLists();
+      ref.invalidate(pinProvider);
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              'Restore berhasil: ${payload.guests.length} tamu, ${payload.settings.length} pengaturan',
+            ),
+          ),
+        );
+      }
+    } catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Gagal restore: $e')));
+      }
+    }
+  }
 }
-
-
