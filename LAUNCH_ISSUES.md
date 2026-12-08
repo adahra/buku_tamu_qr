@@ -117,7 +117,7 @@
 ### ISSUE-012: In-App Help & Feedback
 - [x] "Bantuan" menu: FAQ (offline mode, QR format, printer pairing, backup)
 - [x] "Kirim Masukan" → opens email intent with device info pre-filled
-- [ ] Version info + changelog link in Settings
+- [x] Version info + changelog link in Settings
 - **Acceptance**: Help accessible from all screens, email works
 
 ---
