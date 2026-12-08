@@ -10,6 +10,8 @@ import 'package:share_plus/share_plus.dart';
 import 'package:hadir/core/providers.dart';
 import 'package:hadir/core/utils/csv_exporter.dart';
 import 'package:hadir/presentation/widgets/pin_verification_dialog.dart';
+import 'package:hadir/core/utils/help_utils.dart';
+import 'dart:io' show Platform;
 
 class MoreScreen extends ConsumerWidget {
   const MoreScreen({super.key});
@@ -95,6 +97,29 @@ class MoreScreen extends ConsumerWidget {
                   subtitle: const Text('Ubah PIN akses aplikasi'),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => context.push('/pin-change'),
+                ),
+              ),
+              const SizedBox(height: 24),
+              _buildSectionHeader(context, 'Bantuan'),
+              Card(
+                child: Column(
+                  children: [
+                    ListTile(
+                      leading: const Icon(Icons.help_outline),
+                      title: const Text('FAQ & Bantuan'),
+                      subtitle: const Text('Offline mode, QR format, printer, backup'),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => context.push('/help'),
+                    ),
+                    const Divider(height: 1, indent: 16, endIndent: 16),
+                    ListTile(
+                      leading: const Icon(Icons.feedback_outlined),
+                      title: const Text('Kirim Masukan'),
+                      subtitle: const Text('Laporkan bug atau saran fitur'),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => _sendFeedback(context, ref),
+                    ),
+                  ],
                 ),
               ),
             ],
@@ -215,4 +240,13 @@ class MoreScreen extends ConsumerWidget {
       }
     }
   }
+
+  Future<void> _sendFeedback(BuildContext context, WidgetRef ref) async {
+    const version = '1.0.0+1';
+    final os = Platform.operatingSystem;
+    final msg = buildFeedbackMessage(version: version, operatingSystem: os);
+    SharePlus.instance.share(ShareParams(text: msg));
+  }
 }
+
+
