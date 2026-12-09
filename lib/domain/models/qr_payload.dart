@@ -4,6 +4,7 @@ import 'package:hadir/core/utils/qr_crypto.dart';
 
 class QrPayload {
   final String id;
+  final String? idUnik;
   final String? nama;
   final String? instansi;
   final String? noMeja;
@@ -12,6 +13,7 @@ class QrPayload {
 
   QrPayload({
     required this.id,
+    this.idUnik,
     this.nama,
     this.instansi,
     this.noMeja,
@@ -51,6 +53,7 @@ class QrPayload {
     }
     return QrPayload(
       id: map['id']?.toString() ?? '',
+      idUnik: map['idUnik']?.toString(),
       nama: map['nama']?.toString(),
       instansi: map['instansi']?.toString(),
       noMeja: map['noMeja']?.toString(),
@@ -73,6 +76,7 @@ class QrPayload {
   String toJson() {
     final map = <String, dynamic>{
       'id': id,
+      if (idUnik != null) 'idUnik': idUnik,
       if (nama != null) 'nama': nama,
       if (instansi != null) 'instansi': instansi,
       if (noMeja != null) 'noMeja': noMeja,
@@ -91,7 +95,7 @@ class QrPayload {
 
   @override
   String toString() =>
-      'QrPayload(id: $id, nama: $nama, instansi: $instansi, noMeja: $noMeja, kehadiran: $kehadiran, customFields: $customFields)';
+      'QrPayload(id: $id, idUnik: $idUnik, nama: $nama, instansi: $instansi, noMeja: $noMeja, kehadiran: $kehadiran, customFields: $customFields)';
 
   @override
   bool operator ==(Object other) =>
@@ -99,6 +103,7 @@ class QrPayload {
       other is QrPayload &&
           runtimeType == other.runtimeType &&
           id == other.id &&
+          idUnik == other.idUnik &&
           nama == other.nama &&
           instansi == other.instansi &&
           noMeja == other.noMeja &&
@@ -108,6 +113,7 @@ class QrPayload {
   @override
   int get hashCode => Object.hash(
     id,
+    idUnik,
     nama,
     instansi,
     noMeja,
@@ -127,7 +133,7 @@ class QrPayload {
 
   int _mapHash(Map<String, dynamic>? map) {
     if (map == null) return 0;
-    int hash = 0;
+    var hash = 0;
     for (final entry in map.entries) {
       hash = (hash * 31) ^ entry.key.hashCode ^ entry.value.hashCode;
     }
@@ -136,6 +142,7 @@ class QrPayload {
 
   QrPayload copyWith({
     String? id,
+    Object? idUnik = const _Unset(),
     Object? nama = const _Unset(),
     Object? instansi = const _Unset(),
     Object? noMeja = const _Unset(),
@@ -144,6 +151,7 @@ class QrPayload {
   }) {
     return QrPayload(
       id: id ?? this.id,
+      idUnik: idUnik is _Unset ? this.idUnik : idUnik as String?,
       nama: nama is _Unset ? this.nama : nama as String?,
       instansi: instansi is _Unset ? this.instansi : instansi as String?,
       noMeja: noMeja is _Unset ? this.noMeja : noMeja as String?,

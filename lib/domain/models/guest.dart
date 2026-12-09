@@ -9,6 +9,7 @@ class GuestModel {
   final String? instansi;
   final String? noMeja;
   final bool? kehadiran;
+  final String? idUnik;
   final DateTime scannedAt;
   final DateTime createdAt;
   final Map<String, dynamic>? customFields;
@@ -20,6 +21,7 @@ class GuestModel {
     this.instansi,
     this.noMeja,
     this.kehadiran,
+    this.idUnik,
     required this.scannedAt,
     required this.createdAt,
     this.customFields,
@@ -37,6 +39,7 @@ class GuestModel {
       instansi: guest.instansi,
       noMeja: guest.noMeja,
       kehadiran: guest.kehadiran,
+      idUnik: guest.idUnik,
       scannedAt: DateTime.fromMillisecondsSinceEpoch(guest.scannedAt),
       createdAt: DateTime.fromMillisecondsSinceEpoch(guest.createdAt),
       customFields: customFields,
@@ -55,6 +58,7 @@ class GuestModel {
       instansi: instansi,
       noMeja: noMeja,
       kehadiran: kehadiran,
+      idUnik: idUnik,
       scannedAt: scannedAt.millisecondsSinceEpoch,
       createdAt: createdAt.millisecondsSinceEpoch,
       customFields: customFieldsJson,
@@ -63,7 +67,7 @@ class GuestModel {
 
   @override
   String toString() =>
-      'GuestModel(id: $id, nama: $nama, instansi: $instansi, noMeja: $noMeja, kehadiran: $kehadiran, scannedAt: $scannedAt, customFields: $customFields)';
+      'GuestModel(id: $id, idUnik: $idUnik, nama: $nama, instansi: $instansi, noMeja: $noMeja, kehadiran: $kehadiran, scannedAt: $scannedAt, customFields: $customFields)';
 
   @override
   bool operator ==(Object other) =>
@@ -76,6 +80,7 @@ class GuestModel {
           instansi == other.instansi &&
           noMeja == other.noMeja &&
           kehadiran == other.kehadiran &&
+          idUnik == other.idUnik &&
           scannedAt == other.scannedAt &&
           createdAt == other.createdAt &&
           _mapEquals(customFields, other.customFields);
@@ -88,6 +93,7 @@ class GuestModel {
     instansi,
     noMeja,
     kehadiran,
+    idUnik,
     scannedAt,
     createdAt,
     _mapHash(customFields),

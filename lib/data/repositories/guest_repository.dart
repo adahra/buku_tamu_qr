@@ -35,8 +35,8 @@ class GuestRepository {
   }
 
   /// Menyimpan tamu dari QR payload.
-  /// - Jika sudah ada (berdasarkan `qrPayload` JSON), data diperbarui dan
-  ///   `isDuplicate` bernilai `true`.
+  /// - Jika sudah ada (berdasarkan `idUnik` jika tersedia, atau `qrPayload` JSON),
+  ///   data diperbarui dan `isDuplicate` bernilai `true`.
   /// - Jika baru, diinsert dan `isDuplicate` bernilai `false`.
   Future<({GuestModel guest, bool isDuplicate})> upsertFromQr(
     QrPayload payload,
@@ -45,12 +45,26 @@ class GuestRepository {
     final epochMs = now.millisecondsSinceEpoch;
     final qrJson = payload.toJson();
 
-    // Cek apakah sudah ada berdasarkan payload JSON (unique constraint)
-    final existing = await (_db.select(
+    // 1. Coba dulu berdasarkan idUnik (jika ada) - ini adalah kunci dedup logis
+    final idUnik = payload.idUnik;
+    Guest? existingByIdUnik;
+    if (idUnik != null && idUnik.isNotEmpty) {
+      existingByIdUnik = await (_db.select(
+        _db.guests,
+      )..where((t) => t.idUnik.equals(idUnik))).getSingleOrNull();
+    }
+
+    // 2. Cari berdasarkan QR payload penuh (untuk data lama tanpa idUnik)
+    final existingByPayload = await (_db.select(
       _db.guests,
     )..where((t) => t.qrPayload.equals(qrJson))).getSingleOrNull();
 
+    // 3. Gunakan result: kalau ada idUnik dan ketemu pakai itu,
+    //    kalau gak ada pakai payload penuh (backward compatible)
+    final Guest? existing = existingByIdUnik ?? existingByPayload;
+
     if (existing != null) {
+      // Perbarui data lama (jika idUnik beda dari payload baru, tetap update scannedAt)
       await (_db.update(
         _db.guests,
       )..where((t) => t.id.equals(existing.id))).write(
@@ -60,6 +74,7 @@ class GuestRepository {
           instansi: Value(payload.instansi),
           noMeja: Value(payload.noMeja),
           kehadiran: Value(payload.kehadiran ?? existing.kehadiran),
+          idUnik: Value(payload.idUnik ?? existing.idUnik),
           scannedAt: Value(epochMs),
         ),
       );
@@ -71,6 +86,7 @@ class GuestRepository {
           instansi: payload.instansi,
           noMeja: payload.noMeja,
           kehadiran: payload.kehadiran ?? existing.kehadiran,
+          idUnik: payload.idUnik ?? existing.idUnik,
           scannedAt: now,
           createdAt: DateTime.fromMillisecondsSinceEpoch(existing.createdAt),
         ),
@@ -78,12 +94,14 @@ class GuestRepository {
       );
     }
 
+    // Insert baru
     final companion = GuestsCompanion(
       qrPayload: Value(qrJson),
       nama: Value(payload.nama ?? ''),
       instansi: Value(payload.instansi),
       noMeja: Value(payload.noMeja),
       kehadiran: Value(payload.kehadiran),
+      idUnik: Value(payload.idUnik),
       scannedAt: Value(epochMs),
       createdAt: Value(epochMs),
     );
@@ -98,6 +116,7 @@ class GuestRepository {
         instansi: payload.instansi,
         noMeja: payload.noMeja,
         kehadiran: payload.kehadiran,
+        idUnik: payload.idUnik,
         scannedAt: now,
         createdAt: now,
       ),
@@ -417,7 +436,12 @@ class GuestRepository {
   Future<void> setSetting(String key, String value) async {
     await _db
         .into(_db.appSettings)
-        .insertOnConflictUpdate(AppSettingsCompanion(key: Value<String>(key), value: Value<String>(value)));
+        .insertOnConflictUpdate(
+          AppSettingsCompanion(
+            key: Value<String>(key),
+            value: Value<String>(value),
+          ),
+        );
   }
 
   /// Returns stored value for key, or null when absent.
@@ -437,22 +461,29 @@ class GuestRepository {
       for (final s in payload.settings) {
         await _db
             .into(_db.appSettings)
-            .insert(AppSettingsCompanion(key: Value<String>(s.key), value: Value<String>(s.value)));
+            .insert(
+              AppSettingsCompanion(
+                key: Value<String>(s.key),
+                value: Value<String>(s.value),
+              ),
+            );
       }
 
       for (final g in payload.guests) {
         await _db
             .into(_db.guests)
-            .insert(GuestsCompanion.insert(
-              qrPayload: g.qrPayload,
-              nama: g.nama,
-              instansi: Value<String?>(g.instansi),
-              noMeja: Value<String?>(g.noMeja),
-              kehadiran: Value<bool?>(g.kehadiran),
-              scannedAt: g.scannedAt,
-              createdAt: g.createdAt,
-              customFields: Value<String>(g.customFields),
-            ));
+            .insert(
+              GuestsCompanion.insert(
+                qrPayload: g.qrPayload,
+                nama: g.nama,
+                instansi: Value<String?>(g.instansi),
+                noMeja: Value<String?>(g.noMeja),
+                kehadiran: Value<bool?>(g.kehadiran),
+                scannedAt: g.scannedAt,
+                createdAt: g.createdAt,
+                customFields: Value<String>(g.customFields),
+              ),
+            );
       }
     });
   }

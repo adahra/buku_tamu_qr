@@ -4,6 +4,7 @@ import 'package:drift/native.dart';
 import 'package:hadir/core/models/filter_params.dart';
 import 'package:hadir/data/database/app_database.dart';
 import 'package:hadir/data/repositories/guest_repository.dart';
+
 import 'dart:convert';
 
 import 'package:hadir/domain/models/qr_payload.dart';
@@ -580,6 +581,101 @@ void main() {
     });
   });
 
+  group('GuestRepository - pagination (infinite scroll)', () {
+    test('increasing limit returns cumulative rows', () async {
+      // Seed 45 guests with distinct scannedAt.
+      for (var i = 0; i < 45; i++) {
+        await repository.upsertFromQr(QrPayload(id: 'G$i', nama: 'Guest $i'));
+      }
+
+      final page1 = await repository.getFiltered(
+        const FilterParams(limit: 20, offset: 0),
+      );
+      final page2 = await repository.getFiltered(
+        const FilterParams(limit: 40, offset: 0),
+      );
+      final page3 = await repository.getFiltered(
+        const FilterParams(limit: 60, offset: 0),
+      );
+
+      expect(page1.length, 20);
+      expect(page2.length, 40);
+      expect(page3.length, 45);
+
+      // Cumulative fetch must keep the earlier rows (list stays anchored
+      // when appending), i.e. page2 contains page1.
+      expect(
+        page1
+            .map((g) => g.id)
+            .toSet()
+            .difference(page2.map((g) => g.id).toSet()),
+        isEmpty,
+      );
+    });
+
+    test('countFiltered returns total independent of limit', () async {
+      for (var i = 0; i < 45; i++) {
+        await repository.upsertFromQr(QrPayload(id: 'C$i', nama: 'Guest $i'));
+      }
+      expect(await repository.countFiltered(const FilterParams(limit: 20)), 45);
+    });
+  });
+
+  group('upsertFromQr - idUnik dedup', () {
+    test(
+      'same idUnik with different id/payload is treated as duplicate',
+      () async {
+        // Simulate: imported from CSV (idUnik = MEJA1L1)
+        final first = await repository.upsertFromQr(
+          QrPayload(
+            id: 'MEJA13L1',
+            idUnik: 'MEJA13L1',
+            nama: 'Ninja',
+            instansi: 'Computa',
+            noMeja: 'MEJA 13',
+            kehadiran: false,
+          ),
+        );
+        expect(first.isDuplicate, false);
+
+        // Simulate: scan QR that carries same logical idUnik but different id value
+        final second = await repository.upsertFromQr(
+          QrPayload(
+            id: '363', // QR-generated ID berbeda
+            idUnik: 'MEJA13L1', // ID unik sama
+            nama: 'Ninja Updated',
+            instansi: 'Computa',
+            noMeja: 'MEJA 13',
+            kehadiran: true,
+          ),
+        );
+
+        expect(second.isDuplicate, true);
+        expect(second.guest.idUnik, 'MEJA13L1');
+        expect(second.guest.nama, 'Ninja Updated');
+        expect(second.guest.kehadiran, true);
+
+        // Must remain 1 record (no new row)
+        final all = await repository.getAll();
+        expect(all.length, 1);
+        expect(all.first.id, first.guest.id); // same DB row
+        expect(all.first.idUnik, 'MEJA13L1');
+      },
+    );
+
+    test(
+      'no idUnik falls back to qrPayload dedup (backward compatible)',
+      () async {
+        final p = QrPayload(id: 'A1', nama: 'A');
+        final first = await repository.upsertFromQr(p);
+        final second = await repository.upsertFromQr(p);
+        expect(first.isDuplicate, false);
+        expect(second.isDuplicate, true);
+        expect((await repository.getAll()).length, 1);
+      },
+    );
+  });
+
   group('backup restore', () {
     test('getAllGuestRows returns rows', () async {
       await repository.upsertFromQr(QrPayload(id: 'A1', nama: 'A'));
@@ -593,18 +689,38 @@ void main() {
       await repository.savePin('999999');
       await repository.setSetting('app_version_seen', 'old');
 
-      final payload = parseBackupJson(jsonEncode({
-        'format': 'hadir_backup',
-        'formatVersion': 1,
-        'guests': [
-          {'qrPayload': '{"id":"NEW1"}', 'nama': 'Baru1', 'instansi': null, 'noMeja': null, 'kehadiran': true, 'scannedAt': 1, 'createdAt': 1, 'customFields': '{}'},
-          {'qrPayload': '{"id":"NEW2"}', 'nama': 'Baru2', 'instansi': 'PT Y', 'noMeja': null, 'kehadiran': false, 'scannedAt': 2, 'createdAt': 2, 'customFields': '{}'},
-        ],
-        'appSettings': [
-          {'key': 'app_pin', 'value': '111111'},
-          {'key': 'app_version_seen', 'value': '1.0.0+1'},
-        ],
-      }));
+      final payload = parseBackupJson(
+        jsonEncode({
+          'format': 'hadir_backup',
+          'formatVersion': 1,
+          'guests': [
+            {
+              'qrPayload': '{"id":"NEW1"}',
+              'nama': 'Baru1',
+              'instansi': null,
+              'noMeja': null,
+              'kehadiran': true,
+              'scannedAt': 1,
+              'createdAt': 1,
+              'customFields': '{}',
+            },
+            {
+              'qrPayload': '{"id":"NEW2"}',
+              'nama': 'Baru2',
+              'instansi': 'PT Y',
+              'noMeja': null,
+              'kehadiran': false,
+              'scannedAt': 2,
+              'createdAt': 2,
+              'customFields': '{}',
+            },
+          ],
+          'appSettings': [
+            {'key': 'app_pin', 'value': '111111'},
+            {'key': 'app_version_seen', 'value': '1.0.0+1'},
+          ],
+        }),
+      );
       await repository.restoreFromBackup(payload);
 
       final rows = await repository.getAllGuestRows();
@@ -618,7 +734,10 @@ void main() {
     test('invalid payload does not mutate', () async {
       await repository.upsertFromQr(QrPayload(id: 'KEEP', nama: 'Keep'));
       // simulate validation error at parse layer before any delete
-      expect(() => parseBackupJson('not json'), throwsA(isA<FormatException>()));
+      expect(
+        () => parseBackupJson('not json'),
+        throwsA(isA<FormatException>()),
+      );
       expect(await repository.count(), 1);
     });
 
@@ -628,5 +747,4 @@ void main() {
       expect(await repository.getSetting('missing'), equals(null));
     });
   });
-
 }
