@@ -38,10 +38,28 @@ void main() {
         appVersion: '1.0.0+1',
         schemaVersion: 4,
         guests: [
-          _guest(id: 1, qr: '{"id":"1"}', nama: 'Budi', instansi: 'PT X', noMeja: '1', kehadiran: true, customFields: '{"vip":true}'),
-          _guest(id: 2, qr: '{"id":"2"}', nama: 'Siti', instansi: null, noMeja: null, kehadiran: null),
+          _guest(
+            id: 1,
+            qr: '{"id":"1"}',
+            nama: 'Budi',
+            instansi: 'PT X',
+            noMeja: '1',
+            kehadiran: true,
+            customFields: '{"vip":true}',
+          ),
+          _guest(
+            id: 2,
+            qr: '{"id":"2"}',
+            nama: 'Siti',
+            instansi: null,
+            noMeja: null,
+            kehadiran: null,
+          ),
         ],
-        settings: [_setting('app_pin', '654321'), _setting('app_version_seen', '1.0.0+1')],
+        settings: [
+          _setting('app_pin', '654321'),
+          _setting('app_version_seen', '1.0.0+1'),
+        ],
       );
       final payload = parseBackupJson(json);
       expect(payload.guests.length, 2);
@@ -60,13 +78,31 @@ void main() {
     });
 
     test('rejects wrong format', () {
-      expect(() => parseBackupJson(jsonEncode({'format': 'other', 'formatVersion': 1, 'guests': [], 'appSettings': []})),
-          throwsA(isA<FormatException>()));
+      expect(
+        () => parseBackupJson(
+          jsonEncode({
+            'format': 'other',
+            'formatVersion': 1,
+            'guests': [],
+            'appSettings': [],
+          }),
+        ),
+        throwsA(isA<FormatException>()),
+      );
     });
 
     test('rejects wrong version', () {
-      expect(() => parseBackupJson(jsonEncode({'format': 'hadir_backup', 'formatVersion': 99, 'guests': [], 'appSettings': []})),
-          throwsA(isA<FormatException>()));
+      expect(
+        () => parseBackupJson(
+          jsonEncode({
+            'format': 'hadir_backup',
+            'formatVersion': 99,
+            'guests': [],
+            'appSettings': [],
+          }),
+        ),
+        throwsA(isA<FormatException>()),
+      );
     });
 
     test('rejects duplicate qrPayload', () {
@@ -74,8 +110,20 @@ void main() {
         'format': 'hadir_backup',
         'formatVersion': 1,
         'guests': [
-          {'qrPayload': '{"id":"1"}', 'nama': 'A', 'scannedAt': 1, 'createdAt': 1, 'customFields': '{}'},
-          {'qrPayload': '{"id":"1"}', 'nama': 'B', 'scannedAt': 2, 'createdAt': 2, 'customFields': '{}'},
+          {
+            'qrPayload': '{"id":"1"}',
+            'nama': 'A',
+            'scannedAt': 1,
+            'createdAt': 1,
+            'customFields': '{}',
+          },
+          {
+            'qrPayload': '{"id":"1"}',
+            'nama': 'B',
+            'scannedAt': 2,
+            'createdAt': 2,
+            'customFields': '{}',
+          },
         ],
         'appSettings': [],
       });

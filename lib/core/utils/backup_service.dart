@@ -29,16 +29,18 @@ String buildBackupJson({
     'exportedAt': DateTime.now().toUtc().toIso8601String(),
     'schemaVersion': schemaVersion,
     'guests': guests
-        .map((g) => {
-              'qrPayload': g.qrPayload,
-              'nama': g.nama,
-              'instansi': g.instansi,
-              'noMeja': g.noMeja,
-              'kehadiran': g.kehadiran,
-              'scannedAt': g.scannedAt,
-              'createdAt': g.createdAt,
-              'customFields': g.customFields,
-            })
+        .map(
+          (g) => {
+            'qrPayload': g.qrPayload,
+            'nama': g.nama,
+            'instansi': g.instansi,
+            'noMeja': g.noMeja,
+            'kehadiran': g.kehadiran,
+            'scannedAt': g.scannedAt,
+            'createdAt': g.createdAt,
+            'customFields': g.customFields,
+          },
+        )
         .toList(),
     'appSettings': settings
         .map((s) => {'key': s.key, 'value': s.value})
@@ -71,24 +73,29 @@ BackupPayload parseBackupJson(String json) {
     final nama = item['nama'];
     final scannedAt = item['scannedAt'];
     final createdAt = item['createdAt'];
-    if (qr is! String || nama is! String || scannedAt is! int || createdAt is! int) {
+    if (qr is! String ||
+        nama is! String ||
+        scannedAt is! int ||
+        createdAt is! int) {
       throw const FormatException('Field guest wajib tidak lengkap');
     }
     if (!seenQr.add(qr)) {
       throw FormatException('qrPayload duplikat dalam backup: $qr');
     }
     final customFields = item['customFields'];
-    guests.add(Guest(
-      id: 0,
-      qrPayload: qr,
-      nama: nama,
-      instansi: item['instansi'] as String?,
-      noMeja: item['noMeja'] as String?,
-      kehadiran: item['kehadiran'] as bool?,
-      scannedAt: scannedAt,
-      createdAt: createdAt,
-      customFields: customFields is String ? customFields : '{}',
-    ));
+    guests.add(
+      Guest(
+        id: 0,
+        qrPayload: qr,
+        nama: nama,
+        instansi: item['instansi'] as String?,
+        noMeja: item['noMeja'] as String?,
+        kehadiran: item['kehadiran'] as bool?,
+        scannedAt: scannedAt,
+        createdAt: createdAt,
+        customFields: customFields is String ? customFields : '{}',
+      ),
+    );
   }
 
   final settings = <AppSetting>[];
@@ -105,7 +112,11 @@ BackupPayload parseBackupJson(String json) {
   return BackupPayload(
     guests: guests,
     settings: settings,
-    appVersion: decoded['appVersion'] is String ? decoded['appVersion'] as String : '',
-    schemaVersion: decoded['schemaVersion'] is int ? decoded['schemaVersion'] as int : 0,
+    appVersion: decoded['appVersion'] is String
+        ? decoded['appVersion'] as String
+        : '',
+    schemaVersion: decoded['schemaVersion'] is int
+        ? decoded['schemaVersion'] as int
+        : 0,
   );
 }
