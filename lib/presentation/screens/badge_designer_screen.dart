@@ -375,11 +375,13 @@ class _BadgeDesignerScreenState extends ConsumerState<BadgeDesignerScreen> {
     if (_config.showQrCode) {
       children.add(pw.SizedBox(height: 8));
       children.add(
-        pw.BarcodeWidget(
-          data: guest.qrPayload,
-          barcode: pw.Barcode.qrCode(),
-          width: badgeWidth * _config.qrSizePercent,
-          height: badgeWidth * _config.qrSizePercent,
+        pw.Center(
+          child: pw.BarcodeWidget(
+            data: guest.qrPayload,
+            barcode: pw.Barcode.qrCode(),
+            width: badgeWidth * _config.qrSizePercent,
+            height: badgeWidth * _config.qrSizePercent,
+          ),
         ),
       );
     }
