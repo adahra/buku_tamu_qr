@@ -99,24 +99,38 @@ class _BadgeDesignerScreenState extends ConsumerState<BadgeDesignerScreen> {
     }
   }
 
+  void _showExportProgress(bool show) {
+    if (!mounted) return;
+    if (show) {
+      showDialog<void>(
+        context: context,
+        barrierDismissible: false,
+        builder: (_) => const Center(child: CircularProgressIndicator()),
+      );
+    } else {
+      Navigator.of(context).pop();
+    }
+  }
+
   Future<void> _exportPdf() async {
     if (_isExporting) return;
 
-    final repo = ref.read(guestRepositoryProvider);
-    final guests = await repo.getAll();
-
-    if (guests.isEmpty) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Tidak ada tamu untuk dicetak')),
-        );
-      }
-      return;
-    }
-
     setState(() => _isExporting = true);
+    _showExportProgress(true);
 
     try {
+      final repo = ref.read(guestRepositoryProvider);
+      final guests = await repo.getAll();
+
+      if (guests.isEmpty) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Tidak ada tamu untuk dicetak')),
+          );
+        }
+        return;
+      }
+
       final pdfBytes = await _generatePdfWithLogo(guests);
 
       final fileName =
@@ -146,6 +160,7 @@ class _BadgeDesignerScreenState extends ConsumerState<BadgeDesignerScreen> {
             .showSnackBar(SnackBar(content: Text('Gagal ekspor PDF: $e')));
       }
     } finally {
+      _showExportProgress(false);
       if (mounted) setState(() => _isExporting = false);
     }
   }
@@ -153,21 +168,22 @@ class _BadgeDesignerScreenState extends ConsumerState<BadgeDesignerScreen> {
   Future<void> _exportQrPdf() async {
     if (_isExporting) return;
 
-    final repo = ref.read(guestRepositoryProvider);
-    final guests = await repo.getAll();
-
-    if (guests.isEmpty) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Tidak ada tamu untuk dicetak')),
-        );
-      }
-      return;
-    }
-
     setState(() => _isExporting = true);
+    _showExportProgress(true);
 
     try {
+      final repo = ref.read(guestRepositoryProvider);
+      final guests = await repo.getAll();
+
+      if (guests.isEmpty) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Tidak ada tamu untuk dicetak')),
+          );
+        }
+        return;
+      }
+
       final qrPayloads = guests.map((g) {
         return QrPayload(
           id: g.qrPayload,
@@ -178,7 +194,11 @@ class _BadgeDesignerScreenState extends ConsumerState<BadgeDesignerScreen> {
         );
       }).toList();
 
-      final pdfBytes = await compute(buildQrPdf, qrPayloads);
+      final pdfBytes = await buildQrPdf(
+        qrPayloads,
+        config: _config,
+        logoBytes: _logoBytes,
+      );
 
       final fileName =
           'qr_${_config.eventName.replaceAll(' ', '_')}_${DateTime.now().toIso8601String().split('T').first}.pdf';
@@ -207,6 +227,7 @@ class _BadgeDesignerScreenState extends ConsumerState<BadgeDesignerScreen> {
             .showSnackBar(SnackBar(content: Text('Gagal ekspor QR PDF: $e')));
       }
     } finally {
+      _showExportProgress(false);
       if (mounted) setState(() => _isExporting = false);
     }
   }

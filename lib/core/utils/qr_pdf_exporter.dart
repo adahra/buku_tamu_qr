@@ -1,14 +1,27 @@
+import 'package:flutter/material.dart';
+
 import 'dart:typed_data';
 
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
+import 'package:hadir/core/models/badge_config.dart';
 import 'package:hadir/domain/models/qr_payload.dart';
 
 /// Builds an A4 PDF document containing QR codes for all [payloads],
 /// arranged in a 2-column by 3-row grid (6 QR codes per page).
-Future<Uint8List> buildQrPdf(List<QrPayload> payloads) async {
+/// Uses [config] for styling (logo, alignment, QR size, shown fields).
+Future<Uint8List> buildQrPdf(
+  List<QrPayload> payloads, {
+  required BadgeConfig config,
+  Uint8List? logoBytes,
+}) async {
   final pdf = pw.Document();
   const itemsPerPage = 6; // 2 columns x 3 rows
+
+  pw.MemoryImage? logoImage;
+  if (logoBytes != null) {
+    logoImage = pw.MemoryImage(logoBytes);
+  }
 
   for (var i = 0; i < payloads.length; i += itemsPerPage) {
     final pageItems = payloads.sublist(
@@ -27,6 +40,92 @@ Future<Uint8List> buildQrPdf(List<QrPayload> payloads) async {
             mainAxisSpacing: 16,
             childAspectRatio: 0.95,
             children: pageItems.map((p) {
+              final children = <pw.Widget>[];
+
+              if (logoImage != null && config.showQrCode) {
+                children.add(
+                  pw.Container(
+                    width: double.infinity,
+                    height: 115 * config.qrSizePercent,
+                    alignment: pw.Alignment.center,
+                    child: pw.Image(logoImage),
+                  ),
+                );
+              }
+
+              children.add(pw.SizedBox(height: 8));
+
+              if (config.showNama) {
+                children.add(
+                  pw.Text(
+                    p.nama ?? '-',
+                    style: const pw.TextStyle(
+                      fontSize: 12,
+                      fontWeight: pw.FontWeight.bold,
+                    ),
+                    textAlign: config.textAlign == TextAlign.left
+                        ? pw.TextAlign.left
+                        : config.textAlign == TextAlign.center
+                        ? pw.TextAlign.center
+                        : pw.TextAlign.right,
+                    maxLines: 2,
+                  ),
+                );
+              }
+
+              if (config.showInstansi &&
+                  p.instansi != null &&
+                  p.instansi!.isNotEmpty) {
+                children.add(pw.SizedBox(height: 4));
+                children.add(
+                  pw.Text(
+                    p.instansi!,
+                    style: const pw.TextStyle(
+                      fontSize: 10,
+                      color: PdfColors.grey700,
+                    ),
+                    textAlign: config.textAlign == TextAlign.left
+                        ? pw.TextAlign.left
+                        : config.textAlign == TextAlign.center
+                        ? pw.TextAlign.center
+                        : pw.TextAlign.right,
+                    maxLines: 1,
+                  ),
+                );
+              }
+
+              if (config.showNoMeja &&
+                  p.noMeja != null &&
+                  p.noMeja!.isNotEmpty) {
+                children.add(pw.SizedBox(height: 4));
+                children.add(
+                  pw.Text(
+                    'Meja: ${p.noMeja}',
+                    style: const pw.TextStyle(
+                      fontSize: 10,
+                      color: PdfColors.grey700,
+                    ),
+                    textAlign: config.textAlign == TextAlign.left
+                        ? pw.TextAlign.left
+                        : config.textAlign == TextAlign.center
+                        ? pw.TextAlign.center
+                        : pw.TextAlign.right,
+                  ),
+                );
+              }
+
+              if (config.showQrCode) {
+                children.add(pw.SizedBox(height: 8));
+                children.add(
+                  pw.BarcodeWidget(
+                    data: p.toQrString(),
+                    barcode: pw.Barcode.qrCode(),
+                    width: 115 * config.qrSizePercent,
+                    height: 115 * config.qrSizePercent,
+                  ),
+                );
+              }
+
               return pw.Container(
                 padding: const pw.EdgeInsets.all(12),
                 decoration: pw.BoxDecoration(
@@ -35,43 +134,12 @@ Future<Uint8List> buildQrPdf(List<QrPayload> payloads) async {
                 ),
                 child: pw.Column(
                   mainAxisAlignment: pw.MainAxisAlignment.center,
-                  children: [
-                    pw.BarcodeWidget(
-                      barcode: pw.Barcode.qrCode(),
-                      data: p.toQrString(),
-                      width: 115,
-                      height: 115,
-                    ),
-                    pw.SizedBox(height: 8),
-                    pw.Text(
-                      p.nama ?? '-',
-                      style: const pw.TextStyle(
-                        fontSize: 12,
-                        fontWeight: pw.FontWeight.bold,
-                      ),
-                      textAlign: pw.TextAlign.center,
-                      maxLines: 2,
-                    ),
-                    if (p.instansi != null && p.instansi!.isNotEmpty)
-                      pw.Text(
-                        p.instansi!,
-                        style: const pw.TextStyle(
-                          fontSize: 10,
-                          color: PdfColors.grey700,
-                        ),
-                        textAlign: pw.TextAlign.center,
-                        maxLines: 1,
-                      ),
-                    if (p.noMeja != null && p.noMeja!.isNotEmpty)
-                      pw.Text(
-                        'Meja: ${p.noMeja}',
-                        style: const pw.TextStyle(
-                          fontSize: 10,
-                          color: PdfColors.grey700,
-                        ),
-                        textAlign: pw.TextAlign.center,
-                      ),
-                  ],
+                  crossAxisAlignment: config.textAlign == TextAlign.left
+                      ? pw.CrossAxisAlignment.start
+                      : config.textAlign == TextAlign.center
+                      ? pw.CrossAxisAlignment.center
+                      : pw.CrossAxisAlignment.end,
+                  children: children,
                 ),
               );
             }).toList(),

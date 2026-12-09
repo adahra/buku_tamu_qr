@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:hadir/core/constants/breakpoints.dart';
+import 'package:hadir/core/models/badge_config.dart';
 import 'package:hadir/core/providers.dart';
 import 'package:hadir/core/utils/qr_pdf_exporter.dart';
 import 'package:hadir/domain/models/qr_payload.dart';
@@ -340,7 +341,10 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
     if (_isExportingPdf) return;
     setState(() => _isExportingPdf = true);
     try {
-      final bytes = await compute(buildQrPdf, _parsedPayloads);
+      final bytes = await compute(
+        (payloads) => buildQrPdf(payloads, config: const BadgeConfig()),
+        _parsedPayloads,
+      );
       await SharePlus.instance.share(
         ShareParams(
           files: [
