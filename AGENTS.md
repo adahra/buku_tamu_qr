@@ -1,65 +1,56 @@
-# AGENTS.md — Registrasi Tamu (Flutter Android)
+# AGENTS.md — Hadir (Registrasi Tamu, Flutter Android)
 
 ## Ringkasan Proyek & Tech Stack
 
-Aplikasi Flutter Android untuk registrasi tamu via QR Code (offline-first). QR berisi JSON `{id, nama?, instansi?, noMeja?, kehadiran?}`, form pre-filled, simpan ke SQLite (Drift), deteksi duplikat via unique constraint. Fitur tambahan: enkripsi payload QR (AES-256-CBC), ekspor/impor CSV, generate PDF QR code, detail tamu.
+Aplikasi Flutter Android untuk registrasi tamu acara via QR Code (**offline-first**, tanpa server). QR berisi JSON `{id, idUnik?, nama?, instansi?, noMeja?, kehadiran?, customFields?}`, form pre-filled, simpan ke SQLite (Drift), deteksi duplikat via `idUnik` (fallback `qrPayload`). Fitur: enkripsi payload QR (AES-256-CBC), mode Kiosk (scan mandiri tamu), PIN gate, ekspor/impor CSV, PDF QR/badge/statistik, dashboard statistik, backup/restore JSON, multi-select bulk actions, search/filter/sort/paginasi, detail tamu.
 
-**Stack:** Flutter 3.13+, Dart 3, `mobile_scanner` (QR), `drift` + `sqlite3_flutter_libs` (DB), `go_router` (navigasi), `flutter_riverpod` + `riverpod_annotation` (DI/state), `intl` (format tanggal), `csv` + `file_picker` + `share_plus` (CSV import/export), `pdf` + `qr_flutter` (PDF QR export), `encrypt` (AES-256-CBC), `flutter_hooks`.
+**Stack:** Flutter 3.13+, Dart 3 (`sdk: ^3.13.5`), `mobile_scanner` (QR), `permission_handler` (kamera), `drift` + `sqlite3_flutter_libs` (DB), `go_router` (navigasi), `flutter_riverpod` + `riverpod_annotation` (DI/state), `intl` (format tanggal/lokalisasi `id_ID`), `csv` + `file_picker` + `share_plus` (CSV import/export), `pdf` + `qr_flutter` (PDF QR/badge), `encrypt` (AES-256-CBC), `flutter_hooks`, `path_provider` + `path` (lokasi DB).
 
 ## Arsitektur & Struktur Direktori
 
 ```
 lib/
-├── main.dart                      # Entry: ProviderScope + MaterialApp.router
+├── main.dart                  # Entry: ProviderScope + MaterialApp.router, init locale id_ID
 ├── core/
-│   ├── providers.dart             # Riverpod providers: db, repo, router, guestList
-│   ├── router/
-│   │   └── app_router.dart        # GoRouter: /, /scan, /form, /csv-import, /guest-detail
-│   └── utils/
-│       ├── csv_exporter.dart      # Export GuestModel list ke CSV string
-│       ├── qr_crypto.dart         # AES-256-CBC encrypt/decrypt QR payload (format: ivBase64:cipherBase64)
-│       └── qr_pdf_exporter.dart   # Generate PDF A4 dengan QR codes (grid 2×3, 6/halaman)
+│   ├── providers.dart         # Riverpod: db, repo, filter, badge config, stats, PIN, file service;
+│   │                          #   extension invalidateGuestLists()
+│   ├── constants/             # app_info.dart (versi/nama) · breakpoints.dart (WindowSizeClass)
+│   ├── layout/badge_layout.dart        # Geometri elemen badge
+│   ├── models/                # badge_config.dart (BadgeConfig) · filter_params.dart (FilterParams, SortField)
+│   ├── router/app_router.dart  # GoRouter (lihat bagian Routing)
+│   ├── services/file_service.dart      # Wrapper I/O file agar UI bebas dart:io
+│   └── utils/                 # backup_service · badge_pdf_exporter · csv_exporter · help_utils
+│                              #   qr_crypto · qr_layout · qr_pdf_exporter · stats_pdf_exporter
 ├── data/
-│   ├── database/
-│   │   ├── app_database.dart      # Drift schema: Guests(id, qrPayload UNIQUE, nama, instansi, noMeja, scannedAt, createdAt)
-│   │   └── app_database.g.dart    # Generated Drift code (build_runner) — JANGAN EDIT MANUAL
-│   └── repositories/
-│       └── guest_repository.dart  # upsertFromQr(QrPayload), getAll(limit,offset), count()
-├── domain/models/
-│   ├── qr_payload.dart            # QrPayload: id, nama?, instansi?, noMeja?, kehadiran? + fromJson/toJson/copyWith/isValid
-│   └── guest.dart                 # GuestModel: wraps Drift row, DateTime conversion (epoch ms)
+│   ├── database/app_database.dart      # Drift schema v5: Guests + AppSettings, migrasi 1→5
+│   ├── database/app_database.g.dart    # Generated (build_runner) — JANGAN EDIT MANUAL
+│   └── repositories/guest_repository.dart  # upsert, filter, bulk, stats, PIN, backup/restore
+├── domain/models/             # qr_payload.dart (QrPayload) · guest.dart (GuestModel)
 └── presentation/
-    ├── screens/
-    │   ├── home_screen.dart       # ConsumerWidget: AsyncValue<List<GuestModel>>, ListView + FAB→/scan, AppBar: export/import CSV, Dismissible swipe-to-delete
-    │   ├── scan_screen.dart       # MobileScannerController, WidgetsBindingObserver lifecycle, onDetect→parse JSON→push /form
-    │   ├── form_screen.dart       # FormState, validasi, simpan, kehadiran radio, duplicate snackbar, invalidate filtered providers
-    │   ├── import_screen.dart     # CSV pick, parse, QR preview dialog, batch save, PDF export, invalidate filtered providers
-    │   ├── badge_designer_screen.dart # Desain badge, ekspor PDF badge + PDF QR code (grid 2×3)
-    │   ├── stats_screen.dart      # Statistik kehadiran, auto-refresh via guestListProvider watch
-    │   └── guest_detail_screen.dart # Detail tamu + QR payload
-    └── widgets/
-        └── guest_tile.dart        # Card/ListTile: nama, instansi, noMeja, waktu scan (tanpa delete button)
-test/
-├── unit_test.dart                 # QrPayload, GuestModel, exportGuestsToCsv tests
-└── widget_test.dart               # HomeScreen build test
-
-android/
-├── app/src/main/AndroidManifest.xml  # CAMERA permission + hardware features
-└── app/build.gradle.kts              # namespace id.hadir.app, minSdk=flutter.default
-
-.github/workflows/release.yml     # CI: analyze → test → build APK --split-per-abi → GitHub Release
+    ├── screens/               # main_navigation, home, scan, kiosk, form, import, stats,
+    │                          #   guest_detail, badge_designer, more, pin_change, help
+    └── widgets/               # komponen per fitur: badge_*, home_*, guest_*, form_*,
+                               #   filter_chips, import_*, pin_verification_dialog
+test/                          # unit, repository, providers, database_migration, backup_service,
+                               #   badge_preset, help_feedback, scan_screen_lifecycle, widget
+android/                       # AndroidManifest (CAMERA) · build.gradle.kts (namespace id.hadir.app)
+.github/workflows/release.yml  # CI: analyze → test → build APK --split-per-abi → GitHub Release
 ```
 
 **Pola Data Flow:**
 ```
-QR Scan → (decrypt jika terenkripsi) → QrPayload.fromJson()
+QR Scan / Kiosk → (decrypt jika terenkripsi) → QrPayload.fromJson()
 → FormScreen (pre-filled) → validate → GuestRepository.upsertFromQr()
-→ Drift insert (onConflict: return existing) → pop → invalidate filteredGuestListProvider/filteredGuestCountProvider/guestListProvider
+→ cari by idUnik (jika ada) ?? by qrPayload → update (isDuplicate=true) atau insert
+→ pop → ref.invalidateGuestLists() (filtered list/count, guestList, stats, statsByInstansi)
 
-CSV Import → parse → list QrPayload → preview QR dialog → batch upsertFromQr
-→ invalidate filtered providers → PDF export (opsional) → share sheet
+CSV Import → parse → list QrPayload → preview → batch upsertFromQr
+→ invalidateGuestLists() → PDF export (opsional) → share sheet
 
-Swipe Delete → GuestRepository.delete(id) → invalidate filtered providers
+Bulk / Swipe Delete → GuestRepository.deleteById / deleteAll → invalidateGuestLists()
+
+Backup → JSON (guests + settings + appVersion) → share
+Restore → parse & validasi → transaction: hapus semua → insert ulang → invalidate
 ```
 
 ## Perintah Build, Run, & Test
@@ -92,68 +83,89 @@ dart format .                            # Format kode
 - **Naming:** `lowerCamelCase` variabel/fungsi, `UpperCamelCase` class/type, `snake_case` file & package.
 - **Imports:** Urut: `dart:*`, `package:flutter/*`, `package:<pub_deps>`, `package:hadir/*`.
 - **Widget:** Prefer `const` constructor, `ConsumerWidget`/`ConsumerStatefulWidget` untuk Riverpod.
+- **Teks UI:** Bahasa Indonesia (tidak di-hardcode tersebar; gunakan konstanta/util bila berulang).
+- **Responsif:** `WindowSizeClass.fromWidth` (`breakpoints.dart`) untuk `NavigationBar` vs `NavigationRail`, list vs grid.
 
 ### Database (Drift)
 - Schema di `app_database.dart` only; jangan edit `.g.dart` manual.
 - Table column: `camelCase` Dart getter → `snake_case` SQL otomatis.
-- Unique constraint: `qrPayload` (JSON string) untuk deteksi duplikat.
+- `Guests`: `id` (autoIncrement), `qrPayload` (UNIQUE), `nama`, `instansi?`, `noMeja?`, `kehadiran?`, `scannedAt`, `createdAt`, `customFields` (JSON string, default `'{}'`), `idUnik?`.
+- `AppSettings`: `key` (PK) + `value` — dipakai untuk PIN (`app_pin`) dan setting lain.
 - Timestamp: `IntColumn` epoch milliseconds (bukan `DateTime` column).
+- `schemaVersion` saat ini **5**. Setiap perubahan schema: naikkan versi + tambah langkah di `MigrationStrategy.onUpgrade` dan tes di `database_migration_test.dart`.
 
 ### Repository
 - Satu class per aggregate (`GuestRepository`).
 - Method async, return domain model (`GuestModel`), bukan Drift row.
-- `upsertFromQr`: cek existing by `qrPayload` unique → return existing atau insert baru.
+- `upsertFromQr`: cari existing by `idUnik` (jika ada), fallback `qrPayload` → update (`isDuplicate: true`) atau insert (`isDuplicate: false`).
+- Query berat pakai `selectOnly` + agregat (lihat `countFiltered`, `getStats`), bukan load semua baris.
+- Operasi multi-langkah yang harus atomik (restore) dibungkus `_db.transaction`.
 
 ### State Management (Riverpod)
 - Provider di `core/providers.dart` only.
-- Gunakan `Provider` untuk stateless (db, repo, router), `FutureProvider` untuk list.
+- `Provider` untuk stateless (db, repo, file service), `FutureProvider`/`FutureProvider.family` untuk data async, `StateProvider` untuk filter & badge config, `StateNotifierProvider` untuk PIN.
 - UI: `ref.watch(provider)` di `build`, `ref.read(provider)` di callback.
+- `filteredGuestListProvider`/`filteredGuestCountProvider` menerima `FilterParams` sebagai family parameter; `guestListProvider` = delegasi default params.
 
 ### Routing (go_router)
-- Route di `app_router.dart` only.
+- Route di `app_router.dart` only, `rootNavigatorKey` untuk halaman full-screen.
+- Shell tab: `/` (Tamu), `/stats`, `/more`.
+- Route modal/full-screen: `/form`, `/scan`, `/kiosk`, `/csv-import`, `/guest-detail`, `/badge-designer`, `/pin-change`, `/help`.
 - Pass data via `state.extra` (Map), bukan query params.
-- `/form` extra: `{'qrPayload': QrPayload}` · `/guest-detail` extra: `{'guest': GuestModel}`.
+- `/form` extra: `{'qrPayload': QrPayload|String, 'kioskMode': bool}` · `/guest-detail` extra: `{'guest': GuestModel}`.
 
 ### QR & Enkripsi
 - `QrPayload.fromJson` tolerant: missing optional fields → null, invalid JSON → throw FormatException.
 - `QrCrypto.encrypt/decrypt` (AES-256-CBC): format output `<ivBase64>:<cipherBase64>`.
-- Deteksi QR terenkripsi vs plain JSON dilakukan sebelum `fromJson`.
+- Deteksi QR terenkripsi vs plain JSON (regex/prefix) dilakukan sebelum `fromJson`.
+- `toQrString()` menghasilkan payload terenkripsi untuk QR.
 
-### Camera Lifecycle (Scan Screen)
+### Camera Lifecycle (Scan & Kiosk Screen)
 - Gunakan `WidgetsBindingObserver` + `didChangeAppLifecycleState` untuk start/stop camera.
 - Camera start di `initState`, stop di `dispose` dan saat `AppLifecycleState.paused`/`detached`.
-- Scan screen sekarang full-screen overlay (GoRoute dengan `parentNavigatorKey`), bukan tab.
+- Scan/kiosk adalah full-screen overlay (GoRoute dengan `parentNavigatorKey`), bukan tab.
+- Permission kamera via `permission_handler`; controller dapat di-inject untuk test.
 
 ### Form Validation
 - `nama` required min 2 char · `noMeja` numeric only jika diisi · `instansi` free text.
-- `kehadiran` radio (Ya/Tidak). Duplicate → snackbar "Tamu sudah terdaftar".
+- `kehadiran` dropdown (Ya/Tidak). Duplicate → snackbar "Tamu sudah terdaftar".
+- Custom fields dinamis mengikuti `customFields` dari QR.
 
 ### Auto-Refresh Pattern
-- Setelah mutasi data (save, import, delete): invalidate `filteredGuestListProvider`, `filteredGuestCountProvider`, `guestListProvider`.
-- `statsProvider` watch `guestListProvider` untuk auto-refresh statistik.
-- Home screen pakai `filteredGuestListProvider(filterParams)` (family provider), bukan `guestListProvider` langsung.
+- Setelah mutasi data (save, import, delete, bulk, restore): panggil `ref.invalidateGuestLists()` (extension di `providers.dart`).
+- Extension meng-invalidate `filteredGuestListProvider`, `filteredGuestCountProvider`, `guestListProvider`, `statsProvider`, `statsByInstansiProvider`.
+- Home screen pakai `filteredGuestListProvider(filterParams)` (family), bukan `guestListProvider` langsung.
 
-### CSV Import/Export
-- Export: header `id,nama,instansi,no_meja,scanned_at` + rows, share via `share_plus`.
-- Import: header case-insensitive, `id` & `nama` wajib, `kehadiran` parse `true/false/yes/no/ya/tidak/1/0`.
-- Template CSV tersedia di ImportScreen.
+### CSV & PDF Export
+- Export CSV: header `id,nama,instansi,no_meja,scanned_at` + rows, share via `share_plus`; export filtered mengambil semua baris yang cocok filter (bypass paginasi).
+- Import CSV: header case-insensitive, `id` & `nama` wajib, `kehadiran` parse `true/false/yes/no/ya/tidak/1/0`; template tersedia di ImportScreen.
+- `qr_pdf_exporter.dart`: A4, grid 2×3 (6 QR/halaman), kartu = QR + nama + instansi + noMeja.
+- `badge_pdf_exporter.dart`: badge sesuai `BadgeConfig` (ukuran QR, field, logo, warna) · `stats_pdf_exporter.dart`: laporan statistik.
+- Badge Designer: tombol terpisah "Ekspor PDF Badge" & "Ekspor QR PDF".
 
-### PDF QR Export
-- `qr_pdf_exporter.dart`: A4, grid 2×3 (6 QR/halaman), tiap kartu: QR + nama + instansi + noMeja.
-- Badge Designer: 2 tombol terpisah — "Ekspor PDF Badge" (badge desain) & "Ekspor QR PDF" (kode QR grid).
+### Backup / Restore
+- Payload JSON berisi `appVersion`, guests (raw rows termasuk id), dan settings.
+- Restore: validasi dulu (`parseBackupJson`), lalu `restoreFromBackup` dalam satu transaksi (hapus → insert ulang).
+- PIN ikut tersimpan di settings; jangan menambah data sensitif lain tanpa alasan.
+
+### PIN
+- Default PIN `123456` (jika `app_pin` belum ada), minimal 6 digit, ganti PIN hanya jika PIN lama benar dan PIN baru ≠ lama.
+- Verifikasi via `pin_verification_dialog.dart`; state di `pinProvider` (`PinNotifier`).
+
 ### Error Handling
-- `try/catch` di repository & UI action (`_save`, `_onDetect`, `_pickAndParseCsv`, `_saveAll`).
-- UI: `AsyncValue.when(data, loading, error)` di HomeScreen; snackbar untuk user-facing error.
+- `try/catch` di repository & UI action (`_save`, `_onDetect`, `_pickAndParseCsv`, `_saveAll`, restore).
+- UI: `AsyncValue.when(data, loading, error)` di layar data; snackbar untuk user-facing error.
 - Jangan swallow exception tanpa log; minimal `debugPrint`.
 
 ### Hal yang Dihindari
 - ❌ Edit `.g.dart` (generated) manual.
 - ❌ Business logic di widget `build()`; pindah ke repository.
 - ❌ `setState` untuk data Riverpod; gunakan `ref.watch`.
-- ❌ Hardcode string UI.
-- ❌ Import `dart:io` di kode shared; wrap di service.
+- ❌ Hardcode string UI berulang.
+- ❌ Import `dart:io` di kode shared; wrap di `FileService`.
 - ❌ Menambah dependency baru tanpa alasan kuat (YAGNI).
+- ❌ Query `select().get()` untuk agregat besar; gunakan agregat SQL.
 
 ---
 
-**Catatan:** Perbarui file ini saat arsitektur atau dependency berubah signifikan.
+**Catatan:** Perbarui file ini saat arsitektur, schema database, atau dependency berubah signifikan.

@@ -1,19 +1,25 @@
-# Registrasi Tamu
+# Hadir — Registrasi Tamu QR
 
-Aplikasi Flutter Android untuk registrasi tamu berbasis QR Code dengan penyimpanan lokal SQLite (**offline-first**). Tidak memerlukan server atau koneksi internet — semua data tersimpan di perangkat.
+Aplikasi Flutter Android untuk registrasi tamu acara berbasis QR Code dengan penyimpanan lokal SQLite (**offline-first**). Tidak memerlukan server maupun koneksi internet: seluruh data tersimpan di perangkat. Cocok untuk acara satu-perangkat dengan 100–1.000 tamu.
 
 ---
 
 ## Fitur Utama
 
-- **Scan QR Code** — Baca QR berisi JSON data tamu via kamera (`mobile_scanner`)
-- **Form Registrasi** — Input Nama (wajib), Instansi, No. Meja, dan Kehadiran (Ya/Tidak), dengan data pre-fill dari QR
-- **Deteksi Duplikat** — Constraint `UNIQUE` pada `qr_payload`; tamu yang sama tidak bisa didaftarkan dua kali
-- **Riwayat Tamu** — Daftar tamu terurut terbaru, tap untuk melihat detail lengkap
-- **Ekspor CSV** — Bagikan daftar tamu via share sheet sebagai file `daftar_tamu.csv`
-- **Impor CSV** — Pilih file CSV, preview QR per tamu, simpan batch, lalu ekspor PDF QR
-- **Ekspor PDF QR** — Generate PDF A4 berisi QR code tamu (grid 2×3, 6 per halaman)
-- **State Management** — Riverpod untuk dependency injection dan reactive state
+- **Scan QR Code** — Baca QR tamu via kamera (`mobile_scanner`), mendukung payload JSON biasa maupun terenkripsi.
+- **Mode Kiosk** — Tamu melakukan scan dan mengisi form sendiri; layar kembali otomatis setelah satu scan.
+- **Form Registrasi** — Nama (wajib), Instansi, No. Meja, Kehadiran, dan custom fields dinamis dari QR; data ter-prefill.
+- **Deteksi Duplikat** — Dicek berdasarkan `idUnik` (fallback `qrPayload`); tamu yang sama diperbarui, bukan digandakan.
+- **Daftar Tamu** — Search, filter (kehadiran, tanggal, no. meja), urutkan (nama/instansi/meja/waktu), paginasi, tampilan list/grid.
+- **Multi-select** — Hapus massal, ekspor terpilih, dan tandai hadir sekaligus.
+- **Dashboard Statistik** — Total, hadir/tidak hadir, rate kehadiran, tamu hari ini/minggu ini, instansi unik, jam tersibuk, breakdown per instansi.
+- **Desain Badge** — Kustomisasi field, ukuran QR, logo, warna, dan preset; ekspor PDF badge.
+- **Ekspor/Impor CSV** — Ekspor semua atau sesuai filter, impor dengan preview, serta unduh template.
+- **Ekspor PDF QR** — PDF A4 berisi QR tamu (grid 2×3, 6 per halaman) dan laporan statistik PDF.
+- **Backup / Restore** — Backup seluruh data ke JSON dan restore atomik dari file backup.
+- **PIN Gate** — Aksi sensitif dilindungi PIN (default `123456`, dapat diganti).
+- **Responsif** — `NavigationBar` pada ponsel, `NavigationRail` pada layar lebar.
+- **Dukungan Enkripsi QR** — Payload QR dienkripsi AES-256-CBC (`encrypt`).
 
 ---
 
@@ -21,10 +27,12 @@ Aplikasi Flutter Android untuk registrasi tamu berbasis QR Code dengan penyimpan
 
 | Kebutuhan | Keterangan |
 |-----------|-----------|
-| Flutter SDK | ≥ 3.13.5 (Dart ≥ 3) |
+| Flutter SDK | `^3.13.5` (Dart 3) |
 | Android Studio / VS Code | Plugin Flutter & Dart terpasang |
-| Perangkat / Emulator Android | Min SDK 21+, kamera (untuk scan QR) |
-| Java | 17+ (untuk build Android) |
+| Perangkat / Emulator Android | Kamera diperlukan untuk scan QR |
+| Java | 17+ (dipakai Gradle & CI) |
+
+Proyek ini saat ini hanya menargetkan **Android**.
 
 ---
 
@@ -37,87 +45,84 @@ git clone https://github.com/adahra/buku_tamu_qr.git && cd buku_tamu_qr
 # 2. Install dependencies
 flutter pub get
 
-# 3. Generate kode Drift (database) dan Riverpod
+# 3. Generate kode Drift (database)
 flutter pub run build_runner build --delete-conflicting-outputs
 ```
 
 ---
 
-## Menjalankan Aplikasi
+## Konfigurasi
+
+Proyek ini **tidak menggunakan environment variable** (tidak ada `.env` maupun `.env.example`). Konfigurasi yang relevan:
+
+- **Izin kamera** — dideklarasikan di `android/app/src/main/AndroidManifest.xml` (`android.permission.CAMERA`).
+- **Signing rilis** — opsional, dibaca dari `android/key.properties` (berisi `keyAlias`, `keyPassword`, `storeFile`, `storePassword`). Tanpa file tersebut, build rilis memakai signing debug.
+- **PIN aplikasi** — disimpan di tabel `AppSettings` (key `app_pin`), default `123456`; ganti melalui menu **Lainnya → Ubah PIN**.
+
+---
+
+## Menjalankan & Testing
 
 ```bash
 # Debug di perangkat/emulator terhubung
 flutter run
 
-# Build APK debug
+# Build APK
 flutter build apk --debug
+flutter build apk --release                 # Butuh signing config untuk rilis
+flutter build apk --release --split-per-abi # Split per ABI (dipakai CI)
 
-# Build APK rilis (butuh signing config — lihat android/app/build.gradle.kts)
-flutter build apk --release
-
-# Build APK rilis, split per ABI (arm64, arm32, x86_64)
-flutter build apk --release --split-per-abi
+# Kualitas kode
+flutter analyze                            # Static analysis (lints)
+flutter test                               # Unit + widget tests (9 file test)
+flutter test --coverage                    # Coverage report (lcov.info)
+dart format .                              # Format kode
 ```
 
----
-
-## Testing & Analisis
-
-```bash
-# Unit & widget test
-flutter test
-
-# Analisis statis (lint)
-flutter analyze
-
-# Format kode
-dart format .
-```
-
----
-
-## CI/CD
-
-Workflow GitHub Actions (`.github/workflows/release.yml`) otomatis berjalan saat push tag `v*` atau dipicu manual:
-
-1. Analyze → Test → Build release APK (`--split-per-abi`)
-2. Buat GitHub Release dan upload file APK
+**CI/CD:** `.github/workflows/release.yml` berjalan saat push tag `v*` atau manual. Urutannya: format check → `flutter analyze --fatal-infos` → `flutter test` → build APK `--split-per-abi` → buat GitHub Release (khusus tag) dan upload APK.
 
 ---
 
 ## Format QR Code
 
-QR harus berisi **JSON string** dengan struktur:
+QR dapat berisi **JSON string** biasa:
 
 ```json
 {
   "id": "TAMU-001",
+  "idUnik": "uuid-001",
   "nama": "Budi Santoso",
   "instansi": "PT ABC",
   "noMeja": "5",
-  "kehadiran": true
+  "kehadiran": true,
+  "customFields": { "email": "budi@abc.id" }
 }
 ```
 
-- `id` — **wajib**, digunakan sebagai kunci deteksi duplikat
-- `nama`, `instansi`, `noMeja`, `kehadiran` — opsional (pre-fill form)
+atau payload **terenkripsi** AES-256-CBC dengan format `<ivBase64>:<cipherBase64>` (deteksi otomatis sebelum parsing).
+
+- `id` — **wajib**
+- `idUnik`, `nama`, `instansi`, `noMeja`, `kehadiran`, `customFields` — opsional (pre-fill form)
 
 ---
 
-## Format CSV Import
+## Format CSV
 
-Header CSV bersifat case-insensitive:
+**Ekspor** menggunakan header: `id,nama,instansi,no_meja,scanned_at`.
+
+**Impor** (header case-insensitive, `noMeja` dinormalisasi menjadi `nomeja`):
 
 ```csv
 id,nama,instansi,noMeja,kehadiran
-TAMU-001,Budi Santoso,PT ABC,5,true
-TAMU-002,Siti Rahma,,3,
+1,Budi Santoso,PT. Maju Jaya,A1,Ya
+2,Siti Rahayu,CV. Sejahtera,B2,Tidak
+3,Ahmad Fauzi,Perusahaan ABC,C3,Ya
 ```
 
 - `id` dan `nama` — **wajib**
 - `instansi`, `noMeja`, `kehadiran` — opsional
 - Nilai `kehadiran` yang diterima: `true`/`false`, `yes`/`no`, `ya`/`tidak`, `1`/`0` (case-insensitive)
-- Template CSV dapat diunduh dari halaman Import
+- Template dapat diunduh langsung dari halaman **Impor CSV**
 
 ---
 
@@ -125,14 +130,17 @@ TAMU-002,Siti Rahma,,3,
 
 ```
 Buka Aplikasi (Home)
-  └─► FAB "Scan QR" → Kamera aktif
+  └─► FAB "Scan QR" / ikon "Mode Kiosk" → Kamera aktif
         └─► QR terdeteksi → Form pre-filled
-              ├─► [Simpan] Baru      → Snackbar hijau ✓ → Kembali ke Home
-              └─► [Simpan] Duplikat  → Snackbar oranye ⚠ → Kembali ke Home
+              ├─► [Simpan] Baru      → Snackbar sukses → Kembali ke Home
+              └─► [Simpan] Duplikat  → Snackbar "Tamu sudah terdaftar" → data diperbarui
 
-Home AppBar
-  ├─► Export CSV → Share sheet (daftar_tamu.csv)
-  └─► Import CSV → Pilih file → Preview QR → Simpan batch → (Opsional) Export PDF QR
+Home
+  ├─► Search / Filter / Urutkan / Paginasi
+  ├─► Long-press → multi-select → Hapus / Ekspor / Tandai Hadir
+  ├─► Swipe item → Hapus
+  └─► Tab "Statistik" → Dashboard + ekspor PDF
+      Tab "Lainnya"   → Impor/Ekspor CSV, Backup/Restore, Desain Badge, Ubah PIN, Bantuan
 ```
 
 ---
@@ -143,48 +151,34 @@ Home AppBar
 lib/
 ├── main.dart                          # Entry point: ProviderScope + MaterialApp.router
 ├── core/
-│   ├── providers.dart                 # Riverpod providers (db, repo, router, guest list)
-│   ├── router/
-│   │   └── app_router.dart            # go_router: /, /scan, /form, /csv-import, /guest-detail
-│   └── utils/
-│       ├── csv_exporter.dart          # Export GuestModel list ke CSV
-│       └── qr_pdf_exporter.dart       # Generate PDF A4 QR grid 2×3
+│   ├── providers.dart                 # Riverpod providers + invalidateGuestLists()
+│   ├── constants/                     # app_info.dart, breakpoints.dart
+│   ├── layout/badge_layout.dart       # Tata letak elemen badge
+│   ├── models/                        # badge_config.dart, filter_params.dart
+│   ├── router/app_router.dart         # go_router: shell /, /stats, /more + route modal
+│   ├── services/file_service.dart     # Wrapper I/O file
+│   └── utils/                         # backup, PDF (QR/badge/stats), CSV, crypto, QR layout, help
 ├── data/
-│   ├── database/
-│   │   ├── app_database.dart          # Drift schema (Guests table)
-│   │   └── app_database.g.dart        # Generated Drift code
-│   └── repositories/
-│       └── guest_repository.dart      # upsertFromQr, getAll, count
-├── domain/models/
-│   ├── qr_payload.dart                # QrPayload: id, nama, instansi, noMeja, kehadiran
-│   └── guest.dart                     # GuestModel wrapper (epoch ms → DateTime)
+│   ├── database/app_database.dart     # Drift schema v5 (Guests, AppSettings) + migrasi
+│   └── repositories/guest_repository.dart  # Query, upsert, bulk, stats, PIN, backup/restore
+├── domain/models/                     # qr_payload.dart, guest.dart
 └── presentation/
-    ├── screens/
-    │   ├── home_screen.dart           # ListView tamu + FAB + AppBar actions
-    │   ├── scan_screen.dart           # MobileScanner + JSON parser → /form
-    │   ├── form_screen.dart           # Form validasi, simpan, duplicate handling
-    │   ├── import_screen.dart         # CSV import, QR preview dialog, PDF export
-    │   └── guest_detail_screen.dart   # Detail lengkap tamu
-    └── widgets/
-        └── guest_tile.dart            # Card/ListTile item tamu
+    ├── screens/                       # home, scan, kiosk, form, import, stats, badge designer,
+    │                                  # guest detail, more, pin change, help, main navigation
+    └── widgets/                       # Komponen UI per fitur
 
-test/
-├── unit_test.dart                     # Unit tests: QrPayload, GuestModel, CSV exporter
-└── widget_test.dart                   # Widget test: HomeScreen build
-
-android/
-└── app/src/main/
-    ├── AndroidManifest.xml            # CAMERA permission + hardware features
-    └── kotlin/.../MainActivity.kt     # Standard Flutter MainActivity
-
-.github/
-└── workflows/
-    └── release.yml                    # CI: analyze → test → build APK → GitHub Release
+test/                                  # 9 file: unit, repository, providers, migrasi DB,
+                                       # backup, badge preset, help, lifecycle scan, widget
+android/                               # AndroidManifest (kamera) + Gradle (namespace id.hadir.app)
+.github/workflows/release.yml          # CI build & rilis APK
+assets/                                # Ikon & aset brand
 ```
 
 ---
 
-## Skema Database (Drift)
+## Skema Database (Drift, versi 5)
+
+**Tabel `Guests`:**
 
 | Kolom | Tipe | Keterangan |
 |-------|------|-----------|
@@ -193,8 +187,15 @@ android/
 | `nama` | TEXT | Nama tamu |
 | `instansi` | TEXT? | Instansi/organisasi (nullable) |
 | `no_meja` | TEXT? | Nomor meja (nullable) |
+| `kehadiran` | BOOLEAN? | Status kehadiran (nullable) |
 | `scanned_at` | INTEGER | Epoch milliseconds waktu scan |
 | `created_at` | INTEGER | Epoch milliseconds waktu dibuat |
+| `custom_fields` | TEXT | JSON field tambahan (default `'{}'`) |
+| `id_unik` | TEXT? | Identifier unik untuk dedup (nullable) |
+
+**Tabel `AppSettings`:** `key` (primary key) + `value` — menyimpan PIN dan pengaturan lain.
+
+Migrasi bertahap tersedia untuk versi 1→5 (`MigrationStrategy.onUpgrade`).
 
 ---
 
@@ -203,23 +204,21 @@ android/
 | Package | Versi | Fungsi |
 |---------|-------|--------|
 | `mobile_scanner` | ^7.5.0 | Scan QR/barcode via kamera |
+| `permission_handler` | ^13.0.2 | Izin kamera |
 | `drift` | ^2.18.0 | Type-safe SQLite ORM |
-| `sqlite3_flutter_libs` | ^0.5.24 | Native SQLite libs untuk Flutter |
-| `path_provider` | ^2.1.0 | Path direktori dokumen aplikasi |
-| `path` | ^1.8.0 | Manipulasi path file |
+| `sqlite3_flutter_libs` | ^0.6.0+eol | Native SQLite untuk Flutter |
+| `path_provider` / `path` | ^2.1.0 / ^1.8.0 | Lokasi & manipulasi path database |
 | `go_router` | ^18.1.4 | Routing deklaratif |
-| `flutter_riverpod` | ^3.1.0 | State management & DI |
-| `riverpod_annotation` | ^4.0.0 | Anotasi code generation Riverpod |
+| `flutter_riverpod` / `riverpod_annotation` | ^3.1.0 / ^4.0.0 | State management & DI |
 | `intl` | ^0.20.3 | Format tanggal (locale `id_ID`) |
 | `csv` | ^8.0.0 | Encode/decode CSV |
-| `file_picker` | ^13.4.1 | Pilih file CSV dari storage |
-| `share_plus` | ^13.3.1 | Share CSV/PDF via system sheet |
-| `qr_flutter` | ^4.1.0 | Generate widget QR code |
-| `pdf` | ^3.11.1 | Generate dokumen PDF |
-| `encrypt` | ^5.0.3 | Enkripsi data |
+| `file_picker` | ^13.4.1 | Pilih file CSV |
+| `share_plus` | ^13.3.1 | Share CSV/PDF/backup via system sheet |
+| `qr_flutter` / `pdf` | ^4.1.0 / ^3.11.1 | Render QR & dokumen PDF |
+| `encrypt` | ^5.0.3 | Enkripsi payload QR (AES-256-CBC) |
 | `flutter_hooks` | ^0.21.4 | Hooks untuk stateful logic |
 
-**Dev:** `drift_dev`, `build_runner`, `riverpod_generator`, `flutter_lints`, `flutter_launcher_icons`
+**Dev:** `drift_dev`, `build_runner`, `flutter_lints`, `flutter_launcher_icons`.
 
 ---
 
@@ -227,10 +226,13 @@ android/
 
 | Item | Nilai |
 |------|-------|
-| Package name | `id.hadir.app` |
-| Min SDK | 21 (default Flutter) |
-| App Icon | `assets/icon/app_icon.png` |
-| Adaptive icon bg | `#5E35B1` (deep purple) |
+| Application ID / Namespace | `id.hadir.app` |
+| Nama aplikasi | `Hadir` |
+| Min SDK | default Flutter (`flutter.minSdkVersion`) |
+| Compile SDK | 37 |
+| Java / Kotlin JVM target | 17 |
+| App icon | `assets/brand/app_icon.png` |
+| Adaptive icon | foreground `assets/brand/app_icon_foreground.png`, background `#3F51B5` |
 
 ---
 
