@@ -14,7 +14,10 @@ void main() {
   });
 
   test('feedback text omits guest count when null', () {
-    final msg = buildFeedbackMessage(version: '1.0.0+1', operatingSystem: 'Android');
+    final msg = buildFeedbackMessage(
+      version: '1.0.0+1',
+      operatingSystem: 'Android',
+    );
     expect(msg, contains('1.0.0+1'));
     expect(msg, contains('Android'));
     expect(msg, isNot(contains('Jumlah tamu')));

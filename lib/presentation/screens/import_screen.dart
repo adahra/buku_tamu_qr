@@ -147,6 +147,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
           payloads.add(
             QrPayload(
               id: id,
+              idUnik: id,
               nama: nama,
               instansi: instansi.isEmpty ? null : instansi,
               noMeja: noMeja.isEmpty ? null : noMeja,

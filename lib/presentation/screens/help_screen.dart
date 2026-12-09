@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
+
 import 'dart:io' show Platform;
 
 import 'package:hadir/core/utils/help_utils.dart';
@@ -52,7 +53,11 @@ class HelpScreen extends ConsumerWidget {
               context,
               'Changelog',
               'Lihat riwayat perubahan di GitHub Releases.',
-              onTap: () => SharePlus.instance.share(ShareParams(text: 'https://github.com/adahra/buku_tamu_qr/releases')),
+              onTap: () => SharePlus.instance.share(
+                ShareParams(
+                  text: 'https://github.com/adahra/buku_tamu_qr/releases',
+                ),
+              ),
             ),
             const SizedBox(height: 24),
 
@@ -82,9 +87,8 @@ class HelpScreen extends ConsumerWidget {
       padding: const EdgeInsets.only(top: 16, bottom: 4),
       child: Text(
         title,
-        style: Theme.of(context).textTheme.titleMedium?.copyWith(
-          color: Theme.of(context).colorScheme.primary,
-        ),
+        style: Theme.of(context).textTheme.titleMedium
+            ?.copyWith(color: Theme.of(context).colorScheme.primary),
       ),
     );
   }
@@ -123,7 +127,11 @@ class HelpScreen extends ConsumerWidget {
               const SizedBox(height: 4),
               Text(
                 body,
-                style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7)),
+                style: TextStyle(
+                  fontSize: 12,
+                  color: Theme.of(context).colorScheme.onSurface
+                      .withValues(alpha: 0.7),
+                ),
               ),
               if (url != null) ...[
                 const SizedBox(height: 4),

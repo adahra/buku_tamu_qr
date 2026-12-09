@@ -16,6 +16,7 @@ class GuestGridView extends ConsumerWidget {
     required this.onGuestLongPress,
     required this.onToggleSelection,
     this.onRefresh,
+    this.isLoadingMore = false,
   });
 
   final List<GuestModel> visibleGuests;
@@ -28,6 +29,7 @@ class GuestGridView extends ConsumerWidget {
   final void Function(GuestModel) onGuestLongPress;
   final void Function(int) onToggleSelection;
   final Future<void> Function()? onRefresh;
+  final bool isLoadingMore;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -45,11 +47,15 @@ class GuestGridView extends ConsumerWidget {
         if (index == visibleGuests.length) {
           return countAsync.when(
             data: (total) {
-              if (visibleGuests.length >= total) return const SizedBox.shrink();
+              if (!isLoadingMore && visibleGuests.length >= total) {
+                return const SizedBox.shrink();
+              }
               return const Center(child: CircularProgressIndicator());
             },
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (_, _) => const SizedBox.shrink(),
+            error: (_, _) => isLoadingMore
+                ? const Center(child: CircularProgressIndicator())
+                : const SizedBox.shrink(),
           );
         }
         final guest = visibleGuests[index];

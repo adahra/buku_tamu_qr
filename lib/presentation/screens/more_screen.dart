@@ -3,6 +3,7 @@ import 'package:hadir/core/models/filter_params.dart';
 
 import 'dart:typed_data';
 import 'dart:convert';
+
 import 'package:file_picker/file_picker.dart';
 import 'package:hadir/core/constants/app_info.dart';
 import 'package:hadir/core/utils/backup_service.dart';
@@ -15,6 +16,7 @@ import 'package:hadir/core/providers.dart';
 import 'package:hadir/core/utils/csv_exporter.dart';
 import 'package:hadir/presentation/widgets/pin_verification_dialog.dart';
 import 'package:hadir/core/utils/help_utils.dart';
+
 import 'dart:io' show Platform;
 
 class MoreScreen extends ConsumerWidget {
@@ -127,7 +129,9 @@ class MoreScreen extends ConsumerWidget {
                     ListTile(
                       leading: const Icon(Icons.help_outline),
                       title: const Text('FAQ & Bantuan'),
-                      subtitle: const Text('Offline mode, QR format, printer, backup'),
+                      subtitle: const Text(
+                        'Offline mode, QR format, printer, backup',
+                      ),
                       trailing: const Icon(Icons.chevron_right),
                       onTap: () => context.push('/help'),
                     ),

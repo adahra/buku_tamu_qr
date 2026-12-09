@@ -31,6 +31,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   bool _selectionMode = false;
   int _pageLimit = 20;
   bool _isLoadingMore = false;
+  List<GuestModel> _cachedGuests = const [];
+  int? _cachedTotalCount;
   FilterParams _prevFilterParams = const FilterParams();
 
   @override
@@ -57,21 +59,20 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     if (!_scrollController.hasClients || _isLoadingMore) return;
     final maxScroll = _scrollController.position.maxScrollExtent;
     final currentScroll = _scrollController.position.pixels;
-    if (currentScroll >= maxScroll - 200) {
-      _loadMore();
-    }
+    if (currentScroll < maxScroll - 200) return;
+    // Semua data sudah termuat - jangan muat ulang.
+    final total = _cachedTotalCount;
+    if (total != null && _cachedGuests.length >= total) return;
+    _loadMore();
   }
 
   void _loadMore() {
-    // Ensure we have a listener to ref to call setState
-    if (!mounted) return;
+    if (!mounted || _isLoadingMore) return;
+    // Naikkan limit; provider baru akan fetch dan data lama tetap tampil
+    // lewat cache sehingga posisi scroll tidak kembali ke atas.
     setState(() {
       _isLoadingMore = true;
       _pageLimit += 20;
-    });
-    // Give the new FutureProvider.family key a moment to start fetching
-    Future.delayed(const Duration(milliseconds: 100), () {
-      if (mounted) setState(() => _isLoadingMore = false);
     });
   }
 
@@ -545,10 +546,26 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final filterParams = ref.watch(filterParamsProvider);
     final shouldResetLimit = _prevFilterParams != filterParams;
     _prevFilterParams = filterParams;
-    if (shouldResetLimit) _pageLimit = 20;
+    if (shouldResetLimit) {
+      _pageLimit = 20;
+      _cachedGuests = const [];
+      _cachedTotalCount = null;
+      _isLoadingMore = false;
+    }
     final effectiveParams = filterParams.copyWith(limit: _pageLimit, offset: 0);
     final guestsAsync = ref.watch(filteredGuestListProvider(effectiveParams));
     final countAsync = ref.watch(filteredGuestCountProvider(filterParams));
+
+    // Simpan data terbaru untuk ditampilkan saat fetch halaman berikutnya.
+    if (countAsync.asData != null) {
+      _cachedTotalCount = countAsync.asData!.value;
+    }
+    if (guestsAsync.hasValue) {
+      _cachedGuests = guestsAsync.value!;
+      _isLoadingMore = false;
+    } else if (guestsAsync.hasError) {
+      _isLoadingMore = false;
+    }
 
     return Scaffold(
       appBar: AppBar(
@@ -644,12 +661,23 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           FilterChips(params: filterParams),
           Expanded(
             child: guestsAsync.when(
-              data: (guests) => countAsync.when(
-                data: (totalCount) => _buildGuestList(guests, totalCount),
-                loading: () => _buildGuestList(guests, 0),
-                error: (_, _) => _buildGuestList(guests, 0),
+              data: (guests) => _buildGuestList(
+                guests,
+                _cachedTotalCount ?? 0,
+                isLoadingMore: _isLoadingMore,
               ),
-              loading: () => const Center(child: CircularProgressIndicator()),
+              loading: () {
+                // Halaman berikutnya: tetap tampilkan data lama + footer
+                // spinner, jangan tukar seluruh list dengan spinner.
+                if (_cachedGuests.isNotEmpty) {
+                  return _buildGuestList(
+                    _cachedGuests,
+                    _cachedTotalCount ?? 0,
+                    isLoadingMore: true,
+                  );
+                }
+                return const Center(child: CircularProgressIndicator());
+              },
               error: (err, stack) => Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -681,7 +709,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     );
   }
 
-  Widget _buildGuestList(List<GuestModel> guests, int totalCount) {
+  Widget _buildGuestList(
+    List<GuestModel> guests,
+    int totalCount, {
+    bool isLoadingMore = false,
+  }) {
     final visibleGuests = guests
         .where((g) => !_deletingIds.contains(g.id))
         .toList();
@@ -723,6 +755,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           return GuestGridView(
             visibleGuests: visibleGuests,
             countAsync: AsyncValue.data(totalCount),
+            isLoadingMore: isLoadingMore,
             scrollController: _scrollController,
             isDeleting: _deletingIds,
             selectionMode: _selectionMode,
@@ -740,6 +773,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         return GuestListView(
           visibleGuests: visibleGuests,
           countAsync: AsyncValue.data(totalCount),
+          isLoadingMore: isLoadingMore,
           scrollController: _scrollController,
           isDeleting: _deletingIds,
           selectionMode: _selectionMode,
