@@ -117,7 +117,11 @@ Future<Uint8List> buildQrPdf(
               if (config.showQrCode) {
                 children.add(pw.SizedBox(height: 8));
                 children.add(
-                  pw.Center(
+                  pw.Align(
+                    alignment: pw.Alignment(
+                      (config.qrHorizontalPercent - 0.5) * 2,
+                      (config.qrVerticalPercent - 0.5) * 2,
+                    ),
                     child: pw.BarcodeWidget(
                       data: p.toQrString(),
                       barcode: pw.Barcode.qrCode(),

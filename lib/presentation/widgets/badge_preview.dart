@@ -228,7 +228,10 @@ class BadgePreview extends StatelessWidget {
                   builder: (context, constraints) {
                     final qrSize = BadgeLayout.qrPixels(config, width);
                     return Align(
-                      alignment: Alignment.bottomCenter,
+                      alignment: Alignment(
+                        (config.qrHorizontalPercent - 0.5) * 2,
+                        (config.qrVerticalPercent - 0.5) * 2,
+                      ),
                       child: SizedBox(
                         width: qrSize,
                         height: qrSize,

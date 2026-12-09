@@ -375,7 +375,11 @@ class _BadgeDesignerScreenState extends ConsumerState<BadgeDesignerScreen> {
     if (_config.showQrCode) {
       children.add(pw.SizedBox(height: 8));
       children.add(
-        pw.Center(
+        pw.Align(
+          alignment: pw.Alignment(
+            (_config.qrHorizontalPercent - 0.5) * 2,
+            (_config.qrVerticalPercent - 0.5) * 2,
+          ),
           child: pw.BarcodeWidget(
             data: guest.qrPayload,
             barcode: pw.Barcode.qrCode(),
@@ -385,9 +389,7 @@ class _BadgeDesignerScreenState extends ConsumerState<BadgeDesignerScreen> {
         ),
       );
     }
-
     return pw.Container(
-      width: badgeWidth,
       height: badgeHeight,
       padding: const pw.EdgeInsets.all(16),
       decoration: pw.BoxDecoration(

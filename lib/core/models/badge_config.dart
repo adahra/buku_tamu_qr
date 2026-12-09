@@ -10,6 +10,8 @@ class BadgeConfig {
   final double qrSizePercent; // 0.0 - 1.0 of badge width
   final EdgeInsets margins; // inner margins
   final TextAlign textAlign;
+  final double qrHorizontalPercent; // 0.0 - 1.0 (0=kiri, 0.5=tengah, 1=kanan)
+  final double qrVerticalPercent; // 0.0 - 1.0 (0=atas, 0.5=tengah, 1=bawah)
 
   const BadgeConfig({
     this.logoPath,
@@ -21,6 +23,8 @@ class BadgeConfig {
     this.qrSizePercent = 0.35,
     this.margins = const EdgeInsets.all(8),
     this.textAlign = TextAlign.center,
+    this.qrHorizontalPercent = 0.5,
+    this.qrVerticalPercent = 0.8,
   });
 
   BadgeConfig copyWith({
@@ -33,6 +37,8 @@ class BadgeConfig {
     double? qrSizePercent,
     EdgeInsets? margins,
     TextAlign? textAlign,
+    double? qrHorizontalPercent,
+    double? qrVerticalPercent,
   }) {
     return BadgeConfig(
       logoPath: logoPath ?? this.logoPath,
@@ -44,6 +50,8 @@ class BadgeConfig {
       qrSizePercent: qrSizePercent ?? this.qrSizePercent,
       margins: margins ?? this.margins,
       textAlign: textAlign ?? this.textAlign,
+      qrHorizontalPercent: qrHorizontalPercent ?? this.qrHorizontalPercent,
+      qrVerticalPercent: qrVerticalPercent ?? this.qrVerticalPercent,
     );
   }
 
@@ -60,7 +68,9 @@ class BadgeConfig {
           showQrCode == other.showQrCode &&
           qrSizePercent == other.qrSizePercent &&
           margins == other.margins &&
-          textAlign == other.textAlign;
+          textAlign == other.textAlign &&
+          qrHorizontalPercent == other.qrHorizontalPercent &&
+          qrVerticalPercent == other.qrVerticalPercent;
 
   @override
   int get hashCode => Object.hash(
@@ -73,11 +83,13 @@ class BadgeConfig {
     qrSizePercent,
     margins,
     textAlign,
+    qrHorizontalPercent,
+    qrVerticalPercent,
   );
 
   @override
   String toString() =>
-      'BadgeConfig(logoPath: $logoPath, eventName: $eventName, showNama: $showNama, showInstansi: $showInstansi, showNoMeja: $showNoMeja, showQrCode: $showQrCode, qrSizePercent: $qrSizePercent)';
+      'BadgeConfig(logoPath: $logoPath, eventName: $eventName, showNama: $showNama, showInstansi: $showInstansi, showNoMeja: $showNoMeja, showQrCode: $showQrCode, qrSizePercent: $qrSizePercent, qrHorizontalPercent: $qrHorizontalPercent, qrVerticalPercent: $qrVerticalPercent)';
 }
 
 class _Unset {

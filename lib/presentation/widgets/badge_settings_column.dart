@@ -120,6 +120,75 @@ class BadgeSettingsColumn extends StatelessWidget {
         const SizedBox(height: 16),
 
         const Text(
+          'Posisi QR Horizontal',
+          style: TextStyle(fontWeight: FontWeight.w600, fontSize: 18),
+        ),
+        Slider(
+          value: config.qrHorizontalPercent,
+          min: 0.0,
+          max: 1.0,
+          divisions: 10,
+          label: '${(config.qrHorizontalPercent * 100).round()}%',
+          onChanged: (v) =>
+              onUpdateConfig(config.copyWith(qrHorizontalPercent: v)),
+        ),
+        const Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text('Kiri', style: TextStyle(fontSize: 12)),
+            Text('Tengah', style: TextStyle(fontSize: 12)),
+            Text('Kanan', style: TextStyle(fontSize: 12)),
+          ],
+        ),
+        const SizedBox(height: 16),
+
+        const Text(
+          'Posisi QR Vertikal',
+          style: TextStyle(fontWeight: FontWeight.w600, fontSize: 18),
+        ),
+        Slider(
+          value: config.qrVerticalPercent,
+          min: 0.0,
+          max: 1.0,
+          divisions: 10,
+          label: '${(config.qrVerticalPercent * 100).round()}%',
+          onChanged: (v) =>
+              onUpdateConfig(config.copyWith(qrVerticalPercent: v)),
+        ),
+        const Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text('Kiri', style: TextStyle(fontSize: 12)),
+            Text('Tengah', style: TextStyle(fontSize: 12)),
+            Text('Kanan', style: TextStyle(fontSize: 12)),
+          ],
+        ),
+        const SizedBox(height: 16),
+
+        const Text(
+          'Posisi QR Vertikal',
+          style: TextStyle(fontWeight: FontWeight.w600, fontSize: 18),
+        ),
+        Slider(
+          value: config.qrVerticalPercent,
+          min: 0.0,
+          max: 1.0,
+          divisions: 10,
+          label: '${(config.qrVerticalPercent * 100).round()}%',
+          onChanged: (v) =>
+              onUpdateConfig(config.copyWith(qrVerticalPercent: v)),
+        ),
+        const Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text('Atas', style: TextStyle(fontSize: 12)),
+            Text('Tengah', style: TextStyle(fontSize: 12)),
+            Text('Bawah', style: TextStyle(fontSize: 12)),
+          ],
+        ),
+        const SizedBox(height: 16),
+
+        const Text(
           'Perataan Teks',
           style: TextStyle(fontWeight: FontWeight.w600, fontSize: 18),
         ),
