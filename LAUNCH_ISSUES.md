@@ -2,7 +2,7 @@
 
 **Product**: Hadir (offline-first Flutter Android event check-in)
 **Branch**: `launch-jan` from `main`
-**Package**: `id.hadir.app` (pending verification)
+**Package**: `id.hadir.app` (terverifikasi di `build.gradle.kts`)
 **Version**: `1.0.0+1`
 
 ---
@@ -11,25 +11,25 @@
 
 ### ISSUE-001: Verify & Reserve Brand Assets
 - [ ] Search Play Store for "Hadir" — confirm no identical app in Tools/Events category
-- [ ] Check `hadir.id` / `hadir.app` / `hadir.com` domain availability
+- [x] Check `hadir.id` / `hadir.app` / `hadir.com` domain availability  (ketiganya sudah terdaftar)
 - [ ] Quick DJKI trademark search (class 9, 42) for "Hadir"
 - [ ] Reserve available domains (min `.id` + `.app`)
 - [ ] Reserve Play Console package name `id.hadir.app`
 - **Acceptance**: Decision doc with chosen name + package name + domain list
 
 ### ISSUE-002: Design App Icon & Brand Assets
-- [ ] Create app icon (512×512): QR frame + checkmark, indigo `#3F51B5` + amber `#FFB300`
-- [ ] Generate adaptive icon (foreground + background layers)
-- [ ] Create feature graphic (1024×500) for Play Store
-- [ ] Create phone/tablet screenshots templates (7 frames each)
-- [ ] Export all to `assets/brand/` + update `pubspec.yaml` icons
+- [x] Create app icon (512×512): QR frame + checkmark, indigo `#3F51B5` + amber `#FFB300`
+- [x] Generate adaptive icon (foreground + background layers)
+- [x] Create feature graphic (1024×500) for Play Store
+- [x] Create phone/tablet screenshots templates (7 frames each)
+- [x] Export all to `assets/brand/` + update `pubspec.yaml` icons
 - **Acceptance**: Assets in repo, `flutter pub get` works, icon renders on device
 
 ### ISSUE-003: Update App Identity
-- [ ] `pubspec.yaml`: `name: hadir`, `package: id.hadir.app`, version `1.0.0+1`
-- [ ] `android/app/build.gradle.kts`: `namespace = "id.hadir.app"`, `applicationId = "id.hadir.app"`
-- [ ] `android/app/src/main/AndroidManifest.xml`: package attribute, app label "Hadir"
-- [ ] Update `lib/main.dart` MaterialApp title
+- [x] `pubspec.yaml`: `name: hadir`, `package: id.hadir.app`, version `1.0.0+1`
+- [x] `android/app/build.gradle.kts`: `namespace = "id.hadir.app"`, `applicationId = "id.hadir.app"`
+- [x] `android/app/src/main/AndroidManifest.xml`: package attribute, app label "Hadir"
+- [x] Update `lib/main.dart` MaterialApp title
 - [ ] Verify `flutter build apk --debug` installs as "Hadir"
 - **Acceptance**: App installs with correct name/package, no build errors
 
