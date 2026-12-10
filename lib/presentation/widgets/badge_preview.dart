@@ -145,6 +145,7 @@ class BadgePreview extends StatelessWidget {
     final double height = BadgeLayout.badgeHeightDp(scale: scale);
     final double margin = 8 * scale;
     final logoBytes = config.showLogo ? _decodeLogo(config) : null;
+    final backgroundBytes = _decodeBackground(config);
 
     return Container(
       width: width,
@@ -155,6 +156,13 @@ class BadgePreview extends StatelessWidget {
             ? Border.all(color: Colors.grey.shade400, width: 1)
             : null,
         borderRadius: BorderRadius.circular(4 * scale),
+        image: backgroundBytes == null
+            ? null
+            : DecorationImage(
+                image: MemoryImage(backgroundBytes),
+                fit: BoxFit.cover,
+                opacity: config.backgroundOpacity.clamp(0.0, 1.0),
+              ),
       ),
       padding: EdgeInsets.all(margin),
       child: Column(
@@ -266,8 +274,14 @@ class BadgePreview extends StatelessWidget {
 }
 
 /// Decodes [BadgeConfig.logoBase64] into image bytes, or null if absent/invalid.
-Uint8List? _decodeLogo(BadgeConfig config) {
-  final encoded = config.logoBase64;
+Uint8List? _decodeLogo(BadgeConfig config) =>
+    _decodeBase64(config.logoBase64);
+
+/// Decodes [BadgeConfig.backgroundBase64] into image bytes, or null.
+Uint8List? _decodeBackground(BadgeConfig config) =>
+    _decodeBase64(config.backgroundBase64);
+
+Uint8List? _decodeBase64(String? encoded) {
   if (encoded == null || encoded.isEmpty) return null;
   try {
     final bytes = base64Decode(encoded);

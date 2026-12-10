@@ -157,10 +157,13 @@ class _BadgeDesignerScreenState extends ConsumerState<BadgeDesignerScreen> {
         return;
       }
 
+      final backgroundBytes = await resolveBackgroundBytes(_config);
+
       final pdfBytes = await BadgePdfExporter.generate(
         guests: guests,
         config: _config,
         logoBytes: _logoBytes,
+        backgroundBytes: backgroundBytes,
       );
 
       final fileName =

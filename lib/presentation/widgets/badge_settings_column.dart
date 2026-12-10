@@ -177,7 +177,7 @@ class BadgeSettingsColumn extends StatelessWidget {
         const SizedBox(height: 16),
 
         const Text(
-          'Background Kartu QR',
+          'Background Kartu',
           style: TextStyle(fontWeight: FontWeight.w600, fontSize: 18),
         ),
         const SizedBox(height: 8),

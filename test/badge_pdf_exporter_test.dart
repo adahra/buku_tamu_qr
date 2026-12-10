@@ -49,6 +49,16 @@ void main() {
 
       expect(String.fromCharCodes(bytes.take(4)), '%PDF');
     });
+
+    test('background gambar menghasilkan PDF valid', () async {
+      final bytes = await BadgePdfExporter.generate(
+        guests: [_guest(1)],
+        config: const BadgeConfig(backgroundOpacity: 1.0),
+        backgroundBytes: base64Decode(_onePixelPngBase64),
+      );
+
+      expect(String.fromCharCodes(bytes.take(4)), '%PDF');
+    });
   });
 
   group('BadgeConfig', () {

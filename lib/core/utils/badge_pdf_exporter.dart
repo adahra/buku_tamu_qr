@@ -27,10 +27,12 @@ class BadgePdfExporter {
 
   /// Generate PDF with badges for all guests.
   /// [logoBytes] overrides [BadgeConfig.logoBase64] when provided.
+  /// [backgroundBytes] overrides [BadgeConfig.backgroundBase64] when provided.
   static Future<Uint8List> generate({
     required List<GuestModel> guests,
     required BadgeConfig config,
     Uint8List? logoBytes,
+    Uint8List? backgroundBytes,
     String? filename,
   }) async {
     final pdf = pw.Document();
@@ -48,6 +50,10 @@ class BadgePdfExporter {
         2;
 
     final pw.MemoryImage? logoImage = _resolveLogo(config, logoBytes);
+    final pw.MemoryImage? backgroundImage = _resolveBackground(
+      config,
+      backgroundBytes,
+    );
 
     for (int i = 0; i < guests.length; i += badgesPerPage) {
       final pageGuests = guests.skip(i).take(badgesPerPage).toList();
@@ -82,6 +88,7 @@ class BadgePdfExporter {
                       badgeWidth,
                       badgeHeight,
                       logoImage,
+                      backgroundImage,
                     ),
                   );
                 }),
@@ -110,6 +117,23 @@ class BadgePdfExporter {
     }
   }
 
+  /// Decodes the background either from the explicit bytes or the config base64.
+  static pw.MemoryImage? _resolveBackground(
+    BadgeConfig config,
+    Uint8List? bytes,
+  ) {
+    if (bytes != null && bytes.isNotEmpty) return pw.MemoryImage(bytes);
+    final encoded = config.backgroundBase64;
+    if (encoded == null || encoded.isEmpty) return null;
+    try {
+      final decoded = base64Decode(encoded);
+      if (decoded.isEmpty) return null;
+      return pw.MemoryImage(decoded);
+    } catch (_) {
+      return null;
+    }
+  }
+
   /// Badge content followed by a dashed cut-line rectangle.
   static pw.Widget _buildBadgeWithCutLines(
     GuestModel guest,
@@ -117,9 +141,21 @@ class BadgePdfExporter {
     double badgeWidth,
     double badgeHeight,
     pw.MemoryImage? logoImage,
+    pw.MemoryImage? backgroundImage,
   ) {
     return pw.Stack(
       children: [
+        if (backgroundImage != null)
+          pw.Positioned(
+            left: 0,
+            top: 0,
+            right: 0,
+            bottom: 0,
+            child: pw.Opacity(
+              opacity: config.backgroundOpacity.clamp(0.0, 1.0),
+              child: pw.Image(backgroundImage, fit: pw.BoxFit.cover),
+            ),
+          ),
         _buildBadgeWidget(guest, config, badgeWidth, badgeHeight, logoImage),
         pw.CustomPaint(
           size: PdfPoint(badgeWidth, badgeHeight),
@@ -264,6 +300,8 @@ class BadgePdfExporter {
                 width: qrSize,
                 height: qrSize,
                 drawText: false,
+                backgroundColor: PdfColors.white,
+                padding: const pw.EdgeInsets.all(2),
               ),
             ),
           ),
@@ -275,7 +313,6 @@ class BadgePdfExporter {
       width: badgeWidth,
       height: badgeHeight,
       padding: const pw.EdgeInsets.all(8),
-      color: PdfColors.white,
       child: pw.Column(
         crossAxisAlignment: config.textAlign == TextAlign.center
             ? pw.CrossAxisAlignment.center
