@@ -1,9 +1,25 @@
 import 'package:flutter/material.dart';
 
+/// Preset background kartu QR. [assetPath] null berarti tanpa background.
+enum BadgeBackgroundPreset {
+  none('Tanpa', null),
+  batik('Batik', 'assets/backgrounds/batik.png'),
+  floral('Floral', 'assets/backgrounds/floral.png'),
+  geometric('Geometris', 'assets/backgrounds/geometric.png');
+
+  const BadgeBackgroundPreset(this.label, this.assetPath);
+
+  final String label;
+  final String? assetPath;
+}
+
 class BadgeConfig {
   /// Logo event sebagai base64 dari bytes gambar (persisten antar sesi).
   final String? logoBase64;
   final bool showLogo;
+  final BadgeBackgroundPreset backgroundPreset;
+  final String? backgroundBase64;
+  final double backgroundOpacity;
   final String eventName;
   final bool showNama;
   final bool showInstansi;
@@ -18,6 +34,9 @@ class BadgeConfig {
   const BadgeConfig({
     this.logoBase64,
     this.showLogo = true,
+    this.backgroundPreset = BadgeBackgroundPreset.none,
+    this.backgroundBase64,
+    this.backgroundOpacity = 0.25,
     this.eventName = 'Event',
     this.showNama = true,
     this.showInstansi = true,
@@ -33,6 +52,9 @@ class BadgeConfig {
   BadgeConfig copyWith({
     Object? logoBase64 = const _Unset(),
     bool? showLogo,
+    BadgeBackgroundPreset? backgroundPreset,
+    Object? backgroundBase64 = const _Unset(),
+    double? backgroundOpacity,
     Object? eventName = const _Unset(),
     bool? showNama,
     bool? showInstansi,
@@ -47,6 +69,11 @@ class BadgeConfig {
     return BadgeConfig(
       logoBase64: logoBase64 is _Unset ? this.logoBase64 : logoBase64 as String?,
       showLogo: showLogo ?? this.showLogo,
+      backgroundPreset: backgroundPreset ?? this.backgroundPreset,
+      backgroundBase64: backgroundBase64 is _Unset
+          ? this.backgroundBase64
+          : backgroundBase64 as String?,
+      backgroundOpacity: backgroundOpacity ?? this.backgroundOpacity,
       eventName: eventName is _Unset ? this.eventName : eventName as String,
       showNama: showNama ?? this.showNama,
       showInstansi: showInstansi ?? this.showInstansi,
@@ -67,6 +94,9 @@ class BadgeConfig {
           runtimeType == other.runtimeType &&
           logoBase64 == other.logoBase64 &&
           showLogo == other.showLogo &&
+          backgroundPreset == other.backgroundPreset &&
+          backgroundBase64 == other.backgroundBase64 &&
+          backgroundOpacity == other.backgroundOpacity &&
           eventName == other.eventName &&
           showNama == other.showNama &&
           showInstansi == other.showInstansi &&
@@ -82,6 +112,9 @@ class BadgeConfig {
   int get hashCode => Object.hash(
     logoBase64,
     showLogo,
+    backgroundPreset,
+    backgroundBase64,
+    backgroundOpacity,
     eventName,
     showNama,
     showInstansi,
@@ -96,7 +129,7 @@ class BadgeConfig {
 
   @override
   String toString() =>
-      'BadgeConfig(logoBase64: ${logoBase64 != null}, showLogo: $showLogo, eventName: $eventName, showNama: $showNama, showInstansi: $showInstansi, showNoMeja: $showNoMeja, showQrCode: $showQrCode, qrSizePercent: $qrSizePercent, qrHorizontalPercent: $qrHorizontalPercent, qrVerticalPercent: $qrVerticalPercent)';
+      'BadgeConfig(logoBase64: ${logoBase64 != null}, showLogo: $showLogo, backgroundPreset: $backgroundPreset, backgroundBase64: ${backgroundBase64 != null}, backgroundOpacity: $backgroundOpacity, eventName: $eventName, showNama: $showNama, showInstansi: $showInstansi, showNoMeja: $showNoMeja, showQrCode: $showQrCode, qrSizePercent: $qrSizePercent, qrHorizontalPercent: $qrHorizontalPercent, qrVerticalPercent: $qrVerticalPercent)';
 }
 
 class _Unset {

@@ -70,4 +70,25 @@ void main() {
       expect(config.copyWith(showLogo: false).showLogo, isFalse);
     });
   });
+
+  group('BadgeConfig background', () {
+    test('nilai default background', () {
+      const config = BadgeConfig();
+      expect(config.backgroundPreset, BadgeBackgroundPreset.none);
+      expect(config.backgroundBase64, isNull);
+      expect(config.backgroundOpacity, 0.25);
+    });
+
+    test('copyWith mengubah dan menghapus background', () {
+      final config = const BadgeConfig().copyWith(
+        backgroundPreset: BadgeBackgroundPreset.batik,
+        backgroundBase64: 'abc',
+        backgroundOpacity: 0.6,
+      );
+      expect(config.backgroundPreset, BadgeBackgroundPreset.batik);
+      expect(config.backgroundBase64, 'abc');
+      expect(config.backgroundOpacity, 0.6);
+      expect(config.copyWith(backgroundBase64: null).backgroundBase64, isNull);
+    });
+  });
 }
