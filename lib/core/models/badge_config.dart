@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 class BadgeConfig {
   /// Logo event sebagai base64 dari bytes gambar (persisten antar sesi).
   final String? logoBase64;
+  final bool showLogo;
   final String eventName;
   final bool showNama;
   final bool showInstansi;
@@ -16,6 +17,7 @@ class BadgeConfig {
 
   const BadgeConfig({
     this.logoBase64,
+    this.showLogo = true,
     this.eventName = 'Event',
     this.showNama = true,
     this.showInstansi = true,
@@ -30,6 +32,7 @@ class BadgeConfig {
 
   BadgeConfig copyWith({
     Object? logoBase64 = const _Unset(),
+    bool? showLogo,
     Object? eventName = const _Unset(),
     bool? showNama,
     bool? showInstansi,
@@ -43,6 +46,7 @@ class BadgeConfig {
   }) {
     return BadgeConfig(
       logoBase64: logoBase64 is _Unset ? this.logoBase64 : logoBase64 as String?,
+      showLogo: showLogo ?? this.showLogo,
       eventName: eventName is _Unset ? this.eventName : eventName as String,
       showNama: showNama ?? this.showNama,
       showInstansi: showInstansi ?? this.showInstansi,
@@ -62,6 +66,7 @@ class BadgeConfig {
       other is BadgeConfig &&
           runtimeType == other.runtimeType &&
           logoBase64 == other.logoBase64 &&
+          showLogo == other.showLogo &&
           eventName == other.eventName &&
           showNama == other.showNama &&
           showInstansi == other.showInstansi &&
@@ -76,6 +81,7 @@ class BadgeConfig {
   @override
   int get hashCode => Object.hash(
     logoBase64,
+    showLogo,
     eventName,
     showNama,
     showInstansi,
@@ -90,7 +96,7 @@ class BadgeConfig {
 
   @override
   String toString() =>
-      'BadgeConfig(logoBase64: ${logoBase64 != null}, eventName: $eventName, showNama: $showNama, showInstansi: $showInstansi, showNoMeja: $showNoMeja, showQrCode: $showQrCode, qrSizePercent: $qrSizePercent, qrHorizontalPercent: $qrHorizontalPercent, qrVerticalPercent: $qrVerticalPercent)';
+      'BadgeConfig(logoBase64: ${logoBase64 != null}, showLogo: $showLogo, eventName: $eventName, showNama: $showNama, showInstansi: $showInstansi, showNoMeja: $showNoMeja, showQrCode: $showQrCode, qrSizePercent: $qrSizePercent, qrHorizontalPercent: $qrHorizontalPercent, qrVerticalPercent: $qrVerticalPercent)';
 }
 
 class _Unset {

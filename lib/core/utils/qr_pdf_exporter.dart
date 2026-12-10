@@ -47,7 +47,7 @@ Future<Uint8List> buildQrPdf(
             children: pageItems.map((p) {
               final children = <pw.Widget>[];
 
-              if (logoImage != null && config.showQrCode) {
+              if (logoImage != null && config.showLogo) {
                 children.add(
                   pw.Container(
                     width: double.infinity,

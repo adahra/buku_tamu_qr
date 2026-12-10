@@ -97,6 +97,7 @@ class BadgePdfExporter {
 
   /// Decodes the logo either from the explicit bytes or from the config base64.
   static pw.MemoryImage? _resolveLogo(BadgeConfig config, Uint8List? bytes) {
+    if (!config.showLogo) return null;
     if (bytes != null && bytes.isNotEmpty) return pw.MemoryImage(bytes);
     final encoded = config.logoBase64;
     if (encoded == null || encoded.isEmpty) return null;

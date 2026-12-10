@@ -144,6 +144,7 @@ class BadgePreview extends StatelessWidget {
     final double width = BadgeLayout.badgeWidthDp(scale: scale);
     final double height = BadgeLayout.badgeHeightDp(scale: scale);
     final double margin = 8 * scale;
+    final logoBytes = config.showLogo ? _decodeLogo(config) : null;
 
     return Container(
       width: width,
@@ -160,12 +161,12 @@ class BadgePreview extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           // Logo event (base64) atau nama event
-          if (_decodeLogo(config) != null)
+          if (logoBytes != null)
             Container(
               height: 40 * scale,
               alignment: Alignment.center,
               child: Image.memory(
-                _decodeLogo(config)!,
+                logoBytes,
                 fit: BoxFit.contain,
                 gaplessPlayback: true,
               ),
@@ -181,7 +182,7 @@ class BadgePreview extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
-          if (_decodeLogo(config) != null || config.eventName.isNotEmpty)
+          if (logoBytes != null || config.eventName.isNotEmpty)
             SizedBox(height: 6 * scale),
 
           // Nama

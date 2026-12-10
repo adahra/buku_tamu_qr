@@ -80,6 +80,11 @@ class BadgeSettingsColumn extends StatelessWidget {
           style: TextStyle(fontWeight: FontWeight.w600, fontSize: 18),
         ),
         _ToggleTile(
+          title: 'Logo Event',
+          value: config.showLogo,
+          onChanged: (v) => onUpdateConfig(config.copyWith(showLogo: v)),
+        ),
+        _ToggleTile(
           title: 'Nama Tamu',
           value: config.showNama,
           onChanged: (v) => onUpdateConfig(config.copyWith(showNama: v)),

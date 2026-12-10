@@ -63,5 +63,11 @@ void main() {
       final config = const BadgeConfig().copyWith(logoBase64: encoded);
       expect(config.logoBase64, encoded);
     });
+
+    test('showLogo aktif secara default dan dapat dimatikan', () {
+      const config = BadgeConfig();
+      expect(config.showLogo, isTrue);
+      expect(config.copyWith(showLogo: false).showLogo, isFalse);
+    });
   });
 }
