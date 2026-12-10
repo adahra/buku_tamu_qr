@@ -3,16 +3,26 @@ import 'package:intl/intl.dart';
 import 'package:hadir/domain/models/guest.dart';
 
 /// Encodes a list of [GuestModel] into a CSV string with header row.
+/// `scanned_at` memakai ISO 8601 dan `kehadiran` memakai `ya`/`tidak`.
 String exportGuestsToCsv(List<GuestModel> guests) {
-  final dateFormat = DateFormat('yyyy-MM-dd HH:mm:ss');
-  const headers = ['id', 'nama', 'instansi', 'no_meja', 'scanned_at'];
+  const headers = [
+    'id',
+    'id_unik',
+    'nama',
+    'instansi',
+    'no_meja',
+    'kehadiran',
+    'scanned_at',
+  ];
   final rows = guests.map(
     (g) => [
       g.id.toString(),
+      g.idUnik ?? '',
       g.nama,
       g.instansi ?? '',
       g.noMeja ?? '',
-      dateFormat.format(g.scannedAt),
+      g.kehadiran == null ? '' : (g.kehadiran! ? 'ya' : 'tidak'),
+      g.scannedAt.toIso8601String(),
     ],
   );
 

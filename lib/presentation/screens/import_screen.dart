@@ -11,6 +11,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:hadir/core/constants/breakpoints.dart';
 import 'package:hadir/core/models/badge_config.dart';
 import 'package:hadir/core/providers.dart';
+import 'package:hadir/core/utils/csv_importer.dart';
 import 'package:hadir/core/utils/qr_pdf_exporter.dart';
 import 'package:hadir/domain/models/qr_payload.dart';
 import 'package:hadir/presentation/widgets/import_action_buttons.dart';
@@ -29,6 +30,7 @@ class ImportScreen extends ConsumerStatefulWidget {
 class _ImportScreenState extends ConsumerState<ImportScreen> {
   List<QrPayload> _parsedPayloads = [];
   List<String> _errors = [];
+  int _duplicateCount = 0;
   bool _isLoading = false;
   bool _isExportingPdf = false;
 
@@ -37,6 +39,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
       _isLoading = true;
       _parsedPayloads = [];
       _errors = [];
+      _duplicateCount = 0;
     });
 
     try {
@@ -64,113 +67,13 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
   }
 
   void _parseCsv(String csvString) {
-    try {
-      final csv = Csv(fieldDelimiter: ',', lineDelimiter: '\n');
-      final rows = csv.decode(csvString);
-
-      if (rows.isEmpty) {
-        setState(() {
-          _errors.add('CSV kosong');
-          _isLoading = false;
-        });
-        return;
-      }
-
-      String cell(List<dynamic> row, int index) {
-        if (index < 0 || index >= row.length) return '';
-        return row[index]?.toString().replaceAll('\ufeff', '').trim() ?? '';
-      }
-
-      final headers = rows.first
-          .map(
-            (e) => e.toString().replaceAll('\ufeff', '').trim().toLowerCase(),
-          )
-          .toList();
-      final requiredHeaders = ['id', 'nama'];
-      final missingHeaders = requiredHeaders
-          .where((h) => !headers.contains(h))
-          .toList();
-
-      if (missingHeaders.isNotEmpty) {
-        setState(() {
-          _errors.add('Header wajib hilang: ${missingHeaders.join(", ")}');
-          _isLoading = false;
-        });
-        return;
-      }
-
-      final idIndex = headers.indexOf('id');
-      final namaIndex = headers.indexOf('nama');
-      final instansiIndex = headers.indexOf('instansi');
-      final noMejaIndex = headers.indexOf('nomeja');
-      final kehadiranIndex = headers.indexOf('kehadiran');
-
-      final payloads = <QrPayload>[];
-      final errors = <String>[];
-
-      for (int i = 1; i < rows.length; i++) {
-        try {
-          final row = rows[i];
-          final id = cell(row, idIndex);
-          if (id.isEmpty) {
-            errors.add('Baris ${i + 1}: ID kosong');
-            continue;
-          }
-
-          final nama = cell(row, namaIndex);
-          if (nama.isEmpty) {
-            errors.add('Baris ${i + 1} (ID: $id): Nama kosong');
-            continue;
-          }
-
-          final instansi = cell(row, instansiIndex);
-          final noMeja = cell(row, noMejaIndex);
-          final kehadiranRaw = cell(row, kehadiranIndex);
-
-          bool? kehadiran;
-          if (kehadiranRaw.isNotEmpty) {
-            final val = kehadiranRaw.toLowerCase();
-            if (val == 'ya' || val == 'true' || val == '1' || val == 'yes') {
-              kehadiran = true;
-            } else if (val == 'tidak' ||
-                val == 'false' ||
-                val == '0' ||
-                val == 'no') {
-              kehadiran = false;
-            } else {
-              errors.add(
-                'Baris ${i + 1} (ID: $id): Nilai kehadiran tidak valid ($kehadiranRaw)',
-              );
-              continue;
-            }
-          }
-
-          payloads.add(
-            QrPayload(
-              id: id,
-              idUnik: id,
-              nama: nama,
-              instansi: instansi.isEmpty ? null : instansi,
-              noMeja: noMeja.isEmpty ? null : noMeja,
-              kehadiran: kehadiran ?? false,
-            ),
-          );
-        } catch (e) {
-          errors.add('Baris ${i + 1}: Error parsing - $e');
-        }
-      }
-
-      setState(() {
-        _parsedPayloads = payloads;
-        _errors = errors;
-        _isLoading = false;
-      });
-    } catch (e) {
-      setState(() {
-        _errors.add('Error parsing CSV: $e');
-        _isLoading = false;
-      });
-    }
+    final result = parseGuestCsv(csvString);
+    setState(() {
+      _parsedPayloads = result.payloads;
+      _errors = result.errors;
+      _duplicateCount = result.duplicates;
+      _isLoading = false;
+    });
   }
 
   Future<void> _downloadTemplate() async {
@@ -199,6 +102,9 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
 
   Future<void> _saveAll() async {
     if (_parsedPayloads.isEmpty) return;
+
+    final confirmed = await _showImportConfirmation();
+    if (confirmed != true || !mounted) return;
 
     setState(() => _isLoading = true);
 
@@ -233,6 +139,57 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
     );
 
     context.go('/');
+  }
+
+  Future<bool?> _showImportConfirmation() {
+    return showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Konfirmasi Import'),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('${_parsedPayloads.length} tamu siap disimpan.'),
+              if (_duplicateCount > 0)
+                Text(
+                  '$_duplicateCount duplikat dilewati.',
+                  style: const TextStyle(color: Colors.orange),
+                ),
+              if (_errors.isNotEmpty)
+                Text(
+                  '${_errors.length} baris bermasalah dilewati.',
+                  style: const TextStyle(color: Colors.red),
+                ),
+              const Divider(),
+              const Text(
+                '5 baris pertama:',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 4),
+              ..._parsedPayloads.take(5).map(
+                (p) => Text(
+                  '• ${p.nama ?? "-"} (${p.idUnik ?? p.id})',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text('Batal'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: const Text('Simpan'),
+          ),
+        ],
+      ),
+    );
   }
 
   void _showSingleQrDialog(QrPayload payload) {

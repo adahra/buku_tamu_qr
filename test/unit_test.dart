@@ -429,7 +429,7 @@ void main() {
   group('exportGuestsToCsv', () {
     test('returns header only when guest list is empty', () {
       final result = exportGuestsToCsv([]);
-      expect(result.trim(), 'id,nama,instansi,no_meja,scanned_at');
+      expect(result.trim(), 'id,id_unik,nama,instansi,no_meja,kehadiran,scanned_at');
     });
 
     test('encodes guest list with optional fields and null values', () {
@@ -441,6 +441,7 @@ void main() {
           nama: 'Budi',
           instansi: 'PT ABC',
           noMeja: '5',
+          kehadiran: true,
           scannedAt: scannedAt,
           createdAt: scannedAt,
         ),
@@ -459,9 +460,9 @@ void main() {
       final lines = result.trim().split('\n');
 
       expect(lines.length, 3);
-      expect(lines[0], 'id,nama,instansi,no_meja,scanned_at');
-      expect(lines[1], '1,Budi,PT ABC,5,2026-11-30 10:30:00');
-      expect(lines[2], '2,Siti,,,2026-11-30 10:30:00');
+      expect(lines[0], 'id,id_unik,nama,instansi,no_meja,kehadiran,scanned_at');
+      expect(lines[1], '1,,Budi,PT ABC,5,ya,2026-11-30T10:30:00.000');
+      expect(lines[2], '2,,Siti,,,,2026-11-30T10:30:00.000');
     });
   });
   group('GuestRepository PIN', () {

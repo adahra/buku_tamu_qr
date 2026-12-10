@@ -79,10 +79,11 @@
 - **Acceptance**: PDF opens correctly, data matches DB, prints cleanly A4
 
 ### ISSUE-008: CSV Import/Export Enhancement
-- [ ] Import: validate required columns (`id`, `nama`), skip duplicates (by `id` + `qrPayload`)
-- [ ] Import: preview dialog shows first 5 rows + error count before confirm
-- [ ] Export: include all fields + `scanned_at` (ISO8601) + `kehadiran` (ya/tidak)
-- [ ] Template CSV download button in `ImportScreen`
+- [x] Import: validate required columns (`id`, `nama`), skip duplicates (by `id` + `qrPayload`)
+- [x] Import: preview dialog shows first 5 rows + error count before confirm
+- [x] Export: include all fields + `scanned_at` (ISO8601) + `kehadiran` (ya/tidak)
+- [x] Template CSV download button in `ImportScreen`
+- **Catatan**: import memulihkan identitas (`id`, `idUnik`), nama, instansi, meja, dan kehadiran; `scanned_at` di-stamp ulang saat import.
 - **Acceptance**: Round-trip export→import preserves all data, zero corruption
 
 ### ISSUE-009: Backup & Restore Database
