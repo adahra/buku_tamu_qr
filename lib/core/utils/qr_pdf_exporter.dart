@@ -14,6 +14,7 @@ Future<Uint8List> buildQrPdf(
   List<QrPayload> payloads, {
   required BadgeConfig config,
   Uint8List? logoBytes,
+  Uint8List? backgroundBytes,
 }) async {
   final pdf = pw.Document();
   const itemsPerPage = 6; // 2 columns x 3 rows
@@ -27,6 +28,10 @@ Future<Uint8List> buildQrPdf(
   if (logoBytes != null) {
     logoImage = pw.MemoryImage(logoBytes);
   }
+
+  final backgroundImage = backgroundBytes == null
+      ? null
+      : pw.MemoryImage(backgroundBytes);
 
   for (var i = 0; i < payloads.length; i += itemsPerPage) {
     final pageItems = payloads.sublist(
@@ -135,6 +140,8 @@ Future<Uint8List> buildQrPdf(
                           barcode: pw.Barcode.qrCode(),
                           width: qrSize,
                           height: qrSize,
+                          backgroundColor: PdfColors.white,
+                          padding: const pw.EdgeInsets.all(2),
                         ),
                       ),
                     ),
@@ -142,7 +149,7 @@ Future<Uint8List> buildQrPdf(
                 );
               }
 
-              return pw.Container(
+              final card = pw.Container(
                 padding: const pw.EdgeInsets.all(12),
                 decoration: pw.BoxDecoration(
                   border: pw.Border.all(color: PdfColors.grey400, width: 0.8),
@@ -157,6 +164,28 @@ Future<Uint8List> buildQrPdf(
                       : pw.CrossAxisAlignment.end,
                   children: children,
                 ),
+              );
+
+              if (backgroundImage == null) return card;
+
+              return pw.Stack(
+                children: [
+                  pw.Positioned(
+                    left: 0,
+                    top: 0,
+                    right: 0,
+                    bottom: 0,
+                    child: pw.ClipRRect(
+                      horizontalRadius: 8,
+                      verticalRadius: 8,
+                      child: pw.Opacity(
+                        opacity: config.backgroundOpacity.clamp(0.0, 1.0),
+                        child: pw.Image(backgroundImage, fit: pw.BoxFit.cover),
+                      ),
+                    ),
+                  ),
+                  card,
+                ],
               );
             }).toList(),
           );

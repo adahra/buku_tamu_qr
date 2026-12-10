@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hadir/core/models/badge_config.dart';
 import 'package:hadir/core/utils/qr_pdf_exporter.dart';
@@ -28,6 +30,16 @@ void main() {
           qrSizePercent: 0.5,
           logoBase64: _onePixelPngBase64,
         ),
+      );
+
+      expect(String.fromCharCodes(bytes.take(4)), '%PDF');
+    });
+
+    test('background gambar menghasilkan PDF valid', () async {
+      final bytes = await buildQrPdf(
+        [QrPayload(id: 'A', nama: 'Tamu A')],
+        config: const BadgeConfig(backgroundOpacity: 1.0),
+        backgroundBytes: base64Decode(_onePixelPngBase64),
       );
 
       expect(String.fromCharCodes(bytes.take(4)), '%PDF');
