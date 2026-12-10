@@ -13,6 +13,9 @@ class BadgeSettingsColumn extends StatelessWidget {
     required this.logoName,
     required this.onPickLogo,
     required this.onRemoveLogo,
+    required this.onPickBackground,
+    required this.onRemoveBackground,
+    required this.onPreviewCard,
     this.eventNameController,
   });
 
@@ -22,6 +25,9 @@ class BadgeSettingsColumn extends StatelessWidget {
   final String? logoName;
   final VoidCallback onPickLogo;
   final VoidCallback onRemoveLogo;
+  final VoidCallback onPickBackground;
+  final VoidCallback onRemoveBackground;
+  final VoidCallback onPreviewCard;
   final TextEditingController? eventNameController;
 
   @override
@@ -167,6 +173,72 @@ class BadgeSettingsColumn extends StatelessWidget {
             Text('Tengah', style: TextStyle(fontSize: 12)),
             Text('Bawah', style: TextStyle(fontSize: 12)),
           ],
+        ),
+        const SizedBox(height: 16),
+
+        const Text(
+          'Background Kartu QR',
+          style: TextStyle(fontWeight: FontWeight.w600, fontSize: 18),
+        ),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final preset in BadgeBackgroundPreset.values)
+              ChoiceChip(
+                label: Text(preset.label),
+                selected:
+                    config.backgroundBase64 == null &&
+                    config.backgroundPreset == preset,
+                onSelected: (_) => onUpdateConfig(
+                  config.copyWith(
+                    backgroundPreset: preset,
+                    backgroundBase64: null,
+                  ),
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            OutlinedButton.icon(
+              onPressed: onPickBackground,
+              icon: const Icon(Icons.image_outlined),
+              label: const Text('Pilih Gambar'),
+            ),
+            if (config.backgroundBase64 != null) ...[
+              const SizedBox(width: 8),
+              TextButton.icon(
+                onPressed: onRemoveBackground,
+                icon: const Icon(Icons.delete_outline),
+                label: const Text('Hapus'),
+              ),
+            ],
+          ],
+        ),
+        Slider(
+          value: config.backgroundOpacity,
+          min: 0,
+          max: 1,
+          divisions: 10,
+          label: '${(config.backgroundOpacity * 100).round()}%',
+          onChanged: (v) =>
+              onUpdateConfig(config.copyWith(backgroundOpacity: v)),
+        ),
+        const Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text('Transparan', style: TextStyle(fontSize: 12)),
+            Text('Pekat', style: TextStyle(fontSize: 12)),
+          ],
+        ),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          onPressed: onPreviewCard,
+          icon: const Icon(Icons.preview_outlined),
+          label: const Text('Preview Kartu'),
         ),
         const SizedBox(height: 16),
 
