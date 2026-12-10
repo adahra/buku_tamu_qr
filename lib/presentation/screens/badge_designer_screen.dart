@@ -26,6 +26,7 @@ class _BadgeDesignerScreenState extends ConsumerState<BadgeDesignerScreen> {
   Uint8List? _logoBytes;
   String? _logoName;
   bool _isExporting = false;
+  bool _progressVisible = false;
   final TextEditingController _eventNameController = TextEditingController();
 
   @override
@@ -86,13 +87,18 @@ class _BadgeDesignerScreenState extends ConsumerState<BadgeDesignerScreen> {
   void _showExportProgress(bool show) {
     if (!mounted) return;
     if (show) {
+      if (_progressVisible) return;
+      _progressVisible = true;
       showDialog<void>(
         context: context,
         barrierDismissible: false,
         builder: (_) => const Center(child: CircularProgressIndicator()),
-      );
-    } else {
-      Navigator.of(context).pop();
+      ).then((_) => _progressVisible = false);
+    } else if (_progressVisible) {
+      // Hanya tutup dialog progres yang memang masih terbuka, agar tidak
+      // salah menutup halaman saat dialog sudah di-dismiss (mis. tombol back).
+      _progressVisible = false;
+      Navigator.of(context, rootNavigator: true).pop();
     }
   }
 

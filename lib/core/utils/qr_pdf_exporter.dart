@@ -19,9 +19,9 @@ Future<Uint8List> buildQrPdf(
   const itemsPerPage = 6; // 2 columns x 3 rows
 
   // Basis ukuran QR: 345pt (3× basis lama 115pt) agar kode cukup besar
-  // dan mudah dipindai saat dicetak. Dibatasi 140pt agar konten kartu
-  // tidak meluap pada nilai slider maksimum.
-  final qrSize = (345 * config.qrSizePercent).clamp(0.0, 140.0);
+  // dan mudah dipindai saat dicetak. FittedBox di bawah menjaga QR tetap
+  // muat bila ruang kartu lebih kecil dari ukuran yang diminta.
+  final qrSize = 345 * config.qrSizePercent;
 
   pw.MemoryImage? logoImage;
   if (logoBytes != null) {
@@ -122,16 +122,21 @@ Future<Uint8List> buildQrPdf(
               if (config.showQrCode) {
                 children.add(pw.SizedBox(height: 8));
                 children.add(
-                  pw.Align(
-                    alignment: pw.Alignment(
-                      (config.qrHorizontalPercent - 0.5) * 2,
-                      (config.qrVerticalPercent - 0.5) * 2,
-                    ),
-                    child: pw.BarcodeWidget(
-                      data: p.toQrString(),
-                      barcode: pw.Barcode.qrCode(),
-                      width: qrSize,
-                      height: qrSize,
+                  pw.Expanded(
+                    child: pw.Align(
+                      alignment: pw.Alignment(
+                        (config.qrHorizontalPercent - 0.5) * 2,
+                        (config.qrVerticalPercent - 0.5) * 2,
+                      ),
+                      child: pw.FittedBox(
+                        fit: pw.BoxFit.contain,
+                        child: pw.BarcodeWidget(
+                          data: p.toQrString(),
+                          barcode: pw.Barcode.qrCode(),
+                          width: qrSize,
+                          height: qrSize,
+                        ),
+                      ),
                     ),
                   ),
                 );

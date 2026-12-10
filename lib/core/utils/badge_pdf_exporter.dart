@@ -258,7 +258,8 @@ class BadgePdfExporter {
               ),
               child: pw.BarcodeWidget(
                 barcode: pw.Barcode.qrCode(),
-                data: guest.qrPayload,
+                // Sama dengan Ekspor QR PDF: payload terenkripsi.
+                data: guest.toQrPayload().toQrString(),
                 width: qrSize,
                 height: qrSize,
                 drawText: false,
