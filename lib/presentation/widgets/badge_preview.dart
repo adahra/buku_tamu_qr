@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:ui' as ui;
 import 'dart:typed_data';
 
@@ -66,6 +67,8 @@ class BadgePreview extends StatelessWidget {
         text: TextSpan(text: config.eventName, style: smallStyle),
         textDirection: TextDirection.ltr,
         textAlign: config.textAlign,
+        maxLines: 1,
+        ellipsis: '…',
       );
       tp.layout(maxWidth: contentWidth);
       tp.paint(canvas, Offset(marginPx, y));
@@ -78,6 +81,8 @@ class BadgePreview extends StatelessWidget {
         text: TextSpan(text: guest.nama, style: nameStyle),
         textDirection: TextDirection.ltr,
         textAlign: config.textAlign,
+        maxLines: 2,
+        ellipsis: '…',
       );
       tp.layout(maxWidth: contentWidth);
       tp.paint(canvas, Offset(marginPx, y));
@@ -92,6 +97,8 @@ class BadgePreview extends StatelessWidget {
         text: TextSpan(text: guest.instansi, style: textStyle),
         textDirection: TextDirection.ltr,
         textAlign: config.textAlign,
+        maxLines: 1,
+        ellipsis: '…',
       );
       tp.layout(maxWidth: contentWidth);
       tp.paint(canvas, Offset(marginPx, y));
@@ -104,6 +111,8 @@ class BadgePreview extends StatelessWidget {
         text: TextSpan(text: 'Meja: ${guest.noMeja}', style: textStyle),
         textDirection: TextDirection.ltr,
         textAlign: config.textAlign,
+        maxLines: 1,
+        ellipsis: '…',
       );
       tp.layout(maxWidth: contentWidth);
       tp.paint(canvas, Offset(marginPx, y));
@@ -135,6 +144,7 @@ class BadgePreview extends StatelessWidget {
     final double width = BadgeLayout.badgeWidthDp(scale: scale);
     final double height = BadgeLayout.badgeHeightDp(scale: scale);
     final double margin = 8 * scale;
+    final logoBytes = config.showLogo ? _decodeLogo(config) : null;
 
     return Container(
       width: width,
@@ -150,15 +160,15 @@ class BadgePreview extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Logo placeholder (actual image loaded in designer)
-          if (config.logoPath != null)
+          // Logo event (base64) atau nama event
+          if (logoBytes != null)
             Container(
               height: 40 * scale,
               alignment: Alignment.center,
-              child: Icon(
-                Icons.image,
-                size: 30 * scale,
-                color: Colors.grey.shade400,
+              child: Image.memory(
+                logoBytes,
+                fit: BoxFit.contain,
+                gaplessPlayback: true,
               ),
             )
           else if (config.eventName.isNotEmpty)
@@ -172,7 +182,7 @@ class BadgePreview extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
-          if (config.logoPath != null || config.eventName.isNotEmpty)
+          if (logoBytes != null || config.eventName.isNotEmpty)
             SizedBox(height: 6 * scale),
 
           // Nama
@@ -252,6 +262,18 @@ class BadgePreview extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+/// Decodes [BadgeConfig.logoBase64] into image bytes, or null if absent/invalid.
+Uint8List? _decodeLogo(BadgeConfig config) {
+  final encoded = config.logoBase64;
+  if (encoded == null || encoded.isEmpty) return null;
+  try {
+    final bytes = base64Decode(encoded);
+    return bytes.isEmpty ? null : bytes;
+  } catch (_) {
+    return null;
   }
 }
 

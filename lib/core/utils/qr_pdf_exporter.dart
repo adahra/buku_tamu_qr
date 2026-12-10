@@ -14,14 +14,24 @@ Future<Uint8List> buildQrPdf(
   List<QrPayload> payloads, {
   required BadgeConfig config,
   Uint8List? logoBytes,
+  Uint8List? backgroundBytes,
 }) async {
   final pdf = pw.Document();
   const itemsPerPage = 6; // 2 columns x 3 rows
+
+  // Basis ukuran QR: 345pt (3× basis lama 115pt) agar kode cukup besar
+  // dan mudah dipindai saat dicetak. FittedBox di bawah menjaga QR tetap
+  // muat bila ruang kartu lebih kecil dari ukuran yang diminta.
+  final qrSize = 345 * config.qrSizePercent;
 
   pw.MemoryImage? logoImage;
   if (logoBytes != null) {
     logoImage = pw.MemoryImage(logoBytes);
   }
+
+  final backgroundImage = backgroundBytes == null
+      ? null
+      : pw.MemoryImage(backgroundBytes);
 
   for (var i = 0; i < payloads.length; i += itemsPerPage) {
     final pageItems = payloads.sublist(
@@ -42,7 +52,7 @@ Future<Uint8List> buildQrPdf(
             children: pageItems.map((p) {
               final children = <pw.Widget>[];
 
-              if (logoImage != null && config.showQrCode) {
+              if (logoImage != null && config.showLogo) {
                 children.add(
                   pw.Container(
                     width: double.infinity,
@@ -117,22 +127,29 @@ Future<Uint8List> buildQrPdf(
               if (config.showQrCode) {
                 children.add(pw.SizedBox(height: 8));
                 children.add(
-                  pw.Align(
-                    alignment: pw.Alignment(
-                      (config.qrHorizontalPercent - 0.5) * 2,
-                      (config.qrVerticalPercent - 0.5) * 2,
-                    ),
-                    child: pw.BarcodeWidget(
-                      data: p.toQrString(),
-                      barcode: pw.Barcode.qrCode(),
-                      width: 115 * config.qrSizePercent,
-                      height: 115 * config.qrSizePercent,
+                  pw.Expanded(
+                    child: pw.Align(
+                      alignment: pw.Alignment(
+                        (config.qrHorizontalPercent - 0.5) * 2,
+                        (config.qrVerticalPercent - 0.5) * 2,
+                      ),
+                      child: pw.FittedBox(
+                        fit: pw.BoxFit.contain,
+                        child: pw.BarcodeWidget(
+                          data: p.toQrString(),
+                          barcode: pw.Barcode.qrCode(),
+                          width: qrSize,
+                          height: qrSize,
+                          backgroundColor: PdfColors.white,
+                          padding: const pw.EdgeInsets.all(2),
+                        ),
+                      ),
                     ),
                   ),
                 );
               }
 
-              return pw.Container(
+              final card = pw.Container(
                 padding: const pw.EdgeInsets.all(12),
                 decoration: pw.BoxDecoration(
                   border: pw.Border.all(color: PdfColors.grey400, width: 0.8),
@@ -147,6 +164,28 @@ Future<Uint8List> buildQrPdf(
                       : pw.CrossAxisAlignment.end,
                   children: children,
                 ),
+              );
+
+              if (backgroundImage == null) return card;
+
+              return pw.Stack(
+                children: [
+                  pw.Positioned(
+                    left: 0,
+                    top: 0,
+                    right: 0,
+                    bottom: 0,
+                    child: pw.ClipRRect(
+                      horizontalRadius: 8,
+                      verticalRadius: 8,
+                      child: pw.Opacity(
+                        opacity: config.backgroundOpacity.clamp(0.0, 1.0),
+                        child: pw.Image(backgroundImage, fit: pw.BoxFit.cover),
+                      ),
+                    ),
+                  ),
+                  card,
+                ],
               );
             }).toList(),
           );

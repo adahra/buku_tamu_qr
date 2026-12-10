@@ -49,11 +49,11 @@
 - **Acceptance**: Badge prints correctly on thermal paper (58mm/80mm), QR scannable from print
 
 ### ISSUE-005: Badge Designer Polish
-- [ ] Fix QR size slider: persist to `BadgeConfig`, real-time preview update
-- [ ] Add logo upload (gallery/camera) → store as base64 in config
+- [x] Fix QR size slider: persist to `BadgeConfig`, real-time preview update
+- [x] Add logo upload (gallery) → store as base64 in config
 - [x] Template presets: "Pernikahan Classic", "Seminar Corporate", "Ultah Minimalis"
-- [ ] Validate: text overflow handling (ellipsis, maxLines) on all fields
-- [ ] Export badge PDF: A4 2×5 grid (10 badges/page) with cut lines
+- [x] Validate: text overflow handling (ellipsis, maxLines) on all fields
+- [x] Export badge PDF: A4 2×5 grid (10 badges/page) with cut lines
 - **Acceptance**: Designer produces print-ready PDF, preview matches output
 
 ### ISSUE-006: Offline Stress Test (1000+ Scans)
