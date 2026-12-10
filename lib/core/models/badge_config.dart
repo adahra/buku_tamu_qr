@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
 class BadgeConfig {
-  final String? logoPath;
+  /// Logo event sebagai base64 dari bytes gambar (persisten antar sesi).
+  final String? logoBase64;
   final String eventName;
   final bool showNama;
   final bool showInstansi;
@@ -14,7 +15,7 @@ class BadgeConfig {
   final double qrVerticalPercent; // 0.0 - 1.0 (0=atas, 0.5=tengah, 1=bawah)
 
   const BadgeConfig({
-    this.logoPath,
+    this.logoBase64,
     this.eventName = 'Event',
     this.showNama = true,
     this.showInstansi = true,
@@ -28,7 +29,7 @@ class BadgeConfig {
   });
 
   BadgeConfig copyWith({
-    String? logoPath,
+    Object? logoBase64 = const _Unset(),
     Object? eventName = const _Unset(),
     bool? showNama,
     bool? showInstansi,
@@ -41,7 +42,7 @@ class BadgeConfig {
     double? qrVerticalPercent,
   }) {
     return BadgeConfig(
-      logoPath: logoPath ?? this.logoPath,
+      logoBase64: logoBase64 is _Unset ? this.logoBase64 : logoBase64 as String?,
       eventName: eventName is _Unset ? this.eventName : eventName as String,
       showNama: showNama ?? this.showNama,
       showInstansi: showInstansi ?? this.showInstansi,
@@ -60,7 +61,7 @@ class BadgeConfig {
       identical(this, other) ||
       other is BadgeConfig &&
           runtimeType == other.runtimeType &&
-          logoPath == other.logoPath &&
+          logoBase64 == other.logoBase64 &&
           eventName == other.eventName &&
           showNama == other.showNama &&
           showInstansi == other.showInstansi &&
@@ -74,7 +75,7 @@ class BadgeConfig {
 
   @override
   int get hashCode => Object.hash(
-    logoPath,
+    logoBase64,
     eventName,
     showNama,
     showInstansi,
@@ -89,7 +90,7 @@ class BadgeConfig {
 
   @override
   String toString() =>
-      'BadgeConfig(logoPath: $logoPath, eventName: $eventName, showNama: $showNama, showInstansi: $showInstansi, showNoMeja: $showNoMeja, showQrCode: $showQrCode, qrSizePercent: $qrSizePercent, qrHorizontalPercent: $qrHorizontalPercent, qrVerticalPercent: $qrVerticalPercent)';
+      'BadgeConfig(logoBase64: ${logoBase64 != null}, eventName: $eventName, showNama: $showNama, showInstansi: $showInstansi, showNoMeja: $showNoMeja, showQrCode: $showQrCode, qrSizePercent: $qrSizePercent, qrHorizontalPercent: $qrHorizontalPercent, qrVerticalPercent: $qrVerticalPercent)';
 }
 
 class _Unset {

@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -8,27 +9,34 @@ import 'package:hadir/core/layout/badge_layout.dart';
 import 'package:hadir/domain/models/guest.dart';
 
 /// Exports badges to PDF (A4, 2×5 grid = 10 badges per page).
-/// Each badge: 90×54mm (credit card size).
+/// Each badge: 90×54mm (credit card size) with dashed cut lines.
+///
+/// Layout mirrors [BadgePreview]: text flows from the top, the QR code is
+/// aligned inside the remaining space using the config position percentages.
 class BadgePdfExporter {
   static const double badgeWidthMm = 90;
   static const double badgeHeightMm = 54;
   static const int badgesPerRow = 2;
   static const int badgesPerCol = 5;
   static const int badgesPerPage = badgesPerRow * badgesPerCol; // 10
-  static const double gapMm = 3; // gap between badges
+  static const double gapMm = 3;
+
+  // Cut line style
+  static const double _dashMm = 2.5;
+  static const double _dashGapMm = 1.5;
 
   /// Generate PDF with badges for all guests.
-  /// Returns PDF bytes (Uint8List).
+  /// [logoBytes] overrides [BadgeConfig.logoBase64] when provided.
   static Future<Uint8List> generate({
     required List<GuestModel> guests,
     required BadgeConfig config,
+    Uint8List? logoBytes,
     String? filename,
   }) async {
     final pdf = pw.Document();
 
-    // Calculate layout
-    final pageWidth = PdfPageFormat.a4.width; // 595.28 pts
-    final pageHeight = PdfPageFormat.a4.height; // 841.89 pts
+    final pageWidth = PdfPageFormat.a4.width;
+    final pageHeight = PdfPageFormat.a4.height;
     final badgeWidth = _mmToPt(badgeWidthMm);
     final badgeHeight = _mmToPt(badgeHeightMm);
     final gap = _mmToPt(gapMm);
@@ -39,13 +47,7 @@ class BadgePdfExporter {
         (pageHeight - (badgesPerCol * badgeHeight + (badgesPerCol - 1) * gap)) /
         2;
 
-    // Load logo image if provided
-    pw.MemoryImage? logoImage;
-    if (config.logoPath != null) {
-      // Note: logoPath is a file path. For PDF, we'd need to load the file.
-      // This is handled in the designer screen by passing the image bytes.
-      // For now, we'll skip logo in PDF if not provided as bytes.
-    }
+    final pw.MemoryImage? logoImage = _resolveLogo(config, logoBytes);
 
     for (int i = 0; i < guests.length; i += badgesPerPage) {
       final pageGuests = guests.skip(i).take(badgesPerPage).toList();
@@ -57,13 +59,11 @@ class BadgePdfExporter {
           build: (context) {
             return pw.Stack(
               children: [
-                // Background (optional)
                 pw.Container(
                   width: pageWidth,
                   height: pageHeight,
                   color: PdfColors.white,
                 ),
-                // Badge grid
                 ...pageGuests.asMap().entries.map((entry) {
                   final index = entry.key;
                   final guest = entry.value;
@@ -76,7 +76,7 @@ class BadgePdfExporter {
                   return pw.Positioned(
                     left: x,
                     top: y,
-                    child: _buildBadgeWidget(
+                    child: _buildBadgeWithCutLines(
                       guest,
                       config,
                       badgeWidth,
@@ -85,7 +85,6 @@ class BadgePdfExporter {
                     ),
                   );
                 }),
-                // Cut lines (optional, for print shop)
               ],
             );
           },
@@ -96,6 +95,61 @@ class BadgePdfExporter {
     return pdf.save();
   }
 
+  /// Decodes the logo either from the explicit bytes or from the config base64.
+  static pw.MemoryImage? _resolveLogo(BadgeConfig config, Uint8List? bytes) {
+    if (bytes != null && bytes.isNotEmpty) return pw.MemoryImage(bytes);
+    final encoded = config.logoBase64;
+    if (encoded == null || encoded.isEmpty) return null;
+    try {
+      final decoded = base64Decode(encoded);
+      if (decoded.isEmpty) return null;
+      return pw.MemoryImage(decoded);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Badge content followed by a dashed cut-line rectangle.
+  static pw.Widget _buildBadgeWithCutLines(
+    GuestModel guest,
+    BadgeConfig config,
+    double badgeWidth,
+    double badgeHeight,
+    pw.MemoryImage? logoImage,
+  ) {
+    return pw.Stack(
+      children: [
+        _buildBadgeWidget(guest, config, badgeWidth, badgeHeight, logoImage),
+        pw.CustomPaint(
+          size: PdfPoint(badgeWidth, badgeHeight),
+          painter: (PdfGraphics canvas, PdfPoint size) =>
+              _paintCutLines(canvas, size),
+        ),
+      ],
+    );
+  }
+
+  /// Draws a dashed rectangle just inside the badge bounds.
+  static void _paintCutLines(PdfGraphics canvas, PdfPoint size) {
+    final dash = _mmToPt(_dashMm);
+    final gap = _mmToPt(_dashGapMm);
+    canvas
+      ..setStrokeColor(PdfColors.grey500)
+      ..setLineWidth(0.5)
+      ..setLineDashPattern([dash, gap]);
+
+    // Rectangle, inset slightly so the line stays on the page.
+    const inset = 0.5;
+    canvas.drawRect(
+      inset,
+      inset,
+      size.x - inset * 2,
+      size.y - inset * 2,
+    );
+    canvas.strokePath();
+    canvas.setLineDashPattern(const []);
+  }
+
   /// Build a single badge widget for PDF.
   static pw.Widget _buildBadgeWidget(
     GuestModel guest,
@@ -104,8 +158,8 @@ class BadgePdfExporter {
     double badgeHeight,
     pw.MemoryImage? logoImage,
   ) {
-    // Content
     final children = <pw.Widget>[];
+    final align = _textAlign(config.textAlign);
 
     // Logo or event name
     if (logoImage != null) {
@@ -122,14 +176,16 @@ class BadgePdfExporter {
         pw.Text(
           config.eventName,
           style: const pw.TextStyle(
-            fontSize: 10,
+            fontSize: 9,
             color: PdfColors.grey600,
             fontWeight: pw.FontWeight.bold,
           ),
-          textAlign: _textAlign(config.textAlign),
+          textAlign: align,
+          maxLines: 1,
+          overflow: pw.TextOverflow.clip,
         ),
       );
-      children.add(pw.SizedBox(height: 6));
+      children.add(pw.SizedBox(height: 4));
     }
 
     // Nama
@@ -143,8 +199,9 @@ class BadgePdfExporter {
             color: PdfColors.black,
             lineSpacing: 1.2,
           ),
-          textAlign: _textAlign(config.textAlign),
+          textAlign: align,
           maxLines: 2,
+          overflow: pw.TextOverflow.clip,
         ),
       );
     }
@@ -162,8 +219,9 @@ class BadgePdfExporter {
             color: PdfColors.grey700,
             lineSpacing: 1.3,
           ),
-          textAlign: _textAlign(config.textAlign),
+          textAlign: align,
           maxLines: 1,
+          overflow: pw.TextOverflow.clip,
         ),
       );
     }
@@ -179,28 +237,32 @@ class BadgePdfExporter {
             color: PdfColors.grey700,
             lineSpacing: 1.3,
           ),
-          textAlign: _textAlign(config.textAlign),
+          textAlign: align,
+          maxLines: 1,
+          overflow: pw.TextOverflow.clip,
         ),
       );
     }
 
-    // QR Code
+    // QR Code — real, scannable, positioned like the on-screen preview.
     if (config.showQrCode) {
-      children.add(pw.Spacer());
       final qrSize = BadgeLayout.qrPixels(config, badgeWidth);
       children.add(
-        pw.Center(
-          child: pw.Container(
-            width: qrSize,
-            height: qrSize,
-            decoration: pw.BoxDecoration(
-              border: pw.Border.all(color: PdfColors.grey400),
-              color: PdfColors.grey100,
-            ),
-            alignment: pw.Alignment.center,
-            child: pw.Text(
-              'QR',
-              style: const pw.TextStyle(fontSize: 12, color: PdfColors.grey600),
+        pw.Expanded(
+          child: pw.Padding(
+            padding: const pw.EdgeInsets.only(top: 4),
+            child: pw.Align(
+              alignment: pw.Alignment(
+                (config.qrHorizontalPercent - 0.5) * 2,
+                (config.qrVerticalPercent - 0.5) * 2,
+              ),
+              child: pw.BarcodeWidget(
+                barcode: pw.Barcode.qrCode(),
+                data: guest.qrPayload,
+                width: qrSize,
+                height: qrSize,
+                drawText: false,
+              ),
             ),
           ),
         ),
@@ -210,13 +272,14 @@ class BadgePdfExporter {
     return pw.Container(
       width: badgeWidth,
       height: badgeHeight,
-      decoration: pw.BoxDecoration(
-        border: pw.Border.all(color: PdfColors.grey300, width: 1),
-        color: PdfColors.white,
-      ),
       padding: const pw.EdgeInsets.all(8),
+      color: PdfColors.white,
       child: pw.Column(
-        crossAxisAlignment: pw.CrossAxisAlignment.stretch,
+        crossAxisAlignment: config.textAlign == TextAlign.center
+            ? pw.CrossAxisAlignment.center
+            : config.textAlign == TextAlign.right
+            ? pw.CrossAxisAlignment.end
+            : pw.CrossAxisAlignment.start,
         children: children,
       ),
     );
@@ -227,15 +290,15 @@ class BadgePdfExporter {
   static pw.TextAlign _textAlign(TextAlign align) {
     switch (align) {
       case TextAlign.left:
+      case TextAlign.start:
         return pw.TextAlign.left;
       case TextAlign.right:
+      case TextAlign.end:
         return pw.TextAlign.right;
       case TextAlign.center:
         return pw.TextAlign.center;
       case TextAlign.justify:
         return pw.TextAlign.justify;
-      default:
-        return pw.TextAlign.center;
     }
   }
 }
