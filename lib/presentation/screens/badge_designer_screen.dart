@@ -8,10 +8,12 @@ import 'package:share_plus/share_plus.dart';
 import 'package:hadir/core/constants/breakpoints.dart';
 import 'package:hadir/core/models/badge_config.dart';
 import 'package:hadir/core/providers.dart';
+import 'package:hadir/core/utils/badge_background.dart';
 import 'package:hadir/core/utils/badge_pdf_exporter.dart';
 import 'package:hadir/core/utils/qr_pdf_exporter.dart';
 import 'package:hadir/presentation/widgets/badge_preview_section.dart';
 import 'package:hadir/presentation/widgets/badge_settings_column.dart';
+import 'package:hadir/presentation/widgets/qr_card_preview.dart';
 
 class BadgeDesignerScreen extends ConsumerStatefulWidget {
   const BadgeDesignerScreen({super.key});
@@ -74,6 +76,40 @@ class _BadgeDesignerScreenState extends ConsumerState<BadgeDesignerScreen> {
       _config = _config.copyWith(logoBase64: null);
     });
     ref.read(badgeConfigProvider.notifier).state = _config;
+  }
+
+  Future<void> _pickBackground() async {
+    try {
+      final files = await FilePicker.pickFiles(type: FileType.image);
+      if (files.isEmpty) return;
+      final bytes = await files.first.readAsBytes();
+      if (!mounted) return;
+      setState(() {
+        _config = _config.copyWith(backgroundBase64: base64Encode(bytes));
+      });
+      ref.read(badgeConfigProvider.notifier).state = _config;
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Gagal memuat background: $e')));
+      }
+    }
+  }
+
+  void _removeBackground() {
+    setState(() => _config = _config.copyWith(backgroundBase64: null));
+    ref.read(badgeConfigProvider.notifier).state = _config;
+  }
+
+  Future<void> _previewCard() async {
+    final backgroundBytes = await resolveBackgroundBytes(_config);
+    if (!mounted) return;
+    await showQrCardPreview(
+      context,
+      config: _config,
+      backgroundBytes: backgroundBytes,
+    );
   }
 
   void _updateConfig(BadgeConfig newConfig) {
@@ -180,10 +216,13 @@ class _BadgeDesignerScreenState extends ConsumerState<BadgeDesignerScreen> {
 
       final qrPayloads = guests.map((g) => g.toQrPayload()).toList();
 
+      final backgroundBytes = await resolveBackgroundBytes(_config);
+
       final pdfBytes = await buildQrPdf(
         qrPayloads,
         config: _config,
         logoBytes: _logoBytes,
+        backgroundBytes: backgroundBytes,
       );
 
       final fileName =
@@ -271,6 +310,9 @@ class _BadgeDesignerScreenState extends ConsumerState<BadgeDesignerScreen> {
                         logoName: _logoName,
                         onPickLogo: _pickLogo,
                         onRemoveLogo: _removeLogo,
+                        onPickBackground: _pickBackground,
+                        onRemoveBackground: _removeBackground,
+                        onPreviewCard: _previewCard,
                         eventNameController: _eventNameController,
                       ),
                     ),
@@ -303,6 +345,9 @@ class _BadgeDesignerScreenState extends ConsumerState<BadgeDesignerScreen> {
                     logoName: _logoName,
                     onPickLogo: _pickLogo,
                     onRemoveLogo: _removeLogo,
+                    onPickBackground: _pickBackground,
+                    onRemoveBackground: _removeBackground,
+                    onPreviewCard: _previewCard,
                     eventNameController: _eventNameController,
                   ),
                 ),
