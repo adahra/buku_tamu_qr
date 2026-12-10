@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:hadir/data/database/app_database.dart';
+import 'package:hadir/domain/models/qr_payload.dart';
 
 class GuestModel {
   final int id;
@@ -64,6 +65,10 @@ class GuestModel {
       customFields: customFieldsJson,
     );
   }
+
+  /// Membangun kembali [QrPayload] asli dari [qrPayload] (JSON kanonik).
+  /// Dipakai saat QR tamu perlu dicetak ulang tanpa membungkus ID dua kali.
+  QrPayload toQrPayload() => QrPayload.fromJson(qrPayload);
 
   @override
   String toString() =>

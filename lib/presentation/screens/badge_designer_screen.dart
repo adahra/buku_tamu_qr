@@ -10,7 +10,6 @@ import 'package:hadir/core/models/badge_config.dart';
 import 'package:hadir/core/providers.dart';
 import 'package:hadir/core/utils/badge_pdf_exporter.dart';
 import 'package:hadir/core/utils/qr_pdf_exporter.dart';
-import 'package:hadir/domain/models/qr_payload.dart';
 import 'package:hadir/presentation/widgets/badge_preview_section.dart';
 import 'package:hadir/presentation/widgets/badge_settings_column.dart';
 
@@ -173,15 +172,7 @@ class _BadgeDesignerScreenState extends ConsumerState<BadgeDesignerScreen> {
         return;
       }
 
-      final qrPayloads = guests.map((g) {
-        return QrPayload(
-          id: g.qrPayload,
-          nama: g.nama,
-          instansi: g.instansi,
-          noMeja: g.noMeja,
-          kehadiran: g.kehadiran,
-        );
-      }).toList();
+      final qrPayloads = guests.map((g) => g.toQrPayload()).toList();
 
       final pdfBytes = await buildQrPdf(
         qrPayloads,

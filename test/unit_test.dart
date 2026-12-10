@@ -251,6 +251,26 @@ void main() {
       expect(driftGuest.customFields, '{"company":"CV XYZ","department":"IT"}');
     });
 
+    test('toQrPayload mengembalikan payload asli, bukan membungkus JSON', () {
+      final model = GuestModel(
+        id: 6,
+        qrPayload:
+            '{"id":"TAMU-006","idUnik":"uuid-6","nama":"Fajar","noMeja":"B2"}',
+        nama: 'Fajar',
+        scannedAt: scannedAt,
+        createdAt: createdAt,
+      );
+
+      final payload = model.toQrPayload();
+
+      expect(payload.id, 'TAMU-006');
+      expect(payload.idUnik, 'uuid-6');
+      expect(payload.nama, 'Fajar');
+      expect(payload.noMeja, 'B2');
+      // QR terenkripsi yang dicetak harus bisa dibaca kembali sebagai payload asli.
+      expect(QrPayload.fromJson(payload.toQrString()), payload);
+    });
+
     test('toDrift handles null/empty customFields', () {
       final model1 = GuestModel(
         id: 4,
