@@ -157,6 +157,14 @@ dart format .                            # Format kode
 - UI: `AsyncValue.when(data, loading, error)` di layar data; snackbar untuk user-facing error.
 - Jangan swallow exception tanpa log; minimal `debugPrint`.
 
+### Alur Kerja (Forge Anything)
+- **Skill-first:** cek skill yang relevan sebelum bertindak (proses dulu: brainstorming/debugging/TDD, baru implementasi).
+- **Spec & plan:** perubahan non-trivial dimulai dari `docs/specs/` lalu `docs/plans/`; task kecil boleh langsung.
+- **Tests before fixes:** tulis tes yang gagal dulu, baru perbaiki. Klaim selesai hanya dengan bukti yang bisa dicek (`flutter test`, `flutter analyze`, render PDF, decode QR).
+- **Smallest viable path:** kerjakan minimum yang memenuhi tujuan; jangan refactor di luar scope (YAGNI).
+- **Durable handoff:** tinggalkan artefak yang bisa dibaca (spec, plan, tes, commit, laporan).
+- **Human-directed:** aksi publik, eksternal, finansial, atau ireversibel menunggu persetujuan pengguna.
+
 ### Hal yang Dihindari
 - ❌ Edit `.g.dart` (generated) manual.
 - ❌ Business logic di widget `build()`; pindah ke repository.
