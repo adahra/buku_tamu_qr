@@ -186,33 +186,54 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
           ),
         ],
       ),
-      body: Stack(
-        children: [
-          MobileScanner(controller: controller!, onDetect: _onDetect),
-          _ScanOverlay(),
-          Positioned(
-            left: 24,
-            right: 24,
-            bottom: 24,
-            child: Slider(
-              value: _zoom,
-              onChanged: _setZoom,
-              activeColor: Theme.of(context).colorScheme.primary,
-            ),
-          ),
-        ],
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final size = constraints.biggest;
+          if (size.width <= 0 || size.height <= 0) {
+            return const SizedBox.shrink();
+          }
+          final scanAreaSize = size.width * 0.7;
+          final left = (size.width - scanAreaSize) / 2;
+          final top = (size.height - scanAreaSize) / 2;
+          final scanRect = Rect.fromLTWH(left, top, scanAreaSize, scanAreaSize);
+
+          return Stack(
+            children: [
+              MobileScanner(
+                controller: controller!,
+                onDetect: _onDetect,
+                scanWindow: scanRect,
+              ),
+              _ScanOverlay(scanRect: scanRect),
+              Positioned(
+                left: 24,
+                right: 24,
+                bottom: 24,
+                child: Slider(
+                  value: _zoom,
+                  onChanged: _setZoom,
+                  activeColor: Theme.of(context).colorScheme.primary,
+                ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }
 }
 
 class _ScanOverlay extends StatelessWidget {
+  const _ScanOverlay({required this.scanRect});
+
+  final Rect scanRect;
+
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
-    final scanAreaSize = size.width * 0.7;
-    final left = (size.width - scanAreaSize) / 2;
-    final top = (size.height - scanAreaSize) / 2;
+    final left = scanRect.left;
+    final top = scanRect.top;
+    final scanAreaSize = scanRect.width;
+    final scanAreaHeight = scanRect.height;
 
     return Stack(
       children: [
@@ -233,7 +254,7 @@ class _ScanOverlay extends StatelessWidget {
                 left: left,
                 top: top,
                 width: scanAreaSize,
-                height: scanAreaSize,
+                height: scanAreaHeight,
                 child: Container(),
               ),
             ],
@@ -243,7 +264,7 @@ class _ScanOverlay extends StatelessWidget {
           left: left,
           top: top,
           width: scanAreaSize,
-          height: scanAreaSize,
+          height: scanAreaHeight,
           child: CustomPaint(
             painter: _CornerPainter(
               color: Theme.of(context).colorScheme.primary,

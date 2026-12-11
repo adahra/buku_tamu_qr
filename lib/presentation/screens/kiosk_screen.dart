@@ -184,44 +184,68 @@ class _KioskScreenState extends State<KioskScreen> with WidgetsBindingObserver {
           ),
         ],
       ),
-      body: Stack(
-        children: [
-          MobileScanner(controller: controller!, onDetect: _onDetect),
-          _KioskOverlay(),
-          Positioned(
-            left: 24,
-            right: 24,
-            bottom: 24,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              decoration: BoxDecoration(
-                color: Colors.black.withValues(alpha: 0.7),
-                borderRadius: BorderRadius.circular(12),
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final size = constraints.biggest;
+          if (size.width <= 0 || size.height <= 0) {
+            return const SizedBox.shrink();
+          }
+          final scanAreaSize = size.width * 0.7;
+          final left = (size.width - scanAreaSize) / 2;
+          final top = (size.height - scanAreaSize) / 2;
+          final scanRect = Rect.fromLTWH(left, top, scanAreaSize, scanAreaSize);
+
+          return Stack(
+            children: [
+              MobileScanner(
+                controller: controller!,
+                onDetect: _onDetect,
+                scanWindow: scanRect,
               ),
-              child: const Text(
-                'Arahkan QR ke dalam kotak untuk check-in otomatis',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w500,
+              _KioskOverlay(scanRect: scanRect),
+              Positioned(
+                left: 24,
+                right: 24,
+                bottom: 24,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 12,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Colors.black.withValues(alpha: 0.7),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: const Text(
+                    'Arahkan QR ke dalam kotak untuk check-in otomatis',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w500,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
                 ),
-                textAlign: TextAlign.center,
               ),
-            ),
-          ),
-        ],
+            ],
+          );
+        },
       ),
     );
   }
 }
 
 class _KioskOverlay extends StatelessWidget {
+  const _KioskOverlay({required this.scanRect});
+
+  final Rect scanRect;
+
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
-    final scanAreaSize = size.width * 0.7;
-    final left = (size.width - scanAreaSize) / 2;
-    final top = (size.height - scanAreaSize) / 2;
+    final left = scanRect.left;
+    final top = scanRect.top;
+    final scanAreaSize = scanRect.width;
+    final scanAreaHeight = scanRect.height;
 
     return Stack(
       children: [
@@ -242,7 +266,7 @@ class _KioskOverlay extends StatelessWidget {
                 left: left,
                 top: top,
                 width: scanAreaSize,
-                height: scanAreaSize,
+                height: scanAreaHeight,
                 child: Container(),
               ),
             ],
@@ -252,7 +276,7 @@ class _KioskOverlay extends StatelessWidget {
           left: left,
           top: top,
           width: scanAreaSize,
-          height: scanAreaSize,
+          height: scanAreaHeight,
           child: CustomPaint(
             painter: _CornerPainter(
               color: Theme.of(context).colorScheme.primary,
