@@ -33,6 +33,7 @@ class _FormScreenState extends ConsumerState<FormScreen> {
       _namaController.text = widget.qrPayload!.nama ?? '';
       _instansiController.text = widget.qrPayload!.instansi ?? '';
       _noMejaController.text = widget.qrPayload!.noMeja ?? '';
+      _kehadiran = widget.qrPayload!.kehadiran;
     }
   }
 
