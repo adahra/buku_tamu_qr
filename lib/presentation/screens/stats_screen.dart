@@ -135,76 +135,92 @@ class StatsScreen extends ConsumerWidget {
   }
 
   Future<void> _exportStatsCsv(BuildContext context, WidgetRef ref) async {
-    final meta = await _showReportMetaDialog(context);
-    if (meta == null || !context.mounted) return;
-    final instansiStats = await ref.read(statsByInstansiProvider.future);
-    final stats = await ref.read(statsProvider.future);
-    final hourlyCounts = await ref.read(hourlyScanCountProvider.future);
-    final guests = await ref.read(guestListProvider.future);
-    if (!context.mounted) return;
-    if (guests.isEmpty) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Belum ada data tamu')));
-      return;
+    try {
+      final meta = await _showReportMetaDialog(context);
+      if (meta == null || !context.mounted) return;
+      final instansiStats = await ref.read(statsByInstansiProvider.future);
+      final stats = await ref.read(statsProvider.future);
+      final hourlyCounts = await ref.read(hourlyScanCountProvider.future);
+      final guests = await ref.read(guestListProvider.future);
+      if (!context.mounted) return;
+      if (guests.isEmpty) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('Belum ada data tamu')));
+        return;
+      }
+      final csv = exportFinalReportCsv(
+        eventName: meta.eventName,
+        eventDate: meta.eventDate,
+        eventLocation: meta.eventLocation,
+        stats: stats,
+        instansiStats: instansiStats,
+        hourlyCounts: hourlyCounts,
+        guests: guests,
+      );
+      final bytes = Uint8List.fromList(csv.codeUnits);
+      await SharePlus.instance.share(
+        ShareParams(
+          text: 'Laporan Kehadiran - ${meta.eventName}',
+          files: [
+            XFile.fromData(
+              bytes,
+              name:
+                  'laporan_${_slug(meta.eventName)}_${DateTime.now().toIso8601String().split('T').first}.csv',
+            ),
+          ],
+        ),
+      );
+    } catch (e) {
+      debugPrint('Export CSV error: $e');
+      if (context.mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Gagal ekspor CSV: $e')));
+      }
     }
-    final csv = exportFinalReportCsv(
-      eventName: meta.eventName,
-      eventDate: meta.eventDate,
-      eventLocation: meta.eventLocation,
-      stats: stats,
-      instansiStats: instansiStats,
-      hourlyCounts: hourlyCounts,
-      guests: guests,
-    );
-    final bytes = Uint8List.fromList(csv.codeUnits);
-    await SharePlus.instance.share(
-      ShareParams(
-        text: 'Laporan Kehadiran - ${meta.eventName}',
-        files: [
-          XFile.fromData(
-            bytes,
-            name:
-                'laporan_${_slug(meta.eventName)}_${DateTime.now().toIso8601String().split('T').first}.csv',
-          ),
-        ],
-      ),
-    );
   }
 
   Future<void> _exportStatsPdf(BuildContext context, WidgetRef ref) async {
-    final meta = await _showReportMetaDialog(context);
-    if (meta == null || !context.mounted) return;
-    final instansiStats = await ref.read(statsByInstansiProvider.future);
-    final stats = await ref.read(statsProvider.future);
-    final hourlyCounts = await ref.read(hourlyScanCountProvider.future);
-    final guests = await ref.read(guestListProvider.future);
-    if (!context.mounted) return;
-    if (guests.isEmpty) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Belum ada data tamu')));
-      return;
+    try {
+      final meta = await _showReportMetaDialog(context);
+      if (meta == null || !context.mounted) return;
+      final instansiStats = await ref.read(statsByInstansiProvider.future);
+      final stats = await ref.read(statsProvider.future);
+      final hourlyCounts = await ref.read(hourlyScanCountProvider.future);
+      final guests = await ref.read(guestListProvider.future);
+      if (!context.mounted) return;
+      if (guests.isEmpty) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('Belum ada data tamu')));
+        return;
+      }
+      final bytes = await buildFinalReportPdf(
+        eventName: meta.eventName,
+        eventDate: meta.eventDate,
+        eventLocation: meta.eventLocation,
+        stats: stats,
+        instansiStats: instansiStats,
+        hourlyCounts: hourlyCounts,
+        guests: guests,
+      );
+      await SharePlus.instance.share(
+        ShareParams(
+          text: 'Laporan Kehadiran - ${meta.eventName}',
+          files: [
+            XFile.fromData(
+              bytes,
+              name:
+                  'laporan_${_slug(meta.eventName)}_${DateTime.now().toIso8601String().split('T').first}.pdf',
+            ),
+          ],
+        ),
+      );
+    } catch (e) {
+      debugPrint('Export PDF error: $e');
+      if (context.mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Gagal ekspor PDF: $e')));
+      }
     }
-    final bytes = await buildFinalReportPdf(
-      eventName: meta.eventName,
-      eventDate: meta.eventDate,
-      eventLocation: meta.eventLocation,
-      stats: stats,
-      instansiStats: instansiStats,
-      hourlyCounts: hourlyCounts,
-      guests: guests,
-    );
-    await SharePlus.instance.share(
-      ShareParams(
-        text: 'Laporan Kehadiran - ${meta.eventName}',
-        files: [
-          XFile.fromData(
-            bytes,
-            name:
-                'laporan_${_slug(meta.eventName)}_${DateTime.now().toIso8601String().split('T').first}.pdf',
-          ),
-        ],
-      ),
-    );
   }
 
   String _slug(String s) => s
