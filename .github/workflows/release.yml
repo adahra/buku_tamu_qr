@@ -41,8 +41,11 @@ jobs:
       - name: Run tests
         run: flutter test
 
+      - name: Check outdated dependencies (informational)
+        run: flutter pub outdated --json
+
       - name: Build release APK
-        run: flutter build apk --release --split-per-abi
+        run: flutter build apk --release --split-per-abi --dart-define=QR_ENCRYPTION_KEY=${{ secrets.QR_ENCRYPTION_KEY }}
 
       - name: Create GitHub Release
         if: startsWith(github.ref, 'refs/tags/')

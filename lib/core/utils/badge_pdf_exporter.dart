@@ -14,14 +14,17 @@ import 'package:hadir/domain/models/guest.dart';
 /// Layout mirrors [BadgePreview]: text flows from the top, the QR code is
 /// aligned inside the remaining space using the config position percentages.
 class BadgePdfExporter {
-  static const double badgeWidthMm = 90;
-  static const double badgeHeightMm = 54;
+  // Layout constants from BadgeLayout (single source of truth)
+  static const double badgeWidthMm = BadgeLayout.badgeWidthMm;
+  static const double badgeHeightMm = BadgeLayout.badgeHeightMm;
+  static const double gapMm = BadgeLayout.gapMm;
+
+  // PDF-specific layout (grid arrangement)
   static const int badgesPerRow = 2;
   static const int badgesPerCol = 5;
   static const int badgesPerPage = badgesPerRow * badgesPerCol; // 10
-  static const double gapMm = 3;
 
-  // Cut line style
+  // Cut line style (PDF-specific)
   static const double _dashMm = 2.5;
   static const double _dashGapMm = 1.5;
 
@@ -39,9 +42,9 @@ class BadgePdfExporter {
 
     final pageWidth = PdfPageFormat.a4.width;
     final pageHeight = PdfPageFormat.a4.height;
-    final badgeWidth = _mmToPt(badgeWidthMm);
-    final badgeHeight = _mmToPt(badgeHeightMm);
-    final gap = _mmToPt(gapMm);
+    final badgeWidth = BadgeLayout.mmToPt(badgeWidthMm);
+    final badgeHeight = BadgeLayout.mmToPt(badgeHeightMm);
+    final gap = BadgeLayout.mmToPt(gapMm);
 
     final totalWidth = badgesPerRow * badgeWidth + (badgesPerRow - 1) * gap;
     final startX = (pageWidth - totalWidth) / 2;
@@ -168,8 +171,8 @@ class BadgePdfExporter {
 
   /// Draws a dashed rectangle just inside the badge bounds.
   static void _paintCutLines(PdfGraphics canvas, PdfPoint size) {
-    final dash = _mmToPt(_dashMm);
-    final gap = _mmToPt(_dashGapMm);
+    final dash = BadgeLayout.mmToPt(_dashMm);
+    final gap = BadgeLayout.mmToPt(_dashGapMm);
     canvas
       ..setStrokeColor(PdfColors.grey500)
       ..setLineWidth(0.5)
@@ -177,12 +180,7 @@ class BadgePdfExporter {
 
     // Rectangle, inset slightly so the line stays on the page.
     const inset = 0.5;
-    canvas.drawRect(
-      inset,
-      inset,
-      size.x - inset * 2,
-      size.y - inset * 2,
-    );
+    canvas.drawRect(inset, inset, size.x - inset * 2, size.y - inset * 2);
     canvas.strokePath();
     canvas.setLineDashPattern(const []);
   }
@@ -323,8 +321,6 @@ class BadgePdfExporter {
       ),
     );
   }
-
-  static double _mmToPt(double mm) => mm * 72 / 25.4;
 
   static pw.TextAlign _textAlign(TextAlign align) {
     switch (align) {
