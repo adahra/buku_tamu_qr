@@ -65,8 +65,6 @@ final statsProvider =
         int uniqueInstansiCount,
       })
     >((ref) async {
-      // Watch filteredGuestCountProvider (lighter than full guest list)
-      ref.watch(filteredGuestCountProvider(const FilterParams()));
       final repo = ref.watch(guestRepositoryProvider);
       final stats = await repo.getStats();
       final peakHour = await repo.getPeakHour();

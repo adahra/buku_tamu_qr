@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hadir/core/constants/app_strings.dart';
 import 'package:hadir/core/models/filter_params.dart';
 import 'package:hadir/core/providers.dart';
 
@@ -45,7 +46,9 @@ class FilterChips extends ConsumerWidget {
     if (params.kehadiranFilter != null) {
       chips.add(
         _FilterChip(
-          label: params.kehadiranFilter! ? 'Hadir' : 'Tidak Hadir',
+          label: params.kehadiranFilter!
+              ? AppStrings.filterHadir
+              : AppStrings.filterTidakHadir,
           onDeleted: () {
             ref.read(filterParamsProvider.notifier).state = params.copyWith(
               kehadiranFilter: null,
@@ -58,7 +61,9 @@ class FilterChips extends ConsumerWidget {
     if (params.noMejaFilter != null) {
       chips.add(
         _FilterChip(
-          label: params.noMejaFilter! ? 'Punya Meja' : 'Tanpa Meja',
+          label: params.noMejaFilter!
+              ? AppStrings.filterHasMeja
+              : AppStrings.filterNoMeja,
           onDeleted: () {
             ref.read(filterParamsProvider.notifier).state = params.copyWith(
               noMejaFilter: null,

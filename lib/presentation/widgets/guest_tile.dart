@@ -11,6 +11,7 @@ class GuestTile extends StatelessWidget {
   final bool selected;
   final bool selectionMode;
   final VoidCallback? onLongPress;
+  final ValueChanged<bool?>? onSelectionChanged;
 
   const GuestTile({
     super.key,
@@ -20,6 +21,7 @@ class GuestTile extends StatelessWidget {
     this.selected = false,
     this.selectionMode = false,
     this.onLongPress,
+    this.onSelectionChanged,
   });
 
   @override
@@ -39,7 +41,7 @@ class GuestTile extends StatelessWidget {
       color: selected ? theme.colorScheme.primaryContainer : null,
       child: ListTile(
         leading: selectionMode
-            ? Checkbox(value: selected, onChanged: (_) => onTap?.call())
+            ? Checkbox(value: selected, onChanged: onSelectionChanged)
             : CircleAvatar(
                 backgroundColor: theme.colorScheme.primaryContainer,
                 child: Text(

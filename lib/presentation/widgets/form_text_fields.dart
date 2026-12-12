@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hadir/presentation/widgets/form_validator.dart';
 
 class FormTextFields extends StatelessWidget {
   const FormTextFields({
@@ -24,15 +25,7 @@ class FormTextFields extends StatelessWidget {
             hintText: 'Masukkan nama lengkap',
             prefixIcon: Icon(Icons.person),
           ),
-          validator: (value) {
-            if (value == null || value.trim().isEmpty) {
-              return 'Nama wajib diisi';
-            }
-            if (value.trim().length < 2) {
-              return 'Nama minimal 2 karakter';
-            }
-            return null;
-          },
+          validator: FormValidator.validateNama,
         ),
         const SizedBox(height: 16),
         TextFormField(
@@ -52,6 +45,7 @@ class FormTextFields extends StatelessWidget {
             prefixIcon: Icon(Icons.table_restaurant),
           ),
           keyboardType: TextInputType.text,
+          validator: FormValidator.validateNoMeja,
         ),
       ],
     );

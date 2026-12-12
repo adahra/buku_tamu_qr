@@ -1,0 +1,162 @@
+// Centralized UI strings for Hadir app.
+// Replace hardcoded strings with these constants for consistency and easier maintenance.
+
+class AppStrings {
+  // General
+  static const appName = 'Hadir';
+  static const ok = 'OK';
+  static const cancel = 'Batal';
+  static const save = 'Simpan';
+  static const delete = 'Hapus';
+  static const edit = 'Edit';
+  static const close = 'Tutup';
+  static const loading = 'Memuat...';
+  static const error = 'Error';
+  static const success = 'Berhasil';
+  static const warning = 'Peringatan';
+  static const confirm = 'Konfirmasi';
+
+  // Navigation / Tabs
+  static const tabGuests = 'Tamu';
+  static const tabStats = 'Statistik';
+  static const tabMore = 'Lainnya';
+
+  // Home Screen
+  static const noGuests = 'Belum ada tamu terdaftar';
+  static const tapToAddGuest = 'Tekan tombol scan untuk menambah tamu';
+  static const allGuests = 'Semua';
+  static const filterHadir = 'Hadir';
+  static const filterTidakHadir = 'Tidak Hadir';
+  static const filterHasMeja = 'Punya Meja';
+  static const filterNoMeja = 'Tanpa Meja';
+  static const sortAsc = 'A→Z';
+  static const sortDesc = 'Z→A';
+  static const clearAllTitle = 'Hapus Semua Data?';
+  static const clearAllMessage =
+      'Tindakan ini akan menghapus SEMUA data tamu dan tidak dapat dibatalkan.';
+  static const clearAllDeleted = 'Semua data tamu telah dihapus';
+  static const pullToRefresh = 'Tarik untuk refresh';
+  static const guestCount = 'Tamu: ';
+
+  // Form Screen
+  static const formTitle = 'Form Registrasi';
+  static const labelNama = 'Nama *';
+  static const hintNama = 'Masukkan nama lengkap';
+  static const labelInstansi = 'Instansi';
+  static const hintInstansi = 'Masukkan nama instansi (opsional)';
+  static const labelNoMeja = 'No. Meja';
+  static const hintNoMeja = 'Masukkan nomor meja (opsional)';
+  static const labelKehadiran = 'Kehadiran';
+  static const optionHadir = 'Ya';
+  static const optionTidakHadir = 'Tidak';
+  static const validateNamaRequired = 'Nama wajib diisi';
+  static const validateNamaMin = 'Nama minimal 2 karakter';
+  static const validateNoMejaNumeric = 'Nomor meja harus berupa angka';
+  static const validateKehadiranRequired = 'Kehadiran wajib dipilih';
+  static const saveSuccess = 'Tamu berhasil disimpan';
+  static const recheckinSuccess = 'Re-check-in: ';
+  static const kioskSaveSuccess =
+      'Tamu berhasil disimpan — siap scan berikutnya';
+  static const kioskRecheckin = 'Re-check-in: ';
+  static const saveError = 'Error: ';
+
+  // Scan / Kiosk
+  static const scanTitle = 'Scan QR Code';
+  static const kioskTitle = 'Mode Kiosk - Scan Mandiri';
+  static const cameraPermissionDenied =
+      'Izin kamera ditolak. Aktifkan di pengaturan.';
+
+  // Import Screen
+  static const importTitle = 'Import CSV QR Code';
+  static const downloadTemplate = 'Download Template';
+  static const pickCsv = 'Pilih File CSV';
+  static const parsingCsv = 'Memproses CSV...';
+  static const csvParsed = 'CSV berhasil diparse: ';
+  static const csvError = 'Gagal memproses CSV: ';
+  static const duplicateCount = 'Duplikat: ';
+  static const importSuccess = 'Berhasil: ';
+  static const importFailed = 'Gagal: ';
+  static const generateAllQr = 'Generate Semua QR';
+  static const exportQrPdf = 'Ekspor QR PDF';
+  static const savingAll = 'Menyimpan...';
+  static const saveAll = 'Simpan Semua ke Database';
+  static const qrPreviewTitle = 'Preview QR Code';
+  static const allQrTitle = 'Semua QR Code';
+
+  // Badge Designer
+  static const badgeTitle = 'Desain Badge';
+  static const badgeExportQr = 'Ekspor QR PDF';
+  static const badgeExportBadge = 'Ekspor Badge PDF';
+  static const badgeExporting = 'Mengekspor...';
+  static const badgeExportSuccess = 'PDF berhasil diekspor';
+  static const badgeExportError = 'Gagal ekspor PDF: ';
+  static const eventNameLabel = 'Nama Acara';
+  static const eventDateLabel = 'Tanggal Acara';
+  static const eventLocationLabel = 'Lokasi / Catatan';
+  static const qrSizeLabel = 'Ukuran QR';
+  static const showNama = 'Tampilkan Nama';
+  static const showInstansi = 'Tampilkan Instansi';
+  static const showNoMeja = 'Tampilkan No. Meja';
+  static const showKehadiran = 'Tampilkan Kehadiran';
+  static const logoLabel = 'Logo Acara';
+  static const selectLogo = 'Pilih Logo';
+  static const removeLogo = 'Hapus Logo';
+  static const backgroundLabel = 'Background';
+  static const selectBackground = 'Pilih Background';
+  static const removeBackground = 'Hapus Background';
+  static const qrColorLabel = 'Warna QR';
+  static const textColorLabel = 'Warna Teks';
+  static const primaryColorLabel = 'Warna Primer';
+  static const cardColorLabel = 'Warna Kartu';
+
+  // Stats / PDF Export
+  static const statsTitle = 'Statistik Kehadiran';
+  static const exportStatsPdf = 'Ekspor PDF Statistik';
+  static const reportTitle = 'Laporan Kehadiran';
+  static const statsByInstansi = 'Statistik per Instansi';
+  static const instansi = 'Instansi';
+  static const total = 'Total';
+  static const hadir = 'Hadir';
+  static const tidakHadir = 'Tidak Hadir';
+  static const rate = 'Rate (%)';
+  static const peakHour = 'Jam Puncak Kedatangan';
+  static const timeline = 'Timeline Kedatangan per Jam';
+  static const hour = 'Jam';
+  static const scanCount = 'Jumlah Scan';
+
+  // Guest Detail
+  static const detailTitle = 'Detail Tamu';
+  static const qrPayloadLabel = 'QR Payload';
+  static const scannedAtLabel = 'Waktu Scan';
+  static const createdAtLabel = 'Dibuat Pada';
+
+  // PIN
+  static const pinTitle = 'Masukkan PIN';
+  static const pinChangeTitle = 'Ubah PIN';
+  static const pinCurrent = 'PIN Saat Ini';
+  static const pinNew = 'PIN Baru (min 6 digit)';
+  static const pinConfirm = 'Konfirmasi PIN Baru';
+  static const pinChanged = 'PIN berhasil diubah';
+  static const pinIncorrect = 'PIN salah';
+  static const pinTooShort = 'PIN minimal 6 digit';
+  static const pinMismatch = 'PIN baru tidak cocok';
+
+  // Help
+  static const helpTitle = 'Bantuan & Feedback';
+  static const helpVersion = 'Versi';
+  static const helpSendFeedback = 'Kirim Feedback';
+  static const helpReportBug = 'Lapor Bug';
+  static const helpFeatureRequest = 'Minta Fitur';
+  static const helpEmailSubject = '[Hadir] Feedback dari Pengguna';
+
+  // Backup / Restore
+  static const backupTitle = 'Backup & Restore';
+  static const backupSuccess = 'Backup berhasil';
+  static const backupError = 'Gagal backup: ';
+  static const restoreSuccess = 'Restore berhasil';
+  static const restoreError = 'Gagal restore: ';
+  static const invalidBackupFile = 'File backup tidak valid';
+  static const backupContains = 'Backup berisi: ';
+  static const guestsCount = ' tamu, ';
+  static const settingsCount = ' pengaturan';
+}

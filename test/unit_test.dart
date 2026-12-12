@@ -429,7 +429,10 @@ void main() {
   group('exportGuestsToCsv', () {
     test('returns header only when guest list is empty', () {
       final result = exportGuestsToCsv([]);
-      expect(result.trim(), 'id,id_unik,nama,instansi,no_meja,kehadiran,scanned_at');
+      expect(
+        result.trim(),
+        'id,id_unik,nama,instansi,no_meja,kehadiran,scanned_at',
+      );
     });
 
     test('encodes guest list with optional fields and null values', () {

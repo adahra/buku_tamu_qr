@@ -23,7 +23,10 @@ CsvImportResult parseGuestCsv(String csvString) {
   var duplicates = 0;
 
   try {
-    final rows = Csv(fieldDelimiter: ',', lineDelimiter: '\n').decode(csvString);
+    final rows = Csv(
+      fieldDelimiter: ',',
+      lineDelimiter: '\n',
+    ).decode(csvString);
 
     if (rows.isEmpty) {
       return (payloads: payloads, errors: ['CSV kosong'], duplicates: 0);
@@ -110,10 +113,7 @@ CsvImportResult parseGuestCsv(String csvString) {
       );
 
       // Lewati duplikat di dalam file: idUnik sama atau payload sama.
-      final keys = {
-        'idUnik:${payload.idUnik}',
-        'payload:${payload.toJson()}',
-      };
+      final keys = {'idUnik:${payload.idUnik}', 'payload:${payload.toJson()}'};
       if (keys.any(seenKeys.contains)) {
         duplicates++;
         continue;

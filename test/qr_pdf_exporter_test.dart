@@ -23,17 +23,20 @@ void main() {
       expect(String.fromCharCodes(bytes.take(4)), '%PDF');
     });
 
-    test('slider maksimum dengan logo tetap menghasilkan PDF (tidak meluap)', () async {
-      final bytes = await buildQrPdf(
-        [QrPayload(id: 'A', nama: 'Tamu A')],
-        config: const BadgeConfig(
-          qrSizePercent: 0.5,
-          logoBase64: _onePixelPngBase64,
-        ),
-      );
+    test(
+      'slider maksimum dengan logo tetap menghasilkan PDF (tidak meluap)',
+      () async {
+        final bytes = await buildQrPdf(
+          [QrPayload(id: 'A', nama: 'Tamu A')],
+          config: const BadgeConfig(
+            qrSizePercent: 0.5,
+            logoBase64: _onePixelPngBase64,
+          ),
+        );
 
-      expect(String.fromCharCodes(bytes.take(4)), '%PDF');
-    });
+        expect(String.fromCharCodes(bytes.take(4)), '%PDF');
+      },
+    );
 
     test('background gambar menghasilkan PDF valid', () async {
       final bytes = await buildQrPdf(

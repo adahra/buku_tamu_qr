@@ -6,7 +6,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:hadir/core/constants/breakpoints.dart';
 import 'package:hadir/core/models/badge_config.dart';
@@ -14,11 +13,14 @@ import 'package:hadir/core/providers.dart';
 import 'package:hadir/core/utils/csv_importer.dart';
 import 'package:hadir/core/utils/qr_pdf_exporter.dart';
 import 'package:hadir/domain/models/qr_payload.dart';
+import 'package:hadir/presentation/widgets/all_qr_dialog.dart';
 import 'package:hadir/presentation/widgets/import_action_buttons.dart';
 import 'package:hadir/presentation/widgets/import_error_card.dart';
 import 'package:hadir/presentation/widgets/import_export_actions.dart';
 import 'package:hadir/presentation/widgets/import_format_card.dart';
 import 'package:hadir/presentation/widgets/import_parsed_list.dart';
+import 'package:hadir/presentation/widgets/csv_import_dialog.dart';
+import 'package:hadir/presentation/widgets/qr_preview_dialog.dart';
 
 class ImportScreen extends ConsumerStatefulWidget {
   const ImportScreen({super.key});
@@ -103,7 +105,14 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
   Future<void> _saveAll() async {
     if (_parsedPayloads.isEmpty) return;
 
-    final confirmed = await _showImportConfirmation();
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (_) => CsvImportDialog(
+        parsedPayloads: _parsedPayloads,
+        duplicateCount: _duplicateCount,
+        errors: _errors,
+      ),
+    );
     if (confirmed != true || !mounted) return;
 
     setState(() => _isLoading = true);
@@ -111,6 +120,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
     final repo = ref.read(guestRepositoryProvider);
     int success = 0;
     int duplicate = 0;
+    final List<String> rowErrors = [];
 
     for (final payload in _parsedPayloads) {
       try {
@@ -121,7 +131,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
           success++;
         }
       } catch (e) {
-        duplicate++;
+        rowErrors.add('${payload.id}: $e');
       }
     }
 
@@ -133,168 +143,21 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('Berhasil: $success, Duplikat: $duplicate'),
-        backgroundColor: duplicate > 0 ? Colors.orange : Colors.green,
+        content: Text(
+          rowErrors.isNotEmpty
+              ? 'Berhasil: $success, Duplikat: $duplicate, Gagal: ${rowErrors.length}'
+              : 'Berhasil: $success, Duplikat: $duplicate',
+        ),
+        backgroundColor: rowErrors.isNotEmpty || duplicate > 0
+            ? Colors.orange
+            : Colors.green,
       ),
     );
 
     context.go('/');
   }
 
-  Future<bool?> _showImportConfirmation() {
-    return showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('Konfirmasi Import'),
-        content: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('${_parsedPayloads.length} tamu siap disimpan.'),
-              if (_duplicateCount > 0)
-                Text(
-                  '$_duplicateCount duplikat dilewati.',
-                  style: const TextStyle(color: Colors.orange),
-                ),
-              if (_errors.isNotEmpty)
-                Text(
-                  '${_errors.length} baris bermasalah dilewati.',
-                  style: const TextStyle(color: Colors.red),
-                ),
-              const Divider(),
-              const Text(
-                '5 baris pertama:',
-                style: TextStyle(fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 4),
-              ..._parsedPayloads.take(5).map(
-                (p) => Text(
-                  '• ${p.nama ?? "-"} (${p.idUnik ?? p.id})',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-            ],
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text('Batal'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: const Text('Simpan'),
-          ),
-        ],
-      ),
-    );
-  }
-
-  void _showSingleQrDialog(QrPayload payload) {
-    showDialog<void>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(payload.nama ?? 'QR Tamu'),
-        content: SizedBox(
-          width: 260,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              SizedBox(
-                width: 220,
-                height: 220,
-                child: QrImageView(
-                  data: payload.toQrString(),
-                  version: QrVersions.auto,
-                  size: 220,
-                  backgroundColor: Colors.white,
-                ),
-              ),
-              const SizedBox(height: 12),
-              Text(
-                'ID: ${payload.id}',
-                style: const TextStyle(fontWeight: FontWeight.w600),
-              ),
-              if (payload.instansi != null && payload.instansi!.isNotEmpty)
-                Text('Instansi: ${payload.instansi}'),
-              if (payload.noMeja != null && payload.noMeja!.isNotEmpty)
-                Text('No. Meja: ${payload.noMeja}'),
-            ],
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Tutup'),
-          ),
-        ],
-      ),
-    );
-  }
-
-  void _showAllQrDialog() {
-    showDialog<void>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text('Semua QR Code (${_parsedPayloads.length})'),
-        content: SizedBox(
-          width: double.maxFinite,
-          height: 420,
-          child: ListView.separated(
-            itemCount: _parsedPayloads.length,
-            separatorBuilder: (_, _) => const Divider(height: 24),
-            itemBuilder: (context, index) {
-              final p = _parsedPayloads[index];
-              return Column(
-                children: [
-                  Text(
-                    '${index + 1}. ${p.nama ?? '-'}',
-                    style: const TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 15,
-                    ),
-                  ),
-                  if (p.instansi != null && p.instansi!.isNotEmpty)
-                    Text(p.instansi!, style: const TextStyle(fontSize: 13)),
-                  if (p.noMeja != null && p.noMeja!.isNotEmpty)
-                    Text(
-                      'Meja: ${p.noMeja}',
-                      style: const TextStyle(fontSize: 13),
-                    ),
-                  const SizedBox(height: 8),
-                  SizedBox(
-                    width: 160,
-                    height: 160,
-                    child: QrImageView(
-                      data: p.toQrString(),
-                      version: QrVersions.auto,
-                      size: 160,
-                      backgroundColor: Colors.white,
-                    ),
-                  ),
-                ],
-              );
-            },
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Tutup'),
-          ),
-          FilledButton.icon(
-            onPressed: () => _exportAllQrPdf(context),
-            icon: const Icon(Icons.picture_as_pdf),
-            label: const Text('Simpan PDF'),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Future<void> _exportAllQrPdf([BuildContext? dialogContext]) async {
+  Future<void> _exportAllQrPdf() async {
     if (_isExportingPdf) return;
     setState(() => _isExportingPdf = true);
     try {
@@ -364,13 +227,22 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
                         const SizedBox(height: 16),
                         ImportParsedList(
                           payloads: _parsedPayloads,
-                          onViewQr: _showSingleQrDialog,
+                          onViewQr: (p) => showDialog<void>(
+                            context: context,
+                            builder: (_) => QrPreviewDialog(payload: p),
+                          ),
                         ),
                         const SizedBox(height: 16),
                         ImportExportActions(
                           payloadCount: _parsedPayloads.length,
                           isExporting: _isExportingPdf,
-                          onGenerateAllQr: _showAllQrDialog,
+                          onGenerateAllQr: () => showDialog<void>(
+                            context: context,
+                            builder: (_) => AllQrDialog(
+                              payloads: _parsedPayloads,
+                              onExportPdf: _exportAllQrPdf,
+                            ),
+                          ),
                           onExportPdf: _exportAllQrPdf,
                         ),
                         const SizedBox(height: 8),

@@ -4,17 +4,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:hadir/core/constants/app_strings.dart';
 import 'package:hadir/core/constants/breakpoints.dart';
 import 'package:hadir/core/models/filter_params.dart';
 import 'package:hadir/core/providers.dart';
 import 'package:hadir/core/utils/csv_exporter.dart';
 import 'package:hadir/domain/models/guest.dart';
+import 'package:hadir/presentation/widgets/clear_all_dialog.dart';
 import 'package:hadir/presentation/widgets/filter_chips.dart';
 import 'package:hadir/presentation/widgets/home_app_bar_title.dart';
 import 'package:hadir/presentation/widgets/home_search_bar.dart';
+import 'package:hadir/presentation/widgets/home_selection_toolbar.dart';
 import 'package:hadir/presentation/widgets/guest_grid_view.dart';
 import 'package:hadir/presentation/widgets/guest_list_view.dart';
-import 'package:hadir/presentation/widgets/pin_verification_dialog.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -77,51 +79,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   }
 
   Future<void> _onRefresh() async {
-    ref.invalidate(filteredGuestListProvider);
-    ref.invalidate(filteredGuestCountProvider);
-    ref.invalidate(guestListProvider);
+    ref.invalidateGuestLists();
   }
 
-  Future<void> _confirmClearAll(BuildContext context, WidgetRef ref) async {
-    final pinOk = await showDialog<bool>(
-      context: context,
-      builder: (context) => const PinVerificationDialog(),
-    );
-
-    if (pinOk != true || !context.mounted) return;
-
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Kosongkan Semua Data?'),
-        content: const Text(
-          'Tindakan ini akan menghapus SEMUA data tamu dan tidak dapat dibatalkan.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Batal'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            style: FilledButton.styleFrom(backgroundColor: Colors.red),
-            child: const Text('Hapus Semua'),
-          ),
-        ],
-      ),
-    );
-
-    if (confirmed == true && context.mounted) {
-      final repo = ref.read(guestRepositoryProvider);
-      await repo.deleteAll();
-      ref.invalidateGuestLists();
-
+  void _confirmClearAll(BuildContext context, WidgetRef ref) {
+    ClearAllDialog.show(context, ref, () {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Semua data tamu telah dihapus')),
         );
       }
-    }
+    });
   }
 
   void _showSortSheet(BuildContext context) {
@@ -214,15 +182,18 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       scrollDirection: Axis.horizontal,
                       child: SegmentedButton<bool?>(
                         segments: const [
-                          ButtonSegment(value: null, label: Text('Semua')),
+                          ButtonSegment(
+                            value: null,
+                            label: Text(AppStrings.allGuests),
+                          ),
                           ButtonSegment(
                             value: true,
-                            label: Text('Hadir'),
+                            label: Text(AppStrings.filterHadir),
                             icon: Icon(Icons.check_circle, size: 18),
                           ),
                           ButtonSegment(
                             value: false,
-                            label: Text('Tidak Hadir'),
+                            label: Text(AppStrings.filterTidakHadir),
                             icon: Icon(Icons.cancel, size: 18),
                           ),
                         ],
@@ -244,15 +215,18 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       scrollDirection: Axis.horizontal,
                       child: SegmentedButton<bool?>(
                         segments: const [
-                          ButtonSegment(value: null, label: Text('Semua')),
+                          ButtonSegment(
+                            value: null,
+                            label: Text(AppStrings.allGuests),
+                          ),
                           ButtonSegment(
                             value: true,
-                            label: Text('Punya Meja'),
+                            label: Text(AppStrings.filterHasMeja),
                             icon: Icon(Icons.table_restaurant, size: 18),
                           ),
                           ButtonSegment(
                             value: false,
-                            label: Text('Tanpa Meja'),
+                            label: Text(AppStrings.filterNoMeja),
                             icon: Icon(
                               Icons.table_restaurant_outlined,
                               size: 18,
@@ -573,82 +547,24 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         centerTitle: true,
         actions: _selectionMode
             ? [
-                IconButton(
-                  icon: const Icon(Icons.select_all),
-                  tooltip: 'Pilih Semua',
-                  onPressed: () => _selectAllVisible(guestsAsync),
-                ),
-                IconButton(
-                  icon: const Icon(Icons.done),
-                  tooltip: 'Tandai Hadir',
-                  onPressed: _bulkMarkHadir,
-                ),
-                IconButton(
-                  icon: const Icon(Icons.ios_share),
-                  tooltip: 'Ekspor Terpilih',
-                  onPressed: _bulkExport,
-                ),
-                IconButton(
-                  icon: const Icon(Icons.delete),
-                  tooltip: 'Hapus Terpilih',
-                  onPressed: _bulkDelete,
-                ),
-                IconButton(
-                  icon: const Icon(Icons.close),
-                  tooltip: 'Batal',
-                  onPressed: _exitSelection,
+                HomeSelectionToolbar(
+                  key: const ValueKey('selection-toolbar'),
+                  selectedIds: _selectedIds,
+                  onExitSelection: _exitSelection,
+                  onSelectAll: () => _selectAllVisible(guestsAsync),
+                  onMarkHadir: _bulkMarkHadir,
+                  onExport: _bulkExport,
+                  onDelete: _bulkDelete,
                 ),
               ]
             : [
-                IconButton(
-                  icon: const Icon(Icons.desktop_windows_outlined),
-                  tooltip: 'Mode Kiosk',
-                  onPressed: () => context.push('/kiosk'),
-                ),
-                IconButton(
-                  icon: const Icon(Icons.sort),
-                  onPressed: () => _showSortSheet(context),
-                  tooltip: 'Urutkan',
-                ),
-                IconButton(
-                  icon: const Icon(Icons.filter_list),
-                  onPressed: () => _showFilterBottomSheet(context),
-                  tooltip: 'Filter',
-                ),
-                PopupMenuButton<String>(
-                  onSelected: (value) {
-                    if (value == 'clear') _confirmClearAll(context, ref);
-                    if (value == 'export-filtered') _exportFiltered();
-                  },
-                  itemBuilder: (context) => [
-                    const PopupMenuItem(
-                      value: 'export-filtered',
-                      child: Row(
-                        children: [
-                          Icon(Icons.ios_share, size: 20),
-                          SizedBox(width: 8),
-                          Text('Ekspor CSV (Filter)'),
-                        ],
-                      ),
-                    ),
-                    const PopupMenuItem(
-                      value: 'clear',
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.delete_outline,
-                            color: Colors.red,
-                            size: 20,
-                          ),
-                          SizedBox(width: 8),
-                          Text(
-                            'Kosongkan Semua',
-                            style: TextStyle(color: Colors.red),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
+                HomeNormalToolbar(
+                  key: const ValueKey('normal-toolbar'),
+                  onKiosk: () => context.push('/kiosk'),
+                  onSort: () => _showSortSheet(context),
+                  onFilter: () => _showFilterBottomSheet(context),
+                  onExportFiltered: _exportFiltered,
+                  onClearAll: () => _confirmClearAll(context, ref),
                 ),
               ],
         bottom: HomeSearchBar(

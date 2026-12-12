@@ -107,6 +107,7 @@ class GuestGridItem extends StatelessWidget {
         selectionMode: true,
         onTap: onTap,
         onLongPress: onLongPress,
+        onSelectionChanged: (_) => onToggleSelection(),
       );
     }
 

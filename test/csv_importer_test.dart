@@ -20,14 +20,17 @@ void main() {
       expect(result.payloads.last.kehadiran, isFalse);
     });
 
-    test('format lama tanpa kehadiran -> kehadiran false, idUnik fallback id', () {
-      const csv = 'id,nama,instansi\nTAMU-1,Budi,PT ABC\n';
+    test(
+      'format lama tanpa kehadiran -> kehadiran false, idUnik fallback id',
+      () {
+        const csv = 'id,nama,instansi\nTAMU-1,Budi,PT ABC\n';
 
-      final result = parseGuestCsv(csv);
+        final result = parseGuestCsv(csv);
 
-      expect(result.payloads.single.idUnik, 'TAMU-1');
-      expect(result.payloads.single.kehadiran, isFalse);
-    });
+        expect(result.payloads.single.idUnik, 'TAMU-1');
+        expect(result.payloads.single.kehadiran, isFalse);
+      },
+    );
 
     test('header wajib hilang menghasilkan error', () {
       final result = parseGuestCsv('id,instansi\n1,PT ABC\n');

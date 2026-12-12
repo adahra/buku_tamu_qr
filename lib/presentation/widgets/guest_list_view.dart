@@ -172,6 +172,7 @@ class GuestListItem extends StatelessWidget {
         selectionMode: true,
         onTap: onTap,
         onLongPress: onLongPress,
+        onSelectionChanged: (_) => onToggleSelection(),
       );
     }
 

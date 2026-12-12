@@ -38,7 +38,7 @@ Future<Uint8List> buildFinalReportPdf({
     padding: const pw.EdgeInsets.only(top: 12, bottom: 6),
     child: pw.Text(
       text,
-      style: pw.TextStyle(fontSize: 13, fontWeight: pw.FontWeight.bold),
+      style: const pw.TextStyle(fontSize: 13, fontWeight: pw.FontWeight.bold),
     ),
   );
 
@@ -56,7 +56,10 @@ Future<Uint8List> buildFinalReportPdf({
       build: (context) => [
         pw.Text(
           'Laporan Kehadiran',
-          style: pw.TextStyle(fontSize: 22, fontWeight: pw.FontWeight.bold),
+          style: const pw.TextStyle(
+            fontSize: 22,
+            fontWeight: pw.FontWeight.bold,
+          ),
         ),
         pw.SizedBox(height: 4),
         pw.Text(eventName, style: const pw.TextStyle(fontSize: 14)),
@@ -76,7 +79,7 @@ Future<Uint8List> buildFinalReportPdf({
         pw.TableHelper.fromTextArray(
           context: context,
           headerDecoration: const pw.BoxDecoration(color: PdfColors.grey300),
-          headerStyle: pw.TextStyle(
+          headerStyle: const pw.TextStyle(
             fontWeight: pw.FontWeight.bold,
             fontSize: 10,
           ),
@@ -101,7 +104,7 @@ Future<Uint8List> buildFinalReportPdf({
           pw.TableHelper.fromTextArray(
             context: context,
             headerDecoration: const pw.BoxDecoration(color: PdfColors.grey300),
-            headerStyle: pw.TextStyle(
+            headerStyle: const pw.TextStyle(
               fontWeight: pw.FontWeight.bold,
               fontSize: 10,
             ),
@@ -124,7 +127,7 @@ Future<Uint8List> buildFinalReportPdf({
           pw.TableHelper.fromTextArray(
             context: context,
             headerDecoration: const pw.BoxDecoration(color: PdfColors.grey300),
-            headerStyle: pw.TextStyle(
+            headerStyle: const pw.TextStyle(
               fontWeight: pw.FontWeight.bold,
               fontSize: 9,
             ),
@@ -155,7 +158,7 @@ Future<Uint8List> buildFinalReportPdf({
         pw.TableHelper.fromTextArray(
           context: context,
           headerDecoration: const pw.BoxDecoration(color: PdfColors.grey300),
-          headerStyle: pw.TextStyle(
+          headerStyle: const pw.TextStyle(
             fontWeight: pw.FontWeight.bold,
             fontSize: 8,
           ),

@@ -67,7 +67,9 @@ class BadgeConfig {
     double? qrVerticalPercent,
   }) {
     return BadgeConfig(
-      logoBase64: logoBase64 is _Unset ? this.logoBase64 : logoBase64 as String?,
+      logoBase64: logoBase64 is _Unset
+          ? this.logoBase64
+          : logoBase64 as String?,
       showLogo: showLogo ?? this.showLogo,
       backgroundPreset: backgroundPreset ?? this.backgroundPreset,
       backgroundBase64: backgroundBase64 is _Unset

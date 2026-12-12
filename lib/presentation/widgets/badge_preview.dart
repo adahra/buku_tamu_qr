@@ -274,8 +274,7 @@ class BadgePreview extends StatelessWidget {
 }
 
 /// Decodes [BadgeConfig.logoBase64] into image bytes, or null if absent/invalid.
-Uint8List? _decodeLogo(BadgeConfig config) =>
-    _decodeBase64(config.logoBase64);
+Uint8List? _decodeLogo(BadgeConfig config) => _decodeBase64(config.logoBase64);
 
 /// Decodes [BadgeConfig.backgroundBase64] into image bytes, or null.
 Uint8List? _decodeBackground(BadgeConfig config) =>

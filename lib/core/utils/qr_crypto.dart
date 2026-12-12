@@ -3,12 +3,7 @@ import 'package:encrypt/encrypt.dart';
 class QrCrypto {
   // 32-byte key for AES-256
   static final Key _key = () {
-    final key = Key.fromUtf8(
-      const String.fromEnvironment(
-        'QR_ENCRYPTION_KEY',
-        defaultValue: 'BukuTamuQR_2026_SecretKey_32Byte',
-      ),
-    );
+    final key = Key.fromUtf8(const String.fromEnvironment('QR_ENCRYPTION_KEY'));
     assert(key.bytes.length == 32, 'AES-256 key must be 32 bytes');
     return key;
   }();

@@ -4,13 +4,11 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:hadir/core/constants/breakpoints.dart';
 import 'package:hadir/core/models/badge_config.dart';
 import 'package:hadir/core/providers.dart';
 import 'package:hadir/core/utils/badge_background.dart';
-import 'package:hadir/core/utils/badge_pdf_exporter.dart';
-import 'package:hadir/core/utils/qr_pdf_exporter.dart';
+import 'package:hadir/presentation/widgets/badge_export_actions.dart';
 import 'package:hadir/presentation/widgets/badge_preview_section.dart';
 import 'package:hadir/presentation/widgets/badge_settings_column.dart';
 import 'package:hadir/presentation/widgets/qr_card_preview.dart';
@@ -27,7 +25,7 @@ class _BadgeDesignerScreenState extends ConsumerState<BadgeDesignerScreen> {
   late BadgeConfig _config;
   Uint8List? _logoBytes;
   String? _logoName;
-  bool _isExporting = false;
+  final bool _isExporting = false;
   bool _progressVisible = false;
   final TextEditingController _eventNameController = TextEditingController();
 
@@ -138,127 +136,23 @@ class _BadgeDesignerScreenState extends ConsumerState<BadgeDesignerScreen> {
     }
   }
 
-  Future<void> _exportPdf() async {
-    if (_isExporting) return;
+  Future<void> _exportPdf() => BadgeExportActions.exportBadgePdf(
+    context: context,
+    ref: ref,
+    config: _config,
+    logoBytes: _logoBytes,
+    showProgress: () => _showExportProgress(true),
+    hideProgress: () => _showExportProgress(false),
+  );
 
-    setState(() => _isExporting = true);
-    _showExportProgress(true);
-
-    try {
-      final repo = ref.read(guestRepositoryProvider);
-      final guests = await repo.getAll();
-
-      if (guests.isEmpty) {
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Tidak ada tamu untuk dicetak')),
-          );
-        }
-        return;
-      }
-
-      final backgroundBytes = await resolveBackgroundBytes(_config);
-
-      final pdfBytes = await BadgePdfExporter.generate(
-        guests: guests,
-        config: _config,
-        logoBytes: _logoBytes,
-        backgroundBytes: backgroundBytes,
-      );
-
-      final fileName =
-          'badges_${_config.eventName.replaceAll(' ', '_')}_${DateTime.now().toIso8601String().split('T').first}.pdf';
-
-      await SharePlus.instance.share(
-        ShareParams(
-          files: [
-            XFile.fromData(
-              pdfBytes,
-              name: fileName,
-              mimeType: 'application/pdf',
-            ),
-          ],
-          text: 'Badge PDF untuk ${_config.eventName}',
-        ),
-      );
-
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('PDF diekspor: ${guests.length} badge')),
-        );
-      }
-    } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('Gagal ekspor PDF: $e')));
-      }
-    } finally {
-      _showExportProgress(false);
-      if (mounted) setState(() => _isExporting = false);
-    }
-  }
-
-  Future<void> _exportQrPdf() async {
-    if (_isExporting) return;
-
-    setState(() => _isExporting = true);
-    _showExportProgress(true);
-
-    try {
-      final repo = ref.read(guestRepositoryProvider);
-      final guests = await repo.getAll();
-
-      if (guests.isEmpty) {
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Tidak ada tamu untuk dicetak')),
-          );
-        }
-        return;
-      }
-
-      final qrPayloads = guests.map((g) => g.toQrPayload()).toList();
-
-      final backgroundBytes = await resolveBackgroundBytes(_config);
-
-      final pdfBytes = await buildQrPdf(
-        qrPayloads,
-        config: _config,
-        logoBytes: _logoBytes,
-        backgroundBytes: backgroundBytes,
-      );
-
-      final fileName =
-          'qr_${_config.eventName.replaceAll(' ', '_')}_${DateTime.now().toIso8601String().split('T').first}.pdf';
-
-      await SharePlus.instance.share(
-        ShareParams(
-          files: [
-            XFile.fromData(
-              pdfBytes,
-              name: fileName,
-              mimeType: 'application/pdf',
-            ),
-          ],
-          text: 'QR Code Tamu untuk ${_config.eventName}',
-        ),
-      );
-
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('QR PDF diekspor: ${guests.length} kode')),
-        );
-      }
-    } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('Gagal ekspor QR PDF: $e')));
-      }
-    } finally {
-      _showExportProgress(false);
-      if (mounted) setState(() => _isExporting = false);
-    }
-  }
+  Future<void> _exportQrPdf() => BadgeExportActions.exportQrPdf(
+    context: context,
+    ref: ref,
+    config: _config,
+    logoBytes: _logoBytes,
+    showProgress: () => _showExportProgress(true),
+    hideProgress: () => _showExportProgress(false),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -268,15 +162,12 @@ class _BadgeDesignerScreenState extends ConsumerState<BadgeDesignerScreen> {
       appBar: AppBar(
         title: const Text('Desain Badge'),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.qr_code_2),
-            onPressed: _isExporting ? null : _exportQrPdf,
-            tooltip: 'Ekspor QR PDF',
-          ),
-          IconButton(
-            icon: const Icon(Icons.picture_as_pdf),
-            onPressed: _isExporting ? null : _exportPdf,
-            tooltip: 'Ekspor PDF Badge',
+          BadgeExportActions(
+            config: _config,
+            logoBytes: _logoBytes,
+            isExporting: _isExporting,
+            onExportPdf: _exportPdf,
+            onExportQrPdf: _exportQrPdf,
           ),
         ],
       ),
