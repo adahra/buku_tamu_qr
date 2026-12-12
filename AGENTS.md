@@ -70,8 +70,8 @@ flutter build apk --release --split-per-abi  # Split per ABI (dipakai CI)
 
 # Quality
 flutter analyze                          # Static analysis (lints)
-flutter test                             # Unit + widget tests
-flutter test --coverage                  # Coverage report (lcov.info)
+flutter test --dart-define=QR_ENCRYPTION_KEY=test-key-32-bytes-abcdefghijklm  # Unit + widget tests
+flutter test --coverage --dart-define=QR_ENCRYPTION_KEY=test-key-32-bytes-abcdefghijklm  # Coverage report (lcov.info)
 dart format .                            # Format kode
 ```
 
