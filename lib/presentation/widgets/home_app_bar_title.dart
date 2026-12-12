@@ -18,10 +18,13 @@ class HomeAppBarTitle extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
-          'Registrasi Tamu',
-          style: Theme.of(context).textTheme.titleLarge
-              ?.copyWith(fontWeight: FontWeight.w600),
+        Flexible(
+          child: Text(
+            'Registrasi Tamu',
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(context).textTheme.titleLarge
+                ?.copyWith(fontWeight: FontWeight.w600),
+          ),
         ),
         if (hasActiveFilter) ...[
           const SizedBox(width: 8),
