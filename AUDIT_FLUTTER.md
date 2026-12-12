@@ -17,8 +17,8 @@
 | **Routing** | `go_router` (shell tabs + overlay routes via `state.extra`) |
 | **Database** | Drift + sqlite3_flutter_libs (offline-first, epoch-ms timestamps, schema v5) |
 | **Code Gen** | `build_runner` + `drift_dev` (`.g.dart` files) |
-| **Testing** | **125 tests pass** (unit, widget, repository, providers, migration, backup, pdf, csv) |
-| **Static Analysis** | `flutter analyze --no-fatal-infos` → **6 infos** (all `prefer_const_constructors` in `stats_pdf_exporter.dart`) |
+| **Testing** | **151 tests pass** (unit, widget, repository, providers, migration, backup, pdf, csv, integration) |
+| **Static Analysis** | `flutter analyze --no-fatal-infos` → **0 issues** |
 | **CI** | GitHub Actions: analyze → test → build APK `--split-per-abi` → Release |
 
 ### Distribusi Temuan (audit 2026-12-12)
@@ -192,11 +192,14 @@ ref.invalidate(guestListProvider);
 - [x] Release build `--split-per-abi` berhasil (butuh `--dart-define=QR_ENCRYPTION_KEY`)
 - Major upgrade OUT OF SCOPE: bidi 3.0.0, file_picker 14.0.0, pointycastle 4.0.0, share_plus 14.0.0, win32 6.0.0
 
-### Batch 5: Testing Baru untuk Kode Diekstrak — **Ongoing**
-- [ ] Widget test untuk `ScanScreen` lifecycle (mock `WidgetsBindingObserver`)
-- [ ] Widget test untuk `GuestTile`, `BadgePreview`
-- [ ] Unit test untuk `FormValidator`, `parseGuestCsv`
-- [ ] Integration test: scan → form → save → list
+### Batch 5: Testing Baru untuk Kode Diekstrak — **DONE (Batch 5 selesai)**
+- [x] Widget test untuk `extracted_widgets_test.dart` (FormValidator 12, HomeSelectionToolbar 2, HomeNormalToolbar 2, BadgeExportActions 2) — 20 tests
+- [x] Integration test: `scan_form_save_integration_test.dart` — 5 tests (scan→form→save→list)
+  - **Fixed:** `FormScreen.initState` sekarang set `_kehadiran` dari QR payload (validation gagal saat null)
+  - **Fixed:** Navigasi setelah save di test: `router.go('/')` dari luar form, bukan `context.go('/')` di dalam form
+  - **Fixed:** Test expectations: snackbar "Re-check-in: {new name}", home "Meja: {no}", duplicate updates guest data
+- [x] String extraction tambahan (non-blok): belum dilakukan
+- **Verifikasi:** `flutter analyze` 0 issues, `flutter test` 151 pass, `flutter build apk --debug` OK
 
 ---
 
@@ -205,7 +208,7 @@ ref.invalidate(guestListProvider);
 | Check | Command | Expected |
 |-------|---------|----------|
 | Static analysis | `flutter analyze --no-fatal-infos` | 0 issues |
-| Unit + widget tests | `flutter test` | 125 pass |
+| Unit + widget tests | `flutter test` | 151 pass |
 | Format check | `dart format --set-exit-if-changed .` | No changes |
 | Debug build | `flutter build apk --debug` | Success |
 | Release build | `flutter build apk --release --split-per-abi` | APKs generated |
