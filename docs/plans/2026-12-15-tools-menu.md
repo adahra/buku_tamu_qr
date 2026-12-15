@@ -362,6 +362,8 @@ git commit -m "feat(tools): CsvConverter — deteksi seating + konversi ke CSV i
 
 ### Task 3: `CardSlicer` (TDD)
 
+> **Catatan (setelah review data nyata):** kode di bawah adalah versi awal. Implementasi final menambah penggabungan run tinta yang dipisah celah kecil sebelum filter segmen — tanpa itu, celah putih 1–4 px di dalam kartu badge membuat grid terdeteksi 3–5 kolom (240 crop untuk 175 kartu). Aturan final: `mergeGapFraction = 0.008` (fraksi sisi), konstanta `minCropPixels = 10`, `blankSampleStep = 8`, dan `_cuts` memotong di awal tiap segmen tinta (selokan kanan/bawah jadi padding). Sumber kebenaran: `lib/core/utils/card_slicer.dart` pada commit `76d381e`.
+
 **Files:**
 - Create: `test/card_slicer_test.dart`
 - Create: `lib/core/utils/card_slicer.dart`
