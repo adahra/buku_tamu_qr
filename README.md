@@ -53,7 +53,7 @@ flutter pub run build_runner build --delete-conflicting-outputs
 
 ## Konfigurasi
 
-Proyek ini **tidak menggunakan environment variable** (tidak ada `.env` maupun `.env.example`). Konfigurasi yang relevan:
+Proyek ini **tidak menggunakan file `.env`**, tetapi kunci enkripsi QR wajib diberikan saat build lewat `--dart-define` (lihat bagian [Build dengan Kunci Enkripsi QR](#build-dengan-kunci-enkripsi-qr)). Konfigurasi yang relevan:
 
 - **Izin kamera** — dideklarasikan di `android/app/src/main/AndroidManifest.xml` (`android.permission.CAMERA`).
 - **Signing rilis** — opsional, dibaca dari `android/key.properties` (berisi `keyAlias`, `keyPassword`, `storeFile`, `storePassword`). Tanpa file tersebut, build rilis memakai signing debug.
@@ -67,10 +67,12 @@ Proyek ini **tidak menggunakan environment variable** (tidak ada `.env` maupun `
 # Debug di perangkat/emulator terhubung
 flutter run
 
-# Build APK
-flutter build apk --debug
-flutter build apk --release                 # Butuh signing config untuk rilis
-flutter build apk --release --split-per-abi # Split per ABI (dipakai CI)
+# Build APK (QR_ENCRYPTION_KEY wajib, lihat bagian berikutnya)
+KEY=$(echo "tambak306" | sha256sum | cut -c1-32)
+
+flutter build apk --debug --dart-define=QR_ENCRYPTION_KEY="$KEY"
+flutter build apk --release --dart-define=QR_ENCRYPTION_KEY="$KEY"                # Butuh signing config untuk rilis
+flutter build apk --release --dart-define=QR_ENCRYPTION_KEY="$KEY" --split-per-abi # Split per ABI (dipakai CI)
 
 # Kualitas kode
 flutter analyze                            # Static analysis (lints)
@@ -80,6 +82,67 @@ dart format .                              # Format kode
 ```
 
 **CI/CD:** `.github/workflows/release.yml` berjalan saat push tag `v*` atau manual. Urutannya: format check → `flutter analyze --fatal-infos` → `flutter test` → build APK `--split-per-abi` → buat GitHub Release (khusus tag) dan upload APK.
+
+---
+
+## Build dengan Kunci Enkripsi QR
+
+Enkripsi payload QR (AES-256-CBC) memakai kunci 32 byte yang dibaca dari
+`String.fromEnvironment('QR_ENCRYPTION_KEY')`. Kunci **tidak** punya nilai default,
+jadi build tanpa `--dart-define` akan gagal (`assert(key.bytes.length == 32)`) atau
+menghasilkan QR yang tidak bisa didekripsi.
+
+### 1. Generate kunci dari sha256sum
+
+Ambil **32 karakter pertama** dari hash SHA-256 (64 hex char → 32 byte UTF-8):
+
+```bash
+echo "tambak306" | sha256sum
+# contoh keluaran: 4f1d...<64 hex>  -
+```
+
+Potong otomatis dengan `cut`:
+
+```bash
+KEYS=$(echo "tambak306" | sha256sum | cut -c1-32)
+echo "$KEYS"               # 32 karakter
+echo -n "$KEYS" | wc -c    # harus 32
+```
+
+`sha256sum` mengikuti output standar (hash + dua spasi + `-`); simpan hanya 32
+karakter awal, tanpa spasi maupun tanda `-`.
+
+### 2. Build dengan kunci tersebut
+
+```bash
+KEY=$(echo "tambak306" | sha256sum | cut -c1-32)
+
+# Debug
+flutter build apk --debug --dart-define=QR_ENCRYPTION_KEY="$KEY"
+
+# Release (butuh signing config di android/key.properties)
+flutter build apk --release --dart-define=QR_ENCRYPTION_KEY="$KEY"
+
+# Release split per ABI
+flutter build apk --release --split-per-abi --dart-define=QR_ENCRYPTION_KEY="$KEY"
+```
+
+Menjalankan langsung dari source:
+
+```bash
+flutter run --dart-define=QR_ENCRYPTION_KEY="$(echo "tambak306" | sha256sum | cut -c1-32)"
+```
+
+### 3. Catatan
+
+- Kunci **harus sama** antara generator QR dan aplikasi pemindai; kunci berbeda →
+  payload terenkripsi gagal didekripsi (`FormatException` / padding error).
+- Mengganti frasa `tambak306` berarti membuat kunci baru: QR lama tidak lagi terbaca.
+  Simpan frasa/kunci di tempat aman dan catat versi kunci yang dipakai per acara.
+- QR berisi JSON biasa (tanpa enkripsi) tetap bisa dipindai; kunci hanya dipakai untuk
+  payload terenkripsi.
+- CI (`.github/workflows/release.yml`) membaca kunci dari repository secret
+  `QR_ENCRYPTION_KEY`; isi secret dengan 32 karakter hasil perintah di atas.
 
 ---
 
