@@ -18,9 +18,9 @@ lib/
 │   ├── layout/badge_layout.dart        # Geometri elemen badge
 │   ├── models/                # badge_config.dart (BadgeConfig) · filter_params.dart (FilterParams, SortField)
 │   ├── router/app_router.dart  # GoRouter (lihat bagian Routing)
-│   ├── services/file_service.dart      # Wrapper I/O file agar UI bebas dart:io
-│   └── utils/                 # backup_service · badge_pdf_exporter · csv_exporter · help_utils
-│                              #   qr_crypto · qr_layout · qr_pdf_exporter · stats_pdf_exporter
+│   ├── services/file_service.dart      # Wrapper I/O file (termasuk folder alat)
+│   └── utils/                         # backup, PDF (QR/badge/stats), CSV, crypto, QR layout, help,
+│                                      #   csv_converter (konversi CSV), card_slicer (potong kartu)
 ├── data/
 │   ├── database/app_database.dart      # Drift schema v5: Guests + AppSettings, migrasi 1→5
 │   ├── database/app_database.g.dart    # Generated (build_runner) — JANGAN EDIT MANUAL
@@ -28,7 +28,8 @@ lib/
 ├── domain/models/             # qr_payload.dart (QrPayload) · guest.dart (GuestModel)
 └── presentation/
     ├── screens/               # main_navigation, home, scan, kiosk, form, import, stats,
-    │                          #   guest_detail, badge_designer, more, pin_change, help
+    │                          #   guest_detail, badge_designer, more, pin_change, help,
+    │                          #   tools, csv_convert, pdf_card_extract
     └── widgets/               # komponen per fitur: badge_*, home_*, guest_*, form_*,
                                #   filter_chips, import_*, pin_verification_dialog
 test/                          # unit, repository, providers, database_migration, backup_service,
@@ -142,6 +143,13 @@ dart format .                            # Format kode
 - `qr_pdf_exporter.dart`: A4, grid 2×3 (6 QR/halaman), kartu = QR + nama + instansi + noMeja.
 - `badge_pdf_exporter.dart`: badge sesuai `BadgeConfig` (ukuran QR, field, logo, warna) · `stats_pdf_exporter.dart`: laporan statistik.
 - Badge Designer: tombol terpisah "Ekspor PDF Badge" & "Ekspor QR PDF".
+
+### Menu Alat (tools)
+- Rute: `/tools` → `/tools/csv-convert`, `/tools/pdf-extract` (full-screen, `parentNavigatorKey`, bebas PIN).
+- `CsvConverter` & `CardSlicer` wajib tetap murni (tanpa `dart:io`, tanpa plugin) supaya bisa diuji di `flutter test`.
+- Render PDF hanya di `pdf_card_extract_screen.dart` lewat `pdfrx`; deteksi grid & crop ada di `CardSlicer`.
+- Semua tulis-berkas lewat `FileService` (`toolsDir`, `createDir`, `writeAsBytes`); SAF lewat `flutter_file_dialog`.
+- Deteksi seating `CsvConverter.detect` mensyaratkan header sparse; `convertSeating` hanya boleh dipanggil setelah `detect` mengembalikan `CsvFormat.seating`.
 
 ### Backup / Restore
 - Payload JSON berisi `appVersion`, guests (raw rows termasuk id), dan settings.

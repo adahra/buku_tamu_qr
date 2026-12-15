@@ -17,6 +17,7 @@ Aplikasi Flutter Android untuk registrasi tamu acara berbasis QR Code dengan pen
 - **Ekspor/Impor CSV** — Ekspor semua atau sesuai filter, impor dengan preview, serta unduh template.
 - **Ekspor PDF QR** — PDF A4 berisi QR tamu (grid 2×3, 6 per halaman) dan laporan statistik PDF.
 - **Backup / Restore** — Backup seluruh data ke JSON dan restore atomik dari file backup.
+- **Menu Alat** — Konversi CSV (daftar tempat duduk / CSV lain → CSV impor) dan ekstraksi gambar kartu dari PDF menjadi JPG per kartu; keduanya offline.
 - **PIN Gate** — Aksi sensitif dilindungi PIN (default `123456`, dapat diganti).
 - **Responsif** — `NavigationBar` pada ponsel, `NavigationRail` pada layar lebar.
 - **Dukungan Enkripsi QR** — Payload QR dienkripsi AES-256-CBC (`encrypt`).
@@ -145,6 +146,28 @@ flutter run --dart-define=QR_ENCRYPTION_KEY="$(echo "tambak306" | sha256sum | cu
   `QR_ENCRYPTION_KEY`; isi secret dengan 32 karakter hasil perintah di atas.
 
 ---
+
+## Alat (Lainnya → Alat)
+
+Dua alur yang sebelumnya hanya lewat skrip di komputer, sekarang jalan di perangkat.
+
+### Konversi CSV
+
+1. Pilih berkas `.csv`. Format tempat duduk (blok `MEJA n`) dikenali otomatis.
+2. Format lain → pilih kolom `nama` (wajib), `instansi`, `no. meja`, `kehadiran`; `id` dibuat `TAMU-001`, `TAMU-002`, … (prefix bisa diubah).
+3. Pratinjau 5 baris + jumlah baris, lalu **Ekspor & Bagikan** atau **Simpan ke folder**.
+4. **Buka Impor CSV** untuk langsung memakai berkas hasil.
+
+Keluaran memakai header `id,nama,instansi,noMeja,kehadiran` — sama dengan importer aplikasi.
+
+### Ekstraksi Gambar Kartu
+
+1. Pilih berkas `.pdf` berisi banyak kartu.
+2. Aplikasi merender halaman, mencari **selokan putih** antar kartu, lalu menghitung grid (fallback 2×5 bila selokan tidak terdeteksi). Baris/kolom bisa dikoreksi manual di layar.
+3. Atur DPI (150/250/300, default 250) dan prefix nama, lalu **Potong Semua**.
+4. Hasil: `kartu_001_<PREFIX>.jpg`, `kartu_002_…` di folder app; **Bagikan semua** atau **Simpan ke folder**.
+
+Batasan: grid dihitung dari ruang kosong hasil render, bukan dari objek vektor PDF, jadi PDF dengan latar berwarna atau kartu yang saling menempel bisa perlu koreksi manual. Nama kartu tidak diambil dari teks PDF (tanpa OCR). Build memerlukan unduhan binary PDFium sekali saat `pub get`/build (dari GitHub), jadi build offline butuh cache.
 
 ## Format QR Code
 
