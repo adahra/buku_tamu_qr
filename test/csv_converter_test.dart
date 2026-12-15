@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hadir/core/utils/csv_converter.dart';
+import 'package:hadir/core/utils/csv_exporter.dart';
 import 'package:hadir/core/utils/csv_importer.dart';
+import 'package:hadir/domain/models/guest.dart';
 
 const _seating = [
   ['MEJA 1', '', '', '', 'MEJA 2', '', '', ''],
@@ -26,6 +28,26 @@ void main() {
         CsvFormat.generic,
       );
     });
+
+    test('keluaran exportGuestsToCsv tidak dianggap seating', () {
+      final now = DateTime(2026, 12, 15);
+      final csv = exportGuestsToCsv([
+        GuestModel(
+          id: 1,
+          qrPayload: '{"id":"MEJA1L1"}',
+          nama: 'Rina',
+          instansi: 'COMPUTA',
+          noMeja: 'MEJA 1',
+          kehadiran: false,
+          idUnik: 'MEJA1L1',
+          scannedAt: now,
+          createdAt: now,
+        ),
+      ]);
+      final rows = CsvConverter.decode(csv);
+      expect(CsvConverter.detect(rows), CsvFormat.generic);
+      expect(CsvConverter.convertSeating(rows), [CsvConverter.headerRow]);
+    });
   });
 
   group('convertSeating', () {
@@ -50,10 +72,25 @@ void main() {
     test('sel tanpa no urut atau nama dilewati', () {
       final out = CsvConverter.convertSeating([
         ['MEJA 3', '', '', '', 'MEJA 4'],
-        ['1', 'ADA', 'X', '', '5', '', 'Y'],
+        ['1', 'ADA', 'X', '', 'X', 'NOMOR RUSAK', 'Y'],
+        ['', '', '', '', '5', '', 'Y'],
       ]);
       expect(out.length, 2);
       expect(out[1][0], 'MEJA3L1');
+    });
+
+    test('nomor meja non-angka tidak memutus blok', () {
+      final out = CsvConverter.convertSeating([
+        ['MEJA 5', '', '', '', 'MEJA 6'],
+        ['1', 'SATU', 'X', '', 'MEJA RUSAK', '', 'Y'],
+        ['2', 'DUA', 'X', '', '2', 'NAMA2', 'Y'],
+      ]);
+      expect(out.map((row) => row[0]), [
+        'id',
+        'MEJA5L1',
+        'MEJA5L2',
+        'MEJA6L2',
+      ]);
     });
   });
 

@@ -45,9 +45,35 @@ class CsvConverter {
 
   static String encode(List<List<String>> rows) => _csv.encode(rows);
 
-  /// Seating bila [convertSeating] benar-benar menghasilkan data.
-  static CsvFormat detect(List<List<String>> rows) =>
-      convertSeating(rows).length > 1 ? CsvFormat.seating : CsvFormat.generic;
+  /// Seating hanya bila ada baris header seating yang sah (lihat [_isSeatingHeader]).
+  static CsvFormat detect(List<List<String>> rows) {
+    for (final row in rows) {
+      if (_isSeatingHeader(row)) return CsvFormat.seating;
+    }
+    return CsvFormat.generic;
+  }
+
+  /// Header seating sah: minimal 2 label `MEJA <n>` pada slot kelipatan 4,
+  /// sel lain di baris itu kosong.
+  static bool _isSeatingHeader(List<String> row) {
+    if (row.length < cellsPerMeja * 2) return false;
+    if (_mejaOf(row.first) == null) return false;
+
+    var labels = 0;
+    for (var j = 0; j < row.length; j++) {
+      final cell = row[j];
+      if (j % cellsPerMeja == 0) {
+        if (_mejaOf(cell) != null) {
+          labels++;
+          continue;
+        }
+        if (cell.isNotEmpty) return false;
+      } else if (cell.isNotEmpty) {
+        return false;
+      }
+    }
+    return labels >= 2;
+  }
 
   static List<List<String>> convertSeating(List<List<String>> rows) {
     final out = <List<String>>[headerRow];
