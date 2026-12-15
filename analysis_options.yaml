@@ -4,6 +4,8 @@ analyzer:
   exclude:
     - build/**
     - android/**
+    # Skrip ad-hoc operator (tidak di-track git).
+    - tool/**
   errors:
     # Treat infos as errors so they are not silently ignored.
     dead_code: error

@@ -24,9 +24,7 @@ void main() {
         observers: [],
         overrides: [
           databaseProvider.overrideWithValue(database),
-          guestRepositoryProvider.overrideWithValue(
-            GuestRepository(database),
-          ),
+          guestRepositoryProvider.overrideWithValue(GuestRepository(database)),
         ],
       );
     });
@@ -52,23 +50,26 @@ void main() {
       return GoRouter.of(tester.element(find.text('Registrasi Tamu')));
     }
 
-    testWidgets(
-        'complete flow: form pre-filled → save → appears in list',
-        (WidgetTester tester) async {
+    testWidgets('complete flow: form pre-filled → save → appears in list', (
+      WidgetTester tester,
+    ) async {
       final router = await pumpAppAndGetRouter(tester);
 
       expect(find.text('Registrasi Tamu'), findsOneWidget);
 
-      router.go('/form', extra: {
-        'qrPayload': QrPayload(
-          id: 'TAMU-001',
-          nama: 'Budi Santoso',
-          instansi: 'PT Maju Jaya',
-          noMeja: '5',
-          kehadiran: true,
-        ),
-        'kioskMode': false,
-      });
+      router.go(
+        '/form',
+        extra: {
+          'qrPayload': QrPayload(
+            id: 'TAMU-001',
+            nama: 'Budi Santoso',
+            instansi: 'PT Maju Jaya',
+            noMeja: '5',
+            kehadiran: true,
+          ),
+          'kioskMode': false,
+        },
+      );
       await tester.pumpAndSettle();
 
       expect(find.byType(FormScreen), findsOneWidget);
@@ -97,30 +98,35 @@ void main() {
       expect(guests[0].noMeja, '5');
     });
 
-    testWidgets(
-        'duplicate QR shows snackbar and does not create duplicate',
-        (WidgetTester tester) async {
+    testWidgets('duplicate QR shows snackbar and does not create duplicate', (
+      WidgetTester tester,
+    ) async {
       final router = await pumpAppAndGetRouter(tester);
 
-      await GuestRepository(database).upsertFromQr(QrPayload(
-        id: 'TAMU-001',
-        idUnik: 'UNIK-123',
-        nama: 'Existing Guest',
-        instansi: 'Old Company',
-        noMeja: '1',
-      ));
-
-      router.go('/form', extra: {
-        'qrPayload': QrPayload(
+      await GuestRepository(database).upsertFromQr(
+        QrPayload(
           id: 'TAMU-001',
           idUnik: 'UNIK-123',
-          nama: 'New Name',
-          instansi: 'New Company',
-          noMeja: '2',
-          kehadiran: true,
+          nama: 'Existing Guest',
+          instansi: 'Old Company',
+          noMeja: '1',
         ),
-        'kioskMode': false,
-      });
+      );
+
+      router.go(
+        '/form',
+        extra: {
+          'qrPayload': QrPayload(
+            id: 'TAMU-001',
+            idUnik: 'UNIK-123',
+            nama: 'New Name',
+            instansi: 'New Company',
+            noMeja: '2',
+            kehadiran: true,
+          ),
+          'kioskMode': false,
+        },
+      );
       await tester.pumpAndSettle();
 
       await tester.tap(find.text('Simpan'));
@@ -133,19 +139,23 @@ void main() {
       expect(guests[0].nama, 'New Name');
     });
 
-    testWidgets(
-        'form validation: empty nama shows error', (WidgetTester tester) async {
+    testWidgets('form validation: empty nama shows error', (
+      WidgetTester tester,
+    ) async {
       final router = await pumpAppAndGetRouter(tester);
 
-      router.go('/form', extra: {
-        'qrPayload': QrPayload(
-          id: 'TAMU-001',
-          nama: '',
-          instansi: 'PT Test',
-          noMeja: '1',
-        ),
-        'kioskMode': false,
-      });
+      router.go(
+        '/form',
+        extra: {
+          'qrPayload': QrPayload(
+            id: 'TAMU-001',
+            nama: '',
+            instansi: 'PT Test',
+            noMeja: '1',
+          ),
+          'kioskMode': false,
+        },
+      );
       await tester.pumpAndSettle();
 
       await tester.tap(find.text('Simpan'));
@@ -154,19 +164,23 @@ void main() {
       expect(find.text('Nama wajib diisi'), findsOneWidget);
     });
 
-    testWidgets(
-        'form validation: invalid noMeja shows error', (WidgetTester tester) async {
+    testWidgets('form validation: invalid noMeja shows error', (
+      WidgetTester tester,
+    ) async {
       final router = await pumpAppAndGetRouter(tester);
 
-      router.go('/form', extra: {
-        'qrPayload': QrPayload(
-          id: 'TAMU-001',
-          nama: 'Test Guest',
-          instansi: 'PT Test',
-          noMeja: 'ABC',
-        ),
-        'kioskMode': false,
-      });
+      router.go(
+        '/form',
+        extra: {
+          'qrPayload': QrPayload(
+            id: 'TAMU-001',
+            nama: 'Test Guest',
+            instansi: 'PT Test',
+            noMeja: 'ABC',
+          ),
+          'kioskMode': false,
+        },
+      );
       await tester.pumpAndSettle();
 
       await tester.tap(find.text('Simpan'));
@@ -175,20 +189,22 @@ void main() {
       expect(find.text('Nomor meja harus berupa angka'), findsOneWidget);
     });
 
-    testWidgets(
-        'kiosk mode: save then list', (WidgetTester tester) async {
+    testWidgets('kiosk mode: save then list', (WidgetTester tester) async {
       final router = await pumpAppAndGetRouter(tester);
 
-      router.go('/form', extra: {
-        'qrPayload': QrPayload(
-          id: 'TAMU-001',
-          nama: 'Kiosk Guest',
-          instansi: 'PT Kiosk',
-          noMeja: '3',
-          kehadiran: true,
-        ),
-        'kioskMode': true,
-      });
+      router.go(
+        '/form',
+        extra: {
+          'qrPayload': QrPayload(
+            id: 'TAMU-001',
+            nama: 'Kiosk Guest',
+            instansi: 'PT Kiosk',
+            noMeja: '3',
+            kehadiran: true,
+          ),
+          'kioskMode': true,
+        },
+      );
       await tester.pumpAndSettle();
 
       expect(find.byType(FormScreen), findsOneWidget);

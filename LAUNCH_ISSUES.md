@@ -192,7 +192,7 @@ git switch -c launch-jan
 git commit -m "feat(brand): reserve hadir.id domain and package name"
 
 # Run checks before push
-flutter analyze && flutter test --dart-define=QR_ENCRYPTION_KEY=test-key-32-bytes-abcdefghijklm && dart format --output=none --set-exit-if-changed .
+flutter analyze && flutter test --dart-define=QR_ENCRYPTION_KEY=test-key-32-bytes-abcdefghijklmn && dart format --output=none --set-exit-if-changed .
 
 # Build test APK
 flutter build apk --release --split-per-abi

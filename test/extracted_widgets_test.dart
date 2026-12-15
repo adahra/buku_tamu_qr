@@ -52,17 +52,26 @@ void main() {
       });
 
       test('returns error for non-numeric', () {
-        expect(FormValidator.validateNoMeja('abc'), 'Nomor meja harus berupa angka');
+        expect(
+          FormValidator.validateNoMeja('abc'),
+          'Nomor meja harus berupa angka',
+        );
       });
 
       test('returns error for mixed alphanumeric', () {
-        expect(FormValidator.validateNoMeja('5A'), 'Nomor meja harus berupa angka');
+        expect(
+          FormValidator.validateNoMeja('5A'),
+          'Nomor meja harus berupa angka',
+        );
       });
     });
 
     group('validateKehadiran', () {
       test('returns error for null', () {
-        expect(FormValidator.validateKehadiran(null), 'Kehadiran wajib dipilih');
+        expect(
+          FormValidator.validateKehadiran(null),
+          'Kehadiran wajib dipilih',
+        );
       });
 
       test('returns null for true', () {
