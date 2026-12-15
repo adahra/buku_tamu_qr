@@ -158,6 +158,21 @@ class AppStrings {
   static const toolsPdfTitle = 'Ekstrak Gambar Kartu';
   static const toolsPdfSubtitle = 'Potong PDF kartu menjadi JPG per kartu';
 
+  static const toolsPickFile = 'Pilih Berkas CSV';
+  static const toolsReadFailed = 'Gagal membaca berkas';
+  static const toolsNoRows = 'Tidak ada baris valid';
+  static const toolsWriteFailed = 'Gagal menulis berkas';
+  static const toolsSaved = 'Berkas disimpan';
+  static const toolsFormatSeating = 'Format tempat duduk terdeteksi';
+  static const toolsFormatGeneric = 'Format umum — pilih kolom';
+  static const toolsPickNamaColumn = 'Pilih kolom nama dulu';
+  static const toolsExportShare = 'Ekspor & Bagikan';
+  static const toolsSaveToFolder = 'Simpan ke folder';
+  static const toolsOpenImport = 'Buka Impor CSV';
+  static const toolsRowsFound = ' baris siap diimpor';
+  static const toolsCsvShareText = 'CSV impor Hadir';
+  static const toolsIdPrefix = 'Prefix ID';
+
   // Backup / Restore
   static const backupTitle = 'Backup & Restore';
   static const restoreTitle = 'Restore Data';

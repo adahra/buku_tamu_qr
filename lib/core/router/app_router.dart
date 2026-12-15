@@ -17,6 +17,7 @@ import 'package:hadir/presentation/screens/pin_change_screen.dart';
 import 'package:hadir/presentation/screens/help_screen.dart';
 import 'package:hadir/presentation/screens/printer_settings_screen.dart';
 import 'package:hadir/presentation/screens/tools_screen.dart';
+import 'package:hadir/presentation/screens/csv_convert_screen.dart';
 
 final rootNavigatorKey = GlobalKey<NavigatorState>();
 
@@ -132,6 +133,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/tools',
         parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) => const ToolsScreen(),
+      ),
+      GoRoute(
+        path: '/tools/csv-convert',
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => const CsvConvertScreen(),
       ),
     ],
   );
