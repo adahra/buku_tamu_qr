@@ -33,6 +33,8 @@ class FileService {
   }
 
   /// Folder kerja menu Alat. [dirName] opsional untuk sub-folder per ekspor.
+  /// Mengembalikan root bila [dirName] gagal dibuat (pemanggil tetap harus
+  /// memeriksa hasil `writeAsBytes`).
   Future<String> toolsDir({String? dirName}) async {
     final base = await getApplicationDocumentsDirectory();
     final root = p.join(base.path, 'Hadir', 'alat');
