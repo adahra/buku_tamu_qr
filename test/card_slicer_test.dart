@@ -30,6 +30,36 @@ img.Image _page({Set<int> blankSlot = const {}}) {
   return page;
 }
 
+/// Kartu dengan dua blok isi dan celah putih 1 px di dalamnya (seperti badge
+/// nyata: teks di kiri, QR di kanan).
+img.Image _splitPage() {
+  final page = img.Image(width: _pageWidth, height: _pageHeight);
+  img.fill(page, color: img.ColorRgb8(255, 255, 255));
+  for (var r = 0; r < 5; r++) {
+    for (var c = 0; c < 2; c++) {
+      final x = 10 + c * (_cardWidth + 20);
+      final y = 10 + r * (_cardHeight + 20);
+      img.fillRect(
+        page,
+        x1: x,
+        y1: y,
+        x2: x + 38,
+        y2: y + _cardHeight - 1,
+        color: img.ColorRgb8(20, 20, 20),
+      );
+      img.fillRect(
+        page,
+        x1: x + 40,
+        y1: y,
+        x2: x + _cardWidth - 1,
+        y2: y + _cardHeight - 1,
+        color: img.ColorRgb8(20, 20, 20),
+      );
+    }
+  }
+  return page;
+}
+
 void main() {
   group('detectGrid', () {
     test('menemukan 2 kolom x 5 baris', () {
@@ -52,6 +82,19 @@ void main() {
       final page = _page();
       page.setPixelRgb(100, 250, 0, 0, 0);
       expect(CardSlicer.detectGrid(page).cols, 2);
+    });
+
+    test('celah putih di dalam kartu tidak dianggap kolom baru', () {
+      final grid = CardSlicer.detectGrid(_splitPage());
+      expect(grid.cols, 2);
+      expect(grid.rows, 5);
+    });
+
+    test('posisi potong mengikuti batas tinta', () {
+      final grid = CardSlicer.detectGrid(_page());
+      expect(grid.cutX[0], closeTo(0.05, 0.01));
+      expect(grid.cutX[1], closeTo(0.55, 0.01));
+      expect(grid.cutX[2], closeTo(0.95, 0.01));
     });
 
     test('segmen header tipis dibuang', () {
@@ -103,6 +146,12 @@ void main() {
       expect(result.skippedBlank, 1);
     });
 
+    test('grid manual yang tidak cocok tidak membuat crash', () {
+      final result = CardSlicer.slice(_page(), CardGrid.uniform(3, 5));
+      expect(result.cards.length, lessThanOrEqualTo(15));
+      expect(result.skippedBlank, greaterThanOrEqualTo(0));
+    });
+
     test('grid seragam manual dipakai apa adanya', () {
       final grid = CardGrid.uniform(1, 2);
       expect(grid.cutX, [0.0, 1.0]);
@@ -117,6 +166,10 @@ void main() {
         CardSlicer.sanitizePrefix('Tutup Tahun 2026/2027'),
         'Tutup_Tahun_20262027',
       );
+    });
+
+    test('spasi berlebih dipertahankan sebagai garis bawah ganda', () {
+      expect(CardSlicer.sanitizePrefix(' a  b '), 'a__b');
     });
 
     test('kosong menjadi KARTU', () {

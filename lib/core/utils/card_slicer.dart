@@ -42,6 +42,12 @@ class CardSlicer {
   static const inkThreshold = 245; // luminance < ini = tinta
   static const gutterInkTolerance = 0.005; // <= 0.5% piksel masih selokan
   static const minSegmentFraction = 0.08; // segmen tipis (header) dibuang
+
+  /// Celah tinta lebih kecil dari ini (fraksi sisi) digabung: celah di dalam
+  /// kartu bukan pemisah kartu. Selokan asli ~1.4–2.4% sisi halaman.
+  static const mergeGapFraction = 0.008;
+  static const minCropPixels = 10;
+  static const blankSampleStep = 8;
   static const blankThreshold = 250; // rata-rata luminance > ini = kartu kosong
   static const fallbackCols = 2;
   static const fallbackRows = 5;
@@ -68,7 +74,7 @@ class CardSlicer {
       for (var c = 0; c < xs.length - 1; c++) {
         final width = xs[c + 1] - xs[c];
         final height = ys[r + 1] - ys[r];
-        if (width < 10 || height < 10) continue;
+        if (width < minCropPixels || height < minCropPixels) continue;
         final crop = img.copyCrop(
           page,
           x: xs[c],
@@ -86,7 +92,8 @@ class CardSlicer {
     return SliceResult(cards: cards, skippedBlank: skipped);
   }
 
-  /// Aturan nama berkas sama dengan `tool/ekstrak_gambar.py`.
+  /// Aturan mirip `tool/ekstrak_gambar.py`: hanya [A-Za-z0-9_ ], spasi → `_`,
+  /// kosong → `KARTU` (skrip python memakai `UNKNOWN`).
   static String sanitizePrefix(String raw) {
     final cleaned = raw
         .trim()
@@ -118,25 +125,38 @@ class CardSlicer {
     }
 
     final minLength = (length * minSegmentFraction).ceil();
-    final segments = <(int, int)>[];
+    final mergeGap = (length * mergeGapFraction).ceil();
+
+    final runs = <(int, int)>[];
     var start = -1;
     for (var i = 0; i < length; i++) {
       if (inked[i]) {
         if (start < 0) start = i;
       } else if (start >= 0) {
-        if (i - start >= minLength) segments.add((start, i));
+        runs.add((start, i));
         start = -1;
       }
     }
-    if (start >= 0 && length - start >= minLength) {
-      segments.add((start, length));
+    if (start >= 0) runs.add((start, length));
+
+    final merged = <(int, int)>[];
+    for (final run in runs) {
+      if (merged.isNotEmpty && run.$1 - merged.last.$2 <= mergeGap) {
+        merged[merged.length - 1] = (merged.last.$1, run.$2);
+      } else {
+        merged.add(run);
+      }
     }
-    return segments;
+
+    return [
+      for (final run in merged)
+        if (run.$2 - run.$1 >= minLength) run,
+    ];
   }
 
   static List<double> _cuts(List<(int, int)> segments, int dimension) {
-    // Potong di tepi awal tiap blok tinta supaya hasil crop dimulai tepat
-    // pada piksel kartu, bukan di tengah selokan putih.
+    // Potong di awal tiap segmen tinta. Sisa selokan di kanan/bawah ikut
+    // sebagai padding; segmen = kotak tinta, bukan kotak kartu presisi.
     return [
       for (final segment in segments) segment.$1 / dimension,
       segments.last.$2 / dimension,
@@ -146,9 +166,8 @@ class CardSlicer {
   static bool _isBlank(img.Image image) {
     var total = 0.0;
     var samples = 0;
-    const step = 8;
-    for (var y = 0; y < image.height; y += step) {
-      for (var x = 0; x < image.width; x += step) {
+    for (var y = 0; y < image.height; y += blankSampleStep) {
+      for (var x = 0; x < image.width; x += blankSampleStep) {
         final pixel = image.getPixel(x, y);
         total += img.getLuminanceRgb(pixel.r, pixel.g, pixel.b);
         samples++;
