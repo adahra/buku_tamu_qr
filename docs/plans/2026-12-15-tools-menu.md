@@ -640,13 +640,13 @@ class CardSlicer {
     return segments;
   }
 
+  /// Potong di tepi awal tiap segmen tinta; selokan sesudah kartu ikut
+  /// sebagai padding (seperti padding 2 pt pada skrip PyMuPDF).
   static List<double> _cuts(List<(int, int)> segments, int dimension) {
-    final cuts = <double>[segments.first.$1 / dimension];
-    for (var i = 1; i < segments.length; i++) {
-      cuts.add((segments[i - 1].$2 + segments[i].$1) / 2 / dimension);
-    }
-    cuts.add(segments.last.$2 / dimension);
-    return cuts;
+    return [
+      for (final segment in segments) segment.$1 / dimension,
+      segments.last.$2 / dimension,
+    ];
   }
 
   static bool _isBlank(img.Image image) {
