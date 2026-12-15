@@ -102,7 +102,7 @@ Berkas CSV keluaran langsung kompatibel dengan importer yang ada (header sama, `
 ## Alur 2 — Ekstraksi Kartu PDF (`/tools/pdf-extract`)
 
 1. **Pilih PDF** → `PdfDocument.openFile(path)` → jumlah halaman.
-2. **Render pratinjau** halaman 1 pada DPI kerja; skala = `dpi / 72`; DPI 150/250/300 (default **250**, sama dengan skrip). A4 @250 DPI ≈ 2067×2925 px ≈ 24 MB RGBA — satu halaman sekaligus di memori.
+2. **Render**. Skala = `dpi / 72`; DPI 150/250/300 (default **250**, sama dengan skrip). Deteksi grid berjalan pada bitmap kerja **150 DPI** (cukup untuk mencari selokan, cepat, ~8 MB/halaman A4); pemotongan akhir memakai DPI pilihan user. A4 @250 DPI ≈ 2067×2925 px ≈ 24 MB RGBA — satu halaman sekaligus di memori.
 3. **Deteksi grid** (`CardSlicer.detectGrid`, murni):
    1. grayscale; tinta = luminance < 245;
    2. baris/kolom tanpa tinta (toleransi ≤ 0,5% piksel) = selokan;
@@ -117,7 +117,7 @@ untuk tiap halaman (urut):
   PREFIX: sisakan [A-Za-z0-9_ ], spasi → '_', kosong → 'KARTU'
   tujuan: <appDoc>/Hadir/alat/kartu_HHMMSS/
 ```
-   Progres `LinearProgressIndicator` "halaman 3/12 · kartu 24/120" + tombol **Batal** (diperiksa antar sel; berkas yang sudah jadi tetap disimpan).
+   Nomor urut hanya naik untuk kartu yang benar-benar ditulis — sel kosong tidak memakai nomor (skrip lama memakai nomor kotak; beda ini disengaja). Progres `LinearProgressIndicator` "halaman 3/12 · kartu 24/120" + tombol **Batal** (diperiksa antar sel; berkas yang sudah jadi tetap disimpan).
 6. **Keluar**: **Bagikan semua** (`share_plus`, daftar `XFile`), **Simpan ke folder** (`flutter_file_dialog`: satu dialog folder, lalu tulis tiap JPG ke URI-nya).
 
 ## Error handling
