@@ -175,6 +175,21 @@ class AppStrings {
   static const toolsCsvShareText = 'CSV impor Hadir';
   static const toolsIdPrefix = 'Prefix ID';
 
+  static const toolsPickPdf = 'Pilih Berkas PDF';
+  static const toolsPdfOpenFailed = 'Gagal membuka PDF';
+  static const toolsPdfDpi = 'DPI';
+  static const toolsPdfRows = 'Baris';
+  static const toolsPdfCols = 'Kolom';
+  static const toolsPdfPrefix = 'Prefix nama';
+  static const toolsPdfCutAll = 'Potong Semua';
+  static const toolsPdfCancel = 'Batal';
+  static const toolsPdfShareAll = 'Bagikan semua';
+  static const toolsPdfPages = 'halaman';
+  static const toolsPdfCards = 'kartu';
+  static const toolsPdfSkipped = 'dilewati';
+  static const toolsPdfShareText = 'Kartu hasil ekstraksi';
+  static const toolsPdfNoCards = 'Belum ada kartu';
+
   // Backup / Restore
   static const backupTitle = 'Backup & Restore';
   static const restoreTitle = 'Restore Data';

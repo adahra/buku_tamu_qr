@@ -18,6 +18,7 @@ import 'package:hadir/presentation/screens/help_screen.dart';
 import 'package:hadir/presentation/screens/printer_settings_screen.dart';
 import 'package:hadir/presentation/screens/tools_screen.dart';
 import 'package:hadir/presentation/screens/csv_convert_screen.dart';
+import 'package:hadir/presentation/screens/pdf_card_extract_screen.dart';
 
 final rootNavigatorKey = GlobalKey<NavigatorState>();
 
@@ -138,6 +139,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/tools/csv-convert',
         parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) => const CsvConvertScreen(),
+      ),
+      GoRoute(
+        path: '/tools/pdf-extract',
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => const PdfCardExtractScreen(),
       ),
     ],
   );
