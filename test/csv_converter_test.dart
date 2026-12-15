@@ -1,0 +1,97 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hadir/core/utils/csv_converter.dart';
+
+const _seating = [
+  ['MEJA 1', '', '', '', 'MEJA 2', '', '', ''],
+  ['1', 'RINA SUSILOWATI', 'COMPUTA', '', '1', 'ANDREW SUTJIPTA', 'OWNER', ''],
+  ['2', 'SEPTAMIA SOFIA', 'TOV', '', '', '', '', ''],
+  ['', '', '', '', '', '', '', ''],
+  ['MEJA 12', '', '', ''],
+  ['1', 'NOLAN', 'OWNER', ''],
+];
+
+void main() {
+  group('detect', () {
+    test('mengenali format seating', () {
+      expect(CsvConverter.detect(_seating), CsvFormat.seating);
+    });
+
+    test('format lain dianggap generik', () {
+      expect(
+        CsvConverter.detect([
+          ['id', 'nama'],
+          ['1', 'Budi'],
+        ]),
+        CsvFormat.generic,
+      );
+    });
+  });
+
+  group('convertSeating', () {
+    test('menghasilkan header keluaran impor', () {
+      final out = CsvConverter.convertSeating(_seating);
+      expect(out.first, ['id', 'nama', 'instansi', 'noMeja', 'kehadiran']);
+    });
+
+    test('memetakan id, nama, instansi, meja, kehadiran', () {
+      final out = CsvConverter.convertSeating(_seating);
+      expect(out[1], ['MEJA1L1', 'RINA SUSILOWATI', 'COMPUTA', 'MEJA 1', 'Tidak']);
+      expect(out[2], ['MEJA2L1', 'ANDREW SUTJIPTA', 'OWNER', 'MEJA 2', 'Tidak']);
+      expect(out[3], ['MEJA1L2', 'SEPTAMIA SOFIA', 'TOV', 'MEJA 1', 'Tidak']);
+    });
+
+    test('baris kosong memutus blok, header MEJA berikutnya mulai blok baru', () {
+      final out = CsvConverter.convertSeating(_seating);
+      expect(out.length, 5);
+      expect(out[4], ['MEJA12M1', 'NOLAN', 'OWNER', 'MEJA 12', 'Tidak']);
+    });
+
+    test('sel tanpa no urut atau nama dilewati', () {
+      final out = CsvConverter.convertSeating([
+        ['MEJA 3', '', '', '', 'MEJA 4'],
+        ['1', 'ADA', 'X', '', '', 'TANPA NOMOR', 'Y'],
+      ]);
+      expect(out.length, 2);
+      expect(out[1][0], 'MEJA3L1');
+    });
+  });
+
+  group('positionForMeja', () {
+    test('L untuk meja 1-10, M 11-20, R di atas 20', () {
+      expect(CsvConverter.positionForMeja(1), 'L');
+      expect(CsvConverter.positionForMeja(10), 'L');
+      expect(CsvConverter.positionForMeja(11), 'M');
+      expect(CsvConverter.positionForMeja(20), 'M');
+      expect(CsvConverter.positionForMeja(21), 'R');
+    });
+  });
+
+  group('convertGeneric', () {
+    test('memetakan kolom dan membuat id berurutan', () {
+      final out = CsvConverter.convertGeneric(
+        [
+          ['nama', 'instansi', 'noMeja'],
+          ['Budi', 'PT ABC', 'A1'],
+          ['Siti', '', ''],
+          ['', 'kosong', ''],
+        ],
+        const ColumnMapping(nama: 0, instansi: 1, noMeja: 2),
+      );
+      expect(out.first, ['id', 'nama', 'instansi', 'noMeja', 'kehadiran']);
+      expect(out[1], ['TAMU-001', 'Budi', 'PT ABC', 'A1', '']);
+      expect(out[2], ['TAMU-002', 'Siti', '', '', '']);
+      expect(out.length, 3);
+    });
+
+    test('prefix id bisa diubah', () {
+      final out = CsvConverter.convertGeneric(
+        [
+          ['nama'],
+          ['Budi'],
+        ],
+        const ColumnMapping(nama: 0, idPrefix: 'ACARA-'),
+      );
+      expect(out[1][0], 'ACARA-001');
+    });
+  });
+}
