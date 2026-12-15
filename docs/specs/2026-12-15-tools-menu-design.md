@@ -1,6 +1,6 @@
 # Menu Alat — Konversi CSV & Ekstraksi Gambar Kartu (Design)
 
-**Status:** proposed · **Tanggal:** 2026-12-15 · **App:** Hadir (`id.hadir.app`)
+**Status:** approved · **Tanggal:** 2026-12-15 · **App:** Hadir (`id.hadir.app`)
 **Menggantikan (untuk pemakaian di perangkat):** skrip `tool/convert_seating_to_import.dart` dan `tool/ekstrak_gambar.py`
 
 ## Tujuan
@@ -163,3 +163,5 @@ flutter build apk --debug --dart-define=QR_ENCRYPTION_KEY="$(echo "tambak306" | 
 | Deteksi selokan meleset pada PDF dengan latar berwarna atau border terisi | Override baris/kolom di UI; fallback 2×5 |
 | Memori pada DPI 300 halaman besar | Satu halaman per iterasi; `img.Image` dibuang setelah potong |
 | `pdfrx` menambah ukuran APK (pdfium) | Diterima: fitur inti butuh renderer; `--split-per-abi` sudah dipakai |
+| Build kini butuh jaringan: `pdfium_dart` mengunduh binary PDFium dari GitHub saat code-asset hook berjalan (`flutter test`, `flutter build apk`)
+| Diterima; CI runner punya jaringan. Build offline butuh cache `pdfium` di mesin/CI — dicatat sebagai batasan, bukan bug |
