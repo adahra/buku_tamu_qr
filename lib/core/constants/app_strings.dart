@@ -151,6 +151,7 @@ class AppStrings {
 
   // Menu Alat
   static const toolsTitle = 'Alat';
+  static const toolsSection = 'Alat & Utilitas';
   static const toolsSubtitle = 'Konversi CSV & ekstrak gambar kartu';
   static const toolsCsvTitle = 'Konversi CSV';
   static const toolsCsvSubtitle = 'Daftar tempat duduk / CSV lain → CSV impor';

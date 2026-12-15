@@ -37,4 +37,14 @@ void main() {
 
     expect(find.text('csv-page'), findsOneWidget);
   });
+
+  testWidgets('membuka ekstrak gambar kartu', (tester) async {
+    await tester.pumpWidget(MaterialApp.router(routerConfig: buildRouter()));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text(AppStrings.toolsPdfTitle));
+    await tester.pumpAndSettle();
+
+    expect(find.text('pdf-page'), findsOneWidget);
+  });
 }
