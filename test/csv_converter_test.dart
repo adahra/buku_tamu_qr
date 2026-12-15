@@ -58,16 +58,31 @@ void main() {
 
     test('memetakan id, nama, instansi, meja, kehadiran', () {
       final out = CsvConverter.convertSeating(_seating);
-      expect(out[1], ['MEJA1L1', 'RINA SUSILOWATI', 'COMPUTA', 'MEJA 1', 'Tidak']);
-      expect(out[2], ['MEJA2L1', 'ANDREW SUTJIPTA', 'OWNER', 'MEJA 2', 'Tidak']);
+      expect(out[1], [
+        'MEJA1L1',
+        'RINA SUSILOWATI',
+        'COMPUTA',
+        'MEJA 1',
+        'Tidak',
+      ]);
+      expect(out[2], [
+        'MEJA2L1',
+        'ANDREW SUTJIPTA',
+        'OWNER',
+        'MEJA 2',
+        'Tidak',
+      ]);
       expect(out[3], ['MEJA1L2', 'SEPTAMIA SOFIA', 'TOV', 'MEJA 1', 'Tidak']);
     });
 
-    test('baris kosong memutus blok, header MEJA berikutnya mulai blok baru', () {
-      final out = CsvConverter.convertSeating(_seating);
-      expect(out.length, 5);
-      expect(out[4], ['MEJA12M1', 'NOLAN', 'OWNER', 'MEJA 12', 'Tidak']);
-    });
+    test(
+      'baris kosong memutus blok, header MEJA berikutnya mulai blok baru',
+      () {
+        final out = CsvConverter.convertSeating(_seating);
+        expect(out.length, 5);
+        expect(out[4], ['MEJA12M1', 'NOLAN', 'OWNER', 'MEJA 12', 'Tidak']);
+      },
+    );
 
     test('sel tanpa no urut atau nama dilewati', () {
       final out = CsvConverter.convertSeating([
@@ -85,12 +100,7 @@ void main() {
         ['1', 'SATU', 'X', '', 'MEJA RUSAK', '', 'Y'],
         ['2', 'DUA', 'X', '', '2', 'NAMA2', 'Y'],
       ]);
-      expect(out.map((row) => row[0]), [
-        'id',
-        'MEJA5L1',
-        'MEJA5L2',
-        'MEJA6L2',
-      ]);
+      expect(out.map((row) => row[0]), ['id', 'MEJA5L1', 'MEJA5L2', 'MEJA6L2']);
     });
   });
 
@@ -106,15 +116,12 @@ void main() {
 
   group('convertGeneric', () {
     test('memetakan kolom dan membuat id berurutan', () {
-      final out = CsvConverter.convertGeneric(
-        [
-          ['nama', 'instansi', 'noMeja'],
-          ['Budi', 'PT ABC', 'A1'],
-          ['Siti', '', ''],
-          ['', 'kosong', ''],
-        ],
-        const ColumnMapping(nama: 0, instansi: 1, noMeja: 2),
-      );
+      final out = CsvConverter.convertGeneric([
+        ['nama', 'instansi', 'noMeja'],
+        ['Budi', 'PT ABC', 'A1'],
+        ['Siti', '', ''],
+        ['', 'kosong', ''],
+      ], const ColumnMapping(nama: 0, instansi: 1, noMeja: 2));
       expect(out.first, ['id', 'nama', 'instansi', 'noMeja', 'kehadiran']);
       expect(out[1], ['TAMU-001', 'Budi', 'PT ABC', 'A1', '']);
       expect(out[2], ['TAMU-002', 'Siti', '', '', '']);
@@ -122,13 +129,10 @@ void main() {
     });
 
     test('prefix id bisa diubah', () {
-      final out = CsvConverter.convertGeneric(
-        [
-          ['nama'],
-          ['Budi'],
-        ],
-        const ColumnMapping(nama: 0, idPrefix: 'ACARA-'),
-      );
+      final out = CsvConverter.convertGeneric([
+        ['nama'],
+        ['Budi'],
+      ], const ColumnMapping(nama: 0, idPrefix: 'ACARA-'));
       expect(out[1][0], 'ACARA-001');
     });
   });
