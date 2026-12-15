@@ -25,6 +25,7 @@ class _CsvConvertScreenState extends ConsumerState<CsvConvertScreen> {
   int? _namaCol;
   int? _instansiCol;
   int? _noMejaCol;
+  int? _kehadiranCol;
   String _prefix = 'TAMU-';
   bool _busy = false;
 
@@ -47,6 +48,7 @@ class _CsvConvertScreenState extends ConsumerState<CsvConvertScreen> {
         type: FileType.custom,
         allowedExtensions: ['csv'],
       );
+      if (!mounted) return;
       if (files.isEmpty) {
         setState(() => _busy = false);
         return;
@@ -54,6 +56,7 @@ class _CsvConvertScreenState extends ConsumerState<CsvConvertScreen> {
       final rows = CsvConverter.decode(
         _decode(await files.first.readAsBytes()),
       );
+      if (!mounted) return;
       final format = CsvConverter.detect(rows);
       setState(() {
         _source = rows;
@@ -61,10 +64,12 @@ class _CsvConvertScreenState extends ConsumerState<CsvConvertScreen> {
         _namaCol = format == CsvFormat.generic && rows.isNotEmpty ? 0 : null;
         _instansiCol = null;
         _noMejaCol = null;
+        _kehadiranCol = null;
         _busy = false;
         _rebuild();
       });
     } catch (e) {
+      if (!mounted) return;
       setState(() => _busy = false);
       _snack('${AppStrings.toolsReadFailed}: $e');
     }
@@ -80,6 +85,7 @@ class _CsvConvertScreenState extends ConsumerState<CsvConvertScreen> {
           nama: _namaCol!,
           instansi: _instansiCol,
           noMeja: _noMejaCol,
+          kehadiran: _kehadiranCol,
           idPrefix: _prefix,
         ),
       );
@@ -91,8 +97,9 @@ class _CsvConvertScreenState extends ConsumerState<CsvConvertScreen> {
   String _stamp() {
     final now = DateTime.now();
     String two(int v) => v.toString().padLeft(2, '0');
+    final micros = now.microsecond.toString().padLeft(6, '0');
     return '${now.year}${two(now.month)}${two(now.day)}_'
-        '${two(now.hour)}${two(now.minute)}${two(now.second)}';
+        '${two(now.hour)}${two(now.minute)}${two(now.second)}$micros';
   }
 
   Future<String?> _writeFile() async {
@@ -115,23 +122,35 @@ class _CsvConvertScreenState extends ConsumerState<CsvConvertScreen> {
   }
 
   Future<void> _exportAndShare() async {
-    final path = await _writeFile();
-    if (path == null) return;
-    await SharePlus.instance.share(
-      ShareParams(
-        files: [XFile(path, mimeType: 'text/csv')],
-        text: AppStrings.toolsCsvShareText,
-      ),
-    );
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      final path = await _writeFile();
+      if (path == null) return;
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [XFile(path, mimeType: 'text/csv')],
+          text: AppStrings.toolsCsvShareText,
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
   }
 
   Future<void> _saveToFolder() async {
-    final path = await _writeFile();
-    if (path == null) return;
-    final saved = await FlutterFileDialog.saveFile(
-      params: SaveFileDialogParams(sourceFilePath: path),
-    );
-    if (saved != null) _snack(AppStrings.toolsSaved);
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      final path = await _writeFile();
+      if (path == null) return;
+      final saved = await FlutterFileDialog.saveFile(
+        params: SaveFileDialogParams(sourceFilePath: path),
+      );
+      if (saved != null) _snack(AppStrings.toolsSaved);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
   }
 
   void _snack(String message) {
@@ -196,6 +215,14 @@ class _CsvConvertScreenState extends ConsumerState<CsvConvertScreen> {
         value: _noMejaCol,
         onChanged: (v) => setState(() {
           _noMejaCol = v;
+          _rebuild();
+        }),
+      ),
+      _columnDropdown(
+        label: 'Kolom kehadiran',
+        value: _kehadiranCol,
+        onChanged: (v) => setState(() {
+          _kehadiranCol = v;
           _rebuild();
         }),
       ),
@@ -268,12 +295,12 @@ class _CsvConvertScreenState extends ConsumerState<CsvConvertScreen> {
               if (canExport) _preview(),
               const SizedBox(height: 16),
               FilledButton(
-                onPressed: canExport ? _exportAndShare : null,
+                onPressed: canExport && !_busy ? _exportAndShare : null,
                 child: const Text(AppStrings.toolsExportShare),
               ),
               const SizedBox(height: 8),
               OutlinedButton(
-                onPressed: canExport ? _saveToFolder : null,
+                onPressed: canExport && !_busy ? _saveToFolder : null,
                 child: const Text(AppStrings.toolsSaveToFolder),
               ),
               const SizedBox(height: 8),
