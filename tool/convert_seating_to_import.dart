@@ -30,7 +30,6 @@ void main() {
     ['id', 'nama', 'instansi', 'noMeja', 'kehadiran'],
   ];
 
-  int blockStart = 0;
   for (int i = 0; i < rows.length; i++) {
     final row = rows[i];
     if (row.isEmpty) continue;
@@ -69,17 +68,16 @@ void main() {
 
         final meja = mejas[m];
         final position = _positionForMeja(meja);
-        final id = 'MEJA${meja}$position${rowNum}';
+        final id = 'MEJA$meja$position$rowNum';
         outputRows.add([id, name, instansi, 'MEJA $meja', 'Tidak']);
       }
       dataRow++;
     }
-    blockStart = dataRow;
   }
 
   final sink = File(output).openWrite();
   sink.write(_csv.encode(outputRows));
   sink.close();
 
-  print('Converted ${outputRows.length - 1} entries to $output');
+  stdout.writeln('Converted ${outputRows.length - 1} entries to $output');
 }
