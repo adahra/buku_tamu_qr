@@ -1,6 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
 
 /// Wraps [dart:io] file operations so UI layers stay platform-agnostic.
 class FileService {
@@ -27,6 +29,24 @@ class FileService {
     } catch (e) {
       debugPrint('FileService.writeAsBytes error: $e');
       return false;
+    }
+  }
+
+  /// Folder kerja menu Alat. [dirName] opsional untuk sub-folder per ekspor.
+  Future<String> toolsDir({String? dirName}) async {
+    final base = await getApplicationDocumentsDirectory();
+    final root = p.join(base.path, 'Hadir', 'alat');
+    final path = dirName == null ? root : p.join(root, dirName);
+    return await createDir(path) ?? root;
+  }
+
+  Future<String?> createDir(String path) async {
+    try {
+      await Directory(path).create(recursive: true);
+      return path;
+    } catch (e) {
+      debugPrint('FileService.createDir error: $e');
+      return null;
     }
   }
 
