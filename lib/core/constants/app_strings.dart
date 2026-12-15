@@ -187,6 +187,7 @@ class AppStrings {
   static const toolsPdfPages = 'halaman';
   static const toolsPdfCards = 'kartu';
   static const toolsPdfSkipped = 'dilewati';
+  static const toolsPdfBlankSkipped = 'sel kosong dilewati';
   static const toolsPdfShareText = 'Kartu hasil ekstraksi';
   static const toolsPdfNoCards = 'Belum ada kartu';
 

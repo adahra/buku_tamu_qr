@@ -80,6 +80,15 @@ class _PdfCardExtractScreenState extends ConsumerState<PdfCardExtractScreen> {
     PdfDocument? doc;
     try {
       doc = await PdfDocument.openFile(files.first.path!);
+      if (doc.pages.isEmpty) {
+        doc.dispose();
+        if (!mounted) return;
+        setState(() {
+          _busy = false;
+          _status = AppStrings.toolsPdfOpenFailed;
+        });
+        return;
+      }
       final page = await _render(doc, 0, _previewDpi);
       final grid = CardSlicer.detectGrid(page);
       final png = img.encodePng(page);
@@ -126,22 +135,26 @@ class _PdfCardExtractScreenState extends ConsumerState<PdfCardExtractScreen> {
     final written = <String>[];
     var cardNo = 0;
     var skippedPages = 0;
+    var skippedBlankTotal = 0;
 
     for (var p = 0; p < doc.pages.length; p++) {
       if (_cancel) break;
       try {
         final page = await _render(doc, p, _dpi);
         final result = CardSlicer.slice(page, _grid);
+        skippedBlankTotal += result.skippedBlank;
         for (final card in result.cards) {
           if (_cancel) break;
-          cardNo++;
-          final name = 'kartu_${cardNo.toString().padLeft(3, '0')}_$prefix.jpg';
+          final nextNo = cardNo + 1;
+          final name = 'kartu_${nextNo.toString().padLeft(3, '0')}_$prefix.jpg';
           final path = '$dir/$name';
           final ok = await service.writeAsBytes(
             path,
             img.encodeJpg(card, quality: 90),
           );
-          if (ok) written.add(path);
+          if (!ok) continue;
+          cardNo = nextNo;
+          written.add(path);
           if (mounted) {
             setState(() {
               _status =
@@ -157,15 +170,20 @@ class _PdfCardExtractScreenState extends ConsumerState<PdfCardExtractScreen> {
     }
 
     if (!mounted) return;
+    final cards = '${written.length} ${AppStrings.toolsPdfCards}';
+    final skipped = skippedPages == 0
+        ? ''
+        : ' · $skippedPages ${AppStrings.toolsPdfPages} '
+              '${AppStrings.toolsPdfSkipped}';
+    final blank = skippedBlankTotal == 0
+        ? ''
+        : ' · $skippedBlankTotal ${AppStrings.toolsPdfBlankSkipped}';
+    final cancelled = _cancel ? ' (dibatalkan)' : '';
     setState(() {
       _busy = false;
       _cutting = false;
       _written = written;
-      final cards = '${written.length} ${AppStrings.toolsPdfCards}';
-      _status = skippedPages == 0
-          ? cards
-          : '$cards · $skippedPages ${AppStrings.toolsPdfPages} '
-                '${AppStrings.toolsPdfSkipped}';
+      _status = '$cards$skipped$blank$cancelled';
     });
   }
 

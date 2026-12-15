@@ -57,6 +57,16 @@ class _CsvConvertScreenState extends ConsumerState<CsvConvertScreen> {
         _decode(await files.first.readAsBytes()),
       );
       if (!mounted) return;
+      if (rows.length <= 1) {
+        setState(() {
+          _busy = false;
+          _source = rows;
+          _format = null;
+          _output = const [];
+        });
+        _snack(AppStrings.toolsNoRows);
+        return;
+      }
       final format = CsvConverter.detect(rows);
       setState(() {
         _source = rows;
@@ -103,10 +113,7 @@ class _CsvConvertScreenState extends ConsumerState<CsvConvertScreen> {
   }
 
   Future<String?> _writeFile() async {
-    if (_output.length <= 1) {
-      _snack(AppStrings.toolsNoRows);
-      return null;
-    }
+    if (_output.length <= 1) return null;
     final service = ref.read(fileServiceProvider);
     final dir = await service.toolsDir();
     final path = '$dir/import_${_stamp()}.csv';
