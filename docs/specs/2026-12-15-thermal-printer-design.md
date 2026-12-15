@@ -1,20 +1,22 @@
 # Thermal Printer — Cetak Badge (Design)
 
-**Status:** proposed · **Tanggal:** 2026-12-15 · **App:** Hadir (`id.hadir.app`)
+**Status:** proposed (revisi 2, setelah review terhadap kode) · **Tanggal:** 2026-12-15 · **App:** Hadir (`id.hadir.app`)
 **Menggantikan:** `docs/specs/2026-12-03-launch-jan-issue004-thermal-printer-design.md` (byte-level saja, tidak pernah diimplementasikan)
 
 ## Tujuan
 
 Organizer mencetak badge tamu — logo, nama, instansi, nomor meja, QR — ke printer thermal 58 mm / 80 mm, offline, dari layar detail tamu dan badge designer.
 
-## Kondisi awal (fakta kode, 2026-12-15)
+## Kondisi awal (fakta kode, diverifikasi 2026-12-15)
 
-- `lib/core/printing/` **tidak ada**. Spec 2026-12-03 hanya dokumen: 0 baris kode, 0 test, `pubspec.yaml` tanpa `esc_pos*`/`image`. Checkbox `[x]` di sana keliru.
+- `lib/core/printing/` **tidak ada**. Spec 2026-12-03 hanya dokumen: 0 baris kode, 0 test, `pubspec.yaml` tanpa `esc_pos*`. Checkbox `[x]` di sana keliru.
 - Hardware belum ada di tangan; verifikasi cetak fisik tetap manual.
-- `BadgeConfig.logoBase64` sudah ada → renderer tidak perlu baca file, cukup `base64Decode`.
+- `BadgeConfig.logoBase64` sudah ada → renderer tidak baca file, cukup `base64Decode`.
 - `GuestRepository.getSetting` / `setSetting` + tabel `AppSettings` sudah ada → tempat simpan pilihan printer dan lebar kertas, **tanpa migrasi schema**.
-- `permission_handler ^13.1.1` sudah terpasang; `AndroidManifest.xml` baru punya izin CAMERA.
-- `qr_flutter 4.1.0` (`QrPainter.toImageData`) dan `image 4.13.1` (transitif) tersedia.
+- `permission_handler 13.1.1` terpasang; `AndroidManifest.xml` hanya punya izin CAMERA.
+- `qr_flutter 4.1.0`: `QrPainter.toImageData(double size, {format: png})` ada (`qr_painter.dart:485`).
+- `image 4.13.1` transitif (via `pdf`); `esc_pos_utils_plus` dan `print_bluetooth_thermal` sama-sama minta `image ^4.0.17` → **tidak ada konflik versi** (diverifikasi dari pub.dev API).
+- Guest contoh untuk preview ada inline di `badge_preview_section.dart:37-44` (bukan `BadgeDesignerScreen`, file itu 255 baris). Diekstrak jadi `BadgePreview.sampleGuest()` di Task 11.
 
 ## Keputusan scope
 
@@ -35,11 +37,11 @@ Ports & adapters di `lib/core/printing/`:
 
 | File | Tanggung jawab | Bergantung pada |
 |---|---|---|
-| `printer_transport.dart` | `PrinterTransport`, `PrinterDevice`, `PrinterKind`, `PrintResult`, `PrintFailureReason`, `PaperWidth` | — |
+| `printer_transport.dart` | `PrinterTransport`, `PrinterDevice`, `PrinterKind`, `PrintAvailability`, `PrintResult`, `PrintFailureReason`, `PaperWidth` | — |
 | `fake_printer_transport.dart` | Transport in-memory yang merekam byte | interface |
 | `sunmi_printer_transport.dart` | Printer bawaan (AIDL) | `sunmi_printer_plus` |
-| `bluetooth_printer_transport.dart` | Printer BT paired | `print_bluetooth_thermal`, `permission_handler` |
-| `escpos_text.dart` | `sanitizeToAscii`, `truncate`, `wrap` | — |
+| `bluetooth_printer_transport.dart` | Printer BT paired + izin | `print_bluetooth_thermal`, `permission_handler` |
+| `escpos_text.dart` | `sanitizeToAscii`, `truncateDots`, `wrapLines` | — |
 | `badge_thermal_renderer.dart` | `GuestModel` + `BadgeConfig` + `PaperWidth` → `Uint8List` ESC/POS | `esc_pos_utils_plus`, `qr_flutter`, `image` |
 | `print_service.dart` | pilih transport, connect, kirim byte, map error | semua di atas |
 
@@ -60,6 +62,18 @@ enum PrintFailureReason {
   renderFailed, paperOut,
 }
 
+/// Ketersediaan transport. Bukan bool: pemanggil harus bisa membedakan
+/// "izin ditolak" dari "Bluetooth mati" dari "tidak ada printer".
+sealed class PrintAvailability {}
+
+final class PrinterReady extends PrintAvailability {}
+
+final class PrinterUnavailable extends PrintAvailability {
+  final PrintFailureReason reason;   // permissionDenied | bluetoothOff | noPrinter
+  final String message;              // bahasa Indonesia, siap tampil
+  const PrinterUnavailable(this.reason, this.message);
+}
+
 sealed class PrintResult {}
 
 final class PrintSuccess extends PrintResult {
@@ -70,7 +84,7 @@ final class PrintSuccess extends PrintResult {
 
 final class PrintFailure extends PrintResult {
   final PrintFailureReason reason;
-  final String message;   // bahasa Indonesia, siap tampil
+  final String message;
   const PrintFailure(this.reason, this.message);
 }
 
@@ -83,10 +97,10 @@ enum PaperWidth {
 
 abstract interface class PrinterTransport {
   PrinterKind get kind;
-  Future<bool> isAvailable();                    // izin + adapter nyala/printer ada
+  Future<PrintAvailability> availability();
   Future<List<PrinterDevice>> discover();
-  Future<void> connect(PrinterDevice device);
-  Future<void> write(Uint8List bytes);
+  Future<void> connect(PrinterDevice device);   // throw = connectFailed
+  Future<void> write(Uint8List bytes);          // throw = writeFailed
   Future<void> disconnect();
 }
 
@@ -124,8 +138,10 @@ class PrintService {
   - `<uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />`
   - `<uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />`
   - `<uses-permission android:name="android.permission.BLUETOOTH_SCAN" />`
-- Android 12+ (`SDK_INT >= 31`): `Permission.bluetoothConnect` + `Permission.bluetoothScan` lewat `permission_handler`; ditolak → `PrintFailureReason.permissionDenied` tanpa memanggil plugin.
-- `resolveTransports()`: `[SunmiPrinterTransport(), BluetoothPrinterTransport()]`, urut. `availablePrinters()` menjalankan `discover()` tiap transport yang `isAvailable() == true` dan menggabungkan hasil; Sunmi menghasilkan satu entri `builtin` bila `getStatus()` tidak `null` dan tidak melempar.
+- Android 12+ (`SDK_INT >= 31`): `Permission.bluetoothConnect` + `Permission.bluetoothScan` lewat `permission_handler`; ditolak → `PrinterUnavailable(permissionDenied, …)` tanpa memanggil plugin.
+- `BluetoothPrinterTransport.availability()` urut: izin → `bluetoothEnabled` → `PrinterReady` / `PrinterUnavailable(...)`.
+- `SunmiPrinterTransport.availability()`: `getStatus()` `null` atau throw → `PrinterUnavailable(noPrinter, 'Printer bawaan tidak terdeteksi')`; selain itu `PrinterReady`.
+- `availablePrinters()` = `for` tiap transport: cek `availability()`, lalu `discover()`, gabung hasil. Transport yang tidak siap dilewati tanpa menghentikan yang lain.
 - Android 11 ke bawah: `pairedBluetooths` cukup; tidak ada runtime permission tambahan.
 
 ## Persistensi (tanpa migrasi)
@@ -135,19 +151,33 @@ class PrintService {
 | `printer_device` | JSON `{"id":"...","name":"...","kind":"bluetooth"\|"builtin"}` |
 | `printer_paper` | `"mm58"` \| `"mm80"` (default `mm58`) |
 
-Dibaca `printerSettingsProvider` (FutureProvider) → `printerDeviceProvider` / `paperWidthProvider` (StateProvider yang di-seed dari setting). Restore backup ikut membawa dua key ini karena settings di-restore apa adanya.
+**Satu sumber kebenaran: DB.** Tidak ada `StateProvider` yang di-seed dari future.
+
+```dart
+typedef PrinterSettings = ({PrinterDevice? device, PaperWidth paper});
+
+final printerSettingsProvider = FutureProvider<PrinterSettings>((ref) async {
+  final repo = ref.watch(guestRepositoryProvider);
+  return (
+    device: parsePrinterDevice(await repo.getSetting('printer_device')), // rusak → null
+    paper: parsePaperWidth(await repo.getSetting('printer_paper')),      // default mm58
+  );
+});
+```
+
+Mutasi: `repo.setSetting(...)` lalu `ref.invalidate(printerSettingsProvider)`. Restore backup ikut membawa dua key ini karena settings di-restore apa adanya.
 
 ## Data flow
 
 ```
 GuestDetailScreen ikon "Cetak badge"
-  → ref.read(printServiceProvider)
-  → device = printerDeviceProvider (dari AppSettings)
+  → settings = ref.read(printerSettingsProvider) (device null → arahkan ke /printer)
   → PrintService.printBadge(guest, badgeConfig, device, paper)
       1. transport = transports.firstWhere(kind == device.kind)
-      2. isAvailable()? tidak → PrintFailure(noPrinter | permissionDenied | bluetoothOff)
-      3. render bytes           gagal → PrintFailure(renderFailed)
-      4. connect → write → disconnect
+         tidak ada → PrintFailure(noPrinter, …)
+      2. availability() bukan PrinterReady → PrintFailure(reason, message)
+      3. render bytes                    throw → PrintFailure(renderFailed, …)
+      4. connect → write → disconnect    (disconnect di finally)
   → snackbar hijau "Badge terkirim ke printer" / merah reason.message
 ```
 
@@ -162,27 +192,27 @@ Satuan: 203 dpi → **8 dots/mm**; `mm58` = 384 dots, `mm80` = 576 dots. Matemat
 | Blok | Aturan |
 |---|---|
 | Feed | 2 baris |
-| Logo | hanya bila `config.showLogo && logoBytes != null`; fit ≤ 288×96 dots, center |
-| `eventName` | font A, center, 1 baris, potong 32 char |
+| Logo | hanya bila `config.showLogo && logoBytes != null`; fit ≤ 288×96 dots (58 mm) / ≤ 432×96 (80 mm), center |
+| `eventName` | font A, center, 1 baris, `truncateDots` 32 char |
 | Divider | `-` selebar area cetak |
-| `nama` | 2×2, center, wrap ≤ 2 baris lalu `...` |
-| `instansi` | font A, 1 baris, potong (bila `showInstansi`) |
+| `nama` | 2×2, center, `wrapLines(maxLines: 2)` lalu `'...'` |
+| `instansi` | font A, 1 baris, `truncateDots` (bila `showInstansi`) |
 | `noMeja` | `Meja: X`, bold (bila `showNoMeja`) |
 | QR | raster, center (bila `showQrCode`) |
 | Timestamp | font B, `dd MMM yyyy HH:mm`, locale `id_ID` |
 | Tail | feed 3 + `cut()` |
 
-**Ukuran QR.** ECC M; jumlah modul termasuk quiet zone 4 modul. Ambil skala integer terbesar `s` dengan `modul × s ≤ maxQrDots` (288 / 480), target `s ≥ 3`, floor 2. Bila `s = 2` masih meluap → ulang sekali dengan ECC L; masih meluap → `throw` (`renderFailed`). QR tidak pernah dipotong diam-diam.
+**Ukuran QR.** ECC M; modul termasuk quiet zone 4 modul. Ambil skala integer terbesar `s` dengan `modul × s ≤ maxQrDots` (288 / 480), target `s ≥ 3`, floor 2. Bila `s = 2` masih meluap → ulang sekali dengan ECC L; masih meluap → `throw` (`renderFailed`). QR tidak pernah dipotong diam-diam. `QrPainter.toImageData(maxQrDots)` → `img.decodePng` → `img.copyResize` ke `modul × s` → `Generator.imageRaster(align: center)`.
 
-**Bitmap.** `QrPainter.toImageData(size)` → `img.decodePng` → `img.copyResize` ke target dots → `Generator.imageRaster(align: center)`.
+**Logo rusak.** `logoBase64` bukan base64/PNG valid → logo dilewati + `debugPrint`, **bukan** `renderFailed` (perilaku yang sama dengan `badge_pdf_exporter`).
 
 **Non-ASCII.** CP437 mengacaukan `Café`/kurung kurap. `sanitizeToAscii()` memetakan aksen umum dan smart quotes; sisanya `?` + `debugPrint`. Penanda potong selalu `'...'`, bukan `'…'`. Data QR biner, tidak disentuh.
 
-**Determinisme.** `render()` fungsi murni dari `(guest, config, paper, now, logoBytes)`; `DateTime.now()` tidak pernah dipanggil di dalam.
+**Determinisme.** `render()` fungsi murni dari `(guest, config, paper, now, logoBytes)`; `DateTime.now()` tidak dipanggil di dalam.
 
-**Pemetaan error.** Renderer throw → `renderFailed`. `connect` throw → `connectFailed`. `write` throw → `writeFailed`. Tidak ada transport/`discover()` kosong → `noPrinter`. Status printer `paperOut` (bila adapter melaporkannya) → `paperOut`.
+**Pemetaan error.** `PrinterUnavailable` → `PrintFailure(reason, message)` apa adanya. Renderer throw → `renderFailed`. `connect` throw → `connectFailed`. `write` throw → `writeFailed`. Transport tidak ditemukan atau `discover()` kosong → `noPrinter`. Status printer melaporkan kertas habis → `paperOut`. `disconnect()` selalu dipanggil di `finally`; kegagalannya diabaikan.
 
-**Seleksi device.** `PrintService` **tidak** memilih sendiri: device datang dari settings. Bila device tersimpan tidak muncul saat `discover()`, UI menampilkan picker ulang (bukan diam-diam pindah printer).
+**Seleksi device.** `PrintService` **tidak** memilih sendiri: device dari settings. Bila device tersimpan tidak muncul saat `discover()`, UI membuka picker ulang (bukan diam-diam pindah printer).
 
 ## UI
 
@@ -195,59 +225,72 @@ final printerTransportsProvider = Provider<List<PrinterTransport>>(
 final printServiceProvider = Provider<PrintService>(
   (ref) => PrintService(transports: ref.watch(printerTransportsProvider)),
 );
-final printerDeviceProvider = StateProvider<PrinterDevice?>((ref) => null);
-final paperWidthProvider = StateProvider<PaperWidth>((ref) => PaperWidth.mm58);
+final printerSettingsProvider = FutureProvider<PrinterSettings>(…);   // lihat Persistensi
+final printerDevicesProvider = FutureProvider<List<PrinterDevice>>(
+  (ref) => ref.watch(printServiceProvider).availablePrinters(),
+);
 ```
 
 **Layar `/printer` (`PrinterSettingsScreen`)** — route baru di `app_router.dart`, masuk `MoreScreen` section "Perangkat":
-- status adapter (`isAvailable`, pesan bila izin/Bluetooth mati) + tombol "Minta izin" bila `permissionDenied`
-- daftar printer dari `availablePrinters()` (nama + jenis), pilih satu → simpan `printer_device`
-- pilihan lebar kertas 58/80 → simpan `printer_paper`
-- tombol "Cetak Halaman Uji" → badge contoh hardcoded
+- status: pakai `printerDevicesProvider`; bila kosong tampilkan pesan dari `availability()` (`permissionDenied` → tombol "Minta izin")
+- daftar printer (`nama` + jenis), pilih satu → `setSetting('printer_device', …)` + invalidate
+- pilihan lebar kertas 58/80 → `setSetting('printer_paper', …)` + invalidate
+- tombol "Cetak Halaman Uji" → `BadgePreview.sampleGuest()` + config aktif
 
-**`GuestDetailScreen`** jadi `ConsumerStatefulWidget`: ikon print di AppBar, `tooltip: 'Cetak badge'`, diganti `CircularProgressIndicator` 18px selama proses; `if (!mounted) return;` setelah tiap `await`.
+**`GuestDetailScreen`** jadi `ConsumerStatefulWidget`: ikon print di AppBar, `tooltip: 'Cetak badge'`, diganti `CircularProgressIndicator` 18px selama proses; `if (!mounted) return;` setelah tiap `await`; device belum dipilih → arahkan ke `/printer`.
 
-**`BadgeDesignerScreen`** tambah tombol "Test Cetak" memakai guest contoh (`BadgeDesignerScreen` line ~485) + config aktif.
+**`BadgeDesignerScreen`** tambah tombol "Test Cetak" memakai `BadgePreview.sampleGuest()` + `_config`.
 
-String UI baru masuk `AppStrings` (AGENTS.md: jangan hardcode string berulang): `printBadge`, `printSuccess`, `printNoPrinter`, `printPermissionDenied`, `printBluetoothOff`, `printerSettingsTitle`, `paperWidthLabel`, `testPrint`.
+String UI baru masuk `AppStrings`: `printBadge`, `printSuccess`, `printNoPrinter`, `printPermissionDenied`, `printBluetoothOff`, `printerSettingsTitle`, `paperWidthLabel`, `testPrint`, `requestPermission`.
 
 ## Tests
 
+`test/printing/contract_test.dart`
+- `PaperWidth.mm58.dots == 384`, `mm80.dots == 576`; `PrintFailure` membawa reason + message non-kosong
+
+`test/printing/fake_transport_test.dart`
+- merekam byte, menghitung connect, bisa disetel throw di `connect`/`write`, bisa disetel `PrinterUnavailable`
+
 `test/printing/escpos_text_test.dart`
 - `'Café' → 'Cafe'`, `'“Halo”' → '"Halo"'`, `'日本' → '??'`
-- `truncate` menambahkan `'...'` dan tidak pernah melampaui lebar dots
+- `truncateDots` menambahkan `'...'` dan tidak melampaui lebar dots
+- `wrapLines(text, width, maxLines: 2)` → maksimal 2 baris, tiap baris ≤ width, kelebihan ditandai `'...'`
 
 `test/printing/badge_thermal_renderer_test.dart`
 - output mulai init `1B 40`, berakhir cut `1D 56 …`
 - deterministik: input sama → byte identik, dua kali
-- tabel skala QR: `(45,288)→6`, `(57,288)→5`, `(77,288)→3`, `(97,288)→2`, `(153,288)→null`
+- tabel skala QR: `(45,288)→6`, `(57,288)→5`, `(77,288)→3`, `(97,288)→2`, `(153,288)→null`, `(57,480)→8`, `(79,480)→6`
 - `nama` panjang: wrap 2 baris lalu `...`
 - 58 mm vs 80 mm: keduanya memuat header raster `GS v 0`, stream berbeda
 - `logoBytes` null vs PNG 4×4: jalur PNG lebih panjang, ada blok raster ekstra
+- `logoBase64` rusak → tidak throw, sama seperti logo null (selisih hanya pada byte)
 - `instansi`/`noMeja` null → tidak crash, output lebih pendek
 - `id` 4000 char → throw setelah retry ECC L
 - flag `showQrCode: false` → tidak ada blok raster QR
 
 `test/printing/print_service_test.dart` (fake transport)
-- tidak tersedia → `PrintFailure(noPrinter)`, `write` tidak dipanggil
+- `PrinterUnavailable(permissionDenied)` → `PrintFailure(permissionDenied)`, `write` tidak dipanggil
+- tidak ada transport dengan kind cocok → `noPrinter`
 - tersedia → `PrintSuccess`, `bytesWritten == bytes.length`, byte terekam
-- `write` throw → `writeFailed`; renderer throw → `renderFailed`
+- `connect` throw → `connectFailed`; `write` throw → `writeFailed`; renderer throw → `renderFailed`
+- `write` throw → `disconnect` tetap dipanggil
 - device tersimpan hilang dari `discover()` → `noPrinter`
 
 `test/printing/guest_detail_print_test.dart` (widget, `ProviderScope` override)
-- tap ikon → snackbar sesuai hasil; ikon nonaktif selama proses
+- tap ikon → snackbar sesuai hasil; ikon nonaktif selama proses; device null → tidak memanggil service
 
 `test/printing/printer_settings_screen_test.dart` (widget, fake transport)
-- daftar printer tampil, pilih → `AppSettings` berisi `printer_device`
-- pilih 80 mm → `printer_paper == 'mm80'`
+- daftar printer tampil, pilih → `AppSettings.printer_device` terisi
+- pilih 80 mm → `AppSettings.printer_paper == 'mm80'`
+- `availability()` permissionDenied → tombol "Minta izin" muncul
 
 ## Dependencies
 
 ```yaml
-esc_pos_utils_plus: 2.0.4   # pin, pure Dart
-print_bluetooth_thermal: ^1.2.5
-sunmi_printer_plus: ^4.2.0
-image: ^4.13.1              # eksplisit (kini transitif via pdf/qr_flutter)
+esc_pos_utils_plus: 2.0.4   # pin; butuh image ^4.0.17 (cocok), menarik html ^0.15.0
+print_bluetooth_thermal: ^1.2.5   # menarik image ^4.0.17, web, win_ble
+sunmi_printer_plus: ^4.2.0        # hanya plugin_platform_interface
+image: ^4.13.1              # eksplisit (kini transitif via pdf)
 ```
 
 ## Non-goals
@@ -258,8 +301,9 @@ Batch print, struk ringkasan, print queue/retry otomatis, preview cetak baru, ce
 
 - [ ] `flutter analyze --fatal-infos` bersih, `flutter test` hijau (151 + test baru), `dart format` clean
 - [ ] `flutter build apk --debug` hijau dengan 4 dependency baru
-- [ ] Renderer: byte stream deterministik, QR raster, tabel skala teruji
-- [ ] `PrintService` teruji penuh lewat fake transport (7 kasus error/sukses)
+- [ ] Renderer: byte stream deterministik, QR raster, tabel skala teruji (58 & 80 mm)
+- [ ] `PrintService` teruji lewat fake transport (available, 4 jalur gagal, disconnect tetap jalan)
+- [ ] `availability()` membedakan permissionDenied / bluetoothOff / noPrinter
 - [ ] Tombol "Cetak badge" di `GuestDetailScreen` + "Test Cetak" di `BadgeDesignerScreen`
 - [ ] Layar `/printer`: pilih printer + lebar kertas, persist di `AppSettings`
 - [ ] Izin Bluetooth dipinta sesuai versi Android, penolakan → pesan jelas
@@ -268,6 +312,6 @@ Batch print, struk ringkasan, print queue/retry otomatis, preview cetak baru, ce
 ## Risks
 
 - `esc_pos_utils_plus` 2.0.4 tidak dirawat. Mitigasi: pure Dart, dipin, hanya emit perintah, QR raster milik sendiri.
-- `sunmi_printer_plus` hanya Android dan hanya device Sunmi. Mitigasi: di belakang port; `isAvailable()` false di device lain.
+- `sunmi_printer_plus` hanya Android dan hanya device Sunmi. Mitigasi: di belakang port; `availability()` → noPrinter di device lain.
 - `print_bluetooth_thermal` memakai `BLUETOOTH_SCAN` untuk daftar paired di sebagian ROM. Mitigasi: izin dipinta eksplisit, kegagalan izin jadi pesan, bukan crash.
 - Tanpa hardware, kebenaran byte hanya diuji struktural (header, ukuran, urutan). Spasi/densitas bisa masih perlu koreksi setelah cetak pertama — itu kerja verifikasi manual, bukan redesign.
