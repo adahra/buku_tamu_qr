@@ -6,7 +6,7 @@
 
 **Architecture:** Dua util murni (`CsvConverter`, `CardSlicer`) memegang semua logika yang bisa diuji tanpa plugin; tiga layar tipis (`ToolsScreen`, `CsvConvertScreen`, `PdfCardExtractScreen`) memegang I/O lewat `FileService`, `pdfrx` (render PDF) dan `flutter_file_dialog` (SAF). Rute `/tools`, `/tools/csv-convert`, `/tools/pdf-extract` mengikuti pola rute non-shell yang sudah ada.
 
-**Tech Stack:** Flutter 3.47 · Dart 3 · `csv` · `image` · `pdfrx` (pdfium) · `flutter_file_dialog` (SAF) · `file_picker` · `share_plus` · `go_router` · `flutter_riverpod`.
+**Tech Stack:** Flutter 3.50 · Dart 3.14 · `csv` · `image` · `pdfrx` (pdfium) · `flutter_file_dialog` (SAF) · `file_picker` · `share_plus` · `go_router` · `flutter_riverpod`.
 
 **Spec:** `docs/specs/2026-12-15-tools-menu-design.md`
 
@@ -1825,4 +1825,4 @@ git commit -m "docs(tools): dokumentasikan menu Alat (konversi CSV + ekstraksi k
 - Urutan wajib: Task 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8. Task 6/7 bergantung pada util dari Task 2/3 dan `toolsDir` dari Task 4.
 - Jangan menambah tes PDF otomatis: pdfium tidak tersedia di `flutter test` host.
 - `CardSlicer.sanitizePrefix` sengaja tinggal di `card_slicer.dart` (aturan nama berkas kartu), bukan di `CsvConverter` seperti tertulis di spec — koreksi kecil terhadap spec.
-- Jika `flutter_file_dialog` gagal terpasang karena versi Flutter, turunkan ke `^3.0.2` dan jalankan ulang Task 1 Step 3 sebelum lanjut.
+- Jika `flutter_file_dialog` gagal terpasang, turunkan ke `^3.0.2` lalu jalankan ulang Task 1 Step 3 sebelum lanjut.

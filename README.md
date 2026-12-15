@@ -27,7 +27,7 @@ Aplikasi Flutter Android untuk registrasi tamu acara berbasis QR Code dengan pen
 
 | Kebutuhan | Keterangan |
 |-----------|-----------|
-| Flutter SDK | `^3.13.5` (Dart 3) |
+| Flutter SDK | `^3.14.0` (Flutter ≥ 3.50, Dart 3.14) |
 | Android Studio / VS Code | Plugin Flutter & Dart terpasang |
 | Perangkat / Emulator Android | Kamera diperlukan untuk scan QR |
 | Java | 17+ (dipakai Gradle & CI) |

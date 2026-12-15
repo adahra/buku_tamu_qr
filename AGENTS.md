@@ -4,7 +4,7 @@
 
 Aplikasi Flutter Android untuk registrasi tamu acara via QR Code (**offline-first**, tanpa server). QR berisi JSON `{id, idUnik?, nama?, instansi?, noMeja?, kehadiran?, customFields?}`, form pre-filled, simpan ke SQLite (Drift), deteksi duplikat via `idUnik` (fallback `qrPayload`). Fitur: enkripsi payload QR (AES-256-CBC), mode Kiosk (scan mandiri tamu), PIN gate, ekspor/impor CSV, PDF QR/badge/statistik, dashboard statistik, backup/restore JSON, multi-select bulk actions, search/filter/sort/paginasi, detail tamu.
 
-**Stack:** Flutter 3.13+, Dart 3 (`sdk: ^3.13.5`), `mobile_scanner` (QR), `permission_handler` (kamera), `drift` + `sqlite3_flutter_libs` (DB), `go_router` (navigasi), `flutter_riverpod` + `riverpod_annotation` (DI/state), `intl` (format tanggal/lokalisasi `id_ID`), `csv` + `file_picker` + `share_plus` (CSV import/export), `pdf` + `qr_flutter` (PDF QR/badge), `encrypt` (AES-256-CBC), `flutter_hooks`, `path_provider` + `path` (lokasi DB).
+**Stack:** Flutter 3.50+, Dart 3.14 (`sdk: ^3.14.0`), `mobile_scanner` (QR), `permission_handler` (kamera), `drift` + `sqlite3_flutter_libs` (DB), `go_router` (navigasi), `flutter_riverpod` + `riverpod_annotation` (DI/state), `intl` (format tanggal/lokalisasi `id_ID`), `csv` + `file_picker` + `share_plus` (CSV import/export), `pdf` + `qr_flutter` (PDF QR/badge), `encrypt` (AES-256-CBC), `flutter_hooks`, `path_provider` + `path` (lokasi DB).
 
 ## Arsitektur & Struktur Direktori
 
