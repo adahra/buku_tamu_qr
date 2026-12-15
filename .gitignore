@@ -56,6 +56,8 @@ android/key.properties
 video_capture/
 video_studio/
 
+tool/hasil_kartu/
+
 *mp4
 
 *.wav
