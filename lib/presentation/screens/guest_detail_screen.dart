@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:qr_flutter/qr_flutter.dart';
+import 'package:hadir/core/constants/app_strings.dart';
 import 'package:hadir/core/constants/breakpoints.dart';
 import 'package:hadir/domain/models/guest.dart';
 
@@ -24,7 +25,10 @@ class GuestDetailScreen extends StatelessWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Detail Tamu'), centerTitle: true),
+      appBar: AppBar(
+        title: const Text(AppStrings.detailTitle),
+        centerTitle: true,
+      ),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: maxContentWidth),
@@ -67,7 +71,7 @@ class GuestDetailScreen extends StatelessWidget {
                     const Divider(height: 1),
                     _DetailRow(
                       icon: Icons.business_outlined,
-                      label: 'Instansi',
+                      label: AppStrings.instansi,
                       value:
                           (guest.instansi != null && guest.instansi!.isNotEmpty)
                           ? guest.instansi!
@@ -84,13 +88,13 @@ class GuestDetailScreen extends StatelessWidget {
                     const Divider(height: 1),
                     _DetailRow(
                       icon: Icons.qr_code_scanner,
-                      label: 'Waktu Scan',
+                      label: AppStrings.scannedAtLabel,
                       value: dateFormat.format(guest.scannedAt),
                     ),
                     const Divider(height: 1),
                     _DetailRow(
                       icon: Icons.schedule,
-                      label: 'Waktu Terdaftar',
+                      label: AppStrings.createdAtLabel,
                       value: dateFormat.format(guest.createdAt),
                     ),
                     const Divider(height: 1),
@@ -100,13 +104,13 @@ class GuestDetailScreen extends StatelessWidget {
                         color: theme.colorScheme.primary,
                       ),
                       title: Text(
-                        'Kehadiran',
+                        AppStrings.labelKehadiran,
                         style: theme.textTheme.labelMedium?.copyWith(
                           color: theme.colorScheme.onSurfaceVariant,
                         ),
                       ),
                       subtitle: Text(
-                        isHadir ? 'Hadir' : 'Tidak Hadir',
+                        isHadir ? AppStrings.hadir : AppStrings.tidakHadir,
                         style: theme.textTheme.bodyLarge,
                       ),
                       trailing: Checkbox(value: isHadir, onChanged: null),
@@ -133,7 +137,7 @@ class GuestDetailScreen extends StatelessWidget {
                         tilePadding: EdgeInsets.zero,
                         childrenPadding: const EdgeInsets.only(top: 8),
                         title: Text(
-                          'Payload QR',
+                          AppStrings.qrPayloadLabel,
                           style: theme.textTheme.labelMedium?.copyWith(
                             color: theme.colorScheme.onSurfaceVariant,
                           ),

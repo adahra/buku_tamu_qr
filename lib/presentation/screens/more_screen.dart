@@ -6,6 +6,7 @@ import 'dart:convert';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:hadir/core/constants/app_info.dart';
+import 'package:hadir/core/constants/app_strings.dart';
 import 'package:hadir/core/utils/backup_service.dart';
 
 import 'package:flutter/material.dart';
@@ -14,7 +15,7 @@ import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:hadir/core/providers.dart';
 import 'package:hadir/core/utils/csv_exporter.dart';
-import 'package:hadir/presentation/widgets/pin_verification_dialog.dart';
+import 'package:hadir/presentation/widgets/clear_all_dialog.dart';
 import 'package:hadir/core/utils/help_utils.dart';
 
 import 'dart:io' show Platform;
@@ -25,7 +26,7 @@ class MoreScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Lainnya'), centerTitle: true),
+      appBar: AppBar(title: const Text(AppStrings.tabMore), centerTitle: true),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: maxContentWidth),
@@ -74,7 +75,7 @@ class MoreScreen extends ConsumerWidget {
                     const Divider(height: 1, indent: 16, endIndent: 16),
                     ListTile(
                       leading: const Icon(Icons.restore_outlined),
-                      title: const Text('Restore Data'),
+                      title: const Text(AppStrings.restoreTitle),
                       subtitle: const Text('Ganti semua data dari file backup'),
                       trailing: const Icon(Icons.chevron_right),
                       onTap: () => _restoreData(context, ref),
@@ -107,7 +108,7 @@ class MoreScreen extends ConsumerWidget {
                     style: TextStyle(color: Colors.red),
                   ),
                   trailing: const Icon(Icons.chevron_right, color: Colors.red),
-                  onTap: () => _confirmClearAll(context, ref),
+                  onTap: () => _clearAll(context, ref),
                 ),
               ),
               const SizedBox(height: 24),
@@ -223,52 +224,19 @@ class MoreScreen extends ConsumerWidget {
     }
   }
 
-  Future<void> _confirmClearAll(BuildContext context, WidgetRef ref) async {
-    final pinOk = await showDialog<bool>(
-      context: context,
-      builder: (context) => const PinVerificationDialog(),
-    );
-
-    if (pinOk == true && context.mounted) {
-      final confirmed = await showDialog<bool>(
-        context: context,
-        builder: (context) => AlertDialog(
-          title: const Text('Kosongkan Semua Data?'),
-          content: const Text(
-            'Tindakan ini akan menghapus SEMUA data tamu dan tidak dapat dibatalkan.',
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context, false),
-              child: const Text('Batal'),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.pop(context, true),
-              style: FilledButton.styleFrom(backgroundColor: Colors.red),
-              child: const Text('Hapus Semua'),
-            ),
-          ],
-        ),
-      );
-
-      if (confirmed == true && context.mounted) {
-        final repo = ref.read(guestRepositoryProvider);
-        await repo.deleteAll();
-        ref.invalidateGuestLists();
-
-        if (context.mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Semua data tamu telah dihapus')),
-          );
-        }
+  void _clearAll(BuildContext context, WidgetRef ref) {
+    ClearAllDialog.show(context, ref, () {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text(AppStrings.clearAllDeleted)),
+        );
       }
-    }
+    });
   }
 
   Future<void> _sendFeedback(BuildContext context, WidgetRef ref) async {
-    const version = '1.0.0+1';
     final os = Platform.operatingSystem;
-    final msg = buildFeedbackMessage(version: version, operatingSystem: os);
+    final msg = buildFeedbackMessage(version: kAppVersion, operatingSystem: os);
     SharePlus.instance.share(ShareParams(text: msg));
   }
 
@@ -303,8 +271,9 @@ class MoreScreen extends ConsumerWidget {
       );
     } catch (e) {
       if (context.mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('Gagal backup: $e')));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('${AppStrings.backupError}$e')));
       }
     }
   }
@@ -313,18 +282,16 @@ class MoreScreen extends ConsumerWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Restore Data'),
-        content: const Text(
-          'Semua data tamu dan pengaturan saat ini akan DIHAPUS lalu diganti isi file backup. Lanjut?',
-        ),
+        title: const Text(AppStrings.restoreTitle),
+        content: const Text(AppStrings.restoreConfirmMessage),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Batal'),
+            child: const Text(AppStrings.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Lanjut'),
+            child: const Text(AppStrings.restoreConfirmLabel),
           ),
         ],
       ),
@@ -350,15 +317,16 @@ class MoreScreen extends ConsumerWidget {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              'Restore berhasil: ${payload.guests.length} tamu, ${payload.settings.length} pengaturan',
+              '${AppStrings.restoreSuccess}: ${payload.guests.length} tamu, ${payload.settings.length} pengaturan',
             ),
           ),
         );
       }
     } catch (e) {
       if (context.mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('Gagal restore: $e')));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('${AppStrings.restoreError}$e')));
       }
     }
   }

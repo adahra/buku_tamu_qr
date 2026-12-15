@@ -31,7 +31,8 @@ class AppStrings {
   static const filterNoMeja = 'Tanpa Meja';
   static const sortAsc = 'A→Z';
   static const sortDesc = 'Z→A';
-  static const clearAllTitle = 'Hapus Semua Data?';
+  static const clearAllTitle = 'Kosongkan Semua Data?';
+  static const clearAllConfirmLabel = 'Hapus Semua';
   static const clearAllMessage =
       'Tindakan ini akan menghapus SEMUA data tamu dan tidak dapat dibatalkan.';
   static const clearAllDeleted = 'Semua data tamu telah dihapus';
@@ -126,9 +127,9 @@ class AppStrings {
 
   // Guest Detail
   static const detailTitle = 'Detail Tamu';
-  static const qrPayloadLabel = 'QR Payload';
+  static const qrPayloadLabel = 'Payload QR';
   static const scannedAtLabel = 'Waktu Scan';
-  static const createdAtLabel = 'Dibuat Pada';
+  static const createdAtLabel = 'Waktu Terdaftar';
 
   // PIN
   static const pinTitle = 'Masukkan PIN';
@@ -151,6 +152,10 @@ class AppStrings {
 
   // Backup / Restore
   static const backupTitle = 'Backup & Restore';
+  static const restoreTitle = 'Restore Data';
+  static const restoreConfirmMessage =
+      'Semua data tamu dan pengaturan saat ini akan DIHAPUS lalu diganti isi file backup. Lanjut?';
+  static const restoreConfirmLabel = 'Lanjut';
   static const backupSuccess = 'Backup berhasil';
   static const backupError = 'Gagal backup: ';
   static const restoreSuccess = 'Restore berhasil';

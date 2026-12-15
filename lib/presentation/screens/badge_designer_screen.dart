@@ -4,6 +4,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hadir/core/constants/app_strings.dart';
 import 'package:hadir/core/constants/breakpoints.dart';
 import 'package:hadir/core/models/badge_config.dart';
 import 'package:hadir/core/providers.dart';
@@ -160,7 +161,7 @@ class _BadgeDesignerScreenState extends ConsumerState<BadgeDesignerScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Desain Badge'),
+        title: const Text(AppStrings.badgeTitle),
         actions: [
           BadgeExportActions(
             config: _config,

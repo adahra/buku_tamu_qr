@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:hadir/core/constants/app_strings.dart';
 import 'package:hadir/core/constants/breakpoints.dart';
 import 'package:hadir/core/models/badge_config.dart';
 import 'package:hadir/core/providers.dart';
@@ -145,8 +146,8 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
       SnackBar(
         content: Text(
           rowErrors.isNotEmpty
-              ? 'Berhasil: $success, Duplikat: $duplicate, Gagal: ${rowErrors.length}'
-              : 'Berhasil: $success, Duplikat: $duplicate',
+              ? '${AppStrings.importSuccess}$success, ${AppStrings.duplicateCount}$duplicate, ${AppStrings.importFailed}${rowErrors.length}'
+              : '${AppStrings.importSuccess}$success, ${AppStrings.duplicateCount}$duplicate',
         ),
         backgroundColor: rowErrors.isNotEmpty || duplicate > 0
             ? Colors.orange
@@ -193,13 +194,13 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Import CSV QR Code'),
+        title: const Text(AppStrings.importTitle),
         centerTitle: true,
         actions: [
           IconButton(
             icon: const Icon(Icons.download),
             onPressed: _downloadTemplate,
-            tooltip: 'Download Template',
+            tooltip: AppStrings.downloadTemplate,
           ),
         ],
       ),
@@ -260,8 +261,8 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
                               : const Icon(Icons.save),
                           label: Text(
                             _isLoading
-                                ? 'Menyimpan...'
-                                : 'Simpan Semua ke Database',
+                                ? AppStrings.savingAll
+                                : AppStrings.saveAll,
                           ),
                           style: FilledButton.styleFrom(
                             minimumSize: const Size(double.infinity, 48),

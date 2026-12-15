@@ -198,7 +198,7 @@ ref.invalidate(guestListProvider);
   - **Fixed:** `FormScreen.initState` sekarang set `_kehadiran` dari QR payload (validation gagal saat null)
   - **Fixed:** Navigasi setelah save di test: `router.go('/')` dari luar form, bukan `context.go('/')` di dalam form
   - **Fixed:** Test expectations: snackbar "Re-check-in: {new name}", home "Meja: {no}", duplicate updates guest data
-- [x] String extraction tambahan (non-blok): belum dilakukan
+- [x] String extraction tambahan (2026-12-15): konstanta `AppStrings` yang sudah ada dipakai di `form_screen`, `import_screen`, `more_screen`, `guest_detail_screen`, `help_screen`, `clear_all_dialog`, `badge_designer_screen`; duplikasi dialog clear-all di `more_screen` dihapus (pakai `ClearAllDialog`); versi app pakai `kAppVersion`
 - **Verifikasi:** `flutter analyze` 0 issues, `flutter test` 151 pass, `flutter build apk --debug` OK
 
 ---
@@ -217,6 +217,33 @@ ref.invalidate(guestListProvider);
 
 ## 8. Next Steps — User Decision Required
 
-**Sisa pekerjaan:**
-1. **Batch 5** Widget/integration test untuk komponen diekstrak
-2. String extraction tambahan di `import_screen.dart`, `more_screen.dart`, `guest_detail_screen.dart`, `help_screen.dart`, `form_screen.dart`, `clear_all_dialog.dart`, `badge_designer_screen.dart` (non-blok)
+**Sisa pekerjaan (per 2026-12-15):**
+1. ~~Batch 5 widget/integration test~~ — **DONE** (20 + 5 test)
+2. ~~String extraction~~ — **DONE sebagian**: hanya string duplikat atau konstanta yang sudah ada yang di-wire. Sisa string unik (teks bantuan, subtitle menu) sengaja dibiarkan literal; pindah ke konstanta hanya kalau dipakai ulang. Keputusan berikutnya: prune anggota `AppStrings` yang tidak dipakai (~135 dari ~150) **atau** lanjutkan ekstraksi penuh untuk persiapan i18n.
+3. Di luar engineering (butuh keputusan operator): trademark DJKI, reservasi domain, verifikasi paket di Play Console, cetak thermal (ISSUE-004), stress test 1000 scan (ISSUE-006) — lihat `LAUNCH_ISSUES.md`.
+
+---
+
+## 9. Temuan Sesi 2026-12-15 (Verifikasi Ulang)
+
+Verifikasi ulang menemukan dua hal yang membuat CI **merah**, meski audit 2026-12-12 menyatakan 151 test pass.
+
+### P2-6: Kunci test 31 byte → 8 test gagal — FIXED
+- **File:** `.github/workflows/release.yml:42`, `AGENTS.md:73-74`, `README.md:77-78`, `LAUNCH_ISSUES.md:195`
+- **Root cause:** nilai `--dart-define=QR_ENCRYPTION_KEY=test-key-32-bytes-abcdefghijklm` hanya **31 byte**, sedangkan `QrCrypto` punya `assert(key.bytes.length == 32)` (temuan P3-6). Assert aktif di mode test → 8 test (crypto, QR PDF, badge PDF) gagal.
+- **Fix:** nilai define diganti `test-key-32-bytes-abcdefghijklmn` (32 byte) di 4 file.
+- **Verifikasi:** `flutter test --dart-define=QR_ENCRYPTION_KEY=test-key-32-bytes-abcdefghijklmn` → **151 pass, 0 fail**.
+
+### P2-7: Dua file test tidak ter-format di HEAD — FIXED
+- **File:** `test/extracted_widgets_test.dart`, `test/scan_form_save_integration_test.dart`
+- **Dampak:** step CI `dart format --set-exit-if-changed .` gagal sebelum test jalan.
+- **Fix:** `dart format .` → `dart format --set-exit-if-changed .` sekarang exit 0.
+
+### P3-7: Skrip ad-hoc `tool/` mengotori analyze — FIXED
+- **File:** `tool/convert_seating_to_import.dart` (untracked) → 4 issue (1 warning, 3 info).
+- **Fix:** `analysis_options.yaml` exclude `tool/**`. `flutter analyze --fatal-infos` → **No issues found**.
+
+### Deduplikasi tambahan
+- `more_screen._confirmClearAll` (40 baris: salinan `ClearAllDialog` + dialog PIN) dihapus → pakai `ClearAllDialog.show`. Satu implementasi, bukan dua.
+- String `'1.0.0+1'` hardcoded di `more_screen` & `help_screen` → `kAppVersion`.
+- Nilai konstanta `AppStrings` yang tidak cocok dengan teks UI asli diperbaiki (`clearAllTitle`, `qrPayloadLabel`, `createdAtLabel`) supaya wiring tidak diam-diam mengubah copy.

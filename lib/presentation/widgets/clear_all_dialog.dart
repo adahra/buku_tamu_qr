@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hadir/core/constants/app_strings.dart';
 import 'package:hadir/core/providers.dart';
 import 'package:hadir/presentation/widgets/pin_verification_dialog.dart';
 
@@ -19,19 +20,17 @@ class ClearAllDialog {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Kosongkan Semua Data?'),
-        content: const Text(
-          'Tindakan ini akan menghapus SEMUA data tamu dan tidak dapat dibatalkan.',
-        ),
+        title: const Text(AppStrings.clearAllTitle),
+        content: const Text(AppStrings.clearAllMessage),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Batal'),
+            child: const Text(AppStrings.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
             style: FilledButton.styleFrom(backgroundColor: Colors.red),
-            child: const Text('Hapus Semua'),
+            child: const Text(AppStrings.clearAllConfirmLabel),
           ),
         ],
       ),

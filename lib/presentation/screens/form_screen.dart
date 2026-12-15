@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hadir/core/constants/app_strings.dart';
 import 'package:hadir/core/constants/breakpoints.dart';
 import 'package:hadir/core/providers.dart';
 import 'package:hadir/domain/models/qr_payload.dart';
@@ -77,13 +78,11 @@ class _FormScreenState extends ConsumerState<FormScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            widget.kioskMode
-                ? (result.isDuplicate
-                      ? 'Re-check-in: ${result.guest.nama}'
-                      : 'Tamu berhasil disimpan — siap scan berikutnya')
-                : (result.isDuplicate
-                      ? 'Re-check-in: ${result.guest.nama}'
-                      : 'Tamu berhasil disimpan'),
+            result.isDuplicate
+                ? '${AppStrings.recheckinSuccess}${result.guest.nama}'
+                : (widget.kioskMode
+                      ? AppStrings.kioskSaveSuccess
+                      : AppStrings.saveSuccess),
           ),
           backgroundColor: result.isDuplicate ? Colors.orange : Colors.green,
         ),
@@ -96,7 +95,10 @@ class _FormScreenState extends ConsumerState<FormScreen> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error: $e'), backgroundColor: Colors.red),
+        SnackBar(
+          content: Text('${AppStrings.saveError}$e'),
+          backgroundColor: Colors.red,
+        ),
       );
     } finally {
       if (mounted) setState(() => _isSaving = false);
@@ -110,7 +112,7 @@ class _FormScreenState extends ConsumerState<FormScreen> {
         constraints: const BoxConstraints(maxWidth: maxFormWidth),
         child: Scaffold(
           appBar: AppBar(
-            title: const Text('Form Registrasi'),
+            title: const Text(AppStrings.formTitle),
             centerTitle: true,
           ),
           body: SingleChildScrollView(

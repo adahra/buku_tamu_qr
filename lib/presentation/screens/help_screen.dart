@@ -4,6 +4,8 @@ import 'package:share_plus/share_plus.dart';
 
 import 'dart:io' show Platform;
 
+import 'package:hadir/core/constants/app_info.dart';
+import 'package:hadir/core/constants/app_strings.dart';
 import 'package:hadir/core/utils/help_utils.dart';
 
 class HelpScreen extends ConsumerWidget {
@@ -11,7 +13,7 @@ class HelpScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    const version = '1.0.0+1';
+    const version = kAppVersion;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Bantuan')),
@@ -47,7 +49,7 @@ class HelpScreen extends ConsumerWidget {
             _buildFaqItem(
               context,
               'Versi aplikasi',
-              'Versi: $version. Lihat update di Play Store.',
+              '${AppStrings.helpVersion}: $version. Lihat update di Play Store.',
             ),
             _buildFaqItem(
               context,
