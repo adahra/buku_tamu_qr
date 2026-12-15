@@ -9,6 +9,7 @@ import 'package:hadir/core/layout/badge_layout.dart';
 import 'package:hadir/core/models/badge_config.dart';
 import 'package:hadir/core/utils/qr_layout.dart';
 import 'package:hadir/domain/models/guest.dart';
+import 'package:hadir/domain/models/qr_payload.dart';
 
 /// Reusable badge preview widget (90×54mm credit card size).
 /// Used in designer screen, PDF export, and thermal printing.
@@ -25,6 +26,26 @@ class BadgePreview extends StatelessWidget {
     this.scale = 1.0,
     this.showBorder = true,
   });
+
+  /// Guest contoh untuk preview dan uji cetak. Satu definisi, dipakai
+  /// badge designer, halaman preview, dan layar pengaturan printer.
+  static GuestModel sampleGuest() {
+    final DateTime now = DateTime.now();
+    return GuestModel(
+      id: 0,
+      qrPayload: QrPayload(
+        id: 'preview',
+        nama: 'Nama Tamu',
+        instansi: 'Instansi Contoh',
+        noMeja: 'A1',
+      ).toJson(),
+      nama: 'Nama Tamu',
+      instansi: 'Instansi Contoh',
+      noMeja: 'A1',
+      scannedAt: now,
+      createdAt: now,
+    );
+  }
 
   /// Render badge to image bytes (for PDF/thermal printing).
   /// Returns PNG bytes at 300 DPI (1063×638 px for 90×54mm).

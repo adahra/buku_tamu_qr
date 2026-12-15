@@ -307,6 +307,19 @@ Batch print, struk ringkasan, print queue/retry otomatis, preview cetak baru, ce
 - [ ] **Manual (butuh hardware):** badge tercetak di 58 mm dan 80 mm, QR terbaca scanner aplikasi ini. Belum bisa diverifikasi — nol device.
 - [ ] Adapter Sunmi sengaja tidak ada; jalur `builtin` kosong dan `availability()` tidak pernah dipanggil untuk kind itu
 
+## Catatan implementasi (2026-12-15, menyimpang dari rancangan awal)
+
+Semua terverifikasi: `dart format` clean, `flutter analyze --fatal-infos` 0 issue, 202 test hijau, `flutter build apk --debug` hijau.
+
+1. **QR di-raster sendiri**, bukan lewat `QrPainter.toImageData`: pakai `qr` (module count untuk aturan skala) + `image` (kanvas hitam-putih). Hasilnya renderer murni Dart, deterministik, dan tidak butuh `dart:ui`.
+2. **`now` wajib** (bukan opsional default `DateTime.now()`) — kalau opsional, klaim "output deterministik" tidak benar.
+3. **Timestamp tidak pakai `DateFormat('id_ID')`**: singkatan bulan Indonesia ditulis di renderer, supaya tidak bergantung locale data `intl` (di produksi `main.dart` sudah memanggil `initializeDateFormatting`, tapi renderer harus tetap jalan di test unit biasa).
+4. **`feed(3)` dihapus**: `Generator.cut()` sudah menarik kertas 5 baris.
+5. **Nama 2×2 dibungkus pada 24 dots/karakter** (16 karakter/baris di 58 mm), bukan 12 — teks 2× lebarnya 2× juga.
+6. **Lebar kanvas raster dipadding ke kelipatan 8.** Wajib, bukan preferensi: `_toRasterFormat` di `esc_pos_utils_plus` 2.0.4 menulis ke list fixed-length lewat `insertAll` saat `width % 8 != 0` dan melempar "Cannot add to a fixed-length list". Ditemukan oleh test, bukan oleh hardware.
+7. Dependency tambahan di luar rencana: **`qr: ^3.0.3`** (sudah transitive lewat `qr_flutter`, sekarang dideklarasikan eksplisit).
+8. `PrintService` menerima `buildBadgeBytes` (typedef) alih-alih objek renderer, supaya jalur `renderFailed` bisa diuji tanpa mengganti subclass.
+
 ## Risks
 
 - `esc_pos_utils_plus` 2.0.4 tidak dirawat. Mitigasi: pure Dart, dipin, hanya emit perintah, QR raster milik sendiri.

@@ -7,9 +7,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hadir/core/constants/app_strings.dart';
 import 'package:hadir/core/constants/breakpoints.dart';
 import 'package:hadir/core/models/badge_config.dart';
+import 'package:hadir/core/printing/printer_settings.dart';
+import 'package:hadir/core/printing/printer_transport.dart';
 import 'package:hadir/core/providers.dart';
 import 'package:hadir/core/utils/badge_background.dart';
 import 'package:hadir/presentation/widgets/badge_export_actions.dart';
+import 'package:hadir/presentation/widgets/badge_preview.dart';
 import 'package:hadir/presentation/widgets/badge_preview_section.dart';
 import 'package:hadir/presentation/widgets/badge_settings_column.dart';
 import 'package:hadir/presentation/widgets/qr_card_preview.dart';
@@ -28,6 +31,7 @@ class _BadgeDesignerScreenState extends ConsumerState<BadgeDesignerScreen> {
   String? _logoName;
   final bool _isExporting = false;
   bool _progressVisible = false;
+  bool _isPrinting = false;
   final TextEditingController _eventNameController = TextEditingController();
 
   @override
@@ -46,6 +50,51 @@ class _BadgeDesignerScreenState extends ConsumerState<BadgeDesignerScreen> {
   void dispose() {
     _eventNameController.dispose();
     super.dispose();
+  }
+
+  /// Cetak badge contoh supaya layout thermal bisa diuji tanpa data nyata.
+  Future<void> _testPrint() async {
+    if (_isPrinting) return;
+
+    final PrinterSettings settings = await ref.read(
+      printerSettingsProvider.future,
+    );
+    if (!mounted) return;
+
+    final PrinterDevice? device = settings.device;
+    if (device == null) {
+      _testPrintSnack(AppStrings.printNeedDevice, isError: true);
+      return;
+    }
+
+    setState(() => _isPrinting = true);
+    final PrintResult result = await ref
+        .read(printServiceProvider)
+        .printBadge(
+          guest: BadgePreview.sampleGuest(),
+          config: _config,
+          device: device,
+          paper: settings.paper,
+        );
+    if (!mounted) return;
+    setState(() => _isPrinting = false);
+
+    switch (result) {
+      case PrintSuccess():
+        _testPrintSnack(AppStrings.printSuccess);
+      case PrintFailure(:final String message):
+        _testPrintSnack(message, isError: true);
+    }
+  }
+
+  void _testPrintSnack(String message, {bool isError = false}) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        backgroundColor: isError ? Colors.red : Colors.green,
+      ),
+    );
   }
 
   Future<void> _pickLogo() async {
@@ -163,6 +212,17 @@ class _BadgeDesignerScreenState extends ConsumerState<BadgeDesignerScreen> {
       appBar: AppBar(
         title: const Text(AppStrings.badgeTitle),
         actions: [
+          IconButton(
+            tooltip: AppStrings.testPrint,
+            onPressed: _isPrinting ? null : _testPrint,
+            icon: _isPrinting
+                ? const SizedBox(
+                    width: 18,
+                    height: 18,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : const Icon(Icons.print),
+          ),
           BadgeExportActions(
             config: _config,
             logoBytes: _logoBytes,

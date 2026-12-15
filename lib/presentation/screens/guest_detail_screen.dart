@@ -1,19 +1,75 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:hadir/core/constants/app_strings.dart';
 import 'package:hadir/core/constants/breakpoints.dart';
+import 'package:hadir/core/printing/printer_settings.dart';
+import 'package:hadir/core/printing/printer_transport.dart';
+import 'package:hadir/core/providers.dart';
 import 'package:hadir/domain/models/guest.dart';
 
-class GuestDetailScreen extends StatelessWidget {
+class GuestDetailScreen extends ConsumerStatefulWidget {
   final GuestModel guest;
 
   const GuestDetailScreen({super.key, required this.guest});
 
   @override
+  ConsumerState<GuestDetailScreen> createState() => _GuestDetailScreenState();
+}
+
+class _GuestDetailScreenState extends ConsumerState<GuestDetailScreen> {
+  bool _isPrinting = false;
+
+  Future<void> _printBadge() async {
+    if (_isPrinting) return;
+
+    final PrinterSettings settings = await ref.read(
+      printerSettingsProvider.future,
+    );
+    if (!mounted) return;
+
+    final PrinterDevice? device = settings.device;
+    if (device == null) {
+      _snack(AppStrings.printNeedDevice, isError: true);
+      return;
+    }
+
+    setState(() => _isPrinting = true);
+    final PrintResult result = await ref
+        .read(printServiceProvider)
+        .printBadge(
+          guest: widget.guest,
+          config: ref.read(badgeConfigProvider),
+          device: device,
+          paper: settings.paper,
+        );
+    if (!mounted) return;
+    setState(() => _isPrinting = false);
+
+    switch (result) {
+      case PrintSuccess():
+        _snack(AppStrings.printSuccess);
+      case PrintFailure(:final String message):
+        _snack(message, isError: true);
+    }
+  }
+
+  void _snack(String message, {bool isError = false}) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        backgroundColor: isError ? Colors.red : Colors.green,
+      ),
+    );
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final GuestModel guest = widget.guest;
     final theme = Theme.of(context);
     final dateFormat = DateFormat('dd MMM yyyy, HH:mm', 'id_ID');
     bool isHadir = false;
@@ -28,6 +84,19 @@ class GuestDetailScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text(AppStrings.detailTitle),
         centerTitle: true,
+        actions: [
+          IconButton(
+            tooltip: AppStrings.printBadge,
+            onPressed: _isPrinting ? null : _printBadge,
+            icon: _isPrinting
+                ? const SizedBox(
+                    width: 18,
+                    height: 18,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : const Icon(Icons.print),
+          ),
+        ],
       ),
       body: Center(
         child: ConstrainedBox(

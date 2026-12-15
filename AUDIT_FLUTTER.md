@@ -17,7 +17,7 @@
 | **Routing** | `go_router` (shell tabs + overlay routes via `state.extra`) |
 | **Database** | Drift + sqlite3_flutter_libs (offline-first, epoch-ms timestamps, schema v5) |
 | **Code Gen** | `build_runner` + `drift_dev` (`.g.dart` files) |
-| **Testing** | **151 tests pass** (unit, widget, repository, providers, migration, backup, pdf, csv, integration) |
+| **Testing** | **202 tests pass** (unit, widget, repository, providers, migration, backup, pdf, csv, printing, integration) |
 | **Static Analysis** | `flutter analyze --no-fatal-infos` → **0 issues** |
 | **CI** | GitHub Actions: analyze → test → build APK `--split-per-abi` → Release |
 

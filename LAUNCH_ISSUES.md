@@ -37,16 +37,17 @@
 
 ## Epic: Core Polish & Thermal Print (Week 2: Dec 9-15)
 
-### ISSUE-004: Bluetooth Thermal Printer Integration
-- [ ] Add dependency: `esc_pos_bluetooth` + `permission_handler` (Bluetooth permissions)
-- [ ] Create `ThermalPrintService` class:
-  - [ ] Scan/pair Bluetooth printers (Sunmi, Epson, generic ESC/POS)
-  - [ ] Print badge: logo + nama + instansi + noMeja + QR (200dpi)
-  - [ ] Print receipt: event name + guest list summary
-  - [ ] Handle disconnection/retry gracefully
-- [ ] Add "Cetak Badge" button in `GuestDetailScreen` + `BadgeDesignerScreen`
-- [ ] Test with physical printer (min 2 models: Sunmi V2, Epson TM-m30)
-- **Acceptance**: Badge prints correctly on thermal paper (58mm/80mm), QR scannable from print
+### ISSUE-004: Bluetooth Thermal Printer Integration — **implementasi selesai 2026-12-15, verifikasi hardware tertunda**
+- [x] Dependencies: `print_bluetooth_thermal` + `esc_pos_utils_plus` + `image` + `qr` (`permission_handler` sudah ada). `esc_pos_bluetooth` ditolak: stale sejak 2021.
+- [x] `PrintService` + port `PrinterTransport` (adapter Bluetooth + fake): `lib/core/printing/`
+  - [x] Daftar printer Bluetooth paired + izin + status adapter
+  - [x] Cetak badge: logo + nama + instansi + noMeja + QR raster (58/80 mm)
+  - [x] Kegagalan dibedakan: permissionDenied / bluetoothOff / noPrinter / connectFailed / writeFailed / renderFailed
+- [x] Tombol "Cetak badge" di `GuestDetailScreen` + tombol "Cetak Halaman Uji" di `PrinterSettingsScreen`; `BadgeDesignerScreen` punya ikon cetak uji
+- [x] Layar `/printer`: pilih printer + lebar kertas, persist di `AppSettings`
+- [ ] **Butuh hardware:** cetak nyata di Epson TM-m30 (58/80 mm), QR dipindai balik oleh app
+- [ ] **Ditunda ke 004b:** adapter printer bawaan Sunmi (AIDL), cetak struk ringkasan, batch print
+- **Acceptance:** byte stream + orkestrasi terbukti lewat test (202 test hijau); kebenaran cetak fisik belum bisa diklaim tanpa printer
 
 ### ISSUE-005: Badge Designer Polish
 - [x] Fix QR size slider: persist to `BadgeConfig`, real-time preview update

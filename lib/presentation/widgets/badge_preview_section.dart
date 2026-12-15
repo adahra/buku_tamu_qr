@@ -34,15 +34,7 @@ class BadgePreviewSection extends StatelessWidget {
               RepaintBoundary(
                 key: GlobalKey(),
                 child: BadgePreview(
-                  guest: GuestModel(
-                    id: 0,
-                    qrPayload: '{"id":"preview","nama":"Nama Tamu","instansi":"Instansi Contoh","noMeja":"A1"}',
-                    nama: 'Nama Tamu',
-                    instansi: 'Instansi Contoh',
-                    noMeja: 'A1',
-                    scannedAt: DateTime.now(),
-                    createdAt: DateTime.now(),
-                  ),
+                  guest: BadgePreview.sampleGuest(),
                   config: config,
                   scale: isTwoPane ? 1.0 : 2.0,
                   showBorder: true,

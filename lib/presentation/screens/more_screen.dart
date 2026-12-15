@@ -123,6 +123,17 @@ class MoreScreen extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 24),
+              _buildSectionHeader(context, AppStrings.printerSection),
+              Card(
+                child: ListTile(
+                  leading: const Icon(Icons.print_outlined),
+                  title: const Text(AppStrings.printerSettingsTitle),
+                  subtitle: const Text(AppStrings.printerSectionSubtitle),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.push('/printer'),
+                ),
+              ),
+              const SizedBox(height: 24),
               _buildSectionHeader(context, 'Bantuan'),
               Card(
                 child: Column(

@@ -3,6 +3,10 @@ import 'package:hadir/core/services/file_service.dart';
 import 'package:flutter_riverpod/legacy.dart';
 import 'package:hadir/core/models/badge_config.dart';
 import 'package:hadir/core/models/filter_params.dart';
+import 'package:hadir/core/printing/bluetooth_printer_transport.dart';
+import 'package:hadir/core/printing/print_service.dart';
+import 'package:hadir/core/printing/printer_settings.dart';
+import 'package:hadir/core/printing/printer_transport.dart';
 import 'package:hadir/data/database/app_database.dart';
 import 'package:hadir/data/repositories/guest_repository.dart';
 import 'package:hadir/domain/models/guest.dart';
@@ -107,6 +111,29 @@ extension GuestProviders on WidgetRef {
 }
 
 /// File service for platform-agnostic file I/O (wraps dart:io).
+/// Transport printer yang tersedia. Adapter Sunmi (builtin) menyusul di 004b.
+final printerTransportsProvider = Provider<List<PrinterTransport>>(
+  (ref) => const <PrinterTransport>[BluetoothPrinterTransport()],
+);
+
+final printServiceProvider = Provider<PrintService>(
+  (ref) => PrintService(transports: ref.watch(printerTransportsProvider)),
+);
+
+/// Printer + lebar kertas terpilih, dibaca dari AppSettings (satu sumber: DB).
+final printerSettingsProvider = FutureProvider<PrinterSettings>((ref) async {
+  final repo = ref.watch(guestRepositoryProvider);
+  return (
+    device: parsePrinterDevice(await repo.getSetting(kPrinterDeviceKey)),
+    paper: parsePaperWidth(await repo.getSetting(kPrinterPaperKey)),
+  );
+});
+
+/// Printer yang bisa dipakai sekarang (transport siap + hasil discover()).
+final printerDevicesProvider = FutureProvider<List<PrinterDevice>>(
+  (ref) => ref.watch(printServiceProvider).availablePrinters(),
+);
+
 final fileServiceProvider = Provider<FileService>((ref) {
   return const FileService();
 });

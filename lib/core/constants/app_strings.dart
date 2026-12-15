@@ -164,4 +164,23 @@ class AppStrings {
   static const backupContains = 'Backup berisi: ';
   static const guestsCount = ' tamu, ';
   static const settingsCount = ' pengaturan';
+
+  // Printer / Cetak
+  static const printerSection = 'Perangkat';
+  static const printerSectionSubtitle = 'Atur printer thermal dan lebar kertas';
+  static const printerSettingsTitle = 'Pengaturan Printer';
+  static const printerDevicesLabel = 'Printer Terpasang';
+  static const printerDeviceEmpty =
+      'Belum ada printer Bluetooth yang dipasangkan. Pasangkan printer di '
+      'pengaturan Bluetooth Android, lalu muat ulang.';
+  static const printerRefresh = 'Muat ulang';
+  static const requestPermission = 'Minta izin Bluetooth';
+  static const paperWidthLabel = 'Lebar Kertas';
+  static const testPrint = 'Cetak Halaman Uji';
+  static const printBadge = 'Cetak badge';
+  static const printSuccess = 'Badge terkirim ke printer';
+  static const printNeedDevice = 'Pilih printer dulu di Pengaturan Printer';
+  static const printNoPrinter =
+      'Printer belum terhubung. Pasangkan printer Bluetooth lalu pilih di '
+      'Pengaturan Printer.';
 }

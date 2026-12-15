@@ -15,6 +15,7 @@ import 'package:hadir/presentation/screens/more_screen.dart';
 import 'package:hadir/presentation/screens/main_navigation_screen.dart';
 import 'package:hadir/presentation/screens/pin_change_screen.dart';
 import 'package:hadir/presentation/screens/help_screen.dart';
+import 'package:hadir/presentation/screens/printer_settings_screen.dart';
 
 final rootNavigatorKey = GlobalKey<NavigatorState>();
 
@@ -120,6 +121,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/help',
         parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) => const HelpScreen(),
+      ),
+      GoRoute(
+        path: '/printer',
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => const PrinterSettingsScreen(),
       ),
     ],
   );
