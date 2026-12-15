@@ -176,7 +176,7 @@ void main() {
             id: 'TAMU-001',
             nama: 'Test Guest',
             instansi: 'PT Test',
-            noMeja: 'ABC',
+            noMeja: 'A#1',
           ),
           'kioskMode': false,
         },
@@ -186,7 +186,10 @@ void main() {
       await tester.tap(find.text('Simpan'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Nomor meja harus berupa angka'), findsOneWidget);
+      expect(
+        find.text('Nomor meja hanya huruf, angka, spasi, atau - _ . /'),
+        findsOneWidget,
+      );
     });
 
     testWidgets('kiosk mode: save then list', (WidgetTester tester) async {

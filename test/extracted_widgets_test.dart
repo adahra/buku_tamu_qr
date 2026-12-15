@@ -51,17 +51,29 @@ void main() {
         expect(FormValidator.validateNoMeja(' 10 '), null);
       });
 
-      test('returns error for non-numeric', () {
+      test('returns null for letters', () {
+        expect(FormValidator.validateNoMeja('abc'), null);
+      });
+
+      test('returns null for mixed alphanumeric', () {
+        expect(FormValidator.validateNoMeja('5A'), null);
+      });
+
+      test('returns null for label with separator', () {
+        expect(FormValidator.validateNoMeja('Meja VIP-1/B'), null);
+      });
+
+      test('returns error for disallowed characters', () {
         expect(
-          FormValidator.validateNoMeja('abc'),
-          'Nomor meja harus berupa angka',
+          FormValidator.validateNoMeja('A#1'),
+          'Nomor meja hanya huruf, angka, spasi, atau - _ . /',
         );
       });
 
-      test('returns error for mixed alphanumeric', () {
+      test('returns error when longer than 20 characters', () {
         expect(
-          FormValidator.validateNoMeja('5A'),
-          'Nomor meja harus berupa angka',
+          FormValidator.validateNoMeja('A' * 21),
+          'Nomor meja maksimal 20 karakter',
         );
       });
     });

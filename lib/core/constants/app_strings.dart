@@ -52,7 +52,6 @@ class AppStrings {
   static const optionTidakHadir = 'Tidak';
   static const validateNamaRequired = 'Nama wajib diisi';
   static const validateNamaMin = 'Nama minimal 2 karakter';
-  static const validateNoMejaNumeric = 'Nomor meja harus berupa angka';
   static const validateKehadiranRequired = 'Kehadiran wajib dipilih';
   static const saveSuccess = 'Tamu berhasil disimpan';
   static const recheckinSuccess = 'Re-check-in: ';
