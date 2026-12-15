@@ -134,6 +134,17 @@ class MoreScreen extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 24),
+              _buildSectionHeader(context, AppStrings.toolsTitle),
+              Card(
+                child: ListTile(
+                  leading: const Icon(Icons.handyman_outlined),
+                  title: const Text(AppStrings.toolsTitle),
+                  subtitle: const Text(AppStrings.toolsSubtitle),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.push('/tools'),
+                ),
+              ),
+              const SizedBox(height: 24),
               _buildSectionHeader(context, 'Bantuan'),
               Card(
                 child: Column(

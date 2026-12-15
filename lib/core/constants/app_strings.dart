@@ -149,6 +149,14 @@ class AppStrings {
   static const helpFeatureRequest = 'Minta Fitur';
   static const helpEmailSubject = '[Hadir] Feedback dari Pengguna';
 
+  // Menu Alat
+  static const toolsTitle = 'Alat';
+  static const toolsSubtitle = 'Konversi CSV & ekstrak gambar kartu';
+  static const toolsCsvTitle = 'Konversi CSV';
+  static const toolsCsvSubtitle = 'Daftar tempat duduk / CSV lain → CSV impor';
+  static const toolsPdfTitle = 'Ekstrak Gambar Kartu';
+  static const toolsPdfSubtitle = 'Potong PDF kartu menjadi JPG per kartu';
+
   // Backup / Restore
   static const backupTitle = 'Backup & Restore';
   static const restoreTitle = 'Restore Data';
