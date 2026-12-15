@@ -97,7 +97,7 @@ class _CsvConvertScreenState extends ConsumerState<CsvConvertScreen> {
   String _stamp() {
     final now = DateTime.now();
     String two(int v) => v.toString().padLeft(2, '0');
-    final micros = now.microsecond.toString().padLeft(6, '0');
+    final micros = now.microsecond.toString().padLeft(3, '0');
     return '${now.year}${two(now.month)}${two(now.day)}_'
         '${two(now.hour)}${two(now.minute)}${two(now.second)}$micros';
   }
@@ -133,6 +133,9 @@ class _CsvConvertScreenState extends ConsumerState<CsvConvertScreen> {
           text: AppStrings.toolsCsvShareText,
         ),
       );
+    } catch (e) {
+      debugPrint('tools csv export error: $e');
+      _snack('${AppStrings.toolsWriteFailed}: $e');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -148,6 +151,9 @@ class _CsvConvertScreenState extends ConsumerState<CsvConvertScreen> {
         params: SaveFileDialogParams(sourceFilePath: path),
       );
       if (saved != null) _snack(AppStrings.toolsSaved);
+    } catch (e) {
+      debugPrint('tools csv export error: $e');
+      _snack('${AppStrings.toolsWriteFailed}: $e');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -292,6 +298,10 @@ class _CsvConvertScreenState extends ConsumerState<CsvConvertScreen> {
               ..._mappingFields(),
               if (_format == CsvFormat.generic && _namaCol == null)
                 const Text(AppStrings.toolsPickNamaColumn),
+              if (!canExport &&
+                  (_format == CsvFormat.seating ||
+                      (_format == CsvFormat.generic && _namaCol != null)))
+                const Text(AppStrings.toolsNoRowsHint),
               if (canExport) _preview(),
               const SizedBox(height: 16),
               FilledButton(

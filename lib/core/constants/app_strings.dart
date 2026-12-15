@@ -161,6 +161,8 @@ class AppStrings {
   static const toolsPickFile = 'Pilih Berkas CSV';
   static const toolsReadFailed = 'Gagal membaca berkas';
   static const toolsNoRows = 'Tidak ada baris valid';
+  static const toolsNoRowsHint =
+      'Tidak ada baris yang bisa dikonversi dari berkas ini';
   static const toolsWriteFailed = 'Gagal menulis berkas';
   static const toolsSaved = 'Berkas disimpan';
   static const toolsFormatSeating = 'Format tempat duduk terdeteksi';
