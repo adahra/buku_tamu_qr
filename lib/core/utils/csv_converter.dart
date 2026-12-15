@@ -20,12 +20,20 @@ class ColumnMapping {
   final String idPrefix;
 }
 
-/// Port dari `tool/convert_seating_to_import.dart`.
+/// Pengubah CSV sumber (tempat duduk atau generik) menjadi CSV impor Hadir.
+///
+/// Kontrak keluaran (dipakai layar Alat dan `parseGuestCsv`):
+/// - header `id,nama,instansi,noMeja,kehadiran`;
+/// - [convertSeating]: `id = MEJA{meja}{L|M|R}{noUrut}`, `noMeja = 'MEJA <n>'`,
+///   `kehadiran = 'Tidak'`;
+/// - [convertGeneric]: baris pertama sumber dianggap header, `id = <prefix>NNN`.
+///
+/// Port perilaku dari `tool/convert_seating_to_import.dart`.
 class CsvConverter {
   static const headerRow = ['id', 'nama', 'instansi', 'noMeja', 'kehadiran'];
   static const cellsPerMeja = 4;
 
-  static final _csv = Csv();
+  static final _csv = Csv(lineDelimiter: '\n');
 
   static List<List<String>> decode(String content) {
     final rows = _csv.decode(content);
@@ -37,12 +45,9 @@ class CsvConverter {
 
   static String encode(List<List<String>> rows) => _csv.encode(rows);
 
-  static CsvFormat detect(List<List<String>> rows) {
-    for (final row in rows) {
-      if (row.any((cell) => _mejaOf(cell) != null)) return CsvFormat.seating;
-    }
-    return CsvFormat.generic;
-  }
+  /// Seating bila [convertSeating] benar-benar menghasilkan data.
+  static CsvFormat detect(List<List<String>> rows) =>
+      convertSeating(rows).length > 1 ? CsvFormat.seating : CsvFormat.generic;
 
   static List<List<String>> convertSeating(List<List<String>> rows) {
     final out = <List<String>>[headerRow];
@@ -60,7 +65,7 @@ class CsvConverter {
       while (dataRow < rows.length) {
         final drow = rows[dataRow];
         if (drow.isEmpty || drow.every((cell) => cell.isEmpty)) break;
-        if (drow.first.startsWith('MEJA')) break;
+        if (_mejaOf(drow.first) != null) break;
 
         for (var m = 0; m < mejas.length; m++) {
           final base = m * cellsPerMeja;

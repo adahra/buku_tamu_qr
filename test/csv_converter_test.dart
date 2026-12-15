@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hadir/core/utils/csv_converter.dart';
+import 'package:hadir/core/utils/csv_importer.dart';
 
 const _seating = [
   ['MEJA 1', '', '', '', 'MEJA 2', '', '', ''],
@@ -49,7 +50,7 @@ void main() {
     test('sel tanpa no urut atau nama dilewati', () {
       final out = CsvConverter.convertSeating([
         ['MEJA 3', '', '', '', 'MEJA 4'],
-        ['1', 'ADA', 'X', '', '', 'TANPA NOMOR', 'Y'],
+        ['1', 'ADA', 'X', '', '5', '', 'Y'],
       ]);
       expect(out.length, 2);
       expect(out[1][0], 'MEJA3L1');
@@ -92,6 +93,30 @@ void main() {
         const ColumnMapping(nama: 0, idPrefix: 'ACARA-'),
       );
       expect(out[1][0], 'ACARA-001');
+    });
+  });
+
+  group('kontrak impor', () {
+    test('keluaran seating bisa diimpor parseGuestCsv tanpa error', () {
+      final parsed = parseGuestCsv(
+        CsvConverter.encode(
+          CsvConverter.convertSeating(
+            CsvConverter.decode('MEJA 1,,,,\r\n1,RINA,COMPUTA,\r\n'),
+          ),
+        ),
+      );
+      expect(parsed.errors, isEmpty);
+      expect(parsed.payloads.single.noMeja, 'MEJA 1');
+      expect(parsed.payloads.single.kehadiran, isFalse);
+    });
+
+    test('CSV generik dengan nilai MEJA di kolom bebas tetap generik', () {
+      expect(
+        CsvConverter.detect(
+          CsvConverter.decode('id,nama,noMeja\r\n1,Budi,MEJA 5\r\n'),
+        ),
+        CsvFormat.generic,
+      );
     });
   });
 }
