@@ -1,0 +1,159 @@
+import 'package:image/image.dart' as img;
+
+/// Grid potong dalam fraksi 0..1 terhadap halaman.
+class CardGrid {
+  const CardGrid({
+    required this.cutX,
+    required this.cutY,
+    this.autoDetected = true,
+  });
+
+  /// `cols + 1` koordinat potong vertikal.
+  final List<double> cutX;
+
+  /// `rows + 1` koordinat potong horizontal.
+  final List<double> cutY;
+
+  final bool autoDetected;
+
+  int get cols => cutX.length - 1;
+  int get rows => cutY.length - 1;
+
+  factory CardGrid.uniform(int cols, int rows) {
+    assert(cols >= 1 && rows >= 1);
+    return CardGrid(
+      cutX: [for (var i = 0; i <= cols; i++) i / cols],
+      cutY: [for (var i = 0; i <= rows; i++) i / rows],
+      autoDetected: false,
+    );
+  }
+}
+
+class SliceResult {
+  const SliceResult({required this.cards, required this.skippedBlank});
+
+  /// Urutan: atas ke bawah, lalu kiri ke kanan.
+  final List<img.Image> cards;
+  final int skippedBlank;
+}
+
+/// Deteksi selokan putih pada bitmap halaman, pengganti `get_drawings()` PyMuPDF.
+class CardSlicer {
+  static const inkThreshold = 245; // luminance < ini = tinta
+  static const gutterInkTolerance = 0.005; // <= 0.5% piksel masih selokan
+  static const minSegmentFraction = 0.08; // segmen tipis (header) dibuang
+  static const blankThreshold = 250; // rata-rata luminance > ini = kartu kosong
+  static const fallbackCols = 2;
+  static const fallbackRows = 5;
+
+  static CardGrid detectGrid(img.Image page) {
+    final columns = _segments(page, horizontal: false);
+    final rows = _segments(page, horizontal: true);
+    if (columns.length < 2 || rows.length < 2) {
+      return CardGrid.uniform(fallbackCols, fallbackRows);
+    }
+    return CardGrid(
+      cutX: _cuts(columns, page.width),
+      cutY: _cuts(rows, page.height),
+    );
+  }
+
+  static SliceResult slice(img.Image page, CardGrid grid) {
+    final xs = [for (final f in grid.cutX) (f * page.width).round()];
+    final ys = [for (final f in grid.cutY) (f * page.height).round()];
+    final cards = <img.Image>[];
+    var skipped = 0;
+
+    for (var r = 0; r < ys.length - 1; r++) {
+      for (var c = 0; c < xs.length - 1; c++) {
+        final width = xs[c + 1] - xs[c];
+        final height = ys[r + 1] - ys[r];
+        if (width < 10 || height < 10) continue;
+        final crop = img.copyCrop(
+          page,
+          x: xs[c],
+          y: ys[r],
+          width: width,
+          height: height,
+        );
+        if (_isBlank(crop)) {
+          skipped++;
+          continue;
+        }
+        cards.add(crop);
+      }
+    }
+    return SliceResult(cards: cards, skippedBlank: skipped);
+  }
+
+  /// Aturan nama berkas sama dengan `tool/ekstrak_gambar.py`.
+  static String sanitizePrefix(String raw) {
+    final cleaned = raw
+        .trim()
+        .replaceAll(RegExp(r'[^A-Za-z0-9_ ]'), '')
+        .trim()
+        .replaceAll(' ', '_');
+    return cleaned.isEmpty ? 'KARTU' : cleaned;
+  }
+
+  static List<(int, int)> _segments(
+    img.Image page, {
+    required bool horizontal,
+  }) {
+    final length = horizontal ? page.height : page.width;
+    final across = horizontal ? page.width : page.height;
+    final tolerance = (across * gutterInkTolerance).ceil();
+    final inked = <bool>[];
+
+    for (var i = 0; i < length; i++) {
+      var count = 0;
+      for (var j = 0; j < across; j++) {
+        final pixel = horizontal ? page.getPixel(j, i) : page.getPixel(i, j);
+        if (img.getLuminanceRgb(pixel.r, pixel.g, pixel.b) < inkThreshold) {
+          count++;
+          if (count > tolerance) break;
+        }
+      }
+      inked.add(count > tolerance);
+    }
+
+    final minLength = (length * minSegmentFraction).ceil();
+    final segments = <(int, int)>[];
+    var start = -1;
+    for (var i = 0; i < length; i++) {
+      if (inked[i]) {
+        if (start < 0) start = i;
+      } else if (start >= 0) {
+        if (i - start >= minLength) segments.add((start, i));
+        start = -1;
+      }
+    }
+    if (start >= 0 && length - start >= minLength) {
+      segments.add((start, length));
+    }
+    return segments;
+  }
+
+  static List<double> _cuts(List<(int, int)> segments, int dimension) {
+    // Potong di tepi awal tiap blok tinta supaya hasil crop dimulai tepat
+    // pada piksel kartu, bukan di tengah selokan putih.
+    return [
+      for (final segment in segments) segment.$1 / dimension,
+      segments.last.$2 / dimension,
+    ];
+  }
+
+  static bool _isBlank(img.Image image) {
+    var total = 0.0;
+    var samples = 0;
+    const step = 8;
+    for (var y = 0; y < image.height; y += step) {
+      for (var x = 0; x < image.width; x += step) {
+        final pixel = image.getPixel(x, y);
+        total += img.getLuminanceRgb(pixel.r, pixel.g, pixel.b);
+        samples++;
+      }
+    }
+    return samples == 0 || total / samples > blankThreshold;
+  }
+}
