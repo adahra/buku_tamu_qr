@@ -34,6 +34,7 @@ class _PdfCardExtractScreenState extends ConsumerState<PdfCardExtractScreen> {
   int _dpi = 250;
   String _prefix = 'KARTU';
   bool _busy = false;
+  bool _cutting = false;
   bool _cancel = false;
   String? _status;
   List<String> _written = const [];
@@ -114,6 +115,7 @@ class _PdfCardExtractScreenState extends ConsumerState<PdfCardExtractScreen> {
 
     setState(() {
       _busy = true;
+      _cutting = true;
       _cancel = false;
       _written = const [];
     });
@@ -157,6 +159,7 @@ class _PdfCardExtractScreenState extends ConsumerState<PdfCardExtractScreen> {
     if (!mounted) return;
     setState(() {
       _busy = false;
+      _cutting = false;
       _written = written;
       final cards = '${written.length} ${AppStrings.toolsPdfCards}';
       _status = skippedPages == 0
@@ -205,6 +208,7 @@ class _PdfCardExtractScreenState extends ConsumerState<PdfCardExtractScreen> {
       for (final path in _written) {
         final bytes = await service.readAsBytes(path);
         if (bytes == null) continue;
+        if (!mounted) break;
         try {
           await FlutterFileDialog.saveFileToDirectory(
             directory: directory,
@@ -377,7 +381,7 @@ class _PdfCardExtractScreenState extends ConsumerState<PdfCardExtractScreen> {
                   onPressed: _busy ? null : _cutAll,
                   child: const Text(AppStrings.toolsPdfCutAll),
                 ),
-                if (_busy)
+                if (_cutting)
                   OutlinedButton(
                     onPressed: () => setState(() => _cancel = true),
                     child: const Text(AppStrings.toolsPdfCancel),
@@ -390,7 +394,7 @@ class _PdfCardExtractScreenState extends ConsumerState<PdfCardExtractScreen> {
                   ),
                   const SizedBox(height: 8),
                   OutlinedButton(
-                    onPressed: _busy ? null : _saveAll,
+                    onPressed: _saveAll,
                     child: const Text(AppStrings.toolsSaveToFolder),
                   ),
                 ],
