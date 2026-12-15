@@ -1,6 +1,6 @@
 # ISSUE-004: Bluetooth Thermal Printer Integration — Design
 
-**Status**: approved for implementation (byte-level scope)
+**Status**: **SUPERSEDED** oleh `2026-12-15-thermal-printer-design.md` (spec ini tidak pernah diimplementasikan; `lib/core/printing/` tidak ada). Checkbox `[x]` di bawah hanya rencana, bukan bukti.
 **Branch**: `launch-jan` · **App**: Hadir (`id.hadir.app`) · **Date**: 2026-12-03
 
 ## Goal
