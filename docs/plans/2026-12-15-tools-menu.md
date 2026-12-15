@@ -1231,7 +1231,7 @@ class _CsvConvertScreenState extends ConsumerState<CsvConvertScreen> {
           ..._mappingFields(),
           if (_format == CsvFormat.generic && _namaCol == null)
             const Text(AppStrings.toolsPickNamaColumn),
-          if (canExport) ..._preview(),
+          if (canExport) _preview(),
           const SizedBox(height: 16),
           FilledButton(
             onPressed: canExport ? _exportAndShare : null,
