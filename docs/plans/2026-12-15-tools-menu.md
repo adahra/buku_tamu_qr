@@ -10,6 +10,8 @@
 
 **Spec:** `docs/specs/2026-12-15-tools-menu-design.md`
 
+**Status eksekusi (2026-12-16):** task 1–8 selesai, tiap task lewat review spec + kualitas. Deviasi yang sudah dibukukan: `CardSlicer` butuh merge-gap celah tinta (`76d381e`), `_cuts` memotong di awal segmen, `CsvConverter.detect` memakai gate header sparse (`bea91db`), mapping `kehadiran` ditambahkan ke mode generik. Gerbang terakhir: `dart format` bersih, `flutter analyze` 54 info baseline (0 error/warning), `flutter test` 236 lulus, `flutter build apk --debug` ✓ (AGP dinaikkan ke 9.1.1). **Belum terverifikasi — butuh perangkat:** render PDF→176 JPG, dialog SAF, share sheet multi-JPG, tombol Batal saat memotong.
+
 ---
 
 ## File Structure

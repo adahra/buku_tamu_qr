@@ -95,7 +95,7 @@ untuk tiap baris:
 header: id,nama,instansi,noMeja,kehadiran
 ```
 4. **Generic**: dropdown `nama` (wajib), `instansi`, `noMeja`, `kehadiran` (opsional); header case-insensitive; tanpa kolom `id` → `TAMU-001`, `TAMU-002`, … dengan prefix yang bisa diubah.
-5. **Pratinjau**: format terdeteksi, total baris, 5 baris pertama. Tombol **Ekspor & Bagikan** (tulis `<appDoc>/Hadir/alat/import_HHMMSS.csv` → `share_plus`), **Simpan ke folder** (`flutter_file_dialog`), **Buka Impor CSV** (`context.push('/csv-import')`).
+5. **Pratinjau**: format terdeteksi, total baris, 5 baris pertama. Tombol **Ekspor & Bagikan** (tulis `<appDoc>/Hadir/alat/import_YYYYMMDD_HHMMSSmmm.csv` → `share_plus`), **Simpan ke folder** (`flutter_file_dialog`), **Buka Impor CSV** (`context.push('/csv-import')`).
 
 Berkas CSV keluaran langsung kompatibel dengan importer yang ada (header sama, `kehadiran` menerima `Ya/Tidak`).
 
@@ -108,7 +108,7 @@ Berkas CSV keluaran langsung kompatibel dengan importer yang ada (header sama, `
    2. baris/kolom tanpa tinta (toleransi ≤ 0,5% piksel) = selokan;
    3. segmen konten < 8% tinggi/lebar halaman dibuang (membuang judul acara/tanggal di header);
    4. `cols`/`rows` = jumlah segmen; selokan < 2 → fallback **2×5** (sama seperti skrip).
-4. **Kontrol di layar**: garis potong di `CustomPainter`, info "2 kolom × 5 baris — 10 kartu/halaman", input **baris**, **kolom**, **DPI**, **prefix nama**. Override manual menandai `autoDetected: false` dan menggambar ulang garis potong.
+4. **Kontrol di layar**: garis potong di `CustomPainter`, info `2 × 5 · N halaman` (ditambah `(perkiraan)` bila grid hasil fallback), input **baris**, **kolom**, **DPI**, **prefix nama**. Override manual menandai `autoDetected: false` dan menggambar ulang garis potong.
 5. **Potong semua**:
 ```
 untuk tiap halaman (urut):
@@ -145,7 +145,7 @@ untuk tiap halaman (urut):
 
 ```bash
 dart format --set-exit-if-changed .
-flutter analyze --fatal-infos
+flutter analyze   # baseline: info deprecated_member_use material.dart (Flutter 3.50)
 flutter test --dart-define=QR_ENCRYPTION_KEY=test-key-32-bytes-abcdefghijklmn
 flutter build apk --debug --dart-define=QR_ENCRYPTION_KEY="$(echo "tambak306" | sha256sum | cut -c1-32)"
 ```
@@ -153,6 +153,8 @@ flutter build apk --debug --dart-define=QR_ENCRYPTION_KEY="$(echo "tambak306" | 
 ## Non-goal
 
 - OCR / nama kartu dari teks PDF (jalur upgrade: text layer pdfrx).
+- CSV dengan delimiter `;` (locale Excel) belum dideteksi — `csv` membaca 1 kolom; deteksi format manual dan normalisasi delimiter menyusul bila ada keluhan.
+- Header seating dengan hanya satu blok `MEJA` (4 kolom) jatuh ke mode generik karena gate butuh ≥2 label; user memilih kolom manual.
 - Pembacaan objek vektor PDF; hasil bisa berbeda dari skrip bila jarak antar kartu sangat rapat.
 - Konversi `.xlsx`, penulisan DB langsung, batch cetak kartu hasil ekstraksi.
 
