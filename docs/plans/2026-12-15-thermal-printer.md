@@ -2,11 +2,11 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: superpowers:subagent-driven-development atau superpowers:executing-plans. Langkah memakai checkbox (`- [ ]`).
 
-**Goal:** Organizer mencetak badge tamu (logo, nama, instansi, no meja, QR) ke printer thermal 58/80 mm lewat Bluetooth atau printer bawaan Sunmi, offline.
+**Goal:** Organizer mencetak badge tamu (logo, nama, instansi, no meja, QR) ke printer thermal 58/80 mm lewat Bluetooth, offline (printer bawaan Sunmi menyusul di 004b).
 
-**Architecture:** Ports & adapters di `lib/core/printing/`: satu interface `PrinterTransport` dengan dua adapter nyata (`print_bluetooth_thermal`, `sunmi_printer_plus`) + fake untuk test. Renderer pure Dart menghasilkan ESC/POS dari `GuestModel` + `BadgeConfig`. `PrintService` merangkai transport + renderer. Pilihan printer/lebar kertas disimpan di `AppSettings` yang sudah ada (satu sumber kebenaran: DB).
+**Architecture:** Ports & adapters di `lib/core/printing/`: satu interface `PrinterTransport` dengan satu adapter nyata (`print_bluetooth_thermal`) + fake untuk test. Renderer pure Dart menghasilkan ESC/POS dari `GuestModel` + `BadgeConfig`. `PrintService` merangkai transport + renderer. Pilihan printer/lebar kertas disimpan di `AppSettings` yang sudah ada (satu sumber kebenaran: DB).
 
-**Tech Stack:** Flutter 3.47, Dart 3.13, Riverpod 3, Drift (`AppSettings`), `esc_pos_utils_plus`, `image`, `qr_flutter`, `permission_handler`, `print_bluetooth_thermal`, `sunmi_printer_plus`.
+**Tech Stack:** Flutter 3.47, Dart 3.13, Riverpod 3, Drift (`AppSettings`), `esc_pos_utils_plus`, `image`, `qr_flutter`, `permission_handler`, `print_bluetooth_thermal`.
 
 **Spec:** `docs/specs/2026-12-15-thermal-printer-design.md`
 
@@ -32,11 +32,11 @@
 ### Task 1: Dependencies + izin manifest
 **Review:** per-task — perubahan Gradle/manifest
 **Files:** `pubspec.yaml`, `android/app/src/main/AndroidManifest.xml`
-**Interfaces:** menyediakan `esc_pos_utils_plus`, `image`, `print_bluetooth_thermal`, `sunmi_printer_plus`.
+**Interfaces:** menyediakan `esc_pos_utils_plus`, `image`, `print_bluetooth_thermal`.
 
-- [ ] Step 1: tambah 4 dependency (versi di spec §Dependencies), `flutter pub get`.
+- [ ] Step 1: tambah 3 dependency (versi di spec §Dependencies), `flutter pub get`.
 - [ ] Step 2: tambah 4 `uses-permission` Bluetooth di manifest (`BLUETOOTH`/`BLUETOOTH_ADMIN` dengan `maxSdkVersion="30"`, `BLUETOOTH_CONNECT`, `BLUETOOTH_SCAN`).
-- [ ] Step 3: `flutter build apk --debug` → harus hijau sebelum lanjut (bukti plugin tidak merusak Gradle/AGP 9).
+- [ ] Step 3: `flutter build apk --debug` → harus hijau sebelum lanjut (bukti plugin tidak merusak Gradle/AGP 9). Kalau `print_bluetooth_thermal` merusak build, **stop**: lapor, jangan tambal dengan menurunkan AGP diam-diam.
 
 ### Task 2: Kontrak transport + hasil cetak
 **Review:** per-task — kontrak publik
@@ -74,16 +74,8 @@
 - [ ] Step 2: implementasi blok sesuai spec §Byte pipeline (urutan = tabel spec).
 - [ ] Step 3: test hijau. Data QR nyata (bukan payload palsu) supaya raster benar-benar dihasilkan `QrPainter`.
 
-### Task 6: Transport Sunmi (printer bawaan)
-**Review:** per-task — kode platform
-**Files:** Create `lib/core/printing/sunmi_printer_transport.dart`
-**Interfaces (produces):** `SunmiPrinterTransport implements PrinterTransport` (`kind == builtin`); `discover()` → satu `PrinterDevice(id: 'sunmi_builtin', name: 'Printer bawaan (Sunmi)')` bila `getStatus()` tersedia.
 
-- [ ] Step 1: implementasi — `availability()`: izin tidak relevan; `getStatus()` `null`/throw → `PrinterUnavailable(noPrinter, …)`, selain itu `PrinterReady`.
-- [ ] Step 2: `write` = `printEscPos(bytes.toList())`; `connect`/`disconnect` no-op.
-- [ ] Step 3: `flutter analyze` bersih; tidak ada unit test (plugin native) — cakupan lewat build + manual.
-
-### Task 7: Transport Bluetooth
+### Task 6: Transport Bluetooth
 **Review:** per-task — kode platform + izin
 **Files:** Create `lib/core/printing/bluetooth_printer_transport.dart`
 **Interfaces (produces):** `BluetoothPrinterTransport implements PrinterTransport` (`kind == bluetooth`); `discover()` memetakan `pairedBluetooths` → `PrinterDevice(id: macAdress, name: name)`.
@@ -92,7 +84,7 @@
 - [ ] Step 2: `connect` = `connect(macPrinterAddress: device.id)`; `write` = `writeBytes(bytes)`; `disconnect` = `PrintBluetoothThermal.disconnect`.
 - [ ] Step 3: `flutter analyze` bersih; build tetap hijau.
 
-### Task 8: PrintService
+### Task 7: PrintService
 **Review:** per-task — orkestrasi + pemetaan error
 **Files:** Create `lib/core/printing/print_service.dart`; Test `test/printing/print_service_test.dart`
 **Interfaces (produces):** `PrintService({required List<PrinterTransport> transports})`, `availablePrinters()`, `printBadge({guest, config, device, paper})`.
@@ -101,7 +93,7 @@
 - [ ] Step 2: implementasi; `disconnect()` di `finally`, kegagalannya diabaikan.
 - [ ] Step 3: test hijau.
 
-### Task 9: Provider + persistence
+### Task 8: Provider + persistence
 **Review:** per-task — state
 **Files:** Modify `lib/core/providers.dart`; Test tambahan di `test/providers_test.dart`
 **Interfaces (produces):** `printerTransportsProvider`, `printServiceProvider`, `printerSettingsProvider` (FutureProvider<({PrinterDevice? device, PaperWidth paper})>), `printerDevicesProvider`.
@@ -110,7 +102,7 @@
 - [ ] Step 2: tambah provider + `parsePrinterDevice` / `parsePaperWidth` (pure, teruji).
 - [ ] Step 3: test hijau.
 
-### Task 10: Layar Pengaturan Printer
+### Task 9: Layar Pengaturan Printer
 **Review:** per-task — UI + persistence
 **Files:** Create `lib/presentation/screens/printer_settings_screen.dart`; Modify `lib/core/router/app_router.dart` (`/printer`), `lib/presentation/screens/more_screen.dart` (section "Perangkat"), `lib/core/constants/app_strings.dart`; Test `test/printing/printer_settings_screen_test.dart`
 
@@ -118,7 +110,7 @@
 - [ ] Step 2: implementasi layar + route + entri menu.
 - [ ] Step 3: test hijau.
 
-### Task 11: Tombol cetak di detail tamu & badge designer
+### Task 10: Tombol cetak di detail tamu & badge designer
 **Review:** per-task — UI
 **Files:** Modify `lib/presentation/screens/guest_detail_screen.dart` (jadi `ConsumerStatefulWidget`), `lib/presentation/screens/badge_designer_screen.dart`, `lib/presentation/widgets/badge_preview.dart` (ekstrak `static GuestModel sampleGuest()` dari `badge_preview_section.dart:37`); Test `test/printing/guest_detail_print_test.dart`
 
@@ -127,7 +119,7 @@
 - [ ] Step 3: `BadgeDesignerScreen` pakai `BadgePreview.sampleGuest()` untuk "Test Cetak" (dan `badge_preview_section.dart` memakai fungsi yang sama, bukan literal duplikat).
 - [ ] Step 4: test hijau.
 
-### Task 12: Verifikasi penuh
+### Task 11: Verifikasi penuh
 - [ ] `dart format --set-exit-if-changed .`
 - [ ] `flutter analyze --fatal-infos`
 - [ ] `flutter test --dart-define=QR_ENCRYPTION_KEY=test-key-32-bytes-abcdefghijklmn`

@@ -10,19 +10,19 @@ Organizer mencetak badge tamu — logo, nama, instansi, nomor meja, QR — ke pr
 ## Kondisi awal (fakta kode, diverifikasi 2026-12-15)
 
 - `lib/core/printing/` **tidak ada**. Spec 2026-12-03 hanya dokumen: 0 baris kode, 0 test, `pubspec.yaml` tanpa `esc_pos*`. Checkbox `[x]` di sana keliru.
-- Hardware belum ada di tangan; verifikasi cetak fisik tetap manual.
+- **Nol device** (dikonfirmasi operator, 2026-12-15). Keputusan: hanya adapter Bluetooth yang dikirim; adapter Sunmi ditunda ke 004b sampai ada unitnya.
 - `BadgeConfig.logoBase64` sudah ada → renderer tidak baca file, cukup `base64Decode`.
 - `GuestRepository.getSetting` / `setSetting` + tabel `AppSettings` sudah ada → tempat simpan pilihan printer dan lebar kertas, **tanpa migrasi schema**.
 - `permission_handler 13.1.1` terpasang; `AndroidManifest.xml` hanya punya izin CAMERA.
 - `qr_flutter 4.1.0`: `QrPainter.toImageData(double size, {format: png})` ada (`qr_painter.dart:485`).
 - `image 4.13.1` transitif (via `pdf`); `esc_pos_utils_plus` dan `print_bluetooth_thermal` sama-sama minta `image ^4.0.17` → **tidak ada konflik versi** (diverifikasi dari pub.dev API).
-- Guest contoh untuk preview ada inline di `badge_preview_section.dart:37-44` (bukan `BadgeDesignerScreen`, file itu 255 baris). Diekstrak jadi `BadgePreview.sampleGuest()` di Task 11.
+- Guest contoh untuk preview ada inline di `badge_preview_section.dart:37-44` (bukan `BadgeDesignerScreen`, file itu 255 baris). Diekstrak jadi `BadgePreview.sampleGuest()` di Task 10.
 
 ## Keputusan scope
 
 | Pertanyaan | Keputusan | Alasan |
 |---|---|---|
-| Transport | **Dua adapter nyata** di belakang satu port: `BluetoothPrinterTransport` (`print_bluetooth_thermal 1.2.5`, publikasi 2026-09-28) dan `SunmiPrinterTransport` (`sunmi_printer_plus 4.2.0`, dukung AGP 9 / Flutter 3.44+) | Printer bawaan Sunmi V2 adalah layanan AIDL, **bukan** Bluetooth; Epson TM-m30 lewat Bluetooth. Satu byte stream, dua transport. |
+| Transport | **Satu adapter nyata** sekarang: `BluetoothPrinterTransport` (`print_bluetooth_thermal 1.2.5`, publikasi 2026-09-28). `SunmiPrinterTransport` (AIDL) ditunda ke 004b | Bluetooth mencakup Epson TM-m30 dan mayoritas printer 58/80 mm. Adapter Sunmi hanya berguna di unit Sunmi yang belum ada, dan menambah permukaan Gradle yang sedang sensitif (AGP 9 + Flutter 3.47). Port sudah menyediakan `PrinterKind.builtin`, jadi 004b tidak mengubah kontrak. |
 | Byte builder | `esc_pos_utils_plus 2.0.4` + `image` (deklarasi eksplisit) | Plugin berumur 2 tahun tapi pure Dart (nol permukaan Gradle); hanya untuk emit perintah. QR tetap raster kita sendiri. |
 | Cakupan cetak | **Satu badge per tekan** | Batch butuh antrean job untuk nilai yang belum terbukti. |
 | Pilihan printer | Layar `/printer`, device + lebar kertas dipersist di `AppSettings` | Tanpa dependency baru, tanpa migrasi. |
@@ -39,7 +39,6 @@ Ports & adapters di `lib/core/printing/`:
 |---|---|---|
 | `printer_transport.dart` | `PrinterTransport`, `PrinterDevice`, `PrinterKind`, `PrintAvailability`, `PrintResult`, `PrintFailureReason`, `PaperWidth` | — |
 | `fake_printer_transport.dart` | Transport in-memory yang merekam byte | interface |
-| `sunmi_printer_transport.dart` | Printer bawaan (AIDL) | `sunmi_printer_plus` |
 | `bluetooth_printer_transport.dart` | Printer BT paired + izin | `print_bluetooth_thermal`, `permission_handler` |
 | `escpos_text.dart` | `sanitizeToAscii`, `truncateDots`, `wrapLines` | — |
 | `badge_thermal_renderer.dart` | `GuestModel` + `BadgeConfig` + `PaperWidth` → `Uint8List` ESC/POS | `esc_pos_utils_plus`, `qr_flutter`, `image` |
@@ -140,7 +139,6 @@ class PrintService {
   - `<uses-permission android:name="android.permission.BLUETOOTH_SCAN" />`
 - Android 12+ (`SDK_INT >= 31`): `Permission.bluetoothConnect` + `Permission.bluetoothScan` lewat `permission_handler`; ditolak → `PrinterUnavailable(permissionDenied, …)` tanpa memanggil plugin.
 - `BluetoothPrinterTransport.availability()` urut: izin → `bluetoothEnabled` → `PrinterReady` / `PrinterUnavailable(...)`.
-- `SunmiPrinterTransport.availability()`: `getStatus()` `null` atau throw → `PrinterUnavailable(noPrinter, 'Printer bawaan tidak terdeteksi')`; selain itu `PrinterReady`.
 - `availablePrinters()` = `for` tiap transport: cek `availability()`, lalu `discover()`, gabung hasil. Transport yang tidak siap dilewati tanpa menghentikan yang lain.
 - Android 11 ke bawah: `pairedBluetooths` cukup; tidak ada runtime permission tambahan.
 
@@ -220,7 +218,7 @@ Provider baru di `core/providers.dart`:
 
 ```dart
 final printerTransportsProvider = Provider<List<PrinterTransport>>(
-  (ref) => [SunmiPrinterTransport(), BluetoothPrinterTransport()],
+  (ref) => [BluetoothPrinterTransport()],
 );
 final printServiceProvider = Provider<PrintService>(
   (ref) => PrintService(transports: ref.watch(printerTransportsProvider)),
@@ -287,31 +285,32 @@ String UI baru masuk `AppStrings`: `printBadge`, `printSuccess`, `printNoPrinter
 ## Dependencies
 
 ```yaml
-esc_pos_utils_plus: 2.0.4   # pin; butuh image ^4.0.17 (cocok), menarik html ^0.15.0
+esc_pos_utils_plus: 2.0.4         # pin; butuh image ^4.0.17 (cocok), menarik html ^0.15.0
 print_bluetooth_thermal: ^1.2.5   # menarik image ^4.0.17, web, win_ble
-sunmi_printer_plus: ^4.2.0        # hanya plugin_platform_interface
-image: ^4.13.1              # eksplisit (kini transitif via pdf)
+image: ^4.13.1                    # eksplisit (kini transitif via pdf)
 ```
 
 ## Non-goals
 
-Batch print, struk ringkasan, print queue/retry otomatis, preview cetak baru, cetak via USB/network/IP, layout badge khusus thermal (layout = `BadgeConfig`), i18n.
+Batch print, struk ringkasan, print queue/retry otomatis, preview cetak baru, cetak via USB/network/IP, layout badge khusus thermal (layout = `BadgeConfig`), i18n, **adapter Sunmi (004b, tunggu hardware)**.
 
 ## Acceptance
 
 - [ ] `flutter analyze --fatal-infos` bersih, `flutter test` hijau (151 + test baru), `dart format` clean
-- [ ] `flutter build apk --debug` hijau dengan 4 dependency baru
+- [ ] `flutter build apk --debug` hijau dengan 3 dependency baru
 - [ ] Renderer: byte stream deterministik, QR raster, tabel skala teruji (58 & 80 mm)
 - [ ] `PrintService` teruji lewat fake transport (available, 4 jalur gagal, disconnect tetap jalan)
 - [ ] `availability()` membedakan permissionDenied / bluetoothOff / noPrinter
 - [ ] Tombol "Cetak badge" di `GuestDetailScreen` + "Test Cetak" di `BadgeDesignerScreen`
 - [ ] Layar `/printer`: pilih printer + lebar kertas, persist di `AppSettings`
 - [ ] Izin Bluetooth dipinta sesuai versi Android, penolakan → pesan jelas
-- [ ] **Manual (butuh hardware):** badge tercetak di 58 mm dan 80 mm, QR terbaca scanner aplikasi ini
+- [ ] **Manual (butuh hardware):** badge tercetak di 58 mm dan 80 mm, QR terbaca scanner aplikasi ini. Belum bisa diverifikasi — nol device.
+- [ ] Adapter Sunmi sengaja tidak ada; jalur `builtin` kosong dan `availability()` tidak pernah dipanggil untuk kind itu
 
 ## Risks
 
 - `esc_pos_utils_plus` 2.0.4 tidak dirawat. Mitigasi: pure Dart, dipin, hanya emit perintah, QR raster milik sendiri.
-- `sunmi_printer_plus` hanya Android dan hanya device Sunmi. Mitigasi: di belakang port; `availability()` → noPrinter di device lain.
+- Adapter Sunmi (004b) akan memakai `sunmi_printer_plus`, yang hanya Android dan hanya device Sunmi, dan menambah permukaan Gradle. Mitigasi: ditunda sampai ada unitnya, dan port tidak berubah saat ditambahkan.
 - `print_bluetooth_thermal` memakai `BLUETOOTH_SCAN` untuk daftar paired di sebagian ROM. Mitigasi: izin dipinta eksplisit, kegagalan izin jadi pesan, bukan crash.
+- **Nol device berati jalur cetak fisik 100% belum terbukti.** Yang bisa dibuktikan sekarang: kompilasi (`flutter build apk`), byte stream (test deterministik + struktural), dan orkestrasi (fake transport). Spasi/densitas/kecepatan feed baru ketahuan di cetak pertama.
 - Tanpa hardware, kebenaran byte hanya diuji struktural (header, ukuran, urutan). Spasi/densitas bisa masih perlu koreksi setelah cetak pertama — itu kerja verifikasi manual, bukan redesign.
