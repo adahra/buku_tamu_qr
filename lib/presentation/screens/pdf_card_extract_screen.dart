@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_file_dialog/flutter_file_dialog.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image/image.dart' as img;
+import 'package:path/path.dart' as p;
 import 'package:pdfrx/pdfrx.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:hadir/core/constants/app_strings.dart';
@@ -75,8 +76,9 @@ class _PdfCardExtractScreenState extends ConsumerState<PdfCardExtractScreen> {
       _preview = null;
     });
 
+    PdfDocument? doc;
     try {
-      final doc = await PdfDocument.openFile(files.first.path!);
+      doc = await PdfDocument.openFile(files.first.path!);
       final page = await _render(doc, 0, _previewDpi);
       final grid = CardSlicer.detectGrid(page);
       final png = img.encodePng(page);
@@ -92,6 +94,7 @@ class _PdfCardExtractScreenState extends ConsumerState<PdfCardExtractScreen> {
         _busy = false;
       });
     } catch (e) {
+      doc?.dispose();
       debugPrint('pdf open error: $e');
       if (!mounted) return;
       setState(() {
@@ -191,20 +194,47 @@ class _PdfCardExtractScreenState extends ConsumerState<PdfCardExtractScreen> {
       _snack(AppStrings.toolsPdfNoCards);
       return;
     }
-    final directory = await FlutterFileDialog.pickDirectory();
-    if (directory == null) return;
-    final service = ref.read(fileServiceProvider);
-    for (final path in _written) {
-      final bytes = await service.readAsBytes(path);
-      if (bytes == null) continue;
-      await FlutterFileDialog.saveFileToDirectory(
-        directory: directory,
-        data: Uint8List.fromList(bytes),
-        fileName: path.split('/').last,
-        mimeType: 'image/jpeg',
-      );
+    if (_busy) return;
+
+    setState(() => _busy = true);
+    var saved = 0;
+    try {
+      final directory = await FlutterFileDialog.pickDirectory();
+      if (directory == null) return;
+      final service = ref.read(fileServiceProvider);
+      for (final path in _written) {
+        final bytes = await service.readAsBytes(path);
+        if (bytes == null) continue;
+        try {
+          await FlutterFileDialog.saveFileToDirectory(
+            directory: directory,
+            data: Uint8List.fromList(bytes),
+            fileName: p.basename(path),
+            mimeType: 'image/jpeg',
+          );
+          saved++;
+        } catch (e) {
+          debugPrint('save ${p.basename(path)} gagal: $e');
+        }
+        if (mounted) {
+          setState(() {
+            _status = '$saved/${_written.length} ${AppStrings.toolsPdfCards}';
+          });
+        }
+      }
+      if (mounted) {
+        _snack(
+          saved == _written.length
+              ? AppStrings.toolsSaved
+              : '${AppStrings.toolsWriteFailed} ($saved/${_written.length})',
+        );
+      }
+    } catch (e) {
+      debugPrint('save all error: $e');
+      if (mounted) _snack('${AppStrings.toolsWriteFailed}: $e');
+    } finally {
+      if (mounted) setState(() => _busy = false);
     }
-    _snack(AppStrings.toolsSaved);
   }
 
   void _snack(String message) {
@@ -214,8 +244,11 @@ class _PdfCardExtractScreenState extends ConsumerState<PdfCardExtractScreen> {
   }
 
   Widget _previewArea() {
+    final ratio = _doc == null
+        ? 1 / 1.414
+        : _doc!.pages.first.width / _doc!.pages.first.height;
     return AspectRatio(
-      aspectRatio: 1 / 1.414,
+      aspectRatio: ratio,
       child: Stack(
         children: [
           if (_preview != null)
@@ -276,7 +309,8 @@ class _PdfCardExtractScreenState extends ConsumerState<PdfCardExtractScreen> {
                 _previewArea(),
                 const SizedBox(height: 8),
                 Text(
-                  '${_grid.cols} × ${_grid.rows} · $pages '
+                  '${_grid.cols} × ${_grid.rows}'
+                  '${_grid.autoDetected ? '' : ' (perkiraan)'} · $pages '
                   '${AppStrings.toolsPdfPages}',
                 ),
                 const SizedBox(height: 12),
@@ -356,7 +390,7 @@ class _PdfCardExtractScreenState extends ConsumerState<PdfCardExtractScreen> {
                   ),
                   const SizedBox(height: 8),
                   OutlinedButton(
-                    onPressed: _saveAll,
+                    onPressed: _busy ? null : _saveAll,
                     child: const Text(AppStrings.toolsSaveToFolder),
                   ),
                 ],
