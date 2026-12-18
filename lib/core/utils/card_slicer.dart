@@ -175,4 +175,19 @@ class CardSlicer {
     }
     return samples == 0 || total / samples > blankThreshold;
   }
+
+  /// Ukuran pixel halaman untuk rendering [dpi] DPI.
+  /// Pakai bersama `fullWidth`/`fullHeight` di `PdfPage.render` agar output
+  /// mencakup seluruh halaman, bukan hanya crop area `width`/`height`.
+  static ({int width, int height}) renderSizeFor({
+    required double pageWidth,
+    required double pageHeight,
+    required int dpi,
+  }) {
+    final scale = dpi / 72.0;
+    return (
+      width: (pageWidth * scale).round(),
+      height: (pageHeight * scale).round(),
+    );
+  }
 }

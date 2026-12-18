@@ -47,10 +47,14 @@ class _PdfCardExtractScreenState extends ConsumerState<PdfCardExtractScreen> {
 
   Future<img.Image> _render(PdfDocument doc, int pageIndex, int dpi) async {
     final page = doc.pages[pageIndex];
-    final scale = dpi / 72.0;
+    final size = CardSlicer.renderSizeFor(
+      pageWidth: page.width,
+      pageHeight: page.height,
+      dpi: dpi,
+    );
     final rendered = await page.render(
-      width: (page.width * scale).round(),
-      height: (page.height * scale).round(),
+      fullWidth: size.width.toDouble(),
+      fullHeight: size.height.toDouble(),
     );
     if (rendered == null) throw StateError('render gagal');
     final image = img.Image.fromBytes(
