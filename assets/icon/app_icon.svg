@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Background -->
+  <rect width="1024" height="1024" fill="#0B0F19"/>
+
+  <!-- Outer circle touching square edges (r=512, cx=512, cy=512) -->
+  <circle cx="512" cy="512" r="512" fill="none" stroke="#C9A227" stroke-width="8"/>
+
+  <!-- Golden rectangle (1:1.618) centered: 632.46 x 390.98 -->
+  <rect x="195.77" y="316.51" width="632.46" height="390.98"
+        fill="none" stroke="#C9A227" stroke-width="4" opacity="0.6"/>
+
+  <!-- Letter H: vertical bars touching circle (top/bottom at y=0/1024) -->
+  <!-- Left bar -->
+  <rect x="300" y="0" width="120" height="1024" fill="#FFFFFF"/>
+  <!-- Right bar -->
+  <rect x="604" y="0" width="120" height="1024" fill="#FFFFFF"/>
+  <!-- Crossbar (golden ratio height: 1024/phi ≈ 632 from top) -->
+  <rect x="300" y="446" width="424" height="132" fill="#FFFFFF"/>
+
+  <!-- QR-dot motifs at circle quadrants (radius ~380, angles 45/135/225/315) -->
+  <!-- 45°: (512+268.7, 512-268.7) = (780.7, 243.3) -->
+  <rect x="768.7" y="231.3" width="24" height="24" fill="#C9A227"/>
+  <!-- 135°: (512-268.7, 512-268.7) -->
+  <rect x="231.3" y="231.3" width="24" height="24" fill="#C9A227"/>
+  <!-- 225° -->
+  <rect x="231.3" y="768.7" width="24" height="24" fill="#C9A227"/>
+  <!-- 315° -->
+  <rect x="768.7" y="768.7" width="24" height="24" fill="#C9A227"/>
+</svg>
