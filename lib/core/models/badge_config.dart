@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Preset background kartu QR. [assetPath] null berarti tanpa background.
 enum BadgeBackgroundPreset {

@@ -33,6 +33,8 @@ dependencies:
   qr: ^3.0.3
   pdfrx: ^3.7.0
   flutter_file_dialog: ^3.3.6
+  material_ui: ^1.14.0
+  cupertino_ui: ^1.1.8
 
 dev_dependencies:
   flutter_test:

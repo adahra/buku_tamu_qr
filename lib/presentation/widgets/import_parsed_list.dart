@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hadir/domain/models/qr_payload.dart';
 
 class ImportParsedList extends StatelessWidget {

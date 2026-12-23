@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -42,8 +42,9 @@ void main() {
       expect(find.text('2'), findsWidgets); // total
     });
 
-    testWidgets('backup → restore memulihkan data (alur repo on-device)',
-        (tester) async {
+    testWidgets('backup → restore memulihkan data (alur repo on-device)', (
+      tester,
+    ) async {
       final db = await pumpTestApp(tester);
       addTearDown(() => db.close());
 
@@ -85,8 +86,9 @@ void main() {
       expect(find.text('Backup B'), findsOneWidget);
     });
 
-    testWidgets('hapus semua data via More → dialog konfirmasi',
-        (tester) async {
+    testWidgets('hapus semua data via More → dialog konfirmasi', (
+      tester,
+    ) async {
       final db = await pumpTestApp(tester);
       addTearDown(() => db.close());
 
