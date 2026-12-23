@@ -731,6 +731,38 @@ void main() {
       expect(await repository.count(), 2);
     });
 
+    test('restoreFromBackup preserves idUnik and checkinAt after backup round-trip', () async {
+      await repository.upsertFromQr(
+        QrPayload(id: 'UNIK-A', idUnik: 'UNIK-A', nama: 'Asli'),
+      );
+      await (database.update(
+        database.guests,
+      )..where((t) => t.idUnik.equals('UNIK-A'))).write(
+        GuestsCompanion(
+          checkinAt: Value(DateTime(2024, 1, 15, 10).millisecondsSinceEpoch),
+        ),
+      );
+
+      final backupJson = buildBackupJson(
+        appVersion: '1.0.0+1',
+        schemaVersion: 6,
+        guests: await repository.getAllGuestRows(),
+        settings: await repository.getAllSettingRows(),
+      );
+      await repository.deleteAll();
+      expect(await repository.count(), 0);
+
+      await repository.restoreFromBackup(parseBackupJson(backupJson));
+
+      final rows = await repository.getAllGuestRows();
+      expect(rows.length, 1);
+      expect(rows.single.idUnik, 'UNIK-A');
+      expect(
+        rows.single.checkinAt,
+        DateTime(2024, 1, 15, 10).millisecondsSinceEpoch,
+      );
+    });
+
     test('invalid payload does not mutate', () async {
       await repository.upsertFromQr(QrPayload(id: 'KEEP', nama: 'Keep'));
       // simulate validation error at parse layer before any delete

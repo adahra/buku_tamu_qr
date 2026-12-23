@@ -18,6 +18,7 @@ class Guests extends Table {
   IntColumn get createdAt => integer()();
   TextColumn get customFields => text().withDefault(const Constant('{}'))();
   TextColumn get idUnik => text().nullable()();
+  IntColumn get checkinAt => integer().nullable()();
 }
 
 class AppSettings extends Table {
@@ -35,7 +36,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -52,6 +53,9 @@ class AppDatabase extends _$AppDatabase {
       }
       if (from <= 4 && to >= 5) {
         await m.addColumn(guests, guests.idUnik);
+      }
+      if (from <= 5 && to >= 6) {
+        await m.addColumn(guests, guests.checkinAt);
       }
     },
   );

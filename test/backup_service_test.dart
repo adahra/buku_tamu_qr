@@ -14,6 +14,8 @@ Guest _guest({
   int scannedAt = 1000,
   int createdAt = 900,
   String customFields = '{}',
+  int? checkinAt,
+  String? idUnik,
 }) {
   return Guest(
     id: id,
@@ -25,6 +27,8 @@ Guest _guest({
     scannedAt: scannedAt,
     createdAt: createdAt,
     customFields: customFields,
+    checkinAt: checkinAt,
+    idUnik: idUnik,
   );
 }
 
@@ -75,6 +79,24 @@ void main() {
       expect(payload.guests[1].kehadiran, equals(null));
       expect(payload.settings[0].key, 'app_pin');
       expect(payload.settings[0].value, '654321');
+    });
+
+    test('round-trip preserves checkinAt and idUnik; old backup without them still parses', () {
+      final json = buildBackupJson(
+        appVersion: '1.0.0+1',
+        schemaVersion: 6,
+        guests: [_guest(qr: '{"id":"1"}', checkinAt: 123456, idUnik: 'UNIK-1')],
+        settings: const [],
+      );
+      final parsed = parseBackupJson(json);
+      expect(parsed.guests.single.checkinAt, 123456);
+      expect(parsed.guests.single.idUnik, 'UNIK-1');
+      final old = jsonDecode(json) as Map<String, dynamic>;
+      (old['guests'] as List).first.remove('checkinAt');
+      (old['guests'] as List).first.remove('idUnik');
+      final parsedOld = parseBackupJson(jsonEncode(old));
+      expect(parsedOld.guests.single.checkinAt, isNull);
+      expect(parsedOld.guests.single.idUnik, isNull);
     });
 
     test('rejects wrong format', () {

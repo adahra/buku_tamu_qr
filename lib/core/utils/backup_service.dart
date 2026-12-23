@@ -36,6 +36,8 @@ String buildBackupJson({
             'instansi': g.instansi,
             'noMeja': g.noMeja,
             'kehadiran': g.kehadiran,
+            'idUnik': g.idUnik,
+            'checkinAt': g.checkinAt,
             'scannedAt': g.scannedAt,
             'createdAt': g.createdAt,
             'customFields': g.customFields,
@@ -83,6 +85,12 @@ BackupPayload parseBackupJson(String json) {
       throw FormatException('qrPayload duplikat dalam backup: $qr');
     }
     final customFields = item['customFields'];
+    final idUnikRaw = item['idUnik'];
+    final idUnik = idUnikRaw is String && idUnikRaw.isNotEmpty
+        ? idUnikRaw
+        : null;
+    final checkinAtRaw = item['checkinAt'];
+    final checkinAt = checkinAtRaw is int ? checkinAtRaw : null;
     guests.add(
       Guest(
         id: 0,
@@ -91,6 +99,8 @@ BackupPayload parseBackupJson(String json) {
         instansi: item['instansi'] as String?,
         noMeja: item['noMeja'] as String?,
         kehadiran: item['kehadiran'] as bool?,
+        idUnik: idUnik,
+        checkinAt: checkinAt,
         scannedAt: scannedAt,
         createdAt: createdAt,
         customFields: customFields is String ? customFields : '{}',

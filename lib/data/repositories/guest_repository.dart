@@ -479,6 +479,8 @@ class GuestRepository {
                 instansi: Value<String?>(g.instansi),
                 noMeja: Value<String?>(g.noMeja),
                 kehadiran: Value<bool?>(g.kehadiran),
+                idUnik: Value<String?>(g.idUnik),
+                checkinAt: Value<int?>(g.checkinAt),
                 scannedAt: g.scannedAt,
                 createdAt: g.createdAt,
                 customFields: Value<String>(g.customFields),

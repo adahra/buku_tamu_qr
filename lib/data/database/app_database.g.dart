@@ -119,6 +119,17 @@ class $GuestsTable extends Guests with TableInfo<$GuestsTable, Guest> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _checkinAtMeta = const VerificationMeta(
+    'checkinAt',
+  );
+  @override
+  late final GeneratedColumn<int> checkinAt = GeneratedColumn<int>(
+    'checkin_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -131,6 +142,7 @@ class $GuestsTable extends Guests with TableInfo<$GuestsTable, Guest> {
     createdAt,
     customFields,
     idUnik,
+    checkinAt,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -212,6 +224,12 @@ class $GuestsTable extends Guests with TableInfo<$GuestsTable, Guest> {
         idUnik.isAcceptableOrUnknown(data['id_unik']!, _idUnikMeta),
       );
     }
+    if (data.containsKey('checkin_at')) {
+      context.handle(
+        _checkinAtMeta,
+        checkinAt.isAcceptableOrUnknown(data['checkin_at']!, _checkinAtMeta),
+      );
+    }
     return context;
   }
 
@@ -261,6 +279,10 @@ class $GuestsTable extends Guests with TableInfo<$GuestsTable, Guest> {
         DriftSqlType.string,
         data['${effectivePrefix}id_unik'],
       ),
+      checkinAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}checkin_at'],
+      ),
     );
   }
 
@@ -281,6 +303,7 @@ class Guest extends DataClass implements Insertable<Guest> {
   final int createdAt;
   final String customFields;
   final String? idUnik;
+  final int? checkinAt;
   const Guest({
     required this.id,
     required this.qrPayload,
@@ -292,6 +315,7 @@ class Guest extends DataClass implements Insertable<Guest> {
     required this.createdAt,
     required this.customFields,
     this.idUnik,
+    this.checkinAt,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -313,6 +337,9 @@ class Guest extends DataClass implements Insertable<Guest> {
     map['custom_fields'] = Variable<String>(customFields);
     if (!nullToAbsent || idUnik != null) {
       map['id_unik'] = Variable<String>(idUnik);
+    }
+    if (!nullToAbsent || checkinAt != null) {
+      map['checkin_at'] = Variable<int>(checkinAt);
     }
     return map;
   }
@@ -337,6 +364,9 @@ class Guest extends DataClass implements Insertable<Guest> {
       idUnik: idUnik == null && nullToAbsent
           ? const Value.absent()
           : Value(idUnik),
+      checkinAt: checkinAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(checkinAt),
     );
   }
 
@@ -356,6 +386,7 @@ class Guest extends DataClass implements Insertable<Guest> {
       createdAt: serializer.fromJson<int>(json['createdAt']),
       customFields: serializer.fromJson<String>(json['customFields']),
       idUnik: serializer.fromJson<String?>(json['idUnik']),
+      checkinAt: serializer.fromJson<int?>(json['checkinAt']),
     );
   }
   @override
@@ -372,6 +403,7 @@ class Guest extends DataClass implements Insertable<Guest> {
       'createdAt': serializer.toJson<int>(createdAt),
       'customFields': serializer.toJson<String>(customFields),
       'idUnik': serializer.toJson<String?>(idUnik),
+      'checkinAt': serializer.toJson<int?>(checkinAt),
     };
   }
 
@@ -386,6 +418,7 @@ class Guest extends DataClass implements Insertable<Guest> {
     int? createdAt,
     String? customFields,
     Value<String?> idUnik = const Value.absent(),
+    Value<int?> checkinAt = const Value.absent(),
   }) => Guest(
     id: id ?? this.id,
     qrPayload: qrPayload ?? this.qrPayload,
@@ -397,6 +430,7 @@ class Guest extends DataClass implements Insertable<Guest> {
     createdAt: createdAt ?? this.createdAt,
     customFields: customFields ?? this.customFields,
     idUnik: idUnik.present ? idUnik.value : this.idUnik,
+    checkinAt: checkinAt.present ? checkinAt.value : this.checkinAt,
   );
   Guest copyWithCompanion(GuestsCompanion data) {
     return Guest(
@@ -412,6 +446,7 @@ class Guest extends DataClass implements Insertable<Guest> {
           ? data.customFields.value
           : this.customFields,
       idUnik: data.idUnik.present ? data.idUnik.value : this.idUnik,
+      checkinAt: data.checkinAt.present ? data.checkinAt.value : this.checkinAt,
     );
   }
 
@@ -427,7 +462,8 @@ class Guest extends DataClass implements Insertable<Guest> {
           ..write('scannedAt: $scannedAt, ')
           ..write('createdAt: $createdAt, ')
           ..write('customFields: $customFields, ')
-          ..write('idUnik: $idUnik')
+          ..write('idUnik: $idUnik, ')
+          ..write('checkinAt: $checkinAt')
           ..write(')'))
         .toString();
   }
@@ -444,6 +480,7 @@ class Guest extends DataClass implements Insertable<Guest> {
     createdAt,
     customFields,
     idUnik,
+    checkinAt,
   );
   @override
   bool operator ==(Object other) =>
@@ -458,7 +495,8 @@ class Guest extends DataClass implements Insertable<Guest> {
           other.scannedAt == this.scannedAt &&
           other.createdAt == this.createdAt &&
           other.customFields == this.customFields &&
-          other.idUnik == this.idUnik);
+          other.idUnik == this.idUnik &&
+          other.checkinAt == this.checkinAt);
 }
 
 class GuestsCompanion extends UpdateCompanion<Guest> {
@@ -472,6 +510,7 @@ class GuestsCompanion extends UpdateCompanion<Guest> {
   final Value<int> createdAt;
   final Value<String> customFields;
   final Value<String?> idUnik;
+  final Value<int?> checkinAt;
   const GuestsCompanion({
     this.id = const Value.absent(),
     this.qrPayload = const Value.absent(),
@@ -483,6 +522,7 @@ class GuestsCompanion extends UpdateCompanion<Guest> {
     this.createdAt = const Value.absent(),
     this.customFields = const Value.absent(),
     this.idUnik = const Value.absent(),
+    this.checkinAt = const Value.absent(),
   });
   GuestsCompanion.insert({
     this.id = const Value.absent(),
@@ -495,6 +535,7 @@ class GuestsCompanion extends UpdateCompanion<Guest> {
     required int createdAt,
     this.customFields = const Value.absent(),
     this.idUnik = const Value.absent(),
+    this.checkinAt = const Value.absent(),
   }) : qrPayload = Value(qrPayload),
        nama = Value(nama),
        scannedAt = Value(scannedAt),
@@ -510,6 +551,7 @@ class GuestsCompanion extends UpdateCompanion<Guest> {
     Expression<int>? createdAt,
     Expression<String>? customFields,
     Expression<String>? idUnik,
+    Expression<int>? checkinAt,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -522,6 +564,7 @@ class GuestsCompanion extends UpdateCompanion<Guest> {
       if (createdAt != null) 'created_at': createdAt,
       if (customFields != null) 'custom_fields': customFields,
       if (idUnik != null) 'id_unik': idUnik,
+      if (checkinAt != null) 'checkin_at': checkinAt,
     });
   }
 
@@ -536,6 +579,7 @@ class GuestsCompanion extends UpdateCompanion<Guest> {
     Value<int>? createdAt,
     Value<String>? customFields,
     Value<String?>? idUnik,
+    Value<int?>? checkinAt,
   }) {
     return GuestsCompanion(
       id: id ?? this.id,
@@ -548,6 +592,7 @@ class GuestsCompanion extends UpdateCompanion<Guest> {
       createdAt: createdAt ?? this.createdAt,
       customFields: customFields ?? this.customFields,
       idUnik: idUnik ?? this.idUnik,
+      checkinAt: checkinAt ?? this.checkinAt,
     );
   }
 
@@ -584,6 +629,9 @@ class GuestsCompanion extends UpdateCompanion<Guest> {
     if (idUnik.present) {
       map['id_unik'] = Variable<String>(idUnik.value);
     }
+    if (checkinAt.present) {
+      map['checkin_at'] = Variable<int>(checkinAt.value);
+    }
     return map;
   }
 
@@ -599,7 +647,8 @@ class GuestsCompanion extends UpdateCompanion<Guest> {
           ..write('scannedAt: $scannedAt, ')
           ..write('createdAt: $createdAt, ')
           ..write('customFields: $customFields, ')
-          ..write('idUnik: $idUnik')
+          ..write('idUnik: $idUnik, ')
+          ..write('checkinAt: $checkinAt')
           ..write(')'))
         .toString();
   }
@@ -836,6 +885,7 @@ typedef $$GuestsTableCreateCompanionBuilder = GuestsCompanion Function({
   required int createdAt,
   Value<String> customFields,
   Value<String?> idUnik,
+  Value<int?> checkinAt,
 });
 typedef $$GuestsTableUpdateCompanionBuilder = GuestsCompanion Function({
   Value<int> id,
@@ -848,6 +898,7 @@ typedef $$GuestsTableUpdateCompanionBuilder = GuestsCompanion Function({
   Value<int> createdAt,
   Value<String> customFields,
   Value<String?> idUnik,
+  Value<int?> checkinAt,
 });
 
 class $$GuestsTableFilterComposer
@@ -906,6 +957,11 @@ class $$GuestsTableFilterComposer
 
   ColumnFilters<String> get idUnik => $composableBuilder(
     column: $table.idUnik,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get checkinAt => $composableBuilder(
+    column: $table.checkinAt,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -968,6 +1024,11 @@ class $$GuestsTableOrderingComposer
     column: $table.idUnik,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<int> get checkinAt => $composableBuilder(
+    column: $table.checkinAt,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$GuestsTableAnnotationComposer
@@ -1010,6 +1071,9 @@ class $$GuestsTableAnnotationComposer
 
   GeneratedColumn<String> get idUnik =>
       $composableBuilder(column: $table.idUnik, builder: (column) => column);
+
+  GeneratedColumn<int> get checkinAt =>
+      $composableBuilder(column: $table.checkinAt, builder: (column) => column);
 }
 
 class $$GuestsTableTableManager
@@ -1050,6 +1114,7 @@ class $$GuestsTableTableManager
                 Value<int> createdAt = const Value.absent(),
                 Value<String> customFields = const Value.absent(),
                 Value<String?> idUnik = const Value.absent(),
+                Value<int?> checkinAt = const Value.absent(),
               }) => GuestsCompanion(
                 id: id,
                 qrPayload: qrPayload,
@@ -1061,6 +1126,7 @@ class $$GuestsTableTableManager
                 createdAt: createdAt,
                 customFields: customFields,
                 idUnik: idUnik,
+                checkinAt: checkinAt,
               ),
           createCompanionCallback:
               ({
@@ -1074,6 +1140,7 @@ class $$GuestsTableTableManager
                 required int createdAt,
                 Value<String> customFields = const Value.absent(),
                 Value<String?> idUnik = const Value.absent(),
+                Value<int?> checkinAt = const Value.absent(),
               }) => GuestsCompanion.insert(
                 id: id,
                 qrPayload: qrPayload,
@@ -1085,6 +1152,7 @@ class $$GuestsTableTableManager
                 createdAt: createdAt,
                 customFields: customFields,
                 idUnik: idUnik,
+                checkinAt: checkinAt,
               ),
           withReferenceMapper: (p0) => p0
               .map(

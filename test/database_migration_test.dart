@@ -114,6 +114,26 @@ void main() {
     });
   });
 
+  group('Database Schema v6', () {
+    test('checkinAt column exists and defaults to null', () async {
+      final database = AppDatabase.forTesting(NativeDatabase.memory());
+      await database
+          .into(database.guests)
+          .insert(
+            GuestsCompanion(
+              qrPayload: const Value('{"id":"TAMU-001"}'),
+              nama: const Value('Budi'),
+              scannedAt: Value(DateTime.now().millisecondsSinceEpoch),
+              createdAt: Value(DateTime.now().millisecondsSinceEpoch),
+            ),
+          );
+      final guest = await database.select(database.guests).getSingle();
+      expect(guest.checkinAt, equals(null));
+      expect(database.schemaVersion, 6);
+      await database.close();
+    });
+  });
+
   group('Database Migration v1->v2', () {
     test('migration SQL adds customFields column with default', () async {
       // Test the migration SQL directly using raw SQLite
