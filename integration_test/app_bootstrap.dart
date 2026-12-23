@@ -17,10 +17,7 @@ Future<AppDatabase> pumpTestApp(
   final db = AppDatabase.forTesting(NativeDatabase.memory());
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [
-        databaseProvider.overrideWithValue(db),
-        ...overrides,
-      ],
+      overrides: [databaseProvider.overrideWithValue(db), ...overrides],
       child: const MyApp(),
     ),
   );

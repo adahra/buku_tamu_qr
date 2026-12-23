@@ -20,16 +20,19 @@ Future<void> _saveGuest(
   String? meja,
   bool? hadir,
 }) async {
-  router.push('/form', extra: {
-    'qrPayload': QrPayload(
-      id: id,
-      nama: nama,
-      instansi: instansi,
-      noMeja: meja,
-      kehadiran: hadir,
-    ),
-    'kioskMode': false,
-  });
+  router.push(
+    '/form',
+    extra: {
+      'qrPayload': QrPayload(
+        id: id,
+        nama: nama,
+        instansi: instansi,
+        noMeja: meja,
+        kehadiran: hadir,
+      ),
+      'kioskMode': false,
+    },
+  );
   await tester.pumpAndSettle();
   // Select kehadiran (required field)
   await tester.tap(find.byType(DropdownButtonFormField<bool>).first);
@@ -49,8 +52,14 @@ void main() {
       addTearDown(() => db.close());
       final router = GoRouter.of(tester.element(find.byType(Navigator).first));
 
-      await _saveGuest(tester, router,
-          id: 'd1', nama: 'Dewi', instansi: 'Inst A', meja: '5');
+      await _saveGuest(
+        tester,
+        router,
+        id: 'd1',
+        nama: 'Dewi',
+        instansi: 'Inst A',
+        meja: '5',
+      );
 
       // Tap the text "Dewi" in the guest list (GuestTile title)
       await tester.tap(find.text('Dewi').first);
@@ -134,7 +143,8 @@ void main() {
       await tester.drag(find.byType(Scrollable).first, const Offset(0, -600));
       await tester.pumpAndSettle();
 
-      final laterVisible = find.text('Tamu 20').evaluate().isNotEmpty ||
+      final laterVisible =
+          find.text('Tamu 20').evaluate().isNotEmpty ||
           find.text('Tamu 24').evaluate().isNotEmpty ||
           find.text('Tamu 15').evaluate().isNotEmpty;
       expect(laterVisible, isTrue);

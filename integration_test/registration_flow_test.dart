@@ -12,8 +12,9 @@ void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   group('On-device: registrasi', () {
-    testWidgets('scan-inject → form prefill → simpan → tampil di list',
-        (tester) async {
+    testWidgets('scan-inject → form prefill → simpan → tampil di list', (
+      tester,
+    ) async {
       final db = await pumpTestApp(tester);
       addTearDown(() => db.close());
 
@@ -65,14 +66,20 @@ void main() {
       expect(find.text('Sari'), findsOneWidget); // tidak dobel di list
     });
 
-    testWidgets('validasi: nama kosong, nama pendek, noMeja simbol invalid',
-        (tester) async {
+    testWidgets('validasi: nama kosong, nama pendek, noMeja simbol invalid', (
+      tester,
+    ) async {
       final db = await pumpTestApp(tester);
       addTearDown(() => db.close());
 
       final router = GoRouter.of(tester.element(find.byType(Navigator).first));
-      router.push('/form',
-          extra: {'qrPayload': QrPayload(id: 'v1'), 'kioskMode': false});
+      router.push(
+        '/form',
+        extra: {
+          'qrPayload': QrPayload(id: 'v1'),
+          'kioskMode': false,
+        },
+      );
       await tester.pumpAndSettle();
 
       // kosong
@@ -103,10 +110,13 @@ void main() {
       addTearDown(() => db.close());
 
       final router = GoRouter.of(tester.element(find.byType(Navigator).first));
-      router.push('/form', extra: {
-        'qrPayload': QrPayload(id: 'k1', nama: 'Tamu Kiosk'),
-        'kioskMode': true,
-      });
+      router.push(
+        '/form',
+        extra: {
+          'qrPayload': QrPayload(id: 'k1', nama: 'Tamu Kiosk'),
+          'kioskMode': true,
+        },
+      );
       await tester.pumpAndSettle();
 
       await tester.tap(find.widgetWithText(FilledButton, AppStrings.save));

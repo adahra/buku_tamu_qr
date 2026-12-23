@@ -30,8 +30,9 @@ void main() {
       expect(find.text('Registrasi Tamu'), findsOneWidget);
     });
 
-    testWidgets('buka layar dari More: tools/help/badge/pin/printer/import',
-        (tester) async {
+    testWidgets('buka layar dari More: tools/help/badge/pin/printer/import', (
+      tester,
+    ) async {
       final db = await pumpTestApp(tester);
       addTearDown(() => db.close());
       final router = GoRouter.of(tester.element(find.byType(Navigator).first));
