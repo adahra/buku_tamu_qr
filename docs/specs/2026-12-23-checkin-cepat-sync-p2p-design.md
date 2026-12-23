@@ -4,10 +4,10 @@
 
 ## Tujuan
 
-Dua panitia berdiri di pintu masuk acara, masing-masing memegang satu HP Android. Tamu sudah membawa QR dari undangan/daftar yang diimpor panitia. Yang dibutuhkan:
+Panitia berdiri di pintu masuk acara, masing-masing memegang HP Android (2 sampai 4 HP, bisa lebih). Tamu sudah membawa QR dari undangan/daftar yang diimpor panitia. Yang dibutuhkan:
 
 1. **Check-in cepat** — satu kali scan langsung menandai tamu hadir, dengan umpan balik besar dan jelas, tanpa membuka form registrasi. Kamera langsung siap untuk tamu berikutnya.
-2. **Sinkronisasi P2P tanpa server** — kedua HP bertukar data tamu dan status kehadiran lewat hotspot HP, dipandu dengan scan QR. Tidak ada internet, tidak ada server.
+2. **Sinkronisasi P2P tanpa server** — semua HP bertukar data tamu dan status kehadiran lewat hotspot salah satu HP, dipandu dengan scan QR. Tidak ada internet, tidak ada server. Mendukung 3–4 HP (hingga batas klien hotspot, umumnya 8+).
 
 ## Kenapa sekarang belum cukup
 
@@ -30,7 +30,7 @@ Dua panitia berdiri di pintu masuk acara, masing-masing memegang satu HP Android
 |---|---|---|
 | Basis data check-in | Tambah kolom `checkinAt` (nullable, epoch ms), schema naik ke **v6** | Membedakan waktu registrasi vs waktu hadir; "sudah check-in 09:02" akurat. Migrasi hanya `addColumn` |
 | Cara sinkron | **Hotspot + QR pairing**, HTTP lokal (`dart:io` `HttpServer`/`HttpClient`), payload JSON | Tanpa server/internet; pakai ulang kamera QR (`mobile_scanner`) dan `qr_flutter`; tanpa plugin baru |
-| Topologi | Satu HP jadi **tuan rumah** (host), HP lain **bergabung** (join). Host tetap menerima join berulang selama layar sinkron terbuka; tiap join = tukar snapshot penuh | Cukup untuk 2 HP, dan tetap bisa dipakai lagi kapan pun di hari yang sama |
+| Topologi | Bintang: satu HP jadi **tuan rumah** (host), HP lain (3–4 HP) **bergabung** satu per satu ke hotspot host. Host tetap menerima join berulang selama layar sinkron terbuka; tiap join = tukar snapshot penuh | Satu host melayani semua HP tanpa perlu sinkron antar-HP; tiap HP yang bergabung langsung mendapat gabungan semua data yang sudah masuk ke host |
 | Aturan konflik | Kunci `idUnik` (jika ada) fallback `qrPayload`; tamu baru digabung; `kehadiran=Ya` menang; `checkinAt` paling awal dipertahankan; field kosong diisi, field terisi tidak ditimpa | Sinkronisasi idempoten dan aman diulang; tidak ada data hadir yang hilang |
 | QR pairing | Berisi JSON `{type:"hadir_sync", v:1, ips:[...], port, token}`; semua IPv4 lokal non-loopback (hotspot diutamakan); token acak 128-bit per sesi | HP bisa punya Wi-Fi + hotspot sekaligus; klien mencoba tiap IP sehingga tidak perlu menebak antarmuka; token mencegah HP asing mengirim data |
 | Izin Android | Tambah `android.permission.INTERNET` | Wajib untuk socket lokal; izin normal tanpa prompt |
@@ -178,4 +178,5 @@ Keamanan & jaringan:
 - Android 16+ memiliki perlindungan jaringan lokal; izin `INTERNET` normal sudah cukup untuk target saat ini — perlu dicek saat uji di perangkat dengan Android terbaru.
 - Hotspot menguras baterai; sinkronisasi dilakukan berkala, bukan terus-menerus.
 - Sinkronisasi penuh mengirim semua tamu tiap join; untuk ribuan tamu tetap cepat di Wi-Fi lokal (ratusan KB), tidak perlu delta sync.
+- Untuk 3–4 HP: semua bergabung ke hotspot HP host dan masing-masing scan QR host. Host menggabungkan tiap kiriman dan membalas snapshot terbaru, jadi HP yang join belakangan langsung lengkap. HP yang join lebih awal tidak otomatis tahu data HP lain sampai ia scan QR host lagi; di akhir acara lakukan satu putaran join lagi dari semua HP (atau cukup host yang di-scan ulang) agar semua rekap sama.
 - `docs/` dan `AGENTS.md` perlu diperbarui setelah implementasi (schema v6, rute `/checkin` & `/sync`, izin `INTERNET`, layar baru).
