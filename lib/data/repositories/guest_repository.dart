@@ -33,9 +33,26 @@ class MergeResult {
     required this.updated,
     required this.unchanged,
   });
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is MergeResult &&
+          added == other.added &&
+          updated == other.updated &&
+          unchanged == other.unchanged;
+
+  @override
+  int get hashCode => Object.hash(added, updated, unchanged);
+
+  @override
+  String toString() =>
+      'MergeResult(added: $added, updated: $updated, unchanged: $unchanged)';
 }
 
 bool _kosong(String? s) => s == null || s.trim().isEmpty;
+
+String? _normalizeIdUnik(String? idUnik) => _kosong(idUnik) ? null : idUnik;
 
 bool _customFieldsKosong(String raw) {
   final trimmed = raw.trim();
@@ -211,17 +228,30 @@ class GuestRepository {
       var added = 0;
       var updated = 0;
       var unchanged = 0;
+
+      final existingRows = await _db.select(_db.guests).get();
+      final byIdUnik = <String, Guest>{};
+      final byQrPayload = <String, Guest>{};
+      for (final row in existingRows) {
+        final key = _normalizeIdUnik(row.idUnik);
+        if (key != null) byIdUnik[key] = row;
+        byQrPayload[row.qrPayload] = row;
+      }
+
       for (final inc in incoming) {
-        final existing = await _findExistingByIdUnikOrPayload(
-          inc.idUnik,
-          inc.qrPayload,
-        );
+        final incomingIdUnik = _normalizeIdUnik(inc.idUnik);
+        final existing =
+            (incomingIdUnik != null ? byIdUnik[incomingIdUnik] : null) ??
+            byQrPayload[inc.qrPayload];
         if (existing == null) {
           final incomingCf =
               inc.customFields == null || inc.customFields!.isEmpty
               ? '{}'
               : jsonEncode(inc.customFields);
-          await _db
+          final scanMs = inc.scannedAt.millisecondsSinceEpoch;
+          final createMs = inc.createdAt.millisecondsSinceEpoch;
+          final checkinMs = inc.checkinAt?.millisecondsSinceEpoch;
+          final id = await _db
               .into(_db.guests)
               .insert(
                 GuestsCompanion(
@@ -230,17 +260,33 @@ class GuestRepository {
                   instansi: Value(inc.instansi),
                   noMeja: Value(inc.noMeja),
                   kehadiran: Value(inc.kehadiran),
-                  idUnik: Value(inc.idUnik),
-                  checkinAt: Value(inc.checkinAt?.millisecondsSinceEpoch),
-                  scannedAt: Value(inc.scannedAt.millisecondsSinceEpoch),
-                  createdAt: Value(inc.createdAt.millisecondsSinceEpoch),
+                  idUnik: Value(incomingIdUnik),
+                  checkinAt: Value(checkinMs),
+                  scannedAt: Value(scanMs),
+                  createdAt: Value(createMs),
                   customFields: Value(incomingCf),
                 ),
               );
+          final inserted = Guest(
+            id: id,
+            qrPayload: inc.qrPayload,
+            nama: inc.nama,
+            instansi: inc.instansi,
+            noMeja: inc.noMeja,
+            kehadiran: inc.kehadiran,
+            scannedAt: scanMs,
+            createdAt: createMs,
+            customFields: incomingCf,
+            idUnik: incomingIdUnik,
+            checkinAt: checkinMs,
+          );
+          byQrPayload[inserted.qrPayload] = inserted;
+          if (incomingIdUnik != null) byIdUnik[incomingIdUnik] = inserted;
           added++;
           continue;
         }
 
+        final existingIdUnik = _normalizeIdUnik(existing.idUnik);
         final mergedNama = _kosong(existing.nama) && !_kosong(inc.nama)
             ? inc.nama
             : existing.nama;
@@ -265,7 +311,7 @@ class GuestRepository {
           existing.checkinAt,
           inc.checkinAt?.millisecondsSinceEpoch,
         );
-        final mergedIdUnik = existing.idUnik ?? inc.idUnik;
+        final mergedIdUnik = existingIdUnik ?? incomingIdUnik;
 
         final changed =
             mergedNama != existing.nama ||
@@ -292,6 +338,21 @@ class GuestRepository {
             idUnik: Value(mergedIdUnik),
           ),
         );
+        final merged = Guest(
+          id: existing.id,
+          qrPayload: existing.qrPayload,
+          nama: mergedNama,
+          instansi: mergedInstansi,
+          noMeja: mergedNoMeja,
+          kehadiran: mergedKehadiran,
+          scannedAt: existing.scannedAt,
+          createdAt: existing.createdAt,
+          customFields: mergedCustomFields,
+          idUnik: mergedIdUnik,
+          checkinAt: mergedCheckinAt,
+        );
+        byQrPayload[merged.qrPayload] = merged;
+        if (mergedIdUnik != null) byIdUnik[mergedIdUnik] = merged;
         updated++;
       }
       return MergeResult(added: added, updated: updated, unchanged: unchanged);

@@ -406,6 +406,97 @@ void main() {
       expect(result.unchanged, 1);
       expect(await repository.count(), 2);
     });
+
+    test('menormalkan idUnik kosong/whitespace menjadi null', () async {
+      const localQr = '{"id":"BLANK"}';
+      await seedGuest(
+        qrPayload: localQr,
+        nama: '',
+        scannedAt: 100,
+        idUnik: '   ',
+      );
+
+      final inserted = await repository.mergeGuests([
+        GuestModel(
+          id: 1,
+          qrPayload: '{"id":"BARU"}',
+          nama: 'Baru',
+          idUnik: ' \t ',
+          scannedAt: DateTime.fromMillisecondsSinceEpoch(200),
+          createdAt: DateTime.fromMillisecondsSinceEpoch(200),
+        ),
+        GuestModel(
+          id: 2,
+          qrPayload: localQr,
+          nama: 'Diisi',
+          scannedAt: DateTime.fromMillisecondsSinceEpoch(100),
+          createdAt: DateTime.fromMillisecondsSinceEpoch(100),
+        ),
+      ]);
+
+      expect(inserted.added, 1);
+      expect(inserted.updated, 1);
+      final rows = await repository.getAll();
+      expect(rows.length, 2);
+      expect(rows.every((g) => g.idUnik == null), isTrue);
+    });
+
+    test(
+      'batch: baris baru/update langsung dikenali incoming berikutnya',
+      () async {
+        const localQr = '{"id":"A"}';
+        await seedGuest(qrPayload: localQr, nama: '', scannedAt: 100);
+
+        DateTime at(int ms) => DateTime.fromMillisecondsSinceEpoch(ms);
+        final result = await repository.mergeGuests([
+          GuestModel(
+            id: 1,
+            qrPayload: localQr,
+            nama: 'Pertama',
+            idUnik: 'U-BATCH',
+            scannedAt: at(100),
+            createdAt: at(100),
+          ),
+          GuestModel(
+            id: 2,
+            qrPayload: '{"id":"B"}',
+            nama: 'Kedua',
+            idUnik: 'U-BATCH',
+            scannedAt: at(200),
+            createdAt: at(200),
+          ),
+          GuestModel(
+            id: 3,
+            qrPayload: '{"id":"C"}',
+            nama: 'Baru',
+            idUnik: 'U-NEW',
+            scannedAt: at(300),
+            createdAt: at(300),
+          ),
+          GuestModel(
+            id: 4,
+            qrPayload: '{"id":"C"}',
+            nama: 'Baru Lagi',
+            idUnik: 'U-NEW',
+            scannedAt: at(400),
+            createdAt: at(400),
+          ),
+        ]);
+
+        expect(result.added, 1);
+        expect(result.updated, 1);
+        expect(result.unchanged, 2);
+        expect(await repository.count(), 2);
+      },
+    );
+
+    test('MergeResult mendukung equality dan toString', () {
+      const a = MergeResult(added: 1, updated: 2, unchanged: 3);
+      const b = MergeResult(added: 1, updated: 2, unchanged: 3);
+      expect(a, b);
+      expect(a.hashCode, b.hashCode);
+      expect(a.toString(), contains('added: 1'));
+    });
   });
 
   group('upsertFromQr checkinAt', () {
