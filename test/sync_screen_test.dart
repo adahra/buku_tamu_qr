@@ -86,6 +86,7 @@ class _FakeSyncService implements SyncService {
   String? lastJoinQr;
   String? qrData;
   StreamController<MergeResult>? resultsController;
+  Completer<void>? startHostGate;
 
   @override
   Future<SyncHostSession> startHost({
@@ -93,6 +94,8 @@ class _FakeSyncService implements SyncService {
     InternetAddress? bindAddress,
   }) async {
     startHostCount++;
+    final gate = startHostGate;
+    if (gate != null) await gate.future;
     final effectiveIps = ipsOverride ?? ips;
     qrData = encodePairingQr(
       ips: effectiveIps,
@@ -229,6 +232,43 @@ void main() {
       expect(find.text(AppStrings.syncHostMode), findsOneWidget);
       expect(find.text(AppStrings.syncJoinMode), findsOneWidget);
       expect(service.stopCount, greaterThanOrEqualTo(1));
+    },
+  );
+
+  testWidgets(
+    'kembali saat startHost tertunda menghentikan sesi yang baru jadi',
+    (tester) async {
+      final gate = Completer<void>();
+      final service = _FakeSyncService()..startHostGate = gate;
+
+      await tester.pumpWidget(_app(service));
+
+      await tester.tap(find.text(AppStrings.syncHostChoose));
+      await tester.pump();
+      await tester.tap(find.text(AppStrings.syncStart));
+      await tester.pump();
+      expect(service.startHostCount, 1);
+
+      // Kembali ke pilihan sebelum startHost selesai.
+      await tester.tap(find.byIcon(Icons.arrow_back));
+      await tester.pump();
+      expect(find.text(AppStrings.syncHostMode), findsOneWidget);
+
+      // startHost baru selesai setelah layar meninggalkan mode host.
+      gate.complete();
+      await tester.pumpAndSettle();
+
+      expect(service.stopCount, greaterThanOrEqualTo(1));
+      expect(find.text(AppStrings.syncWaiting), findsNothing);
+      expect(find.byType(QrImageView), findsNothing);
+
+      // Masuk lagi ke mode Tuan Rumah: tombol Mulai tidak terkunci spinner.
+      await tester.tap(find.text(AppStrings.syncHostChoose));
+      await tester.pump();
+      final mulai = tester.widget<FilledButton>(
+        find.widgetWithText(FilledButton, AppStrings.syncStart),
+      );
+      expect(mulai.onPressed, isNotNull);
     },
   );
 

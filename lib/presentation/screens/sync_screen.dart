@@ -98,6 +98,7 @@ class _SyncScreenState extends ConsumerState<SyncScreen>
       _mode = _SyncMode.host;
       _hostError = null;
       _lastResult = null;
+      _startingHost = false;
     });
   }
 
@@ -153,7 +154,7 @@ class _SyncScreenState extends ConsumerState<SyncScreen>
     });
     try {
       final session = await ref.read(syncServiceProvider).startHost();
-      if (!mounted) {
+      if (!mounted || _mode != _SyncMode.host) {
         await session.stop();
         return;
       }
