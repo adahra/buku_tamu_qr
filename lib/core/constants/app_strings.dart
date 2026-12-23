@@ -216,6 +216,7 @@ class AppStrings {
       'pengaturan Bluetooth Android, lalu muat ulang.';
   static const printerRefresh = 'Muat ulang';
   static const requestPermission = 'Minta izin Bluetooth';
+
   static const paperWidthLabel = 'Lebar Kertas';
   static const testPrint = 'Cetak Halaman Uji';
   static const printBadge = 'Cetak badge';
@@ -224,4 +225,43 @@ class AppStrings {
   static const printNoPrinter =
       'Printer belum terhubung. Pasangkan printer Bluetooth lalu pilih di '
       'Pengaturan Printer.';
+
+  // Check-in Cepat
+  static const checkinTitle = 'Check-in';
+  static const checkinLabel = 'Check-in Cepat';
+  static const checkinCounterPrefix = 'Hadir ';
+  static const checkinHadir = 'Hadir';
+  static const checkinAlready = 'Sudah check-in';
+  static const checkinNotFound = 'Tamu tidak ditemukan';
+  static const checkinRegister = 'Daftarkan Tamu';
+  static const checkinContinue = 'Lanjut Scan';
+  static const checkinMejaPrefix = 'Meja ';
+  static const checkinStatusSeparator = ' • ';
+  static const checkinGuide = 'Arahkan QR code ke area scanning';
+  static const checkinPermissionRequired =
+      'Izin kamera diperlukan untuk scan QR';
+  static const checkinPermissionTitle = 'Izin kamera diperlukan';
+  static const checkinRequestPermission = 'Minta Izin Kamera';
+  static const checkinInvalidId = 'QR tidak valid: ID kosong';
+  static const checkinInvalidFormat = 'QR tidak valid: Format JSON salah';
+  static const checkinTorchOn = 'Matikan flash';
+  static const checkinTorchOff = 'Nyalakan flash';
+  static const checkinSwitchCamera = 'Ganti kamera';
+
+  // Sinkronisasi Data (P2P)
+  static const syncTitle = 'Sinkronisasi Data';
+  static const syncLabel = 'Sinkronisasi';
+  static const syncHostMode = 'Tuan Rumah';
+  static const syncJoinMode = 'Gabung';
+  static const syncHostInstructions =
+      'Nyalakan hotspot di HP ini, lalu minta HP satunya bergabung ke hotspot tersebut.';
+  static const syncStart = 'Mulai';
+  static const syncWaiting = 'Menunggu HP lain…';
+  static const syncStop = 'Hentikan';
+  static const syncScanQr = 'Scan QR Tuan Rumah';
+  static const syncResultPrefix = 'Tambah ';
+  static const syncResultUpdated = 'Perbarui ';
+  static const syncResultUnchanged = 'Tetap ';
+  static const syncFailed = 'Sinkronisasi Gagal';
+  static const syncTryAgain = 'Coba Lagi';
 }

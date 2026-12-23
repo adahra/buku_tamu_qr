@@ -617,10 +617,23 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => context.push('/scan'),
-        icon: const Icon(Icons.qr_code_scanner),
-        label: const Text('Scan QR'),
+      floatingActionButton: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          FloatingActionButton.extended(
+            heroTag: 'checkin_fab',
+            onPressed: () => context.push('/checkin'),
+            icon: const Icon(Icons.how_to_reg),
+            label: const Text(AppStrings.checkinTitle),
+          ),
+          const SizedBox(width: 12),
+          FloatingActionButton.extended(
+            heroTag: 'scan_fab',
+            onPressed: () => context.push('/scan'),
+            icon: const Icon(Icons.qr_code_scanner),
+            label: const Text('Scan QR'),
+          ),
+        ],
       ),
     );
   }

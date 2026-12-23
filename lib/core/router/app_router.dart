@@ -5,6 +5,7 @@ import 'package:hadir/domain/models/guest.dart';
 import 'package:hadir/domain/models/qr_payload.dart';
 import 'package:hadir/presentation/screens/home_screen.dart';
 import 'package:hadir/presentation/screens/scan_screen.dart';
+import 'package:hadir/presentation/screens/checkin_screen.dart';
 import 'package:hadir/presentation/screens/kiosk_screen.dart';
 import 'package:hadir/presentation/screens/form_screen.dart';
 import 'package:hadir/presentation/screens/import_screen.dart';
@@ -109,6 +110,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/scan',
         parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) => const ScanScreen(),
+      ),
+      GoRoute(
+        path: '/checkin',
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => const CheckinScreen(),
       ),
       GoRoute(
         path: '/kiosk',
