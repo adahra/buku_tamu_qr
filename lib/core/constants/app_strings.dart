@@ -251,10 +251,18 @@ class AppStrings {
   // Sinkronisasi Data (P2P)
   static const syncTitle = 'Sinkronisasi Data';
   static const syncLabel = 'Sinkronisasi';
+  static const syncSubtitle = 'Tukar data tamu antar HP lewat hotspot';
   static const syncHostMode = 'Tuan Rumah';
   static const syncJoinMode = 'Gabung';
+  static const syncHostDescription =
+      'Jadikan HP ini pusat data. Tunjukkan QR agar HP lain bisa bergabung.';
+  static const syncJoinDescription =
+      'Scan QR dari HP tuan rumah untuk menukar data tamu.';
+  static const syncHostChoose = 'Jadi Tuan Rumah';
+  static const syncJoinChoose = 'Mulai Gabung';
   static const syncHostInstructions =
       'Nyalakan hotspot di HP ini, lalu minta HP satunya bergabung ke hotspot tersebut.';
+  static const syncHostAddressLabel = 'Alamat untuk HP lain:';
   static const syncStart = 'Mulai';
   static const syncWaiting = 'Menunggu HP lain…';
   static const syncStop = 'Hentikan';
@@ -262,6 +270,8 @@ class AppStrings {
   static const syncResultPrefix = 'Tambah ';
   static const syncResultUpdated = 'Perbarui ';
   static const syncResultUnchanged = 'Tetap ';
+  static const syncSummarySeparator = ' · ';
   static const syncFailed = 'Sinkronisasi Gagal';
   static const syncTryAgain = 'Coba Lagi';
+  static const syncBackToChoice = 'Kembali ke pilihan';
 }

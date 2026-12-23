@@ -1,5 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.INTERNET" />
     <!-- Cetak ke printer thermal Bluetooth. Cakupan izin mengikuti versi Android:
          <= 11 (SDK 30) pakai BLUETOOTH/BLUETOOTH_ADMIN, 12+ (SDK 31) pakai
          BLUETOOTH_CONNECT/BLUETOOTH_SCAN. -->
