@@ -37,6 +37,7 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen>
   bool _torchOn = false;
   CheckInResult? _result;
   Timer? _autoContinueTimer;
+  bool _appPaused = false;
 
   @override
   void initState() {
@@ -50,13 +51,34 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen>
     switch (state) {
       case AppLifecycleState.paused:
       case AppLifecycleState.detached:
+        _appPaused = true;
+        _autoContinueTimer?.cancel();
+        _autoContinueTimer = null;
         controller?.stop();
         break;
       case AppLifecycleState.resumed:
-        if (_result == null) controller?.start();
+        _appPaused = false;
+        if (_result == null) {
+          unawaited(_startCameraSafely());
+        }
         break;
       default:
         break;
+    }
+  }
+
+  /// Starts the camera only when foregrounded, no result card is shown, and
+  /// the controller is neither running nor already starting.
+  Future<void> _startCameraSafely() async {
+    final c = controller;
+    if (c == null || _appPaused || _result != null) return;
+    if (c.value.isStarting || c.value.isRunning) return;
+    try {
+      await c.start();
+    } on MobileScannerException catch (e) {
+      debugPrint('CheckinScreen start skipped: ${e.errorCode}');
+    } catch (e) {
+      debugPrint('CheckinScreen start failed: $e');
     }
   }
 
@@ -115,16 +137,15 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen>
 
       if (result is CheckInSuccess || result is CheckInAlready) {
         _autoContinueTimer?.cancel();
-        _autoContinueTimer = Timer(
-          const Duration(seconds: 2),
-          () => unawaited(_resume()),
-        );
+        _autoContinueTimer = Timer(const Duration(seconds: 2), () {
+          if (!_appPaused) unawaited(_resume());
+        });
       }
     } catch (e) {
       debugPrint('CheckinScreen detect error: $e');
       _showError(AppStrings.checkinInvalidFormat);
       if (cameraStopped && mounted) {
-        await controller?.start();
+        await _startCameraSafely();
       }
     } finally {
       _isProcessing = false;
@@ -148,9 +169,10 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen>
   Future<void> _resume() async {
     _autoContinueTimer?.cancel();
     _autoContinueTimer = null;
-    if (!mounted) return;
+    if (!mounted || _appPaused) return;
+    // Clearing the result remounts MobileScanner, whose autoStart starts the
+    // camera exactly once. Do not call start() here as well.
     setState(() => _result = null);
-    await controller?.start();
   }
 
   void _onContinue() {

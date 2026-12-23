@@ -1,7 +1,10 @@
 // Widget tests for the quick check-in result card and screen.
 
+import 'dart:async';
+
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
@@ -15,22 +18,55 @@ import 'package:hadir/domain/models/qr_payload.dart';
 import 'package:hadir/presentation/screens/checkin_screen.dart';
 import 'package:hadir/presentation/widgets/checkin_result_card.dart';
 
-/// Minimal fake scanner controller that records start/stop calls.
+/// Fake scanner controller that records start/stop calls and models the
+/// in-flight start state so concurrent `start()` calls throw like the real
+/// controller.
 class _FakeScannerController extends MobileScannerController {
   int startCount = 0;
   int stopCount = 0;
+  int concurrentStartCount = 0;
+  Completer<void>? startGate;
+  bool _disposed = false;
+
+  @override
+  Future<void> dispose() async {
+    _disposed = true;
+    await super.dispose();
+  }
 
   @override
   Future<void> start({
     CameraFacing? cameraDirection,
     CameraLensType? cameraLensType,
   }) async {
+    if (_disposed) return;
+    if (value.isRunning) return;
+    if (value.isStarting) {
+      concurrentStartCount++;
+      throw const MobileScannerException(
+        errorCode: MobileScannerErrorCode.controllerInitializing,
+        errorDetails: MobileScannerErrorDetails(
+          message: 'Controller is already starting',
+        ),
+      );
+    }
+    value = value.copyWith(isStarting: true);
     startCount++;
+    final gate = startGate;
+    if (gate != null) await gate.future;
+    if (_disposed) return;
+    value = value.copyWith(
+      isStarting: false,
+      isRunning: true,
+      isInitialized: true,
+    );
   }
 
   @override
   Future<void> stop() async {
     stopCount++;
+    if (_disposed) return;
+    value = value.copyWith(isStarting: false, isRunning: false);
   }
 }
 
@@ -166,6 +202,16 @@ void main() {
     late AppDatabase db;
     late GuestRepository repo;
 
+    setUpAll(() {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(
+            const MethodChannel(
+              'dev.steenbakker.mobile_scanner/scanner/method',
+            ),
+            (call) async => null,
+          );
+    });
+
     setUp(() async {
       db = AppDatabase.forTesting(NativeDatabase.memory());
       repo = GuestRepository(db);
@@ -221,5 +267,129 @@ void main() {
         reason: 'camera should start on resume',
       );
     });
+
+    testWidgets(
+      'hasil check-in tampil dan auto-resume 2 dtk tanpa double start',
+      (tester) async {
+        final fakeController = _FakeScannerController();
+
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [guestRepositoryProvider.overrideWithValue(repo)],
+            child: MaterialApp(
+              home: CheckinScreen(
+                permissionRequester: _grantedPermission,
+                controllerFactory: () => fakeController,
+              ),
+            ),
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 100));
+        await tester.pump(const Duration(milliseconds: 100));
+
+        expect(find.byType(MobileScanner), findsOneWidget);
+        expect(fakeController.startCount, 1);
+        expect(fakeController.value.isRunning, isTrue);
+
+        final qrValue = QrPayload(
+          id: 'C1',
+          nama: 'Tamu Satu',
+          kehadiran: false,
+        ).toJson();
+        tester
+            .widget<MobileScanner>(find.byType(MobileScanner))
+            .onDetect!
+            .call(BarcodeCapture(barcodes: [Barcode(rawValue: qrValue)]));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 100));
+
+        expect(find.text('Tamu Satu'), findsOneWidget);
+        expect(find.textContaining('Hadir • '), findsOneWidget);
+        expect(find.byType(MobileScanner), findsNothing);
+
+        // Buat start dari auto-resume tetap in-flight saat MobileScanner
+        // mount ulang, sehingga double start akan melempar exception.
+        final gate = Completer<void>();
+        fakeController.startGate = gate;
+        final startsBeforeResume = fakeController.startCount;
+
+        await tester.pump(const Duration(seconds: 2));
+        await tester.pump();
+
+        expect(find.text('Tamu Satu'), findsNothing);
+        expect(find.byType(MobileScanner), findsOneWidget);
+        expect(fakeController.startCount, startsBeforeResume + 1);
+        expect(fakeController.concurrentStartCount, 0);
+
+        fakeController.startGate = null;
+        gate.complete();
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 10));
+        expect(fakeController.value.isRunning, isTrue);
+        expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets(
+      'timer auto-lanjut dibatalkan saat paused dan tidak menyalakan kamera',
+      (tester) async {
+        final fakeController = _FakeScannerController();
+
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [guestRepositoryProvider.overrideWithValue(repo)],
+            child: MaterialApp(
+              home: CheckinScreen(
+                permissionRequester: _grantedPermission,
+                controllerFactory: () => fakeController,
+              ),
+            ),
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 100));
+        await tester.pump(const Duration(milliseconds: 100));
+
+        final qrValue = QrPayload(
+          id: 'C1',
+          nama: 'Tamu Satu',
+          kehadiran: false,
+        ).toJson();
+        tester
+            .widget<MobileScanner>(find.byType(MobileScanner))
+            .onDetect!
+            .call(BarcodeCapture(barcodes: [Barcode(rawValue: qrValue)]));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(find.text('Tamu Satu'), findsOneWidget);
+        final startsAfterResult = fakeController.startCount;
+
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+        await tester.pump();
+
+        // Timer 2 dtk tidak boleh membawa hasil kembali / menyalakan kamera.
+        await tester.pump(const Duration(seconds: 3));
+        expect(find.text('Tamu Satu'), findsOneWidget);
+        expect(fakeController.startCount, startsAfterResult);
+        expect(fakeController.value.isRunning, isFalse);
+
+        // Resume saat kartu hasil masih tampil: kamera tetap tidak start.
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        );
+        await tester.pump();
+        expect(find.text('Tamu Satu'), findsOneWidget);
+        expect(fakeController.startCount, startsAfterResult);
+
+        // Lanjut Scan: kartu hilang dan kamera mulai sekali lewat autoStart.
+        await tester.tap(find.text('Lanjut Scan'));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 10));
+        expect(find.text('Tamu Satu'), findsNothing);
+        expect(find.byType(MobileScanner), findsOneWidget);
+        expect(fakeController.startCount, startsAfterResult + 1);
+        expect(fakeController.concurrentStartCount, 0);
+        expect(tester.takeException(), isNull);
+      },
+    );
   });
 }
