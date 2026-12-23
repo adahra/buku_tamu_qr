@@ -71,6 +71,9 @@ int? _earliest(int? a, int? b) {
   return a <= b ? a : b;
 }
 
+/// Key AppSettings untuk waktu sinkronisasi P2P terakhir (epoch ms).
+const String kLastSyncSettingKey = 'last_sync_at';
+
 class GuestRepository {
   final AppDatabase _db;
 

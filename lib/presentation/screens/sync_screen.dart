@@ -161,6 +161,7 @@ class _SyncScreenState extends ConsumerState<SyncScreen>
       _hostSub = session.results.listen((result) {
         if (!mounted) return;
         setState(() => _lastResult = result);
+        unawaited(_recordLastSync());
         ref.invalidateGuestLists();
       });
       setState(() {
@@ -247,6 +248,7 @@ class _SyncScreenState extends ConsumerState<SyncScreen>
       final result = await ref.read(syncServiceProvider).joinWithQr(rawValue);
       if (!mounted) return;
       setState(() => _joinResult = result);
+      unawaited(_recordLastSync());
       ref.invalidateGuestLists();
     } on SyncException catch (e) {
       if (!mounted) return;
@@ -268,6 +270,19 @@ class _SyncScreenState extends ConsumerState<SyncScreen>
       _joinError = null;
       _joinResult = null;
     });
+  }
+
+  Future<void> _recordLastSync() async {
+    try {
+      await ref
+          .read(guestRepositoryProvider)
+          .setSetting(
+            kLastSyncSettingKey,
+            DateTime.now().millisecondsSinceEpoch.toString(),
+          );
+    } catch (e) {
+      debugPrint('SyncScreen record last sync error: $e');
+    }
   }
 
   void _showError(String message) {
@@ -384,6 +399,8 @@ class _SyncScreenState extends ConsumerState<SyncScreen>
                   AppStrings.syncHostInstructions,
                   textAlign: TextAlign.center,
                 ),
+                SizedBox(height: 8),
+                Text(AppStrings.syncHostReminder, textAlign: TextAlign.center),
               ],
             ),
           ),

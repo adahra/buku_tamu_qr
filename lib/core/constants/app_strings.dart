@@ -271,6 +271,11 @@ class AppStrings {
   static const syncResultUpdated = 'Perbarui ';
   static const syncResultUnchanged = 'Tetap ';
   static const syncSummarySeparator = ' · ';
+  static const syncHostReminder =
+      'Sinkronkan tiap ±15 menit agar data tetap segar.';
+  static const syncLastPrefix = 'Sinkron terakhir: ';
+  static const syncNever = 'Belum pernah sinkron';
+  static const syncStaleSuffix = ' · waktunya sinkron';
   static const syncFailed = 'Sinkronisasi Gagal';
   static const syncTryAgain = 'Coba Lagi';
   static const syncBackToChoice = 'Kembali ke pilihan';

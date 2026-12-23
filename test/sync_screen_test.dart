@@ -3,6 +3,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -15,6 +16,7 @@ import 'package:hadir/core/constants/app_strings.dart';
 import 'package:hadir/core/providers.dart';
 import 'package:hadir/core/services/sync_service.dart';
 import 'package:hadir/core/utils/sync_protocol.dart';
+import 'package:hadir/data/database/app_database.dart';
 import 'package:hadir/data/repositories/guest_repository.dart';
 import 'package:hadir/presentation/screens/scan_screen.dart'
     show CameraControllerFactory, PermissionRequester;
@@ -139,13 +141,20 @@ final String _validPairingQr = encodePairingQr(
   token: 'test-token',
 );
 
+late AppDatabase _sharedDb;
+late GuestRepository _sharedRepo;
+
 Widget _app(
   _FakeSyncService service, {
   PermissionRequester? permissionRequester,
   CameraControllerFactory? controllerFactory,
+  GuestRepository? repo,
 }) {
   return ProviderScope(
-    overrides: [syncServiceProvider.overrideWithValue(service)],
+    overrides: [
+      syncServiceProvider.overrideWithValue(service),
+      guestRepositoryProvider.overrideWithValue(repo ?? _sharedRepo),
+    ],
     child: MaterialApp(
       home: SyncScreen(
         permissionRequester: permissionRequester,
@@ -169,6 +178,12 @@ void main() {
           const MethodChannel('dev.steenbakker.mobile_scanner/scanner/method'),
           (call) async => null,
         );
+    _sharedDb = AppDatabase.forTesting(NativeDatabase.memory());
+    _sharedRepo = GuestRepository(_sharedDb);
+  });
+
+  tearDownAll(() async {
+    await _sharedDb.close();
   });
 
   testWidgets('awal menampilkan pilihan Tuan Rumah dan Gabung', (tester) async {
@@ -198,6 +213,7 @@ void main() {
       await tester.pump();
 
       expect(find.textContaining('Nyalakan hotspot'), findsOneWidget);
+      expect(find.text(AppStrings.syncHostReminder), findsOneWidget);
       expect(find.text(AppStrings.syncStart), findsOneWidget);
       expect(
         service.startHostCount,
@@ -222,6 +238,11 @@ void main() {
       );
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 10));
+      await tester.scrollUntilVisible(
+        find.text('Tambah 1 · Perbarui 2 · Tetap 3'),
+        100,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.text('Tambah 1 · Perbarui 2 · Tetap 3'), findsOneWidget);
 
       // Tombol kembali ke pilihan menghentikan sesi host.
@@ -310,7 +331,6 @@ void main() {
       final service = _FakeSyncService(
         joinResult: const MergeResult(added: 1, updated: 2, unchanged: 3),
       );
-
       await tester.pumpWidget(
         _app(
           service,
@@ -334,6 +354,7 @@ void main() {
       expect(service.lastJoinQr, _validPairingQr);
       expect(find.byType(MobileScanner), findsNothing);
       expect(find.text('Tambah 1 · Perbarui 2 · Tetap 3'), findsOneWidget);
+      expect(await _sharedRepo.getSetting(kLastSyncSettingKey), isNotNull);
     },
   );
 

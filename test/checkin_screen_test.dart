@@ -330,6 +330,87 @@ void main() {
       },
     );
 
+    testWidgets('menampilkan Belum pernah sinkron bila belum ada data', (
+      tester,
+    ) async {
+      final fakeController = _FakeScannerController();
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [guestRepositoryProvider.overrideWithValue(repo)],
+          child: MaterialApp(
+            home: CheckinScreen(
+              permissionRequester: _grantedPermission,
+              controllerFactory: () => fakeController,
+            ),
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.pump(const Duration(milliseconds: 100));
+
+      expect(find.text('Belum pernah sinkron'), findsOneWidget);
+    });
+
+    testWidgets('menampilkan Sinkron terakhir HH:mm saat belum basi', (
+      tester,
+    ) async {
+      final fakeController = _FakeScannerController();
+      await repo.setSetting(
+        kLastSyncSettingKey,
+        DateTime.now()
+            .subtract(const Duration(minutes: 2))
+            .millisecondsSinceEpoch
+            .toString(),
+      );
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [guestRepositoryProvider.overrideWithValue(repo)],
+          child: MaterialApp(
+            home: CheckinScreen(
+              permissionRequester: _grantedPermission,
+              controllerFactory: () => fakeController,
+            ),
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.pump(const Duration(milliseconds: 100));
+
+      expect(find.textContaining('Sinkron terakhir: '), findsOneWidget);
+      expect(find.textContaining('waktunya sinkron'), findsNothing);
+    });
+
+    testWidgets('menampilkan pengingat saat sinkron terakhir > 15 menit', (
+      tester,
+    ) async {
+      final fakeController = _FakeScannerController();
+      await repo.setSetting(
+        kLastSyncSettingKey,
+        DateTime.now()
+            .subtract(const Duration(minutes: 20))
+            .millisecondsSinceEpoch
+            .toString(),
+      );
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [guestRepositoryProvider.overrideWithValue(repo)],
+          child: MaterialApp(
+            home: CheckinScreen(
+              permissionRequester: _grantedPermission,
+              controllerFactory: () => fakeController,
+            ),
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.pump(const Duration(milliseconds: 100));
+
+      expect(find.textContaining('waktunya sinkron'), findsOneWidget);
+    });
+
     testWidgets(
       'timer auto-lanjut dibatalkan saat paused dan tidak menyalakan kamera',
       (tester) async {

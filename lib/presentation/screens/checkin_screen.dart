@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -38,12 +39,31 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen>
   CheckInResult? _result;
   Timer? _autoContinueTimer;
   bool _appPaused = false;
+  DateTime? _lastSyncAt;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _requestPermissionAndInitialize();
+    unawaited(_loadLastSync());
+  }
+
+  Future<void> _loadLastSync() async {
+    try {
+      final raw = await ref
+          .read(guestRepositoryProvider)
+          .getSetting(kLastSyncSettingKey);
+      final ms = raw == null ? null : int.tryParse(raw);
+      if (!mounted) return;
+      setState(() {
+        _lastSyncAt = ms == null
+            ? null
+            : DateTime.fromMillisecondsSinceEpoch(ms);
+      });
+    } catch (e) {
+      debugPrint('CheckinScreen load last sync error: $e');
+    }
   }
 
   @override
@@ -255,6 +275,31 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen>
     );
   }
 
+  Widget _buildLastSyncChip() {
+    final last = _lastSyncAt;
+    final stale =
+        last == null ||
+        DateTime.now().difference(last) >= const Duration(minutes: 15);
+    final text = last == null
+        ? AppStrings.syncNever
+        : '${AppStrings.syncLastPrefix}${DateFormat('HH:mm').format(last)}'
+              '${stale ? AppStrings.syncStaleSuffix : ''}';
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      decoration: BoxDecoration(
+        color: Colors.black54,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Text(
+        text,
+        style: TextStyle(
+          color: stale ? Colors.amber.shade200 : Colors.white,
+          fontSize: 13,
+        ),
+      ),
+    );
+  }
+
   Widget _buildBody() {
     if (!_permissionGranted) {
       return Center(
@@ -321,6 +366,12 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen>
                   ),
                 ),
               ),
+            ),
+            Positioned(
+              top: 12,
+              left: 16,
+              right: 16,
+              child: Center(child: _buildLastSyncChip()),
             ),
           ],
         );
