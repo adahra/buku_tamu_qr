@@ -1,9 +1,58 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart';
 import 'package:hadir/core/models/filter_params.dart';
 import 'package:hadir/data/database/app_database.dart';
 import 'package:hadir/domain/models/guest.dart';
 import 'package:hadir/core/utils/backup_service.dart';
 import 'package:hadir/domain/models/qr_payload.dart';
+
+sealed class CheckInResult {}
+
+class CheckInSuccess extends CheckInResult {
+  final GuestModel guest;
+  CheckInSuccess(this.guest);
+}
+
+class CheckInAlready extends CheckInResult {
+  final GuestModel guest;
+  CheckInAlready(this.guest);
+}
+
+class CheckInNotFound extends CheckInResult {
+  final QrPayload payload;
+  CheckInNotFound(this.payload);
+}
+
+class MergeResult {
+  final int added;
+  final int updated;
+  final int unchanged;
+  const MergeResult({
+    required this.added,
+    required this.updated,
+    required this.unchanged,
+  });
+}
+
+bool _kosong(String? s) => s == null || s.trim().isEmpty;
+
+bool _customFieldsKosong(String raw) {
+  final trimmed = raw.trim();
+  if (trimmed.isEmpty || trimmed == '{}') return true;
+  try {
+    final decoded = jsonDecode(trimmed);
+    return decoded is Map && decoded.isEmpty;
+  } catch (_) {
+    return false;
+  }
+}
+
+int? _earliest(int? a, int? b) {
+  if (a == null) return b;
+  if (b == null) return a;
+  return a <= b ? a : b;
+}
 
 class GuestRepository {
   final AppDatabase _db;
@@ -45,25 +94,13 @@ class GuestRepository {
     final epochMs = now.millisecondsSinceEpoch;
     final qrJson = payload.toJson();
 
-    // 1. Coba dulu berdasarkan idUnik (jika ada) - ini adalah kunci dedup logis
-    final idUnik = payload.idUnik;
-    Guest? existingByIdUnik;
-    if (idUnik != null && idUnik.isNotEmpty) {
-      existingByIdUnik = await (_db.select(
-        _db.guests,
-      )..where((t) => t.idUnik.equals(idUnik))).getSingleOrNull();
-    }
-
-    // 2. Cari berdasarkan QR payload penuh (untuk data lama tanpa idUnik)
-    final existingByPayload = await (_db.select(
-      _db.guests,
-    )..where((t) => t.qrPayload.equals(qrJson))).getSingleOrNull();
-
-    // 3. Gunakan result: kalau ada idUnik dan ketemu pakai itu,
-    //    kalau gak ada pakai payload penuh (backward compatible)
-    final Guest? existing = existingByIdUnik ?? existingByPayload;
+    final Guest? existing = await _findExisting(payload);
 
     if (existing != null) {
+      final newKehadiran = payload.kehadiran ?? existing.kehadiran;
+      final newCheckinAt = (newKehadiran == true && existing.checkinAt == null)
+          ? epochMs
+          : existing.checkinAt;
       // Perbarui data lama (jika idUnik beda dari payload baru, tetap update scannedAt)
       await (_db.update(
         _db.guests,
@@ -73,8 +110,9 @@ class GuestRepository {
           nama: Value(payload.nama ?? existing.nama),
           instansi: Value(payload.instansi),
           noMeja: Value(payload.noMeja),
-          kehadiran: Value(payload.kehadiran ?? existing.kehadiran),
+          kehadiran: Value(newKehadiran),
           idUnik: Value(payload.idUnik ?? existing.idUnik),
+          checkinAt: Value(newCheckinAt),
           scannedAt: Value(epochMs),
         ),
       );
@@ -85,8 +123,11 @@ class GuestRepository {
           nama: payload.nama ?? existing.nama,
           instansi: payload.instansi,
           noMeja: payload.noMeja,
-          kehadiran: payload.kehadiran ?? existing.kehadiran,
+          kehadiran: newKehadiran,
           idUnik: payload.idUnik ?? existing.idUnik,
+          checkinAt: newCheckinAt == null
+              ? null
+              : DateTime.fromMillisecondsSinceEpoch(newCheckinAt),
           scannedAt: now,
           createdAt: DateTime.fromMillisecondsSinceEpoch(existing.createdAt),
         ),
@@ -95,6 +136,7 @@ class GuestRepository {
     }
 
     // Insert baru
+    final checkinAtMs = payload.kehadiran == true ? epochMs : null;
     final companion = GuestsCompanion(
       qrPayload: Value(qrJson),
       nama: Value(payload.nama ?? ''),
@@ -102,6 +144,7 @@ class GuestRepository {
       noMeja: Value(payload.noMeja),
       kehadiran: Value(payload.kehadiran),
       idUnik: Value(payload.idUnik),
+      checkinAt: Value(checkinAtMs),
       scannedAt: Value(epochMs),
       createdAt: Value(epochMs),
     );
@@ -117,11 +160,142 @@ class GuestRepository {
         noMeja: payload.noMeja,
         kehadiran: payload.kehadiran,
         idUnik: payload.idUnik,
+        checkinAt: checkinAtMs == null
+            ? null
+            : DateTime.fromMillisecondsSinceEpoch(checkinAtMs),
         scannedAt: now,
         createdAt: now,
       ),
       isDuplicate: false,
     );
+  }
+
+  Future<Guest?> _findExistingByIdUnikOrPayload(
+    String? idUnik,
+    String qrPayload,
+  ) async {
+    if (idUnik != null && idUnik.isNotEmpty) {
+      final byIdUnik = await (_db.select(
+        _db.guests,
+      )..where((t) => t.idUnik.equals(idUnik))).getSingleOrNull();
+      if (byIdUnik != null) return byIdUnik;
+    }
+    return (_db.select(
+      _db.guests,
+    )..where((t) => t.qrPayload.equals(qrPayload))).getSingleOrNull();
+  }
+
+  Future<Guest?> _findExisting(QrPayload payload) =>
+      _findExistingByIdUnikOrPayload(payload.idUnik, payload.toJson());
+
+  Future<CheckInResult> checkInByPayload(QrPayload payload) async {
+    final existing = await _findExisting(payload);
+    if (existing == null) return CheckInNotFound(payload);
+    if (existing.kehadiran == true) {
+      return CheckInAlready(GuestModel.fromDrift(existing));
+    }
+    final nowMs = DateTime.now().millisecondsSinceEpoch;
+    await (_db.update(
+      _db.guests,
+    )..where((t) => t.id.equals(existing.id))).write(
+      GuestsCompanion(kehadiran: const Value(true), checkinAt: Value(nowMs)),
+    );
+    final updated = await (_db.select(
+      _db.guests,
+    )..where((t) => t.id.equals(existing.id))).getSingle();
+    return CheckInSuccess(GuestModel.fromDrift(updated));
+  }
+
+  Future<MergeResult> mergeGuests(List<GuestModel> incoming) async {
+    return _db.transaction(() async {
+      var added = 0;
+      var updated = 0;
+      var unchanged = 0;
+      for (final inc in incoming) {
+        final existing = await _findExistingByIdUnikOrPayload(
+          inc.idUnik,
+          inc.qrPayload,
+        );
+        if (existing == null) {
+          final incomingCf =
+              inc.customFields == null || inc.customFields!.isEmpty
+              ? '{}'
+              : jsonEncode(inc.customFields);
+          await _db
+              .into(_db.guests)
+              .insert(
+                GuestsCompanion(
+                  qrPayload: Value(inc.qrPayload),
+                  nama: Value(inc.nama),
+                  instansi: Value(inc.instansi),
+                  noMeja: Value(inc.noMeja),
+                  kehadiran: Value(inc.kehadiran),
+                  idUnik: Value(inc.idUnik),
+                  checkinAt: Value(inc.checkinAt?.millisecondsSinceEpoch),
+                  scannedAt: Value(inc.scannedAt.millisecondsSinceEpoch),
+                  createdAt: Value(inc.createdAt.millisecondsSinceEpoch),
+                  customFields: Value(incomingCf),
+                ),
+              );
+          added++;
+          continue;
+        }
+
+        final mergedNama = _kosong(existing.nama) && !_kosong(inc.nama)
+            ? inc.nama
+            : existing.nama;
+        final mergedInstansi =
+            _kosong(existing.instansi) && !_kosong(inc.instansi)
+            ? inc.instansi
+            : existing.instansi;
+        final mergedNoMeja = _kosong(existing.noMeja) && !_kosong(inc.noMeja)
+            ? inc.noMeja
+            : existing.noMeja;
+        final incomingCfNonEmpty =
+            inc.customFields != null && inc.customFields!.isNotEmpty;
+        final mergedCustomFields =
+            _customFieldsKosong(existing.customFields) && incomingCfNonEmpty
+            ? jsonEncode(inc.customFields)
+            : existing.customFields;
+        final mergedKehadiran =
+            (inc.kehadiran == true && existing.kehadiran != true)
+            ? true
+            : existing.kehadiran;
+        final mergedCheckinAt = _earliest(
+          existing.checkinAt,
+          inc.checkinAt?.millisecondsSinceEpoch,
+        );
+        final mergedIdUnik = existing.idUnik ?? inc.idUnik;
+
+        final changed =
+            mergedNama != existing.nama ||
+            mergedInstansi != existing.instansi ||
+            mergedNoMeja != existing.noMeja ||
+            mergedCustomFields != existing.customFields ||
+            mergedKehadiran != existing.kehadiran ||
+            mergedCheckinAt != existing.checkinAt ||
+            mergedIdUnik != existing.idUnik;
+        if (!changed) {
+          unchanged++;
+          continue;
+        }
+        await (_db.update(
+          _db.guests,
+        )..where((t) => t.id.equals(existing.id))).write(
+          GuestsCompanion(
+            nama: Value(mergedNama),
+            instansi: Value(mergedInstansi),
+            noMeja: Value(mergedNoMeja),
+            customFields: Value(mergedCustomFields),
+            kehadiran: Value(mergedKehadiran),
+            checkinAt: Value(mergedCheckinAt),
+            idUnik: Value(mergedIdUnik),
+          ),
+        );
+        updated++;
+      }
+      return MergeResult(added: added, updated: updated, unchanged: unchanged);
+    });
   }
 
   Future<List<GuestModel>> getAll({int? limit, int? offset}) async {
@@ -294,13 +468,14 @@ class GuestRepository {
     final startOfWeek = startOfToday.subtract(
       Duration(days: startOfToday.weekday - DateTime.monday),
     );
+    final effectiveTs = CustomExpression<int>(
+      'COALESCE(${_db.guests.checkinAt.name}, ${_db.guests.scannedAt.name})',
+    );
 
     final todayQuery = _db.selectOnly(_db.guests)
       ..addColumns([_db.guests.id.count()])
       ..where(
-        _db.guests.scannedAt.isBiggerOrEqualValue(
-          startOfToday.millisecondsSinceEpoch,
-        ),
+        effectiveTs.isBiggerOrEqualValue(startOfToday.millisecondsSinceEpoch),
       );
     final todayResult = await todayQuery.getSingle();
     final todayCount = todayResult.read(_db.guests.id.count()) ?? 0;
@@ -308,9 +483,7 @@ class GuestRepository {
     final thisWeekQuery = _db.selectOnly(_db.guests)
       ..addColumns([_db.guests.id.count()])
       ..where(
-        _db.guests.scannedAt.isBiggerOrEqualValue(
-          startOfWeek.millisecondsSinceEpoch,
-        ),
+        effectiveTs.isBiggerOrEqualValue(startOfWeek.millisecondsSinceEpoch),
       );
     final thisWeekResult = await thisWeekQuery.getSingle();
     final thisWeekCount = thisWeekResult.read(_db.guests.id.count()) ?? 0;
@@ -368,16 +541,17 @@ class GuestRepository {
   /// Returns peak hour (0-23) with most scans, or null if no data
   Future<int?> getPeakHour() async {
     final query = _db.selectOnly(_db.guests)
-      ..addColumns([_db.guests.scannedAt])
+      ..addColumns([_db.guests.scannedAt, _db.guests.checkinAt])
       ..where(_db.guests.scannedAt.isNotNull());
     final rows = await query.get();
     if (rows.isEmpty) return null;
 
     final hourCounts = <int, int>{};
     for (final row in rows) {
-      final scannedAtMs = row.read(_db.guests.scannedAt);
-      if (scannedAtMs != null) {
-        final hour = DateTime.fromMillisecondsSinceEpoch(scannedAtMs).hour;
+      final effectiveMs =
+          row.read(_db.guests.checkinAt) ?? row.read(_db.guests.scannedAt);
+      if (effectiveMs != null) {
+        final hour = DateTime.fromMillisecondsSinceEpoch(effectiveMs).hour;
         hourCounts[hour] = (hourCounts[hour] ?? 0) + 1;
       }
     }
@@ -389,14 +563,15 @@ class GuestRepository {
   /// Useful for hourly timeline and peak hour analysis.
   Future<Map<int, int>> getHourlyScanCounts() async {
     final query = _db.selectOnly(_db.guests)
-      ..addColumns([_db.guests.scannedAt])
+      ..addColumns([_db.guests.scannedAt, _db.guests.checkinAt])
       ..where(_db.guests.scannedAt.isNotNull());
     final rows = await query.get();
     final hourCounts = <int, int>{};
     for (final row in rows) {
-      final scannedAtMs = row.read(_db.guests.scannedAt);
-      if (scannedAtMs != null) {
-        final hour = DateTime.fromMillisecondsSinceEpoch(scannedAtMs).hour;
+      final effectiveMs =
+          row.read(_db.guests.checkinAt) ?? row.read(_db.guests.scannedAt);
+      if (effectiveMs != null) {
+        final hour = DateTime.fromMillisecondsSinceEpoch(effectiveMs).hour;
         hourCounts[hour] = (hourCounts[hour] ?? 0) + 1;
       }
     }
