@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hadir/core/services/file_service.dart';
+import 'package:hadir/core/services/sync_service.dart';
 import 'package:flutter_riverpod/legacy.dart';
 import 'package:hadir/core/models/badge_config.dart';
 import 'package:hadir/core/models/filter_params.dart';
@@ -20,6 +21,10 @@ final databaseProvider = Provider<AppDatabase>((ref) {
 final guestRepositoryProvider = Provider<GuestRepository>((ref) {
   final db = ref.watch(databaseProvider);
   return GuestRepository(db);
+});
+
+final syncServiceProvider = Provider<SyncService>((ref) {
+  return SyncService(ref.watch(guestRepositoryProvider));
 });
 
 /// State provider for badge configuration.
