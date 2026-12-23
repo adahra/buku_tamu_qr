@@ -1,11 +1,15 @@
 // Database migration tests
 
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:hadir/data/database/app_database.dart';
 
 class _TestExecutorUser extends QueryExecutorUser {
+  _TestExecutorUser([this.schemaVersion = 1]);
+
   @override
   Future<void> beforeOpen(
     QueryExecutor executor,
@@ -13,7 +17,7 @@ class _TestExecutorUser extends QueryExecutorUser {
   ) async {}
 
   @override
-  int get schemaVersion => 1;
+  final int schemaVersion;
 }
 
 void main() {
@@ -132,6 +136,68 @@ void main() {
       expect(database.schemaVersion, 6);
       await database.close();
     });
+
+    test(
+      'onUpgrade v5->v6 adds checkin_at and preserves existing data',
+      () async {
+        final dir = await Directory.systemTemp.createTemp(
+          'hadir_migration_v5_v6',
+        );
+        final file = File('${dir.path}/v5.db');
+        try {
+          // Build a v5 database on disk and stamp user_version = 5.
+          final raw = NativeDatabase(file);
+          await raw.ensureOpen(_TestExecutorUser(5));
+          await raw.runCustom(
+            'CREATE TABLE guests ('
+            'id INTEGER PRIMARY KEY AUTOINCREMENT,'
+            'qr_payload TEXT UNIQUE NOT NULL,'
+            'nama TEXT NOT NULL,'
+            'instansi TEXT,'
+            'no_meja TEXT,'
+            'kehadiran INTEGER,'
+            'scanned_at INTEGER NOT NULL,'
+            'created_at INTEGER NOT NULL,'
+            'custom_fields TEXT NOT NULL DEFAULT \'{}\','
+            'id_unik TEXT'
+            ')',
+          );
+          await raw.runCustom(
+            'CREATE TABLE app_settings ('
+            'key TEXT PRIMARY KEY NOT NULL,'
+            'value TEXT NOT NULL'
+            ')',
+          );
+          await raw.runCustom(
+            'INSERT INTO guests (qr_payload, nama, instansi, no_meja, '
+            'kehadiran, scanned_at, created_at, custom_fields, id_unik) VALUES '
+            '(\'{"id":"TAMU-001"}\', \'Budi\', \'PT ABC\', \'5\', 1, '
+            '1000, 900, \'{}\', \'UNIK-1\')',
+          );
+          await raw.close();
+
+          // Opening with AppDatabase (schemaVersion 6) runs onUpgrade(5->6).
+          final database = AppDatabase.forTesting(NativeDatabase(file));
+          final guest = await database.select(database.guests).getSingle();
+          expect(database.schemaVersion, 6);
+          expect(guest.nama, 'Budi');
+          expect(guest.instansi, 'PT ABC');
+          expect(guest.idUnik, 'UNIK-1');
+          expect(guest.checkinAt, equals(null));
+
+          final columns = await database
+              .customSelect('PRAGMA table_info(guests)')
+              .get();
+          expect(
+            columns.any((row) => row.read<String>('name') == 'checkin_at'),
+            isTrue,
+          );
+          await database.close();
+        } finally {
+          await dir.delete(recursive: true);
+        }
+      },
+    );
   });
 
   group('Database Migration v1->v2', () {
