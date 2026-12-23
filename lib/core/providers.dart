@@ -107,8 +107,10 @@ final hourlyScanCountProvider = FutureProvider<Map<int, int>>((ref) async {
 /// Extension on WidgetRef to invalidate all guest-related list providers.
 extension GuestProviders on WidgetRef {
   void invalidateGuestLists() {
-    invalidate(filteredGuestListProvider);
-    invalidate(filteredGuestCountProvider);
+    final params = read(filterParamsProvider);
+    final listParams = params.copyWith(limit: 20, offset: 0);
+    invalidate(filteredGuestListProvider(listParams));
+    invalidate(filteredGuestCountProvider(params));
     invalidate(guestListProvider);
     invalidate(statsProvider);
     invalidate(statsByInstansiProvider);

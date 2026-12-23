@@ -111,8 +111,10 @@ class GuestListView extends ConsumerWidget {
             final repo = ref.read(guestRepositoryProvider);
             try {
               await repo.deleteById(guest.id);
-              ref.invalidate(filteredGuestListProvider);
-              ref.invalidate(filteredGuestCountProvider);
+              final params = ref.read(filterParamsProvider);
+              final listParams = params.copyWith(limit: 20, offset: 0);
+              ref.invalidate(filteredGuestListProvider(listParams));
+              ref.invalidate(filteredGuestCountProvider(params));
               ref.invalidate(guestListProvider);
               if (context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
