@@ -421,6 +421,60 @@ void main() {
     );
   }, timeout: const Timeout(Duration(seconds: 10)));
 
+  test('method/path selain POST /sync dibalas 404 tanpa mengubah DB', () async {
+    await seedGuest(
+      dbA,
+      qrPayload: qrTamu1,
+      nama: 'Tamu Satu',
+      kehadiran: true,
+      checkinAt: 1000,
+      scannedAt: 500,
+      createdAt: 400,
+      idUnik: 'U1',
+    );
+    await seedGuest(
+      dbB,
+      qrPayload: qrTamu2,
+      nama: 'Tamu Dua',
+      kehadiran: true,
+      checkinAt: 2000,
+      scannedAt: 1500,
+      createdAt: 1400,
+      idUnik: 'U2',
+    );
+    final host = makeService(repoA);
+    final session = await host.startHost(
+      ipsOverride: ['127.0.0.1'],
+      bindAddress: InternetAddress.loopbackIPv4,
+    );
+    final token = decodePairingQr(session.qrData).token;
+    final payload = encodeSyncPayload(await repoB.getAll());
+    final client = HttpClient()..connectionTimeout = const Duration(seconds: 2);
+    try {
+      final getRequest = await client.getUrl(
+        Uri.parse('http://127.0.0.1:${session.port}/sync'),
+      );
+      getRequest.headers.set('X-Sync-Token', token);
+      final getResponse = await getRequest.close();
+      await getResponse.drain<void>();
+      expect(getResponse.statusCode, 404);
+
+      final postRequest = await client.postUrl(
+        Uri.parse('http://127.0.0.1:${session.port}/other'),
+      );
+      postRequest.headers.set('X-Sync-Token', token);
+      postRequest.headers.contentType = ContentType.json;
+      postRequest.write(payload);
+      final postResponse = await postRequest.close();
+      await postResponse.drain<void>();
+      expect(postResponse.statusCode, 404);
+    } finally {
+      client.close(force: true);
+    }
+    expect(await repoA.count(), 1);
+    expect((await repoA.getAll()).single.idUnik, 'U1');
+  }, timeout: const Timeout(Duration(seconds: 10)));
+
   test('payload rusak dibalas 400 dan body > 10 MB dibalas 413', () async {
     await seedGuest(
       dbA,

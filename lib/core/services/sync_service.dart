@@ -229,7 +229,7 @@ class SyncService {
       }
       if (request.method != 'POST') {
         await request.drain<void>();
-        await _sendJson(request.response, 405, {'error': 'method'});
+        await _sendJson(request.response, 404, {'error': 'not_found'});
         return;
       }
 
