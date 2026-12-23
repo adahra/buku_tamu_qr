@@ -515,4 +515,55 @@ void main() {
     }
     expect(await repoA.count(), 1);
   }, timeout: const Timeout(Duration(seconds: 10)));
+
+  test('payload sinkron terenkripsi di jaringan (bukan plaintext)', () async {
+    await seedGuest(
+      dbA,
+      qrPayload: qrTamu1,
+      nama: 'Tamu Satu',
+      kehadiran: true,
+      checkinAt: 1000,
+      scannedAt: 500,
+      createdAt: 400,
+      idUnik: 'U1',
+    );
+    final host = makeService(repoA);
+    final session = await host.startHost(
+      ipsOverride: ['127.0.0.1'],
+      bindAddress: InternetAddress.loopbackIPv4,
+    );
+    final token = decodePairingQr(session.qrData).token;
+    final client = HttpClient()..connectionTimeout = const Duration(seconds: 2);
+    try {
+      final request = await client.postUrl(
+        Uri.parse('http://127.0.0.1:${session.port}/sync'),
+      );
+      request.headers.set('X-Sync-Token', token);
+      request.headers.contentType = ContentType.json;
+      request.write(encodeEncryptedSyncPayload(await repoB.getAll(), token));
+      final response = await request.close();
+      final body = await response.transform(utf8.decoder).join();
+
+      expect(response.statusCode, 200);
+      expect(body.startsWith('hadir_sync_enc:v1:'), isTrue);
+      expect(body.contains('Tamu Satu'), isFalse);
+      final decoded = decodeEncryptedSyncPayload(body, token);
+      expect(decoded.map((g) => g.idUnik), contains('U1'));
+
+      // Plaintext dengan token valid kini ditolak.
+      final plainRequest = await client.postUrl(
+        Uri.parse('http://127.0.0.1:${session.port}/sync'),
+      );
+      plainRequest.headers.set('X-Sync-Token', token);
+      plainRequest.headers.contentType = ContentType.json;
+      plainRequest.write(encodeSyncPayload(await repoB.getAll()));
+      final plainResponse = await plainRequest.close();
+      await plainResponse.drain<void>();
+      expect(plainResponse.statusCode, 400);
+    } finally {
+      client.close(force: true);
+      await session.stop();
+      await host.stop();
+    }
+  }, timeout: const Timeout(Duration(seconds: 10)));
 }

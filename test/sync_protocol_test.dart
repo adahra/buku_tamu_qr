@@ -317,4 +317,55 @@ void main() {
       expect(() => decodePairingQr(raw), throwsFormatException);
     });
   });
+
+  group('enkripsi payload sinkron', () {
+    test('roundtrip terenkripsi mempertahankan semua tamu', () {
+      final guests = [
+        guest(checkinAt: DateTime.fromMillisecondsSinceEpoch(1700000123456)),
+      ];
+      const token = 'token-sesi-rahasia-123';
+
+      final body = encodeEncryptedSyncPayload(guests, token);
+      expect(body.startsWith('hadir_sync_enc:v1:'), isTrue);
+      expect(body.contains('Budi'), isFalse);
+      expect(body.contains('hadir_sync"'), isFalse);
+
+      final decoded = decodeEncryptedSyncPayload(body, token);
+      expect(decoded, hasLength(1));
+      expect(decoded.single.nama, 'Budi');
+      expect(decoded.single.checkinAt, guests.single.checkinAt);
+    });
+
+    test('token salah atau cipher diubah ditolak dengan FormatException', () {
+      final body = encodeEncryptedSyncPayload([guest()], 'token-benar');
+      expect(
+        () => decodeEncryptedSyncPayload(body, 'token-salah'),
+        throwsFormatException,
+      );
+
+      final parts = body.split(':');
+      final tampered =
+          '${parts[0]}:${parts[1]}:${parts[2]}:${parts[3].substring(0, parts[3].length - 4)}AAAA';
+      expect(
+        () => decodeEncryptedSyncPayload(tampered, 'token-benar'),
+        throwsFormatException,
+      );
+    });
+
+    test('body plaintext atau format asing ditolak', () {
+      final plain = encodeSyncPayload([guest()]);
+      expect(
+        () => decodeEncryptedSyncPayload(plain, 'token'),
+        throwsFormatException,
+      );
+      expect(
+        () => decryptSyncPayload('bukan format', 'token'),
+        throwsFormatException,
+      );
+      expect(
+        () => decryptSyncPayload('hadir_sync_enc:v2:a:b', 'token'),
+        throwsFormatException,
+      );
+    });
+  });
 }

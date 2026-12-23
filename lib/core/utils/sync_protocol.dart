@@ -1,4 +1,7 @@
 import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:encrypt/encrypt.dart' as enc;
 
 import 'package:hadir/domain/models/guest.dart';
 
@@ -249,3 +252,63 @@ PairingInfo decodePairingQr(String raw) {
   }
   return PairingInfo(ips: ips, port: port, token: token);
 }
+
+// ---------------------------------------------------------------------------
+// Enkripsi payload sinkron (AES-256-CBC) dengan kunci turunan token sesi.
+
+const String _encPrefix = 'hadir_sync_enc';
+const String _encVersion = 'v1';
+
+enc.Key _deriveKey(String token) {
+  final bytes = utf8.encode(token);
+  if (bytes.isEmpty) {
+    throw const FormatException('Token sinkron kosong');
+  }
+  final out = Uint8List(32);
+  for (var i = 0; i < out.length; i++) {
+    out[i] = bytes[i % bytes.length];
+  }
+  return enc.Key(out);
+}
+
+/// Mengenkripsi [plainText] dengan AES-256-CBC dan kunci turunan [token].
+/// Format keluaran: `hadir_sync_enc:v1:<ivBase64>:<cipherBase64>`.
+String encryptSyncPayload(String plainText, String token) {
+  final iv = enc.IV.fromSecureRandom(16);
+  final encrypter = enc.Encrypter(
+    enc.AES(_deriveKey(token), mode: enc.AESMode.cbc),
+  );
+  final encrypted = encrypter.encrypt(plainText, iv: iv);
+  return '$_encPrefix:$_encVersion:${iv.base64}:${encrypted.base64}';
+}
+
+/// Mendekripsi payload hasil [encryptSyncPayload] memakai [token].
+/// Melempar [FormatException] bila format salah atau token tidak cocok.
+String decryptSyncPayload(String body, String token) {
+  final parts = body.trim().split(':');
+  if (parts.length != 4 || parts[0] != _encPrefix || parts[1] != _encVersion) {
+    throw const FormatException('Format payload sinkron tidak dikenal');
+  }
+  try {
+    final iv = enc.IV.fromBase64(parts[2]);
+    final encrypted = enc.Encrypted.fromBase64(parts[3]);
+    final encrypter = enc.Encrypter(
+      enc.AES(_deriveKey(token), mode: enc.AESMode.cbc),
+    );
+    return encrypter.decrypt(encrypted, iv: iv);
+  } on FormatException {
+    rethrow;
+  } catch (_) {
+    throw const FormatException(
+      'Payload sinkron tidak bisa didekripsi (token tidak cocok)',
+    );
+  }
+}
+
+/// Encode daftar tamu lalu enkripsi dengan [token].
+String encodeEncryptedSyncPayload(Iterable<GuestModel> guests, String token) =>
+    encryptSyncPayload(encodeSyncPayload(guests), token);
+
+/// Dekripsi payload sinkron lalu decode daftar tamu.
+List<GuestModel> decodeEncryptedSyncPayload(String body, String token) =>
+    decodeSyncPayload(decryptSyncPayload(body, token));

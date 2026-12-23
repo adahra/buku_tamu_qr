@@ -136,7 +136,10 @@ class SyncService {
       throw SyncException(e.message);
     }
 
-    final payload = encodeSyncPayload(await _repo.getAll());
+    final payload = encodeEncryptedSyncPayload(
+      await _repo.getAll(),
+      info.token,
+    );
     Object? lastError;
 
     for (final ip in info.ips) {
@@ -170,7 +173,7 @@ class SyncService {
       if (exchange.status == 200) {
         final List<GuestModel> incoming;
         try {
-          incoming = decodeSyncPayload(exchange.body);
+          incoming = decodeEncryptedSyncPayload(exchange.body, info.token);
         } on FormatException catch (e) {
           throw SyncException(e.message);
         }
@@ -256,7 +259,7 @@ class SyncService {
 
       final List<GuestModel> incoming;
       try {
-        incoming = decodeSyncPayload(body);
+        incoming = decodeEncryptedSyncPayload(body, state.token);
       } on FormatException catch (e) {
         await _sendJson(request.response, 400, {
           'error': 'payload',
@@ -271,7 +274,7 @@ class SyncService {
 
       request.response.statusCode = 200;
       request.response.headers.contentType = ContentType.json;
-      request.response.write(encodeSyncPayload(snapshot));
+      request.response.write(encodeEncryptedSyncPayload(snapshot, state.token));
       await request.response.close();
     } catch (e, st) {
       debugPrint('SyncService: error menangani request: $e\n$st');
