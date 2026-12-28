@@ -1,0 +1,92 @@
+{
+  "nodes": [
+    {"id":"file:lib/presentation/screens/csv_convert_screen.dart","type":"file","label":"csv_convert_screen.dart","path":"lib/presentation/screens/csv_convert_screen.dart","language":"dart","sizeLines":334,"summary":"CSV import and format conversion screen with column mapping and preview.","tags":["screen","csv","import"],"complexity":"complex"},
+    {"id":"class:lib/presentation/screens/csv_convert_screen.dart:CsvConvertScreen","type":"class","label":"CsvConvertScreen","path":"lib/presentation/screens/csv_convert_screen.dart","name":"CsvConvertScreen","summary":"ConsumerStatefulWidget hosting the CSV convert UI.","tags":["screen","widget"],"complexity":"simple"},
+    {"id":"class:lib/presentation/screens/csv_convert_screen.dart:_CsvConvertScreenState","type":"class","label":"_CsvConvertScreenState","path":"lib/presentation/screens/csv_convert_screen.dart","name":"_CsvConvertScreenState","summary":"State managing CSV source, output columns, format, and preview.","tags":["screen","state"],"complexity":"complex"},
+
+    {"id":"file:lib/presentation/screens/form_screen.dart","type":"file","label":"form_screen.dart","path":"lib/presentation/screens/form_screen.dart","language":"dart","sizeLines":145,"summary":"Guest entry form prefilled from a QR payload with validation and save.","tags":["screen","form","guest"],"complexity":"moderate"},
+    {"id":"class:lib/presentation/screens/form_screen.dart:FormScreen","type":"class","label":"FormScreen","path":"lib/presentation/screens/form_screen.dart","name":"FormScreen","summary":"ConsumerStatefulWidget for creating or editing a guest record.","tags":["screen","widget"],"complexity":"simple"},
+    {"id":"class:lib/presentation/screens/form_screen.dart:_FormScreenState","type":"class","label":"_FormScreenState","path":"lib/presentation/screens/form_screen.dart","name":"_FormScreenState","summary":"Form state with validation, save, and kiosk mode support.","tags":["screen","state"],"complexity":"moderate"},
+
+    {"id":"file:lib/presentation/screens/guest_detail_screen.dart","type":"file","label":"guest_detail_screen.dart","path":"lib/presentation/screens/guest_detail_screen.dart","language":"dart","sizeLines":260,"summary":"Guest detail view with QR display and badge printing.","tags":["screen","guest","detail"],"complexity":"moderate"},
+    {"id":"class:lib/presentation/screens/guest_detail_screen.dart:GuestDetailScreen","type":"class","label":"GuestDetailScreen","path":"lib/presentation/screens/guest_detail_screen.dart","name":"GuestDetailScreen","summary":"ConsumerStatefulWidget showing one guest's details.","tags":["screen","widget"],"complexity":"simple"},
+    {"id":"class:lib/presentation/screens/guest_detail_screen.dart:_GuestDetailScreenState","type":"class","label":"_GuestDetailScreenState","path":"lib/presentation/screens/guest_detail_screen.dart","name":"_GuestDetailScreenState","summary":"State handling print actions and guest data display.","tags":["screen","state"],"complexity":"moderate"},
+    {"id":"class:lib/presentation/screens/guest_detail_screen.dart:_DetailRow","type":"class","label":"_DetailRow","path":"lib/presentation/screens/guest_detail_screen.dart","name":"_DetailRow","summary":"Small read-only row widget rendering one detail field with label and value.","tags":["widget","row"],"complexity":"simple"},
+
+    {"id":"file:lib/presentation/screens/help_screen.dart","type":"file","label":"help_screen.dart","path":"lib/presentation/screens/help_screen.dart","language":"dart","sizeLines":155,"summary":"Offline FAQ and app info screen with a shareable changelog link.","tags":["screen","help","faq"],"complexity":"simple"},
+    {"id":"class:lib/presentation/screens/help_screen.dart:HelpScreen","type":"class","label":"HelpScreen","path":"lib/presentation/screens/help_screen.dart","name":"HelpScreen","summary":"ConsumerWidget rendering feature FAQs and app version info.","tags":["screen","widget"],"complexity":"simple"},
+
+    {"id":"file:lib/presentation/screens/home_screen.dart","type":"file","label":"home_screen.dart","path":"lib/presentation/screens/home_screen.dart","language":"dart","sizeLines":722,"summary":"Guest grid and list view with search, filtering, selection, and pagination.","tags":["screen","home","guests"],"complexity":"complex"},
+    {"id":"class:lib/presentation/screens/home_screen.dart:HomeScreen","type":"class","label":"HomeScreen","path":"lib/presentation/screens/home_screen.dart","name":"HomeScreen","summary":"ConsumerStatefulWidget hosting the guest list UI.","tags":["screen","widget"],"complexity":"simple"},
+    {"id":"class:lib/presentation/screens/home_screen.dart:_HomeScreenState","type":"class","label":"_HomeScreenState","path":"lib/presentation/screens/home_screen.dart","name":"_HomeScreenState","summary":"State for search, scroll pagination, selection, and deletion.","tags":["screen","state"],"complexity":"complex"},
+
+    {"id":"file:lib/presentation/screens/import_screen.dart","type":"file","label":"import_screen.dart","path":"lib/presentation/screens/import_screen.dart","language":"dart","sizeLines":279,"summary":"CSV import screen with parsing, duplicate detection, and PDF export.","tags":["screen","csv","import"],"complexity":"complex"},
+    {"id":"class:lib/presentation/screens/import_screen.dart:ImportScreen","type":"class","label":"ImportScreen","path":"lib/presentation/screens/import_screen.dart","name":"ImportScreen","summary":"ConsumerStatefulWidget hosting the CSV import UI.","tags":["screen","widget"],"complexity":"simple"},
+    {"id":"class:lib/presentation/screens/import_screen.dart:_ImportScreenState","type":"class","label":"_ImportScreenState","path":"lib/presentation/screens/import_screen.dart","name":"_ImportScreenState","summary":"State managing parsed payloads, errors, duplicates, and import progress.","tags":["screen","state"],"complexity":"complex"},
+
+    {"id":"file:lib/presentation/screens/kiosk_screen.dart","type":"file","label":"kiosk_screen.dart","path":"lib/presentation/screens/kiosk_screen.dart","language":"dart","sizeLines":360,"summary":"Kiosk-mode check-in screen with camera scanner and lifecycle handling.","tags":["screen","kiosk","scanner"],"complexity":"complex"},
+    {"id":"class:lib/presentation/screens/kiosk_screen.dart:KioskScreen","type":"class","label":"KioskScreen","path":"lib/presentation/screens/kiosk_screen.dart","name":"KioskScreen","summary":"Stateful widget for kiosk-mode QR check-in.","tags":["screen","scanner"],"complexity":"complex"},
+    {"id":"class:lib/presentation/screens/kiosk_screen.dart:_KioskScreenState","type":"class","label":"_KioskScreenState","path":"lib/presentation/screens/kiosk_screen.dart","name":"_KioskScreenState","summary":"State for scanner lifecycle, permission requests, and torch control.","tags":["screen","state"],"complexity":"complex"},
+    {"id":"class:lib/presentation/screens/kiosk_screen.dart:_KioskOverlay","type":"class","label":"_KioskOverlay","path":"lib/presentation/screens/kiosk_screen.dart","name":"_KioskOverlay","summary":"Camera overlay UI drawn on top of the kiosk scanner.","tags":["widget","overlay"],"complexity":"simple"},
+    {"id":"class:lib/presentation/screens/kiosk_screen.dart:_CornerPainter","type":"class","label":"_CornerPainter","path":"lib/presentation/screens/kiosk_screen.dart","name":"_CornerPainter","summary":"Custom painter drawing scanner corner indicators on the overlay.","tags":["widget","painter"],"complexity":"simple"},
+
+    {"id":"file:lib/presentation/screens/main_navigation_screen.dart","type":"file","label":"main_navigation_screen.dart","path":"lib/presentation/screens/main_navigation_screen.dart","language":"dart","sizeLines":93,"summary":"Shell with navigation rail and go_router nested branch navigation.","tags":["screen","navigation","shell"],"complexity":"moderate"},
+    {"id":"class:lib/presentation/screens/main_navigation_screen.dart:MainNavigationScreen","type":"class","label":"MainNavigationScreen","path":"lib/presentation/screens/main_navigation_screen.dart","name":"MainNavigationScreen","summary":"ConsumerStatefulWidget rendering the navigation rail and nested navigator.","tags":["screen","widget"],"complexity":"simple"},
+    {"id":"class:lib/presentation/screens/main_navigation_screen.dart:_MainNavigationScreenState","type":"class","label":"_MainNavigationScreenState","path":"lib/presentation/screens/main_navigation_screen.dart","name":"_MainNavigationScreenState","summary":"State handling rail tab selection and go_branch navigation.","tags":["screen","state"],"complexity":"moderate"},
+
+    {"id":"file:lib/presentation/screens/more_screen.dart","type":"file","label":"more_screen.dart","path":"lib/presentation/screens/more_screen.dart","language":"dart","sizeLines":366,"summary":"Settings menu for CSV export, backup, app info, and sharing.","tags":["screen","settings","menu"],"complexity":"moderate"},
+    {"id":"class:lib/presentation/screens/more_screen.dart:MoreScreen","type":"class","label":"MoreScreen","path":"lib/presentation/screens/more_screen.dart","name":"MoreScreen","summary":"ConsumerWidget rendering the more tab list of actions.","tags":["screen","widget"],"complexity":"simple"},
+
+    {"id":"file:lib/presentation/screens/pdf_card_extract_screen.dart","type":"file","label":"pdf_card_extract_screen.dart","path":"lib/presentation/screens/pdf_card_extract_screen.dart","language":"dart","sizeLines":459,"summary":"PDF card slicing and preview screen for extracting badge cards.","tags":["screen","pdf","extract"],"complexity":"complex"},
+    {"id":"class:lib/presentation/screens/pdf_card_extract_screen.dart:PdfCardExtractScreen","type":"class","label":"PdfCardExtractScreen","path":"lib/presentation/screens/pdf_card_extract_screen.dart","name":"PdfCardExtractScreen","summary":"ConsumerStatefulWidget hosting the PDF card extract UI.","tags":["screen","widget"],"complexity":"simple"},
+    {"id":"class:lib/presentation/screens/pdf_card_extract_screen.dart:_PdfCardExtractScreenState","type":"class","label":"_PdfCardExtractScreenState","path":"lib/presentation/screens/pdf_card_extract_screen.dart","name":"_PdfCardExtractScreenState","summary":"State managing PDF render, DPI options, card grid, and cutting.","tags":["screen","state"],"complexity":"complex"},
+    {"id":"class:lib/presentation/screens/pdf_card_extract_screen.dart:_GridLinesPainter","type":"class","label":"_GridLinesPainter","path":"lib/presentation/screens/pdf_card_extract_screen.dart","name":"_GridLinesPainter","summary":"Painter rendering grid lines over the PDF preview image.","tags":["widget","painter"],"complexity":"simple"},
+
+    {"id":"file:lib/presentation/screens/pin_change_screen.dart","type":"file","label":"pin_change_screen.dart","path":"lib/presentation/screens/pin_change_screen.dart","language":"dart","sizeLines":155,"summary":"PIN change form with old, new, and confirm PIN validation.","tags":["screen","pin","security"],"complexity":"moderate"},
+    {"id":"class:lib/presentation/screens/pin_change_screen.dart:PinChangeScreen","type":"class","label":"PinChangeScreen","path":"lib/presentation/screens/pin_change_screen.dart","name":"PinChangeScreen","summary":"ConsumerStatefulWidget for changing the app PIN.","tags":["screen","widget"],"complexity":"simple"},
+    {"id":"class:lib/presentation/screens/pin_change_screen.dart:_PinChangeScreenState","type":"class","label":"_PinChangeScreenState","path":"lib/presentation/screens/pin_change_screen.dart","name":"_PinChangeScreenState","summary":"State for the PIN change flow and provider calls.","tags":["screen","state"],"complexity":"moderate"},
+
+    {"id":"file:lib/presentation/screens/printer_settings_screen.dart","type":"file","label":"printer_settings_screen.dart","path":"lib/presentation/screens/printer_settings_screen.dart","language":"dart","sizeLines":218,"summary":"Thermal printer device, paper width, and test print settings screen.","tags":["screen","printer","settings"],"complexity":"moderate"},
+    {"id":"class:lib/presentation/screens/printer_settings_screen.dart:PrinterSettingsScreen","type":"class","label":"PrinterSettingsScreen","path":"lib/presentation/screens/printer_settings_screen.dart","name":"PrinterSettingsScreen","summary":"ConsumerStatefulWidget for printer device and paper selection.","tags":["screen","widget"],"complexity":"simple"},
+    {"id":"class:lib/presentation/screens/printer_settings_screen.dart:_PrinterSettingsScreenState","type":"class","label":"_PrinterSettingsScreenState","path":"lib/presentation/screens/printer_settings_screen.dart","name":"_PrinterSettingsScreenState","summary":"State for device and paper selection, Bluetooth permissions, and test print.","tags":["screen","state"],"complexity":"moderate"}
+  ],
+  "edges": [
+    {"source":"file:lib/presentation/screens/csv_convert_screen.dart","target":"class:lib/presentation/screens/csv_convert_screen.dart:CsvConvertScreen","type":"contains","weight":1.0},
+    {"source":"file:lib/presentation/screens/csv_convert_screen.dart","target":"class:lib/presentation/screens/csv_convert_screen.dart:_CsvConvertScreenState","type":"contains","weight":1.0},
+
+    {"source":"file:lib/presentation/screens/form_screen.dart","target":"class:lib/presentation/screens/form_screen.dart:FormScreen","type":"contains","weight":1.0},
+    {"source":"file:lib/presentation/screens/form_screen.dart","target":"class:lib/presentation/screens/form_screen.dart:_FormScreenState","type":"contains","weight":1.0},
+
+    {"source":"file:lib/presentation/screens/guest_detail_screen.dart","target":"class:lib/presentation/screens/guest_detail_screen.dart:GuestDetailScreen","type":"contains","weight":1.0},
+    {"source":"file:lib/presentation/screens/guest_detail_screen.dart","target":"class:lib/presentation/screens/guest_detail_screen.dart:_GuestDetailScreenState","type":"contains","weight":1.0},
+    {"source":"file:lib/presentation/screens/guest_detail_screen.dart","target":"class:lib/presentation/screens/guest_detail_screen.dart:_DetailRow","type":"contains","weight":1.0},
+
+    {"source":"file:lib/presentation/screens/help_screen.dart","target":"class:lib/presentation/screens/help_screen.dart:HelpScreen","type":"contains","weight":1.0},
+
+    {"source":"file:lib/presentation/screens/home_screen.dart","target":"class:lib/presentation/screens/home_screen.dart:HomeScreen","type":"contains","weight":1.0},
+    {"source":"file:lib/presentation/screens/home_screen.dart","target":"class:lib/presentation/screens/home_screen.dart:_HomeScreenState","type":"contains","weight":1.0},
+
+    {"source":"file:lib/presentation/screens/import_screen.dart","target":"class:lib/presentation/screens/import_screen.dart:ImportScreen","type":"contains","weight":1.0},
+    {"source":"file:lib/presentation/screens/import_screen.dart","target":"class:lib/presentation/screens/import_screen.dart:_ImportScreenState","type":"contains","weight":1.0},
+
+    {"source":"file:lib/presentation/screens/kiosk_screen.dart","target":"class:lib/presentation/screens/kiosk_screen.dart:KioskScreen","type":"contains","weight":1.0},
+    {"source":"file:lib/presentation/screens/kiosk_screen.dart","target":"class:lib/presentation/screens/kiosk_screen.dart:_KioskScreenState","type":"contains","weight":1.0},
+    {"source":"file:lib/presentation/screens/kiosk_screen.dart","target":"class:lib/presentation/screens/kiosk_screen.dart:_KioskOverlay","type":"contains","weight":1.0},
+    {"source":"file:lib/presentation/screens/kiosk_screen.dart","target":"class:lib/presentation/screens/kiosk_screen.dart:_CornerPainter","type":"contains","weight":1.0},
+
+    {"source":"file:lib/presentation/screens/main_navigation_screen.dart","target":"class:lib/presentation/screens/main_navigation_screen.dart:MainNavigationScreen","type":"contains","weight":1.0},
+    {"source":"file:lib/presentation/screens/main_navigation_screen.dart","target":"class:lib/presentation/screens/main_navigation_screen.dart:_MainNavigationScreenState","type":"contains","weight":1.0},
+
+    {"source":"file:lib/presentation/screens/more_screen.dart","target":"class:lib/presentation/screens/more_screen.dart:MoreScreen","type":"contains","weight":1.0},
+
+    {"source":"file:lib/presentation/screens/pdf_card_extract_screen.dart","target":"class:lib/presentation/screens/pdf_card_extract_screen.dart:PdfCardExtractScreen","type":"contains","weight":1.0},
+    {"source":"file:lib/presentation/screens/pdf_card_extract_screen.dart","target":"class:lib/presentation/screens/pdf_card_extract_screen.dart:_PdfCardExtractScreenState","type":"contains","weight":1.0},
+    {"source":"file:lib/presentation/screens/pdf_card_extract_screen.dart","target":"class:lib/presentation/screens/pdf_card_extract_screen.dart:_GridLinesPainter","type":"contains","weight":1.0},
+
+    {"source":"file:lib/presentation/screens/pin_change_screen.dart","target":"class:lib/presentation/screens/pin_change_screen.dart:PinChangeScreen","type":"contains","weight":1.0},
+    {"source":"file:lib/presentation/screens/pin_change_screen.dart","target":"class:lib/presentation/screens/pin_change_screen.dart:_PinChangeScreenState","type":"contains","weight":1.0},
+
+    {"source":"file:lib/presentation/screens/printer_settings_screen.dart","target":"class:lib/presentation/screens/printer_settings_screen.dart:PrinterSettingsScreen","type":"contains","weight":1.0},
+    {"source":"file:lib/presentation/screens/printer_settings_screen.dart","target":"class:lib/presentation/screens/printer_settings_screen.dart:_PrinterSettingsScreenState","type":"contains","weight":1.0}
+  ]
+}

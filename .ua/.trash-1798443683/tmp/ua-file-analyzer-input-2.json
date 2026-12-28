@@ -1,0 +1,21 @@
+{
+  "projectRoot": "/home/tovi/Projects/buku_tamu_qr",
+  "batchFiles": [
+    {"path": ".omp/plans/APP_ICON_GOLDEN_RATIO_PLAN.md", "language": "markdown", "sizeLines": 46, "fileCategory": "docs"},
+    {"path": ".omp/plans/FEATURE_BRAINSTORMING_PLAN.md", "language": "markdown", "sizeLines": 24, "fileCategory": "docs"},
+    {"path": ".omp/plans/FEATURE_BRAINSTORMING_PLAN_BUKU_PLAN.md", "language": "markdown", "sizeLines": 24, "fileCategory": "docs"},
+    {"path": ".omp/plans/FILE_PICKER_UPGRADE_PLAN.md", "language": "markdown", "sizeLines": 40, "fileCategory": "docs"},
+    {"path": ".omp/plans/QR_GUEST_REGISTRATION_PLAN.md", "language": "markdown", "sizeLines": 128, "fileCategory": "docs"},
+    {"path": ".omp/plans/SCAN_BOX_FRAME_PLAN-1.md", "language": "markdown", "sizeLines": 62, "fileCategory": "docs"},
+    {"path": ".omp/plans/SCAN_BOX_FRAME_PLAN.md", "language": "markdown", "sizeLines": 50, "fileCategory": "docs"}
+  ],
+  "batchImportData": {
+    ".omp/plans/APP_ICON_GOLDEN_RATIO_PLAN.md": [],
+    ".omp/plans/FEATURE_BRAINSTORMING_PLAN.md": [],
+    ".omp/plans/FEATURE_BRAINSTORMING_PLAN_BUKU_PLAN.md": [],
+    ".omp/plans/FILE_PICKER_UPGRADE_PLAN.md": [],
+    ".omp/plans/QR_GUEST_REGISTRATION_PLAN.md": [],
+    ".omp/plans/SCAN_BOX_FRAME_PLAN-1.md": [],
+    ".omp/plans/SCAN_BOX_FRAME_PLAN.md": []
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "projectRoot": "/home/tovi/Projects/buku_tamu_qr",
+  "batchFiles": [
+    {
+      "path": "lib/presentation/widgets/import_error_card.dart",
+      "language": "dart",
+      "sizeLines": 34,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/presentation/widgets/import_export_actions.dart",
+      "language": "dart",
+      "sizeLines": 47,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/presentation/widgets/import_format_card.dart",
+      "language": "dart",
+      "sizeLines": 36,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/presentation/widgets/import_parsed_list.dart",
+      "language": "dart",
+      "sizeLines": 51,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/presentation/widgets/pin_verification_dialog.dart",
+      "language": "dart",
+      "sizeLines": 81,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/presentation/widgets/qr_card_preview.dart",
+      "language": "dart",
+      "sizeLines": 144,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/presentation/widgets/qr_preview_dialog.dart",
+      "language": "dart",
+      "sizeLines": 49,
+      "fileCategory": "code"
+    },
+    {
+      "path": "spec/SPEC-guest-list-ops.md",
+      "language": "markdown",
+      "sizeLines": 97,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "spec/capability-map.md",
+      "language": "markdown",
+      "sizeLines": 16,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "tasks/plan.md",
+      "language": "markdown",
+      "sizeLines": 46,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "tasks/todo.md",
+      "language": "markdown",
+      "sizeLines": 50,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "test/backup_service_test.dart",
+      "language": "dart",
+      "sizeLines": 167,
+      "fileCategory": "code"
+    },
+    {
+      "path": "test/badge_background_test.dart",
+      "language": "dart",
+      "sizeLines": 36,
+      "fileCategory": "code"
+    },
+    {
+      "path": "test/badge_layout_test.dart",
+      "language": "dart",
+      "sizeLines": 61,
+      "fileCategory": "code"
+    },
+    {
+      "path": "test/badge_pdf_exporter_test.dart",
+      "language": "dart",
+      "sizeLines": 120,
+      "fileCategory": "code"
+    },
+    {
+      "path": "test/badge_preset_test.dart",
+      "language": "dart",
+      "sizeLines": 19,
+      "fileCategory": "code"
+    },
+    {
+      "path": "test/card_slicer_test.dart",
+      "language": "dart",
+      "sizeLines": 179,
+      "fileCategory": "code"
+    },
+    {
+      "path": "test/checkin_screen_test.dart",
+      "language": "dart",
+      "sizeLines": 476,
+      "fileCategory": "code"
+    },
+    {
+      "path": "test/checkin_sync_repository_test.dart",
+      "language": "dart",
+      "sizeLines": 631,
+      "fileCategory": "code"
+    },
+    {
+      "path": "test/csv_converter_test.dart",
+      "language": "dart",
+      "sizeLines": 163,
+      "fileCategory": "code"
+    },
+    {
+      "path": "test/csv_importer_test.dart",
+      "language": "dart",
+      "sizeLines": 73,
+      "fileCategory": "code"
+    },
+    {
+      "path": "test/database_migration_test.dart",
+      "language": "dart",
+      "sizeLines": 268,
+      "fileCategory": "code"
+    },
+    {
+      "path": "test/extracted_widgets_test.dart",
+      "language": "dart",
+      "sizeLines": 252,
+      "fileCategory": "code"
+    },
+    {
+      "path": "test/file_service_tools_test.dart",
+      "language": "dart",
+      "sizeLines": 30,
+      "fileCategory": "code"
+    },
+    {
+      "path": "test/help_feedback_test.dart",
+      "language": "dart",
+      "sizeLines": 25,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "lib/presentation/widgets/import_error_card.dart": [],
+    "lib/presentation/widgets/import_export_actions.dart": [],
+    "lib/presentation/widgets/import_format_card.dart": [],
+    "lib/presentation/widgets/import_parsed_list.dart": [],
+    "lib/presentation/widgets/pin_verification_dialog.dart": [],
+    "lib/presentation/widgets/qr_card_preview.dart": [],
+    "lib/presentation/widgets/qr_preview_dialog.dart": [],
+    "spec/SPEC-guest-list-ops.md": [],
+    "spec/capability-map.md": [],
+    "tasks/plan.md": [],
+    "tasks/todo.md": [],
+    "test/backup_service_test.dart": [],
+    "test/badge_background_test.dart": [],
+    "test/badge_layout_test.dart": [],
+    "test/badge_pdf_exporter_test.dart": [],
+    "test/badge_preset_test.dart": [],
+    "test/card_slicer_test.dart": [],
+    "test/checkin_screen_test.dart": [],
+    "test/checkin_sync_repository_test.dart": [],
+    "test/csv_converter_test.dart": [],
+    "test/csv_importer_test.dart": [],
+    "test/database_migration_test.dart": [],
+    "test/extracted_widgets_test.dart": [],
+    "test/file_service_tools_test.dart": [],
+    "test/help_feedback_test.dart": []
+  }
+}

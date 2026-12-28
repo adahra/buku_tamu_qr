@@ -1,0 +1,1238 @@
+{
+  "nodes": [
+    {
+      "id": "file:lib/core/constants/app_info.dart",
+      "type": "file",
+      "name": "app_info.dart",
+      "filePath": "lib/core/constants/app_info.dart",
+      "summary": "Holds the application version constant used for display and backup schema versioning.",
+      "tags": [
+        "config",
+        "version",
+        "constants"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:lib/core/router/app_router.dart",
+      "type": "file",
+      "name": "app_router.dart",
+      "filePath": "lib/core/router/app_router.dart",
+      "summary": "GoRouter route declarations for check-in, guest list, badge preview, settings, and printer setup screens.",
+      "tags": [
+        "routing",
+        "entry-point",
+        "navigation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:lib/core/constants/app_strings.dart",
+      "type": "file",
+      "name": "app_strings.dart",
+      "filePath": "lib/core/constants/app_strings.dart",
+      "summary": "Centralized user-facing string constants for labels, messages, and placeholders across the guest check-in UI.",
+      "tags": [
+        "constants",
+        "ui",
+        "data-model"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:lib/core/constants/app_strings.dart:AppStrings",
+      "type": "class",
+      "name": "AppStrings",
+      "filePath": "lib/core/constants/app_strings.dart",
+      "summary": "Container for all static UI string constants used across the app.",
+      "tags": [
+        "constants",
+        "ui"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:lib/core/utils/backup_service.dart",
+      "type": "file",
+      "name": "backup_service.dart",
+      "filePath": "lib/core/utils/backup_service.dart",
+      "summary": "Serializes guests and settings into a versioned JSON backup and parses restore payloads.",
+      "tags": [
+        "serialization",
+        "backup",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:lib/core/utils/backup_service.dart:BackupPayload",
+      "type": "class",
+      "name": "BackupPayload",
+      "filePath": "lib/core/utils/backup_service.dart",
+      "summary": "Backup payload shape holding guests, settings, app version, and schema version.",
+      "tags": [
+        "data-model",
+        "serialization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/utils/backup_service.dart:buildBackupJson",
+      "type": "function",
+      "name": "buildBackupJson",
+      "filePath": "lib/core/utils/backup_service.dart",
+      "summary": "Builds a versioned JSON backup string from guests and settings.",
+      "tags": [
+        "serialization",
+        "backup"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/utils/backup_service.dart:parseBackupJson",
+      "type": "function",
+      "name": "parseBackupJson",
+      "filePath": "lib/core/utils/backup_service.dart",
+      "summary": "Parses a backup JSON string into its payload, throwing on invalid format.",
+      "tags": [
+        "serialization",
+        "parsing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:lib/core/utils/badge_background.dart",
+      "type": "file",
+      "name": "badge_background.dart",
+      "filePath": "lib/core/utils/badge_background.dart",
+      "summary": "Resolves badge background image bytes from a preset color or base64-encoded image.",
+      "tags": [
+        "graphics",
+        "printing",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/utils/badge_background.dart:resolveBackgroundBytes",
+      "type": "function",
+      "name": "resolveBackgroundBytes",
+      "filePath": "lib/core/utils/badge_background.dart",
+      "summary": "Decodes background bytes from config preset or base64 image data.",
+      "tags": [
+        "graphics",
+        "printing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:lib/core/models/badge_config.dart",
+      "type": "file",
+      "name": "badge_config.dart",
+      "filePath": "lib/core/models/badge_config.dart",
+      "summary": "Badge domain model: orientation and background presets, mutable configuration, copy-with support, and preset lookup by name.",
+      "tags": [
+        "data-model",
+        "serialization",
+        "printing"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:lib/core/models/badge_config.dart:BadgeOrientation",
+      "type": "class",
+      "name": "BadgeOrientation",
+      "filePath": "lib/core/models/badge_config.dart",
+      "summary": "Badge orientation constant: landscape.",
+      "tags": [
+        "data-model",
+        "printing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:lib/core/models/badge_config.dart:BadgeBackgroundPreset",
+      "type": "class",
+      "name": "BadgeBackgroundPreset",
+      "filePath": "lib/core/models/badge_config.dart",
+      "summary": "Badge background preset constant: none.",
+      "tags": [
+        "data-model",
+        "printing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:lib/core/models/badge_config.dart:BadgeConfig",
+      "type": "class",
+      "name": "BadgeConfig",
+      "filePath": "lib/core/models/badge_config.dart",
+      "summary": "Full badge configuration covering logo, background, text fields, QR sizing, margins, and orientation.",
+      "tags": [
+        "data-model",
+        "serialization",
+        "printing"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:lib/core/models/badge_config.dart:BadgePreset",
+      "type": "class",
+      "name": "BadgePreset",
+      "filePath": "lib/core/models/badge_config.dart",
+      "summary": "Named badge presets resolved by name through fromName.",
+      "tags": [
+        "data-model",
+        "printing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/models/badge_config.dart:copyWith",
+      "type": "function",
+      "name": "copyWith",
+      "filePath": "lib/core/models/badge_config.dart",
+      "summary": "Returns a copy of BadgeConfig with selected fields overridden.",
+      "tags": [
+        "data-model",
+        "serialization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/models/badge_config.dart:hashCode",
+      "type": "function",
+      "name": "hashCode",
+      "filePath": "lib/core/models/badge_config.dart",
+      "summary": "Hash code used for BadgeConfig equality comparisons.",
+      "tags": [
+        "data-model"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/models/badge_config.dart:toString",
+      "type": "function",
+      "name": "toString",
+      "filePath": "lib/core/models/badge_config.dart",
+      "summary": "String representation of a BadgeConfig instance.",
+      "tags": [
+        "data-model",
+        "debug"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/models/badge_config.dart:fromName",
+      "type": "function",
+      "name": "fromName",
+      "filePath": "lib/core/models/badge_config.dart",
+      "summary": "Looks up a BadgePreset by its preset name string.",
+      "tags": [
+        "data-model",
+        "printing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:lib/core/layout/badge_layout.dart",
+      "type": "file",
+      "name": "badge_layout.dart",
+      "filePath": "lib/core/layout/badge_layout.dart",
+      "summary": "Geometry helpers for badge dimensions, QR density, margins, and text styles derived from paper size and orientation.",
+      "tags": [
+        "layout",
+        "graphics",
+        "printing"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:lib/core/layout/badge_layout.dart:BadgeLayout",
+      "type": "class",
+      "name": "BadgeLayout",
+      "filePath": "lib/core/layout/badge_layout.dart",
+      "summary": "Static layout engine converting mm to dp/pt, sizing badge and QR content, and building text styles.",
+      "tags": [
+        "layout",
+        "graphics"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:lib/core/layout/badge_layout.dart:mmToDp",
+      "type": "function",
+      "name": "mmToDp",
+      "filePath": "lib/core/layout/badge_layout.dart",
+      "summary": "Converts millimeters to device-independent pixels.",
+      "tags": [
+        "layout",
+        "conversion"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/layout/badge_layout.dart:mmToPt",
+      "type": "function",
+      "name": "mmToPt",
+      "filePath": "lib/core/layout/badge_layout.dart",
+      "summary": "Converts millimeters to PDF points.",
+      "tags": [
+        "layout",
+        "conversion",
+        "pdf"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/layout/badge_layout.dart:badgeWidth",
+      "type": "function",
+      "name": "badgeWidth",
+      "filePath": "lib/core/layout/badge_layout.dart",
+      "summary": "Returns badge width in millimeters for a given orientation.",
+      "tags": [
+        "layout",
+        "printing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/layout/badge_layout.dart:badgeHeight",
+      "type": "function",
+      "name": "badgeHeight",
+      "filePath": "lib/core/layout/badge_layout.dart",
+      "summary": "Returns badge height in millimeters for a given orientation.",
+      "tags": [
+        "layout",
+        "printing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/layout/badge_layout.dart:badgeWidthDp",
+      "type": "function",
+      "name": "badgeWidthDp",
+      "filePath": "lib/core/layout/badge_layout.dart",
+      "summary": "Computes badge width in device-independent pixels at a given scale.",
+      "tags": [
+        "layout",
+        "printing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/layout/badge_layout.dart:badgeHeightDp",
+      "type": "function",
+      "name": "badgeHeightDp",
+      "filePath": "lib/core/layout/badge_layout.dart",
+      "summary": "Computes badge height in device-independent pixels at a given scale.",
+      "tags": [
+        "layout",
+        "printing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/layout/badge_layout.dart:qrPixels",
+      "type": "function",
+      "name": "qrPixels",
+      "filePath": "lib/core/layout/badge_layout.dart",
+      "summary": "Computes QR module pixel count fitting within badge width at a size percentage.",
+      "tags": [
+        "graphics",
+        "printing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/layout/badge_layout.dart:contentMargins",
+      "type": "function",
+      "name": "contentMargins",
+      "filePath": "lib/core/layout/badge_layout.dart",
+      "summary": "Returns horizontal and vertical content margins at a given scale.",
+      "tags": [
+        "layout",
+        "printing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/layout/badge_layout.dart:contentWidth",
+      "type": "function",
+      "name": "contentWidth",
+      "filePath": "lib/core/layout/badge_layout.dart",
+      "summary": "Returns usable content width in pixels after margins.",
+      "tags": [
+        "layout",
+        "printing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/layout/badge_layout.dart:contentWidthPixels",
+      "type": "function",
+      "name": "contentWidthPixels",
+      "filePath": "lib/core/layout/badge_layout.dart",
+      "summary": "Converts content width to physical pixels for a target pixel ratio.",
+      "tags": [
+        "layout",
+        "graphics"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/layout/badge_layout.dart:pixelRatioForDpi",
+      "type": "function",
+      "name": "pixelRatioForDpi",
+      "filePath": "lib/core/layout/badge_layout.dart",
+      "summary": "Derives the pixel ratio for a target DPI value.",
+      "tags": [
+        "layout",
+        "graphics"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/layout/badge_layout.dart:textStyle",
+      "type": "function",
+      "name": "textStyle",
+      "filePath": "lib/core/layout/badge_layout.dart",
+      "summary": "Builds a TextStyle with size, weight, and color.",
+      "tags": [
+        "graphics",
+        "text"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/layout/badge_layout.dart:nameStyle",
+      "type": "function",
+      "name": "nameStyle",
+      "filePath": "lib/core/layout/badge_layout.dart",
+      "summary": "Text style used for the guest name line on a badge.",
+      "tags": [
+        "graphics",
+        "text"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/layout/badge_layout.dart:smallStyle",
+      "type": "function",
+      "name": "smallStyle",
+      "filePath": "lib/core/layout/badge_layout.dart",
+      "summary": "Text style used for small detail lines such as institution and table number.",
+      "tags": [
+        "graphics",
+        "text"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/layout/badge_layout.dart:fitsWithin",
+      "type": "function",
+      "name": "fitsWithin",
+      "filePath": "lib/core/layout/badge_layout.dart",
+      "summary": "Measures whether a text string fits within a given width using a text painter.",
+      "tags": [
+        "graphics",
+        "text"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:lib/core/utils/badge_pdf_exporter.dart",
+      "type": "file",
+      "name": "badge_pdf_exporter.dart",
+      "filePath": "lib/core/utils/badge_pdf_exporter.dart",
+      "summary": "PDF badge exporter producing paginated guest badges with logos, backgrounds, and cut lines.",
+      "tags": [
+        "printing",
+        "pdf",
+        "graphics"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:lib/core/utils/badge_pdf_exporter.dart:BadgePdfExporter",
+      "type": "class",
+      "name": "BadgePdfExporter",
+      "filePath": "lib/core/utils/badge_pdf_exporter.dart",
+      "summary": "Exports multi-page badge PDF documents with logo/background resolution and cut-line painting.",
+      "tags": [
+        "printing",
+        "pdf"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:lib/core/utils/badge_pdf_exporter.dart:generate",
+      "type": "function",
+      "name": "generate",
+      "filePath": "lib/core/utils/badge_pdf_exporter.dart",
+      "summary": "Generates a paginated badge PDF document for the given guests and configuration.",
+      "tags": [
+        "printing",
+        "pdf"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:lib/core/printing/badge_thermal_renderer.dart",
+      "type": "file",
+      "name": "badge_thermal_renderer.dart",
+      "filePath": "lib/core/printing/badge_thermal_renderer.dart",
+      "summary": "Thermal badge renderer producing ESC/POS byte output with QR codes, logos, text, and cut commands.",
+      "tags": [
+        "printing",
+        "graphics",
+        "service"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:lib/core/printing/badge_thermal_renderer.dart:EscPosRenderException",
+      "type": "class",
+      "name": "EscPosRenderException",
+      "filePath": "lib/core/printing/badge_thermal_renderer.dart",
+      "summary": "Exception thrown when ESC/POS badge rendering fails, carrying an error message.",
+      "tags": [
+        "printing",
+        "error"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:lib/core/printing/badge_thermal_renderer.dart:BadgeThermalRenderer",
+      "type": "class",
+      "name": "BadgeThermalRenderer",
+      "filePath": "lib/core/printing/badge_thermal_renderer.dart",
+      "summary": "Renders guest badges to ESC/POS commands: QR code, logo image, text, feed, and trim.",
+      "tags": [
+        "printing",
+        "graphics",
+        "service"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:lib/core/printing/badge_thermal_renderer.dart:EscPosRenderException.toString",
+      "type": "function",
+      "name": "EscPosRenderException.toString",
+      "filePath": "lib/core/printing/badge_thermal_renderer.dart",
+      "summary": "Exception message accessor for EscPosRenderException.",
+      "tags": [
+        "printing",
+        "error"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/printing/badge_thermal_renderer.dart:BadgeThermalRenderer",
+      "type": "function",
+      "name": "BadgeThermalRenderer",
+      "filePath": "lib/core/printing/badge_thermal_renderer.dart",
+      "summary": "Constructs the renderer with an optional capability profile.",
+      "tags": [
+        "printing",
+        "graphics"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/printing/badge_thermal_renderer.dart:qrScale",
+      "type": "function",
+      "name": "qrScale",
+      "filePath": "lib/core/printing/badge_thermal_renderer.dart",
+      "summary": "Computes the largest integer QR scale with modules times scale not exceeding maxDots.",
+      "tags": [
+        "graphics",
+        "printing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/printing/badge_thermal_renderer.dart:maxQrDots",
+      "type": "function",
+      "name": "maxQrDots",
+      "filePath": "lib/core/printing/badge_thermal_renderer.dart",
+      "summary": "Returns the maximum QR dot count for a given paper width.",
+      "tags": [
+        "graphics",
+        "printing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/printing/badge_thermal_renderer.dart:render",
+      "type": "function",
+      "name": "render",
+      "filePath": "lib/core/printing/badge_thermal_renderer.dart",
+      "summary": "Renders a full badge to ESC/POS bytes: header, QR, logo, text, feed, and trim.",
+      "tags": [
+        "printing",
+        "graphics"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/printing/badge_thermal_renderer.dart:_decodeLogoBase64",
+      "type": "function",
+      "name": "_decodeLogoBase64",
+      "filePath": "lib/core/printing/badge_thermal_renderer.dart",
+      "summary": "Decodes a base64-encoded logo PNG or JPEG, skipping corrupt input.",
+      "tags": [
+        "graphics",
+        "printing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/printing/badge_thermal_renderer.dart:_prepareLogo",
+      "type": "function",
+      "name": "_prepareLogo",
+      "filePath": "lib/core/printing/badge_thermal_renderer.dart",
+      "summary": "Decodes, resizes, and binarizes a logo image for thermal printing.",
+      "tags": [
+        "graphics",
+        "printing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/printing/badge_thermal_renderer.dart:_qrImage",
+      "type": "function",
+      "name": "_qrImage",
+      "filePath": "lib/core/printing/badge_thermal_renderer.dart",
+      "summary": "Renders QR data as a black-and-white raster image.",
+      "tags": [
+        "graphics",
+        "printing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/printing/badge_thermal_renderer.dart:_padToRasterWidth",
+      "type": "function",
+      "name": "_padToRasterWidth",
+      "filePath": "lib/core/printing/badge_thermal_renderer.dart",
+      "summary": "Pads a raster image width to a multiple of eight for the ESC/POS writer.",
+      "tags": [
+        "graphics",
+        "printing"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:lib/core/constants/app_strings.dart",
+      "target": "class:lib/core/constants/app_strings.dart:AppStrings",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/constants/app_strings.dart",
+      "target": "class:lib/core/constants/app_strings.dart:AppStrings",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/utils/backup_service.dart",
+      "target": "class:lib/core/utils/backup_service.dart:BackupPayload",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/utils/backup_service.dart",
+      "target": "class:lib/core/utils/backup_service.dart:BackupPayload",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/utils/backup_service.dart",
+      "target": "function:lib/core/utils/backup_service.dart:buildBackupJson",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/utils/backup_service.dart",
+      "target": "function:lib/core/utils/backup_service.dart:buildBackupJson",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/utils/backup_service.dart",
+      "target": "function:lib/core/utils/backup_service.dart:parseBackupJson",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/utils/backup_service.dart",
+      "target": "function:lib/core/utils/backup_service.dart:parseBackupJson",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/utils/badge_background.dart",
+      "target": "function:lib/core/utils/badge_background.dart:resolveBackgroundBytes",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/utils/badge_background.dart",
+      "target": "function:lib/core/utils/badge_background.dart:resolveBackgroundBytes",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/models/badge_config.dart",
+      "target": "class:lib/core/models/badge_config.dart:BadgeOrientation",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/models/badge_config.dart",
+      "target": "class:lib/core/models/badge_config.dart:BadgeOrientation",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/models/badge_config.dart",
+      "target": "class:lib/core/models/badge_config.dart:BadgeBackgroundPreset",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/models/badge_config.dart",
+      "target": "class:lib/core/models/badge_config.dart:BadgeBackgroundPreset",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/models/badge_config.dart",
+      "target": "class:lib/core/models/badge_config.dart:BadgeConfig",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/models/badge_config.dart",
+      "target": "class:lib/core/models/badge_config.dart:BadgeConfig",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/models/badge_config.dart",
+      "target": "class:lib/core/models/badge_config.dart:BadgePreset",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/models/badge_config.dart",
+      "target": "class:lib/core/models/badge_config.dart:BadgePreset",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/models/badge_config.dart",
+      "target": "function:lib/core/models/badge_config.dart:copyWith",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/models/badge_config.dart",
+      "target": "function:lib/core/models/badge_config.dart:copyWith",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/models/badge_config.dart",
+      "target": "function:lib/core/models/badge_config.dart:hashCode",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/models/badge_config.dart",
+      "target": "function:lib/core/models/badge_config.dart:hashCode",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/models/badge_config.dart",
+      "target": "function:lib/core/models/badge_config.dart:toString",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/models/badge_config.dart",
+      "target": "function:lib/core/models/badge_config.dart:toString",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/models/badge_config.dart",
+      "target": "function:lib/core/models/badge_config.dart:fromName",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/models/badge_config.dart",
+      "target": "function:lib/core/models/badge_config.dart:fromName",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/layout/badge_layout.dart",
+      "target": "class:lib/core/layout/badge_layout.dart:BadgeLayout",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/layout/badge_layout.dart",
+      "target": "class:lib/core/layout/badge_layout.dart:BadgeLayout",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/layout/badge_layout.dart",
+      "target": "function:lib/core/layout/badge_layout.dart:mmToDp",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/layout/badge_layout.dart",
+      "target": "function:lib/core/layout/badge_layout.dart:mmToDp",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/layout/badge_layout.dart",
+      "target": "function:lib/core/layout/badge_layout.dart:mmToPt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/layout/badge_layout.dart",
+      "target": "function:lib/core/layout/badge_layout.dart:mmToPt",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/layout/badge_layout.dart",
+      "target": "function:lib/core/layout/badge_layout.dart:badgeWidth",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/layout/badge_layout.dart",
+      "target": "function:lib/core/layout/badge_layout.dart:badgeWidth",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/layout/badge_layout.dart",
+      "target": "function:lib/core/layout/badge_layout.dart:badgeHeight",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/layout/badge_layout.dart",
+      "target": "function:lib/core/layout/badge_layout.dart:badgeHeight",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/layout/badge_layout.dart",
+      "target": "function:lib/core/layout/badge_layout.dart:badgeWidthDp",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/layout/badge_layout.dart",
+      "target": "function:lib/core/layout/badge_layout.dart:badgeWidthDp",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/layout/badge_layout.dart",
+      "target": "function:lib/core/layout/badge_layout.dart:badgeHeightDp",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/layout/badge_layout.dart",
+      "target": "function:lib/core/layout/badge_layout.dart:badgeHeightDp",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/layout/badge_layout.dart",
+      "target": "function:lib/core/layout/badge_layout.dart:qrPixels",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/layout/badge_layout.dart",
+      "target": "function:lib/core/layout/badge_layout.dart:qrPixels",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/layout/badge_layout.dart",
+      "target": "function:lib/core/layout/badge_layout.dart:contentMargins",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/layout/badge_layout.dart",
+      "target": "function:lib/core/layout/badge_layout.dart:contentMargins",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/layout/badge_layout.dart",
+      "target": "function:lib/core/layout/badge_layout.dart:contentWidth",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/layout/badge_layout.dart",
+      "target": "function:lib/core/layout/badge_layout.dart:contentWidth",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/layout/badge_layout.dart",
+      "target": "function:lib/core/layout/badge_layout.dart:contentWidthPixels",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/layout/badge_layout.dart",
+      "target": "function:lib/core/layout/badge_layout.dart:contentWidthPixels",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/layout/badge_layout.dart",
+      "target": "function:lib/core/layout/badge_layout.dart:pixelRatioForDpi",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/layout/badge_layout.dart",
+      "target": "function:lib/core/layout/badge_layout.dart:pixelRatioForDpi",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/layout/badge_layout.dart",
+      "target": "function:lib/core/layout/badge_layout.dart:textStyle",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/layout/badge_layout.dart",
+      "target": "function:lib/core/layout/badge_layout.dart:textStyle",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/layout/badge_layout.dart",
+      "target": "function:lib/core/layout/badge_layout.dart:nameStyle",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/layout/badge_layout.dart",
+      "target": "function:lib/core/layout/badge_layout.dart:nameStyle",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/layout/badge_layout.dart",
+      "target": "function:lib/core/layout/badge_layout.dart:smallStyle",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/layout/badge_layout.dart",
+      "target": "function:lib/core/layout/badge_layout.dart:smallStyle",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/layout/badge_layout.dart",
+      "target": "function:lib/core/layout/badge_layout.dart:fitsWithin",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/layout/badge_layout.dart",
+      "target": "function:lib/core/layout/badge_layout.dart:fitsWithin",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:lib/core/layout/badge_layout.dart:badgeWidthDp",
+      "target": "function:lib/core/layout/badge_layout.dart:mmToDp",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:lib/core/layout/badge_layout.dart:badgeHeightDp",
+      "target": "function:lib/core/layout/badge_layout.dart:mmToDp",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:lib/core/layout/badge_layout.dart:contentWidth",
+      "target": "function:lib/core/layout/badge_layout.dart:contentMargins",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:lib/core/layout/badge_layout.dart:contentWidthPixels",
+      "target": "function:lib/core/layout/badge_layout.dart:contentWidth",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/utils/badge_pdf_exporter.dart",
+      "target": "class:lib/core/utils/badge_pdf_exporter.dart:BadgePdfExporter",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/utils/badge_pdf_exporter.dart",
+      "target": "class:lib/core/utils/badge_pdf_exporter.dart:BadgePdfExporter",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/utils/badge_pdf_exporter.dart",
+      "target": "function:lib/core/utils/badge_pdf_exporter.dart:generate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/utils/badge_pdf_exporter.dart",
+      "target": "function:lib/core/utils/badge_pdf_exporter.dart:generate",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:lib/core/utils/badge_pdf_exporter.dart:generate",
+      "target": "function:lib/core/layout/badge_layout.dart:mmToPt",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/printing/badge_thermal_renderer.dart",
+      "target": "class:lib/core/printing/badge_thermal_renderer.dart:EscPosRenderException",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/printing/badge_thermal_renderer.dart",
+      "target": "class:lib/core/printing/badge_thermal_renderer.dart:EscPosRenderException",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/printing/badge_thermal_renderer.dart",
+      "target": "class:lib/core/printing/badge_thermal_renderer.dart:BadgeThermalRenderer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/printing/badge_thermal_renderer.dart",
+      "target": "class:lib/core/printing/badge_thermal_renderer.dart:BadgeThermalRenderer",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/printing/badge_thermal_renderer.dart",
+      "target": "function:lib/core/printing/badge_thermal_renderer.dart:EscPosRenderException.toString",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/printing/badge_thermal_renderer.dart",
+      "target": "function:lib/core/printing/badge_thermal_renderer.dart:EscPosRenderException.toString",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/printing/badge_thermal_renderer.dart",
+      "target": "function:lib/core/printing/badge_thermal_renderer.dart:BadgeThermalRenderer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/printing/badge_thermal_renderer.dart",
+      "target": "function:lib/core/printing/badge_thermal_renderer.dart:BadgeThermalRenderer",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/printing/badge_thermal_renderer.dart",
+      "target": "function:lib/core/printing/badge_thermal_renderer.dart:qrScale",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/printing/badge_thermal_renderer.dart",
+      "target": "function:lib/core/printing/badge_thermal_renderer.dart:qrScale",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/printing/badge_thermal_renderer.dart",
+      "target": "function:lib/core/printing/badge_thermal_renderer.dart:maxQrDots",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/printing/badge_thermal_renderer.dart",
+      "target": "function:lib/core/printing/badge_thermal_renderer.dart:maxQrDots",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/printing/badge_thermal_renderer.dart",
+      "target": "function:lib/core/printing/badge_thermal_renderer.dart:render",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/printing/badge_thermal_renderer.dart",
+      "target": "function:lib/core/printing/badge_thermal_renderer.dart:render",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/printing/badge_thermal_renderer.dart",
+      "target": "function:lib/core/printing/badge_thermal_renderer.dart:_decodeLogoBase64",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/printing/badge_thermal_renderer.dart",
+      "target": "function:lib/core/printing/badge_thermal_renderer.dart:_prepareLogo",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/printing/badge_thermal_renderer.dart",
+      "target": "function:lib/core/printing/badge_thermal_renderer.dart:_qrImage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/printing/badge_thermal_renderer.dart",
+      "target": "function:lib/core/printing/badge_thermal_renderer.dart:_padToRasterWidth",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:lib/core/printing/badge_thermal_renderer.dart:render",
+      "target": "function:lib/core/printing/badge_thermal_renderer.dart:_decodeLogoBase64",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:lib/core/printing/badge_thermal_renderer.dart:render",
+      "target": "function:lib/core/printing/badge_thermal_renderer.dart:_prepareLogo",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

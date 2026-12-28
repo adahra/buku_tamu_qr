@@ -1,0 +1,128 @@
+{
+  "nodes": [
+    {
+      "id": "document:AGENTS.md",
+      "type": "document",
+      "name": "AGENTS.md",
+      "filePath": "AGENTS.md",
+      "summary": "Agent roster and architectural context file for the Hadir Flutter project, covering tech stack, directory structure, data flow, build/test commands, code conventions, and Forge Anything operating rules.",
+      "tags": ["documentation", "project-management", "architecture", "conventions"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:AUDIT_FLUTTER.md",
+      "type": "document",
+      "name": "AUDIT_FLUTTER.md",
+      "filePath": "AUDIT_FLUTTER.md",
+      "summary": "Comprehensive read-only Flutter audit report covering security, performance, architecture, code quality, and dependency checks across lib/, test/, android/, pubspec.yaml, and CI.",
+      "tags": ["documentation", "audit", "flutter", "code-review"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:BLOG_DRAFT.md",
+      "type": "document",
+      "name": "BLOG_DRAFT.md",
+      "filePath": "BLOG_DRAFT.md",
+      "summary": "Blog draft post telling the story of building an offline-first QR guest check-in app with Flutter, Drift, Riverpod, and AES-256 encryption, including metadata and three title options.",
+      "tags": ["documentation", "blog", "writing"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:COMPLETED_SUMMARY.md",
+      "type": "document",
+      "name": "COMPLETED_SUMMARY.md",
+      "filePath": "COMPLETED_SUMMARY.md",
+      "summary": "Completion summary for QR position controls added to the badge designer, listing modified files and change details.",
+      "tags": ["documentation", "completion-summary", "ui"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:LAUNCH_ISSUES.md",
+      "type": "document",
+      "name": "LAUNCH_ISSUES.md",
+      "filePath": "LAUNCH_ISSUES.md",
+      "summary": "Launch sprint issue tracker for the January launch of Hadir, covering brand identity, scope, packaging, and pre-launch tasks organized as epics and issues.",
+      "tags": ["documentation", "project-management", "launch"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Project README for Hadir — offline-first Flutter Android QR guest check-in app; covers features, installation, QR/CSV/PDF formats, directory structure, Drift schema, dependencies, and CI/CD.",
+      "tags": ["documentation", "entry-point", "overview"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:SPEC_FEATURE.md",
+      "type": "document",
+      "name": "SPEC_FEATURE.md",
+      "filePath": "SPEC_FEATURE.md",
+      "summary": "Feature specification for PIN-protected deletion, per-instansi attendance statistics, and statistics export (CSV/PDF) with problem statement and solution design.",
+      "tags": ["documentation", "specification", "features"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:TASK3_REPORT.md",
+      "type": "document",
+      "name": "TASK3_REPORT.md",
+      "filePath": "TASK3_REPORT.md",
+      "summary": "Task 3 completion report fixing filtered CSV export to export all filtered rows instead of the current page, with files changed and checks run.",
+      "tags": ["documentation", "report", "fix"],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:analysis_options.yaml",
+      "type": "config",
+      "name": "analysis_options.yaml",
+      "filePath": "analysis_options.yaml",
+      "summary": "Dart analyzer configuration extending flutter_lints with strict error rules such as dead code, non-null assertions, and const constructors for the Hadir codebase.",
+      "tags": ["configuration", "lint", "analysis"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:concepts_brief.md",
+      "type": "document",
+      "name": "concepts_brief.md",
+      "filePath": "concepts_brief.md",
+      "summary": "Concepts brief on badge content overflow handling and QR size consistency for the badge designer, including synthesized reviewer feedback.",
+      "tags": ["documentation", "architecture", "ui"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:feature_suggestions.md",
+      "type": "document",
+      "name": "feature_suggestions.md",
+      "filePath": "feature_suggestions.md",
+      "summary": "Feature suggestions list documenting current capabilities and proposed enhancements for the buku_tamu_qr roadmap.",
+      "tags": ["documentation", "features", "roadmap"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:pubspec.yaml",
+      "type": "config",
+      "name": "pubspec.yaml",
+      "filePath": "pubspec.yaml",
+      "summary": "Flutter project configuration defining the Hadir app name, version, Dart SDK constraint, runtime dependencies such as mobile_scanner, drift, go_router, flutter_riverpod, pdf, and encrypt, plus dev dependencies including build_runner and flutter_launcher_icons.",
+      "tags": ["configuration", "flutter", "dependencies"],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:README.md",
+      "target": "config:pubspec.yaml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AUDIT_FLUTTER.md",
+      "target": "config:pubspec.yaml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

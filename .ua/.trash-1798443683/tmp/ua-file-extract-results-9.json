@@ -1,0 +1,5287 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 25,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 25,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 25,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "lib/core/constants/app_info.dart",
+      "language": "dart",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "lib/core/constants/app_strings.dart",
+      "language": "dart",
+      "fileCategory": "code",
+      "totalLines": 282,
+      "nonEmptyLines": 263,
+      "classes": [
+        {
+          "name": "AppStrings",
+          "startLine": 4,
+          "endLine": 282,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AppStrings",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "lib/core/constants/breakpoints.dart",
+      "language": "dart",
+      "fileCategory": "code",
+      "totalLines": 54,
+      "nonEmptyLines": 43,
+      "functions": [
+        {
+          "name": "fromWidth",
+          "startLine": 28,
+          "endLine": 28,
+          "params": [
+            "width"
+          ]
+        },
+        {
+          "name": "isCompact",
+          "startLine": 37,
+          "endLine": 37,
+          "params": []
+        },
+        {
+          "name": "isMediumOrLarger",
+          "startLine": 38,
+          "endLine": 38,
+          "params": []
+        },
+        {
+          "name": "isExpanded",
+          "startLine": 39,
+          "endLine": 39,
+          "params": []
+        },
+        {
+          "name": "shouldUseTwoPane",
+          "startLine": 42,
+          "endLine": 42,
+          "params": []
+        },
+        {
+          "name": "maxContentWidth",
+          "startLine": 45,
+          "endLine": 45,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "WindowSizeClass",
+          "startLine": 23,
+          "endLine": 28,
+          "methods": [],
+          "properties": [
+            "compact",
+            "medium",
+            "WindowSizeClass"
+          ]
+        },
+        {
+          "name": "WindowSizeClassLayout",
+          "startLine": 36,
+          "endLine": 54,
+          "methods": [
+            "isCompact",
+            "isMediumOrLarger",
+            "isExpanded",
+            "shouldUseTwoPane",
+            "maxContentWidth"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "WindowSizeClass",
+          "line": 23,
+          "isDefault": false
+        },
+        {
+          "name": "fromWidth",
+          "line": 28,
+          "isDefault": false
+        },
+        {
+          "name": "isCompact",
+          "line": 37,
+          "isDefault": false
+        },
+        {
+          "name": "isMediumOrLarger",
+          "line": 38,
+          "isDefault": false
+        },
+        {
+          "name": "isExpanded",
+          "line": 39,
+          "isDefault": false
+        },
+        {
+          "name": "shouldUseTwoPane",
+          "line": 42,
+          "isDefault": false
+        },
+        {
+          "name": "maxContentWidth",
+          "line": 45,
+          "isDefault": false
+        },
+        {
+          "name": "WindowSizeClassLayout",
+          "line": 36,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 8,
+        "functionCount": 6,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "lib/core/layout/badge_layout.dart",
+      "language": "dart",
+      "fileCategory": "code",
+      "totalLines": 118,
+      "nonEmptyLines": 103,
+      "functions": [
+        {
+          "name": "mmToDp",
+          "startLine": 21,
+          "endLine": 21,
+          "params": [
+            "mm"
+          ]
+        },
+        {
+          "name": "mmToPt",
+          "startLine": 22,
+          "endLine": 22,
+          "params": [
+            "mm"
+          ]
+        },
+        {
+          "name": "badgeWidth",
+          "startLine": 25,
+          "endLine": 25,
+          "params": [
+            "o"
+          ]
+        },
+        {
+          "name": "badgeHeight",
+          "startLine": 26,
+          "endLine": 26,
+          "params": [
+            "o"
+          ]
+        },
+        {
+          "name": "badgeWidthDp",
+          "startLine": 29,
+          "endLine": 32,
+          "params": [
+            "scale",
+            "o"
+          ]
+        },
+        {
+          "name": "badgeHeightDp",
+          "startLine": 33,
+          "endLine": 36,
+          "params": [
+            "scale",
+            "o"
+          ]
+        },
+        {
+          "name": "qrPixels",
+          "startLine": 41,
+          "endLine": 45,
+          "params": [
+            "config",
+            "badgeWidth",
+            "maxHeight"
+          ]
+        },
+        {
+          "name": "contentMargins",
+          "startLine": 54,
+          "endLine": 54,
+          "params": [
+            "scale"
+          ]
+        },
+        {
+          "name": "contentWidth",
+          "startLine": 59,
+          "endLine": 59,
+          "params": [
+            "config",
+            "badgeWidthDp"
+          ]
+        },
+        {
+          "name": "contentWidthPixels",
+          "startLine": 65,
+          "endLine": 69,
+          "params": [
+            "config",
+            "badgeWidthDp",
+            "pixelRatio"
+          ]
+        },
+        {
+          "name": "pixelRatioForDpi",
+          "startLine": 75,
+          "endLine": 75,
+          "params": [
+            "dpi"
+          ]
+        },
+        {
+          "name": "textStyle",
+          "startLine": 78,
+          "endLine": 78,
+          "params": [
+            "pixelRatio"
+          ]
+        },
+        {
+          "name": "nameStyle",
+          "startLine": 87,
+          "endLine": 87,
+          "params": [
+            "pixelRatio"
+          ]
+        },
+        {
+          "name": "smallStyle",
+          "startLine": 97,
+          "endLine": 97,
+          "params": [
+            "pixelRatio"
+          ]
+        },
+        {
+          "name": "fitsWithin",
+          "startLine": 107,
+          "endLine": 107,
+          "params": [
+            "span",
+            "maxWidth",
+            "pixelRatio"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "BadgeLayout",
+          "startLine": 8,
+          "endLine": 118,
+          "methods": [
+            "mmToDp",
+            "mmToPt",
+            "badgeWidth",
+            "badgeHeight",
+            "badgeWidthDp",
+            "badgeHeightDp",
+            "qrPixels",
+            "contentMargins",
+            "contentWidth",
+            "contentWidthPixels",
+            "pixelRatioForDpi",
+            "textStyle",
+            "nameStyle",
+            "smallStyle",
+            "fitsWithin"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "mmToDp",
+          "line": 21,
+          "isDefault": false
+        },
+        {
+          "name": "mmToPt",
+          "line": 22,
+          "isDefault": false
+        },
+        {
+          "name": "badgeWidth",
+          "line": 25,
+          "isDefault": false
+        },
+        {
+          "name": "badgeHeight",
+          "line": 26,
+          "isDefault": false
+        },
+        {
+          "name": "badgeWidthDp",
+          "line": 29,
+          "isDefault": false
+        },
+        {
+          "name": "badgeHeightDp",
+          "line": 33,
+          "isDefault": false
+        },
+        {
+          "name": "qrPixels",
+          "line": 41,
+          "isDefault": false
+        },
+        {
+          "name": "contentMargins",
+          "line": 54,
+          "isDefault": false
+        },
+        {
+          "name": "contentWidth",
+          "line": 59,
+          "isDefault": false
+        },
+        {
+          "name": "contentWidthPixels",
+          "line": 65,
+          "isDefault": false
+        },
+        {
+          "name": "pixelRatioForDpi",
+          "line": 75,
+          "isDefault": false
+        },
+        {
+          "name": "textStyle",
+          "line": 78,
+          "isDefault": false
+        },
+        {
+          "name": "nameStyle",
+          "line": 87,
+          "isDefault": false
+        },
+        {
+          "name": "smallStyle",
+          "line": 97,
+          "isDefault": false
+        },
+        {
+          "name": "fitsWithin",
+          "line": 107,
+          "isDefault": false
+        },
+        {
+          "name": "BadgeLayout",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "badgeWidthDp",
+          "callee": "mmToDp",
+          "lineNumber": 32
+        },
+        {
+          "caller": "badgeHeightDp",
+          "callee": "mmToDp",
+          "lineNumber": 36
+        },
+        {
+          "caller": "contentMargins",
+          "callee": "all",
+          "lineNumber": 55
+        },
+        {
+          "caller": "contentWidth",
+          "callee": "contentMargins",
+          "lineNumber": 60
+        },
+        {
+          "caller": "contentWidthPixels",
+          "callee": "contentWidth",
+          "lineNumber": 70
+        },
+        {
+          "caller": "textStyle",
+          "callee": "TextStyle",
+          "lineNumber": 79
+        },
+        {
+          "caller": "nameStyle",
+          "callee": "TextStyle",
+          "lineNumber": 88
+        },
+        {
+          "caller": "smallStyle",
+          "callee": "TextStyle",
+          "lineNumber": 98
+        },
+        {
+          "caller": "fitsWithin",
+          "callee": "TextPainter",
+          "lineNumber": 108
+        },
+        {
+          "caller": "fitsWithin",
+          "callee": "layout",
+          "lineNumber": 113
+        },
+        {
+          "caller": "fitsWithin",
+          "callee": "dispose",
+          "lineNumber": 115
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 16,
+        "functionCount": 15,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "lib/core/models/badge_config.dart",
+      "language": "dart",
+      "fileCategory": "code",
+      "totalLines": 194,
+      "nonEmptyLines": 180,
+      "functions": [
+        {
+          "name": "copyWith",
+          "startLine": 64,
+          "endLine": 81,
+          "params": [
+            "logoBase64",
+            "showLogo",
+            "backgroundPreset",
+            "backgroundBase64",
+            "backgroundOpacity",
+            "eventName",
+            "showNama",
+            "showInstansi",
+            "showNoMeja",
+            "showQrCode",
+            "qrSizePercent",
+            "margins",
+            "textAlign",
+            "qrHorizontalPercent",
+            "qrVerticalPercent",
+            "badgeOrientation"
+          ]
+        },
+        {
+          "name": "hashCode",
+          "startLine": 129,
+          "endLine": 129,
+          "params": []
+        },
+        {
+          "name": "toString",
+          "startLine": 149,
+          "endLine": 149,
+          "params": []
+        },
+        {
+          "name": "fromName",
+          "startLine": 166,
+          "endLine": 166,
+          "params": [
+            "name"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "BadgeOrientation",
+          "startLine": 4,
+          "endLine": 5,
+          "methods": [],
+          "properties": [
+            "landscape"
+          ]
+        },
+        {
+          "name": "BadgeBackgroundPreset",
+          "startLine": 14,
+          "endLine": 15,
+          "methods": [],
+          "properties": [
+            "none"
+          ]
+        },
+        {
+          "name": "BadgeConfig",
+          "startLine": 26,
+          "endLine": 151,
+          "methods": [
+            "copyWith",
+            "hashCode",
+            "toString"
+          ],
+          "properties": [
+            "logoBase64",
+            "showLogo",
+            "backgroundPreset",
+            "backgroundBase64",
+            "backgroundOpacity",
+            "eventName",
+            "showNama",
+            "showInstansi",
+            "showNoMeja",
+            "showQrCode",
+            "qrSizePercent",
+            "margins",
+            "textAlign",
+            "qrHorizontalPercent",
+            "qrVerticalPercent",
+            "badgeOrientation"
+          ]
+        },
+        {
+          "name": "_Unset",
+          "startLine": 153,
+          "endLine": 155,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "BadgePreset",
+          "startLine": 158,
+          "endLine": 194,
+          "methods": [
+            "fromName"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "BadgeOrientation",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "BadgeBackgroundPreset",
+          "line": 14,
+          "isDefault": false
+        },
+        {
+          "name": "copyWith",
+          "line": 64,
+          "isDefault": false
+        },
+        {
+          "name": "hashCode",
+          "line": 129,
+          "isDefault": false
+        },
+        {
+          "name": "toString",
+          "line": 149,
+          "isDefault": false
+        },
+        {
+          "name": "BadgeConfig",
+          "line": 26,
+          "isDefault": false
+        },
+        {
+          "name": "fromName",
+          "line": 166,
+          "isDefault": false
+        },
+        {
+          "name": "BadgePreset",
+          "line": 158,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "copyWith",
+          "callee": "BadgeConfig",
+          "lineNumber": 82
+        },
+        {
+          "caller": "hashCode",
+          "callee": "hash",
+          "lineNumber": 129
+        },
+        {
+          "caller": "fromName",
+          "callee": "switch",
+          "lineNumber": 166
+        },
+        {
+          "caller": "fromName",
+          "callee": "all",
+          "lineNumber": 170
+        },
+        {
+          "caller": "fromName",
+          "callee": "all",
+          "lineNumber": 176
+        },
+        {
+          "caller": "fromName",
+          "callee": "BadgeConfig",
+          "lineNumber": 179
+        },
+        {
+          "caller": "fromName",
+          "callee": "all",
+          "lineNumber": 182
+        },
+        {
+          "caller": "fromName",
+          "callee": "all",
+          "lineNumber": 188
+        },
+        {
+          "caller": "fromName",
+          "callee": "BadgeConfig",
+          "lineNumber": 192
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 8,
+        "functionCount": 4,
+        "classCount": 5
+      }
+    },
+    {
+      "path": "lib/core/models/filter_params.dart",
+      "language": "dart",
+      "fileCategory": "code",
+      "totalLines": 88,
+      "nonEmptyLines": 82,
+      "functions": [
+        {
+          "name": "copyWith",
+          "startLine": 29,
+          "endLine": 39,
+          "params": [
+            "searchQuery",
+            "kehadiranFilter",
+            "dateRangeStart",
+            "dateRangeEnd",
+            "noMejaFilter",
+            "limit",
+            "offset",
+            "sortBy",
+            "sortAsc"
+          ]
+        },
+        {
+          "name": "hashCode",
+          "startLine": 69,
+          "endLine": 69,
+          "params": []
+        },
+        {
+          "name": "toString",
+          "startLine": 82,
+          "endLine": 82,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "SortField",
+          "startLine": 2,
+          "endLine": 2,
+          "methods": [],
+          "properties": [
+            "scannedAt",
+            "nama",
+            "instansi",
+            "noMeja",
+            "createdAt"
+          ]
+        },
+        {
+          "name": "FilterParams",
+          "startLine": 4,
+          "endLine": 88,
+          "methods": [
+            "copyWith",
+            "hashCode",
+            "toString"
+          ],
+          "properties": [
+            "searchQuery",
+            "kehadiranFilter",
+            "dateRangeStart",
+            "dateRangeEnd",
+            "noMejaFilter",
+            "limit",
+            "offset",
+            "sortBy",
+            "sortAsc"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "SortField",
+          "line": 2,
+          "isDefault": false
+        },
+        {
+          "name": "copyWith",
+          "line": 29,
+          "isDefault": false
+        },
+        {
+          "name": "hashCode",
+          "line": 69,
+          "isDefault": false
+        },
+        {
+          "name": "toString",
+          "line": 82,
+          "isDefault": false
+        },
+        {
+          "name": "FilterParams",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "copyWith",
+          "callee": "FilterParams",
+          "lineNumber": 40
+        },
+        {
+          "caller": "hashCode",
+          "callee": "hash",
+          "lineNumber": 69
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 5,
+        "functionCount": 3,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "lib/core/printing/badge_thermal_renderer.dart",
+      "language": "dart",
+      "fileCategory": "code",
+      "totalLines": 310,
+      "nonEmptyLines": 277,
+      "functions": [
+        {
+          "name": "toString",
+          "startLine": 20,
+          "endLine": 20,
+          "params": []
+        },
+        {
+          "name": "BadgeThermalRenderer",
+          "startLine": 26,
+          "endLine": 26,
+          "params": [
+            "_profile"
+          ]
+        },
+        {
+          "name": "qrScale",
+          "startLine": 61,
+          "endLine": 61,
+          "params": [
+            "modules",
+            "maxDots"
+          ]
+        },
+        {
+          "name": "maxQrDots",
+          "startLine": 67,
+          "endLine": 67,
+          "params": [
+            "paper"
+          ]
+        },
+        {
+          "name": "render",
+          "startLine": 69,
+          "endLine": 75,
+          "params": [
+            "guest",
+            "config",
+            "now",
+            "paper",
+            "logoBytes"
+          ]
+        },
+        {
+          "name": "_formatStamp",
+          "startLine": 189,
+          "endLine": 189,
+          "params": [
+            "dt"
+          ]
+        },
+        {
+          "name": "_decodeLogoBase64",
+          "startLine": 197,
+          "endLine": 197,
+          "params": [
+            "base64Logo"
+          ]
+        },
+        {
+          "name": "_prepareLogo",
+          "startLine": 209,
+          "endLine": 213,
+          "params": [
+            "bytes",
+            "maxWidth",
+            "maxHeight"
+          ]
+        },
+        {
+          "name": "_qrImage",
+          "startLine": 246,
+          "endLine": 246,
+          "params": [
+            "data",
+            "maxDots"
+          ]
+        },
+        {
+          "name": "_padToRasterWidth",
+          "startLine": 300,
+          "endLine": 300,
+          "params": [
+            "image"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "EscPosRenderException",
+          "startLine": 14,
+          "endLine": 21,
+          "methods": [
+            "toString"
+          ],
+          "properties": [
+            "message"
+          ]
+        },
+        {
+          "name": "BadgeThermalRenderer",
+          "startLine": 25,
+          "endLine": 310,
+          "methods": [
+            "BadgeThermalRenderer",
+            "qrScale",
+            "maxQrDots",
+            "render",
+            "_formatStamp",
+            "_decodeLogoBase64",
+            "_prepareLogo",
+            "_qrImage",
+            "_padToRasterWidth"
+          ],
+          "properties": [
+            "_profile"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "toString",
+          "line": 20,
+          "isDefault": false
+        },
+        {
+          "name": "EscPosRenderException",
+          "line": 14,
+          "isDefault": false
+        },
+        {
+          "name": "BadgeThermalRenderer",
+          "line": 26,
+          "isDefault": false
+        },
+        {
+          "name": "qrScale",
+          "line": 61,
+          "isDefault": false
+        },
+        {
+          "name": "maxQrDots",
+          "line": 67,
+          "isDefault": false
+        },
+        {
+          "name": "render",
+          "line": 69,
+          "isDefault": false
+        },
+        {
+          "name": "BadgeThermalRenderer",
+          "line": 25,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "render",
+          "callee": "load",
+          "lineNumber": 77
+        },
+        {
+          "caller": "render",
+          "callee": "Generator",
+          "lineNumber": 78
+        },
+        {
+          "caller": "render",
+          "callee": "add",
+          "lineNumber": 86
+        },
+        {
+          "caller": "render",
+          "callee": "reset",
+          "lineNumber": 86
+        },
+        {
+          "caller": "render",
+          "callee": "add",
+          "lineNumber": 87
+        },
+        {
+          "caller": "render",
+          "callee": "feed",
+          "lineNumber": 87
+        },
+        {
+          "caller": "render",
+          "callee": "_decodeLogoBase64",
+          "lineNumber": 89
+        },
+        {
+          "caller": "render",
+          "callee": "_prepareLogo",
+          "lineNumber": 91
+        },
+        {
+          "caller": "render",
+          "callee": "add",
+          "lineNumber": 97
+        },
+        {
+          "caller": "render",
+          "callee": "imageRaster",
+          "lineNumber": 97
+        },
+        {
+          "caller": "render",
+          "callee": "trim",
+          "lineNumber": 101
+        },
+        {
+          "caller": "render",
+          "callee": "add",
+          "lineNumber": 103
+        },
+        {
+          "caller": "render",
+          "callee": "text",
+          "lineNumber": 104
+        },
+        {
+          "caller": "render",
+          "callee": "truncateDots",
+          "lineNumber": 105
+        },
+        {
+          "caller": "render",
+          "callee": "PosStyles",
+          "lineNumber": 106
+        },
+        {
+          "caller": "render",
+          "callee": "add",
+          "lineNumber": 111
+        },
+        {
+          "caller": "render",
+          "callee": "text",
+          "lineNumber": 112
+        },
+        {
+          "caller": "render",
+          "callee": "charsForDots",
+          "lineNumber": 113
+        },
+        {
+          "caller": "render",
+          "callee": "PosStyles",
+          "lineNumber": 114
+        },
+        {
+          "caller": "render",
+          "callee": "trim",
+          "lineNumber": 118
+        },
+        {
+          "caller": "render",
+          "callee": "wrapLines",
+          "lineNumber": 120
+        },
+        {
+          "caller": "render",
+          "callee": "add",
+          "lineNumber": 126
+        },
+        {
+          "caller": "render",
+          "callee": "text",
+          "lineNumber": 127
+        },
+        {
+          "caller": "render",
+          "callee": "PosStyles",
+          "lineNumber": 129
+        },
+        {
+          "caller": "render",
+          "callee": "trim",
+          "lineNumber": 141
+        },
+        {
+          "caller": "render",
+          "callee": "add",
+          "lineNumber": 142
+        },
+        {
+          "caller": "render",
+          "callee": "text",
+          "lineNumber": 143
+        },
+        {
+          "caller": "render",
+          "callee": "truncateDots",
+          "lineNumber": 144
+        },
+        {
+          "caller": "render",
+          "callee": "PosStyles",
+          "lineNumber": 145
+        },
+        {
+          "caller": "render",
+          "callee": "trim",
+          "lineNumber": 151
+        },
+        {
+          "caller": "render",
+          "callee": "add",
+          "lineNumber": 152
+        },
+        {
+          "caller": "render",
+          "callee": "text",
+          "lineNumber": 153
+        },
+        {
+          "caller": "render",
+          "callee": "truncateDots",
+          "lineNumber": 154
+        },
+        {
+          "caller": "render",
+          "callee": "trim",
+          "lineNumber": 154
+        },
+        {
+          "caller": "render",
+          "callee": "PosStyles",
+          "lineNumber": 155
+        },
+        {
+          "caller": "render",
+          "callee": "add",
+          "lineNumber": 161
+        },
+        {
+          "caller": "render",
+          "callee": "imageRaster",
+          "lineNumber": 162
+        },
+        {
+          "caller": "render",
+          "callee": "_qrImage",
+          "lineNumber": 163
+        },
+        {
+          "caller": "render",
+          "callee": "add",
+          "lineNumber": 169
+        },
+        {
+          "caller": "render",
+          "callee": "text",
+          "lineNumber": 170
+        },
+        {
+          "caller": "render",
+          "callee": "_formatStamp",
+          "lineNumber": 171
+        },
+        {
+          "caller": "render",
+          "callee": "PosStyles",
+          "lineNumber": 172
+        },
+        {
+          "caller": "render",
+          "callee": "add",
+          "lineNumber": 180
+        },
+        {
+          "caller": "render",
+          "callee": "cut",
+          "lineNumber": 180
+        },
+        {
+          "caller": "render",
+          "callee": "fromList",
+          "lineNumber": 182
+        },
+        {
+          "caller": "render",
+          "callee": "expand",
+          "lineNumber": 183
+        },
+        {
+          "caller": "render",
+          "callee": "toList",
+          "lineNumber": 183
+        },
+        {
+          "caller": "_formatStamp",
+          "callee": "toString",
+          "lineNumber": 190
+        },
+        {
+          "caller": "_formatStamp",
+          "callee": "padLeft",
+          "lineNumber": 190
+        },
+        {
+          "caller": "_formatStamp",
+          "callee": "toString",
+          "lineNumber": 191
+        },
+        {
+          "caller": "_formatStamp",
+          "callee": "padLeft",
+          "lineNumber": 191
+        },
+        {
+          "caller": "_formatStamp",
+          "callee": "toString",
+          "lineNumber": 192
+        },
+        {
+          "caller": "_formatStamp",
+          "callee": "padLeft",
+          "lineNumber": 192
+        },
+        {
+          "caller": "_decodeLogoBase64",
+          "callee": "base64Decode",
+          "lineNumber": 200
+        },
+        {
+          "caller": "_decodeLogoBase64",
+          "callee": "debugPrint",
+          "lineNumber": 203
+        },
+        {
+          "caller": "_prepareLogo",
+          "callee": "decodeImage",
+          "lineNumber": 215
+        },
+        {
+          "caller": "_prepareLogo",
+          "callee": "debugPrint",
+          "lineNumber": 217
+        },
+        {
+          "caller": "_prepareLogo",
+          "callee": "convert",
+          "lineNumber": 222
+        },
+        {
+          "caller": "_prepareLogo",
+          "callee": "min",
+          "lineNumber": 223
+        },
+        {
+          "caller": "_prepareLogo",
+          "callee": "copyResize",
+          "lineNumber": 228
+        },
+        {
+          "caller": "_prepareLogo",
+          "callee": "max",
+          "lineNumber": 230
+        },
+        {
+          "caller": "_prepareLogo",
+          "callee": "round",
+          "lineNumber": 230
+        },
+        {
+          "caller": "_prepareLogo",
+          "callee": "max",
+          "lineNumber": 231
+        },
+        {
+          "caller": "_prepareLogo",
+          "callee": "round",
+          "lineNumber": 231
+        },
+        {
+          "caller": "_prepareLogo",
+          "callee": "_padToRasterWidth",
+          "lineNumber": 235
+        },
+        {
+          "caller": "_prepareLogo",
+          "callee": "luminanceThreshold",
+          "lineNumber": 236
+        },
+        {
+          "caller": "_prepareLogo",
+          "callee": "convert",
+          "lineNumber": 236
+        },
+        {
+          "caller": "_prepareLogo",
+          "callee": "debugPrint",
+          "lineNumber": 239
+        },
+        {
+          "caller": "_qrImage",
+          "callee": "fromData",
+          "lineNumber": 247
+        },
+        {
+          "caller": "_qrImage",
+          "callee": "qrScale",
+          "lineNumber": 252
+        },
+        {
+          "caller": "_qrImage",
+          "callee": "fromData",
+          "lineNumber": 255
+        },
+        {
+          "caller": "_qrImage",
+          "callee": "qrScale",
+          "lineNumber": 260
+        },
+        {
+          "caller": "_qrImage",
+          "callee": "EscPosRenderException",
+          "lineNumber": 263
+        },
+        {
+          "caller": "_qrImage",
+          "callee": "QrImage",
+          "lineNumber": 268
+        },
+        {
+          "caller": "_qrImage",
+          "callee": "Image",
+          "lineNumber": 270
+        },
+        {
+          "caller": "_qrImage",
+          "callee": "fill",
+          "lineNumber": 275
+        },
+        {
+          "caller": "_qrImage",
+          "callee": "ColorRgb8",
+          "lineNumber": 275
+        },
+        {
+          "caller": "_qrImage",
+          "callee": "isDark",
+          "lineNumber": 280
+        },
+        {
+          "caller": "_qrImage",
+          "callee": "fillRect",
+          "lineNumber": 283
+        },
+        {
+          "caller": "_qrImage",
+          "callee": "ColorRgb8",
+          "lineNumber": 289
+        },
+        {
+          "caller": "_qrImage",
+          "callee": "_padToRasterWidth",
+          "lineNumber": 293
+        },
+        {
+          "caller": "_padToRasterWidth",
+          "callee": "copyExpandCanvas",
+          "lineNumber": 303
+        },
+        {
+          "caller": "_padToRasterWidth",
+          "callee": "ColorRgb8",
+          "lineNumber": 307
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 7,
+        "functionCount": 10,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "lib/core/printing/bluetooth_printer_transport.dart",
+      "language": "dart",
+      "fileCategory": "code",
+      "totalLines": 82,
+      "nonEmptyLines": 74,
+      "functions": [
+        {
+          "name": "kind",
+          "startLine": 11,
+          "endLine": 11,
+          "params": []
+        },
+        {
+          "name": "availability",
+          "startLine": 14,
+          "endLine": 14,
+          "params": []
+        },
+        {
+          "name": "discover",
+          "startLine": 41,
+          "endLine": 41,
+          "params": []
+        },
+        {
+          "name": "connect",
+          "startLine": 61,
+          "endLine": 61,
+          "params": [
+            "device"
+          ]
+        },
+        {
+          "name": "write",
+          "startLine": 71,
+          "endLine": 71,
+          "params": [
+            "bytes"
+          ]
+        },
+        {
+          "name": "disconnect",
+          "startLine": 79,
+          "endLine": 79,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "BluetoothPrinterTransport",
+          "startLine": 7,
+          "endLine": 82,
+          "methods": [
+            "kind",
+            "availability",
+            "discover",
+            "connect",
+            "write",
+            "disconnect"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "kind",
+          "line": 11,
+          "isDefault": false
+        },
+        {
+          "name": "availability",
+          "line": 14,
+          "isDefault": false
+        },
+        {
+          "name": "discover",
+          "line": 41,
+          "isDefault": false
+        },
+        {
+          "name": "connect",
+          "line": 61,
+          "isDefault": false
+        },
+        {
+          "name": "write",
+          "line": 71,
+          "isDefault": false
+        },
+        {
+          "name": "disconnect",
+          "line": 79,
+          "isDefault": false
+        },
+        {
+          "name": "BluetoothPrinterTransport",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "availability",
+          "callee": "PrinterUnavailable",
+          "lineNumber": 19
+        },
+        {
+          "caller": "availability",
+          "callee": "PrinterUnavailable",
+          "lineNumber": 26
+        },
+        {
+          "caller": "availability",
+          "callee": "PrinterReady",
+          "lineNumber": 31
+        },
+        {
+          "caller": "availability",
+          "callee": "PrinterUnavailable",
+          "lineNumber": 33
+        },
+        {
+          "caller": "discover",
+          "callee": "where",
+          "lineNumber": 46
+        },
+        {
+          "caller": "discover",
+          "callee": "map",
+          "lineNumber": 47
+        },
+        {
+          "caller": "discover",
+          "callee": "PrinterDevice",
+          "lineNumber": 48
+        },
+        {
+          "caller": "discover",
+          "callee": "toList",
+          "lineNumber": 54
+        },
+        {
+          "caller": "connect",
+          "callee": "connect",
+          "lineNumber": 62
+        },
+        {
+          "caller": "connect",
+          "callee": "StateError",
+          "lineNumber": 66
+        },
+        {
+          "caller": "write",
+          "callee": "writeBytes",
+          "lineNumber": 72
+        },
+        {
+          "caller": "write",
+          "callee": "StateError",
+          "lineNumber": 74
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 7,
+        "functionCount": 6,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "lib/core/printing/escpos_text.dart",
+      "language": "dart",
+      "fileCategory": "code",
+      "totalLines": 164,
+      "nonEmptyLines": 156,
+      "functions": [
+        {
+          "name": "sanitizeToAscii",
+          "startLine": 76,
+          "endLine": 76,
+          "params": [
+            "input"
+          ]
+        },
+        {
+          "name": "charsForDots",
+          "startLine": 96,
+          "endLine": 96,
+          "params": [
+            "widthDots",
+            "fontDotsPerChar"
+          ]
+        },
+        {
+          "name": "truncateDots",
+          "startLine": 102,
+          "endLine": 106,
+          "params": [
+            "input",
+            "widthDots",
+            "fontDotsPerChar"
+          ]
+        },
+        {
+          "name": "wrapLines",
+          "startLine": 119,
+          "endLine": 124,
+          "params": [
+            "input",
+            "widthDots",
+            "fontDotsPerChar",
+            "maxLines"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "sanitizeToAscii",
+          "line": 76,
+          "isDefault": false
+        },
+        {
+          "name": "charsForDots",
+          "line": 96,
+          "isDefault": false
+        },
+        {
+          "name": "truncateDots",
+          "line": 102,
+          "isDefault": false
+        },
+        {
+          "name": "wrapLines",
+          "line": 119,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "sanitizeToAscii",
+          "callee": "StringBuffer",
+          "lineNumber": 77
+        },
+        {
+          "caller": "sanitizeToAscii",
+          "callee": "split",
+          "lineNumber": 78
+        },
+        {
+          "caller": "sanitizeToAscii",
+          "callee": "write",
+          "lineNumber": 81
+        },
+        {
+          "caller": "sanitizeToAscii",
+          "callee": "codeUnitAt",
+          "lineNumber": 84
+        },
+        {
+          "caller": "sanitizeToAscii",
+          "callee": "write",
+          "lineNumber": 86
+        },
+        {
+          "caller": "sanitizeToAscii",
+          "callee": "debugPrint",
+          "lineNumber": 89
+        },
+        {
+          "caller": "sanitizeToAscii",
+          "callee": "write",
+          "lineNumber": 90
+        },
+        {
+          "caller": "sanitizeToAscii",
+          "callee": "toString",
+          "lineNumber": 92
+        },
+        {
+          "caller": "truncateDots",
+          "callee": "charsForDots",
+          "lineNumber": 107
+        },
+        {
+          "caller": "truncateDots",
+          "callee": "sanitizeToAscii",
+          "lineNumber": 111
+        },
+        {
+          "caller": "truncateDots",
+          "callee": "substring",
+          "lineNumber": 113
+        },
+        {
+          "caller": "truncateDots",
+          "callee": "substring",
+          "lineNumber": 114
+        },
+        {
+          "caller": "wrapLines",
+          "callee": "charsForDots",
+          "lineNumber": 126
+        },
+        {
+          "caller": "wrapLines",
+          "callee": "sanitizeToAscii",
+          "lineNumber": 130
+        },
+        {
+          "caller": "wrapLines",
+          "callee": "trim",
+          "lineNumber": 130
+        },
+        {
+          "caller": "wrapLines",
+          "callee": "split",
+          "lineNumber": 131
+        },
+        {
+          "caller": "wrapLines",
+          "callee": "RegExp",
+          "lineNumber": 131
+        },
+        {
+          "caller": "wrapLines",
+          "callee": "where",
+          "lineNumber": 132
+        },
+        {
+          "caller": "wrapLines",
+          "callee": "toList",
+          "lineNumber": 133
+        },
+        {
+          "caller": "wrapLines",
+          "callee": "add",
+          "lineNumber": 146
+        },
+        {
+          "caller": "wrapLines",
+          "callee": "substring",
+          "lineNumber": 146
+        },
+        {
+          "caller": "wrapLines",
+          "callee": "substring",
+          "lineNumber": 147
+        },
+        {
+          "caller": "wrapLines",
+          "callee": "add",
+          "lineNumber": 150
+        },
+        {
+          "caller": "wrapLines",
+          "callee": "add",
+          "lineNumber": 154
+        },
+        {
+          "caller": "wrapLines",
+          "callee": "take",
+          "lineNumber": 156
+        },
+        {
+          "caller": "wrapLines",
+          "callee": "toList",
+          "lineNumber": 156
+        },
+        {
+          "caller": "wrapLines",
+          "callee": "take",
+          "lineNumber": 158
+        },
+        {
+          "caller": "wrapLines",
+          "callee": "toList",
+          "lineNumber": 158
+        },
+        {
+          "caller": "wrapLines",
+          "callee": "substring",
+          "lineNumber": 162
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 4,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "lib/core/printing/fake_printer_transport.dart",
+      "language": "dart",
+      "fileCategory": "code",
+      "totalLines": 54,
+      "nonEmptyLines": 43,
+      "functions": [
+        {
+          "name": "FakePrinterTransport",
+          "startLine": 7,
+          "endLine": 13,
+          "params": [
+            "kind",
+            "availabilityResult",
+            "devices",
+            "failOnConnect",
+            "failOnWrite"
+          ]
+        },
+        {
+          "name": "availability",
+          "startLine": 30,
+          "endLine": 30,
+          "params": []
+        },
+        {
+          "name": "discover",
+          "startLine": 33,
+          "endLine": 33,
+          "params": []
+        },
+        {
+          "name": "connect",
+          "startLine": 39,
+          "endLine": 39,
+          "params": [
+            "device"
+          ]
+        },
+        {
+          "name": "write",
+          "startLine": 45,
+          "endLine": 45,
+          "params": [
+            "bytes"
+          ]
+        },
+        {
+          "name": "disconnect",
+          "startLine": 51,
+          "endLine": 51,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "FakePrinterTransport",
+          "startLine": 6,
+          "endLine": 54,
+          "methods": [
+            "FakePrinterTransport",
+            "availability",
+            "discover",
+            "connect",
+            "write",
+            "disconnect"
+          ],
+          "properties": [
+            "kind",
+            "availabilityResult",
+            "devices",
+            "failOnConnect",
+            "failOnWrite",
+            "writes",
+            "connectCount",
+            "disconnectCount",
+            "discoverCount"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "FakePrinterTransport",
+          "line": 7,
+          "isDefault": false
+        },
+        {
+          "name": "availability",
+          "line": 30,
+          "isDefault": false
+        },
+        {
+          "name": "discover",
+          "line": 33,
+          "isDefault": false
+        },
+        {
+          "name": "connect",
+          "line": 39,
+          "isDefault": false
+        },
+        {
+          "name": "write",
+          "line": 45,
+          "isDefault": false
+        },
+        {
+          "name": "disconnect",
+          "line": 51,
+          "isDefault": false
+        },
+        {
+          "name": "FakePrinterTransport",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "connect",
+          "callee": "StateError",
+          "lineNumber": 41
+        },
+        {
+          "caller": "write",
+          "callee": "StateError",
+          "lineNumber": 46
+        },
+        {
+          "caller": "write",
+          "callee": "add",
+          "lineNumber": 47
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 7,
+        "functionCount": 6,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "lib/core/printing/print_service.dart",
+      "language": "dart",
+      "fileCategory": "code",
+      "totalLines": 121,
+      "nonEmptyLines": 107,
+      "functions": [
+        {
+          "name": "PrintService",
+          "startLine": 20,
+          "endLine": 25,
+          "params": [
+            "transports",
+            "buildBadgeBytes",
+            "clock"
+          ]
+        },
+        {
+          "name": "_defaultBuilder",
+          "startLine": 29,
+          "endLine": 34,
+          "params": [
+            "guest",
+            "config",
+            "paper",
+            "now"
+          ]
+        },
+        {
+          "name": "availablePrinters",
+          "startLine": 42,
+          "endLine": 42,
+          "params": []
+        },
+        {
+          "name": "printBadge",
+          "startLine": 52,
+          "endLine": 57,
+          "params": [
+            "guest",
+            "config",
+            "device",
+            "paper"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "PrintService",
+          "startLine": 19,
+          "endLine": 121,
+          "methods": [
+            "PrintService",
+            "_defaultBuilder",
+            "availablePrinters",
+            "printBadge"
+          ],
+          "properties": [
+            "transports",
+            "_buildBadgeBytes",
+            "_clock"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "PrintService",
+          "line": 20,
+          "isDefault": false
+        },
+        {
+          "name": "availablePrinters",
+          "line": 42,
+          "isDefault": false
+        },
+        {
+          "name": "printBadge",
+          "line": 52,
+          "isDefault": false
+        },
+        {
+          "name": "PrintService",
+          "line": 19,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "_defaultBuilder",
+          "callee": "render",
+          "lineNumber": 34
+        },
+        {
+          "caller": "availablePrinters",
+          "callee": "availability",
+          "lineNumber": 45
+        },
+        {
+          "caller": "availablePrinters",
+          "callee": "addAll",
+          "lineNumber": 47
+        },
+        {
+          "caller": "availablePrinters",
+          "callee": "discover",
+          "lineNumber": 47
+        },
+        {
+          "caller": "printBadge",
+          "callee": "PrintFailure",
+          "lineNumber": 66
+        },
+        {
+          "caller": "printBadge",
+          "callee": "availability",
+          "lineNumber": 72
+        },
+        {
+          "caller": "printBadge",
+          "callee": "PrintFailure",
+          "lineNumber": 74
+        },
+        {
+          "caller": "printBadge",
+          "callee": "discover",
+          "lineNumber": 77
+        },
+        {
+          "caller": "printBadge",
+          "callee": "any",
+          "lineNumber": 78
+        },
+        {
+          "caller": "printBadge",
+          "callee": "PrintFailure",
+          "lineNumber": 79
+        },
+        {
+          "caller": "printBadge",
+          "callee": "_buildBadgeBytes",
+          "lineNumber": 87
+        },
+        {
+          "caller": "printBadge",
+          "callee": "_clock",
+          "lineNumber": 87
+        },
+        {
+          "caller": "printBadge",
+          "callee": "PrintFailure",
+          "lineNumber": 89
+        },
+        {
+          "caller": "printBadge",
+          "callee": "connect",
+          "lineNumber": 96
+        },
+        {
+          "caller": "printBadge",
+          "callee": "PrintFailure",
+          "lineNumber": 98
+        },
+        {
+          "caller": "printBadge",
+          "callee": "write",
+          "lineNumber": 105
+        },
+        {
+          "caller": "printBadge",
+          "callee": "PrintFailure",
+          "lineNumber": 107
+        },
+        {
+          "caller": "printBadge",
+          "callee": "disconnect",
+          "lineNumber": 113
+        },
+        {
+          "caller": "printBadge",
+          "callee": "PrintSuccess",
+          "lineNumber": 119
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 4,
+        "functionCount": 4,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "lib/core/printing/printer_settings.dart",
+      "language": "dart",
+      "fileCategory": "code",
+      "totalLines": 44,
+      "nonEmptyLines": 38,
+      "callGraph": [
+        {
+          "caller": "parsePrinterDevice",
+          "callee": "jsonDecode",
+          "lineNumber": 16
+        },
+        {
+          "caller": "parsePrinterDevice",
+          "callee": "firstWhere",
+          "lineNumber": 21
+        },
+        {
+          "caller": "parsePrinterDevice",
+          "callee": "PrinterDevice",
+          "lineNumber": 26
+        },
+        {
+          "caller": "encodePrinterDevice",
+          "callee": "jsonEncode",
+          "lineNumber": 36
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "lib/core/printing/printer_transport.dart",
+      "language": "dart",
+      "fileCategory": "code",
+      "totalLines": 98,
+      "nonEmptyLines": 72,
+      "functions": [
+        {
+          "name": "toString",
+          "startLine": 23,
+          "endLine": 23,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "PrinterKind",
+          "startLine": 5,
+          "endLine": 5,
+          "methods": [],
+          "properties": [
+            "bluetooth",
+            "builtin"
+          ]
+        },
+        {
+          "name": "PrinterDevice",
+          "startLine": 7,
+          "endLine": 24,
+          "methods": [
+            "toString"
+          ],
+          "properties": [
+            "id",
+            "name",
+            "kind"
+          ]
+        },
+        {
+          "name": "PrintFailureReason",
+          "startLine": 26,
+          "endLine": 34,
+          "methods": [],
+          "properties": [
+            "permissionDenied",
+            "bluetoothOff",
+            "noPrinter",
+            "connectFailed",
+            "writeFailed",
+            "renderFailed",
+            "paperOut"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "PrinterKind",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "toString",
+          "line": 23,
+          "isDefault": false
+        },
+        {
+          "name": "PrinterDevice",
+          "line": 7,
+          "isDefault": false
+        },
+        {
+          "name": "PrintFailureReason",
+          "line": 26,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 4,
+        "functionCount": 1,
+        "classCount": 3
+      }
+    },
+    {
+      "path": "lib/core/providers.dart",
+      "language": "dart",
+      "fileCategory": "code",
+      "totalLines": 178,
+      "nonEmptyLines": 157,
+      "callGraph": [
+        {
+          "caller": "invalidateGuestLists",
+          "callee": "read",
+          "lineNumber": 110
+        },
+        {
+          "caller": "invalidateGuestLists",
+          "callee": "copyWith",
+          "lineNumber": 111
+        },
+        {
+          "caller": "invalidateGuestLists",
+          "callee": "invalidate",
+          "lineNumber": 112
+        },
+        {
+          "caller": "invalidateGuestLists",
+          "callee": "filteredGuestListProvider",
+          "lineNumber": 112
+        },
+        {
+          "caller": "invalidateGuestLists",
+          "callee": "invalidate",
+          "lineNumber": 113
+        },
+        {
+          "caller": "invalidateGuestLists",
+          "callee": "filteredGuestCountProvider",
+          "lineNumber": 113
+        },
+        {
+          "caller": "invalidateGuestLists",
+          "callee": "invalidate",
+          "lineNumber": 114
+        },
+        {
+          "caller": "invalidateGuestLists",
+          "callee": "invalidate",
+          "lineNumber": 115
+        },
+        {
+          "caller": "invalidateGuestLists",
+          "callee": "invalidate",
+          "lineNumber": 116
+        },
+        {
+          "caller": "_init",
+          "callee": "getPin",
+          "lineNumber": 159
+        },
+        {
+          "caller": "changePin",
+          "callee": "savePin",
+          "lineNumber": 174
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "lib/core/router/app_router.dart",
+      "language": "dart",
+      "fileCategory": "code",
+      "totalLines": 162,
+      "nonEmptyLines": 160,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "lib/core/services/file_service.dart",
+      "language": "dart",
+      "fileCategory": "code",
+      "totalLines": 64,
+      "nonEmptyLines": 56,
+      "functions": [
+        {
+          "name": "exists",
+          "startLine": 11,
+          "endLine": 11,
+          "params": [
+            "path"
+          ]
+        },
+        {
+          "name": "readAsBytes",
+          "startLine": 15,
+          "endLine": 15,
+          "params": [
+            "path"
+          ]
+        },
+        {
+          "name": "writeAsBytes",
+          "startLine": 24,
+          "endLine": 24,
+          "params": [
+            "path",
+            "bytes"
+          ]
+        },
+        {
+          "name": "toolsDir",
+          "startLine": 38,
+          "endLine": 38,
+          "params": [
+            "dirName"
+          ]
+        },
+        {
+          "name": "createDir",
+          "startLine": 45,
+          "endLine": 45,
+          "params": [
+            "path"
+          ]
+        },
+        {
+          "name": "delete",
+          "startLine": 55,
+          "endLine": 55,
+          "params": [
+            "path"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "FileService",
+          "startLine": 8,
+          "endLine": 64,
+          "methods": [
+            "exists",
+            "readAsBytes",
+            "writeAsBytes",
+            "toolsDir",
+            "createDir",
+            "delete"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "exists",
+          "line": 11,
+          "isDefault": false
+        },
+        {
+          "name": "readAsBytes",
+          "line": 15,
+          "isDefault": false
+        },
+        {
+          "name": "writeAsBytes",
+          "line": 24,
+          "isDefault": false
+        },
+        {
+          "name": "toolsDir",
+          "line": 38,
+          "isDefault": false
+        },
+        {
+          "name": "createDir",
+          "line": 45,
+          "isDefault": false
+        },
+        {
+          "name": "delete",
+          "line": 55,
+          "isDefault": false
+        },
+        {
+          "name": "FileService",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "exists",
+          "callee": "File",
+          "lineNumber": 12
+        },
+        {
+          "caller": "exists",
+          "callee": "exists",
+          "lineNumber": 12
+        },
+        {
+          "caller": "readAsBytes",
+          "callee": "File",
+          "lineNumber": 17
+        },
+        {
+          "caller": "readAsBytes",
+          "callee": "readAsBytes",
+          "lineNumber": 17
+        },
+        {
+          "caller": "readAsBytes",
+          "callee": "debugPrint",
+          "lineNumber": 19
+        },
+        {
+          "caller": "writeAsBytes",
+          "callee": "File",
+          "lineNumber": 26
+        },
+        {
+          "caller": "writeAsBytes",
+          "callee": "writeAsBytes",
+          "lineNumber": 27
+        },
+        {
+          "caller": "writeAsBytes",
+          "callee": "debugPrint",
+          "lineNumber": 30
+        },
+        {
+          "caller": "toolsDir",
+          "callee": "getApplicationDocumentsDirectory",
+          "lineNumber": 39
+        },
+        {
+          "caller": "toolsDir",
+          "callee": "join",
+          "lineNumber": 40
+        },
+        {
+          "caller": "toolsDir",
+          "callee": "join",
+          "lineNumber": 41
+        },
+        {
+          "caller": "toolsDir",
+          "callee": "createDir",
+          "lineNumber": 42
+        },
+        {
+          "caller": "createDir",
+          "callee": "Directory",
+          "lineNumber": 47
+        },
+        {
+          "caller": "createDir",
+          "callee": "create",
+          "lineNumber": 47
+        },
+        {
+          "caller": "createDir",
+          "callee": "debugPrint",
+          "lineNumber": 50
+        },
+        {
+          "caller": "delete",
+          "callee": "File",
+          "lineNumber": 57
+        },
+        {
+          "caller": "delete",
+          "callee": "delete",
+          "lineNumber": 57
+        },
+        {
+          "caller": "delete",
+          "callee": "debugPrint",
+          "lineNumber": 60
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 7,
+        "functionCount": 6,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "lib/core/services/sync_service.dart",
+      "language": "dart",
+      "fileCategory": "code",
+      "totalLines": 351,
+      "nonEmptyLines": 308,
+      "functions": [
+        {
+          "name": "toString",
+          "startLine": 18,
+          "endLine": 18,
+          "params": []
+        },
+        {
+          "name": "SyncHostSession",
+          "startLine": 30,
+          "endLine": 30,
+          "params": [
+            "qrData",
+            "ips",
+            "port",
+            "results",
+            "_onStop"
+          ]
+        },
+        {
+          "name": "stop",
+          "startLine": 33,
+          "endLine": 33,
+          "params": []
+        },
+        {
+          "name": "_HostState",
+          "startLine": 42,
+          "endLine": 46,
+          "params": [
+            "server",
+            "results",
+            "token"
+          ]
+        },
+        {
+          "name": "stop",
+          "startLine": 48,
+          "endLine": 48,
+          "params": []
+        },
+        {
+          "name": "_stopInternal",
+          "startLine": 50,
+          "endLine": 50,
+          "params": []
+        },
+        {
+          "name": "SyncService",
+          "startLine": 76,
+          "endLine": 76,
+          "params": [
+            "_repo"
+          ]
+        },
+        {
+          "name": "startHost",
+          "startLine": 79,
+          "endLine": 82,
+          "params": [
+            "ipsOverride",
+            "bindAddress"
+          ]
+        },
+        {
+          "name": "joinWithQr",
+          "startLine": 131,
+          "endLine": 131,
+          "params": [
+            "rawQr"
+          ]
+        },
+        {
+          "name": "stop",
+          "startLine": 198,
+          "endLine": 198,
+          "params": []
+        },
+        {
+          "name": "_sendSyncRequest",
+          "startLine": 210,
+          "endLine": 215,
+          "params": [
+            "client",
+            "info",
+            "ip",
+            "payload"
+          ]
+        },
+        {
+          "name": "_handleRequest",
+          "startLine": 226,
+          "endLine": 226,
+          "params": [
+            "request",
+            "state"
+          ]
+        },
+        {
+          "name": "_readBody",
+          "startLine": 291,
+          "endLine": 291,
+          "params": [
+            "request"
+          ]
+        },
+        {
+          "name": "_sendJson",
+          "startLine": 309,
+          "endLine": 309,
+          "params": [
+            "response",
+            "status",
+            "body"
+          ]
+        },
+        {
+          "name": "_generateToken",
+          "startLine": 316,
+          "endLine": 316,
+          "params": []
+        },
+        {
+          "name": "_discoverIps",
+          "startLine": 322,
+          "endLine": 322,
+          "params": []
+        },
+        {
+          "name": "_ipPriority",
+          "startLine": 341,
+          "endLine": 341,
+          "params": [
+            "ip"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "SyncException",
+          "startLine": 13,
+          "endLine": 19,
+          "methods": [
+            "toString"
+          ],
+          "properties": [
+            "message"
+          ]
+        },
+        {
+          "name": "SyncHostSession",
+          "startLine": 22,
+          "endLine": 34,
+          "methods": [
+            "SyncHostSession",
+            "stop"
+          ],
+          "properties": [
+            "qrData",
+            "ips",
+            "port",
+            "results",
+            "_onStop",
+            "_stopFuture"
+          ]
+        },
+        {
+          "name": "_HostState",
+          "startLine": 36,
+          "endLine": 64,
+          "methods": [
+            "_HostState",
+            "stop",
+            "_stopInternal"
+          ],
+          "properties": [
+            "server",
+            "results",
+            "token",
+            "_stopFuture"
+          ]
+        },
+        {
+          "name": "SyncService",
+          "startLine": 66,
+          "endLine": 351,
+          "methods": [
+            "SyncService",
+            "startHost",
+            "joinWithQr",
+            "stop",
+            "_sendSyncRequest",
+            "_handleRequest",
+            "_readBody",
+            "_sendJson",
+            "_generateToken",
+            "_discoverIps",
+            "_ipPriority"
+          ],
+          "properties": [
+            "_repo",
+            "_host",
+            "_clients"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "toString",
+          "line": 18,
+          "isDefault": false
+        },
+        {
+          "name": "SyncException",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "SyncHostSession",
+          "line": 30,
+          "isDefault": false
+        },
+        {
+          "name": "stop",
+          "line": 33,
+          "isDefault": false
+        },
+        {
+          "name": "SyncHostSession",
+          "line": 22,
+          "isDefault": false
+        },
+        {
+          "name": "stop",
+          "line": 48,
+          "isDefault": false
+        },
+        {
+          "name": "SyncService",
+          "line": 76,
+          "isDefault": false
+        },
+        {
+          "name": "startHost",
+          "line": 79,
+          "isDefault": false
+        },
+        {
+          "name": "joinWithQr",
+          "line": 131,
+          "isDefault": false
+        },
+        {
+          "name": "stop",
+          "line": 198,
+          "isDefault": false
+        },
+        {
+          "name": "SyncService",
+          "line": 66,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "stop",
+          "callee": "_onStop",
+          "lineNumber": 33
+        },
+        {
+          "caller": "stop",
+          "callee": "_stopInternal",
+          "lineNumber": 48
+        },
+        {
+          "caller": "_stopInternal",
+          "callee": "close",
+          "lineNumber": 52
+        },
+        {
+          "caller": "_stopInternal",
+          "callee": "debugPrint",
+          "lineNumber": 54
+        },
+        {
+          "caller": "_stopInternal",
+          "callee": "close",
+          "lineNumber": 58
+        },
+        {
+          "caller": "_stopInternal",
+          "callee": "debugPrint",
+          "lineNumber": 60
+        },
+        {
+          "caller": "startHost",
+          "callee": "_discoverIps",
+          "lineNumber": 85
+        },
+        {
+          "caller": "startHost",
+          "callee": "SyncException",
+          "lineNumber": 87
+        },
+        {
+          "caller": "startHost",
+          "callee": "stop",
+          "lineNumber": 92
+        },
+        {
+          "caller": "startHost",
+          "callee": "bind",
+          "lineNumber": 94
+        },
+        {
+          "caller": "startHost",
+          "callee": "_generateToken",
+          "lineNumber": 99
+        },
+        {
+          "caller": "startHost",
+          "callee": "encodePairingQr",
+          "lineNumber": 103
+        },
+        {
+          "caller": "startHost",
+          "callee": "close",
+          "lineNumber": 105
+        },
+        {
+          "caller": "startHost",
+          "callee": "close",
+          "lineNumber": 106
+        },
+        {
+          "caller": "startHost",
+          "callee": "SyncException",
+          "lineNumber": 107
+        },
+        {
+          "caller": "startHost",
+          "callee": "_HostState",
+          "lineNumber": 110
+        },
+        {
+          "caller": "startHost",
+          "callee": "listen",
+          "lineNumber": 113
+        },
+        {
+          "caller": "startHost",
+          "callee": "unawaited",
+          "lineNumber": 114
+        },
+        {
+          "caller": "startHost",
+          "callee": "_handleRequest",
+          "lineNumber": 114
+        },
+        {
+          "caller": "startHost",
+          "callee": "SyncHostSession",
+          "lineNumber": 117
+        },
+        {
+          "caller": "startHost",
+          "callee": "identical",
+          "lineNumber": 123
+        },
+        {
+          "caller": "startHost",
+          "callee": "stop",
+          "lineNumber": 124
+        },
+        {
+          "caller": "joinWithQr",
+          "callee": "decodePairingQr",
+          "lineNumber": 134
+        },
+        {
+          "caller": "joinWithQr",
+          "callee": "SyncException",
+          "lineNumber": 136
+        },
+        {
+          "caller": "joinWithQr",
+          "callee": "encodeEncryptedSyncPayload",
+          "lineNumber": 139
+        },
+        {
+          "caller": "joinWithQr",
+          "callee": "getAll",
+          "lineNumber": 140
+        },
+        {
+          "caller": "joinWithQr",
+          "callee": "HttpClient",
+          "lineNumber": 146
+        },
+        {
+          "caller": "joinWithQr",
+          "callee": "add",
+          "lineNumber": 147
+        },
+        {
+          "caller": "joinWithQr",
+          "callee": "_sendSyncRequest",
+          "lineNumber": 151
+        },
+        {
+          "caller": "joinWithQr",
+          "callee": "timeout",
+          "lineNumber": 156
+        },
+        {
+          "caller": "joinWithQr",
+          "callee": "debugPrint",
+          "lineNumber": 159
+        },
+        {
+          "caller": "joinWithQr",
+          "callee": "debugPrint",
+          "lineNumber": 162
+        },
+        {
+          "caller": "joinWithQr",
+          "callee": "debugPrint",
+          "lineNumber": 165
+        },
+        {
+          "caller": "joinWithQr",
+          "callee": "remove",
+          "lineNumber": 167
+        },
+        {
+          "caller": "joinWithQr",
+          "callee": "close",
+          "lineNumber": 168
+        },
+        {
+          "caller": "joinWithQr",
+          "callee": "decodeEncryptedSyncPayload",
+          "lineNumber": 176
+        },
+        {
+          "caller": "joinWithQr",
+          "callee": "SyncException",
+          "lineNumber": 178
+        },
+        {
+          "caller": "joinWithQr",
+          "callee": "mergeGuests",
+          "lineNumber": 180
+        },
+        {
+          "caller": "joinWithQr",
+          "callee": "SyncException",
+          "lineNumber": 183
+        },
+        {
+          "caller": "joinWithQr",
+          "callee": "SyncException",
+          "lineNumber": 185
+        },
+        {
+          "caller": "joinWithQr",
+          "callee": "debugPrint",
+          "lineNumber": 189
+        },
+        {
+          "caller": "joinWithQr",
+          "callee": "SyncException",
+          "lineNumber": 191
+        },
+        {
+          "caller": "stop",
+          "callee": "stop",
+          "lineNumber": 201
+        },
+        {
+          "caller": "stop",
+          "callee": "toList",
+          "lineNumber": 203
+        },
+        {
+          "caller": "stop",
+          "callee": "clear",
+          "lineNumber": 204
+        },
+        {
+          "caller": "stop",
+          "callee": "close",
+          "lineNumber": 206
+        },
+        {
+          "caller": "_sendSyncRequest",
+          "callee": "Uri",
+          "lineNumber": 216
+        },
+        {
+          "caller": "_sendSyncRequest",
+          "callee": "postUrl",
+          "lineNumber": 217
+        },
+        {
+          "caller": "_sendSyncRequest",
+          "callee": "set",
+          "lineNumber": 218
+        },
+        {
+          "caller": "_sendSyncRequest",
+          "callee": "write",
+          "lineNumber": 220
+        },
+        {
+          "caller": "_sendSyncRequest",
+          "callee": "close",
+          "lineNumber": 221
+        },
+        {
+          "caller": "_sendSyncRequest",
+          "callee": "transform",
+          "lineNumber": 222
+        },
+        {
+          "caller": "_sendSyncRequest",
+          "callee": "join",
+          "lineNumber": 222
+        },
+        {
+          "caller": "_handleRequest",
+          "callee": "drain",
+          "lineNumber": 229
+        },
+        {
+          "caller": "_handleRequest",
+          "callee": "_sendJson",
+          "lineNumber": 230
+        },
+        {
+          "caller": "_handleRequest",
+          "callee": "drain",
+          "lineNumber": 234
+        },
+        {
+          "caller": "_handleRequest",
+          "callee": "_sendJson",
+          "lineNumber": 235
+        },
+        {
+          "caller": "_handleRequest",
+          "callee": "value",
+          "lineNumber": 239
+        },
+        {
+          "caller": "_handleRequest",
+          "callee": "drain",
+          "lineNumber": 241
+        },
+        {
+          "caller": "_handleRequest",
+          "callee": "_sendJson",
+          "lineNumber": 242
+        },
+        {
+          "caller": "_handleRequest",
+          "callee": "_readBody",
+          "lineNumber": 248
+        },
+        {
+          "caller": "_handleRequest",
+          "callee": "_sendJson",
+          "lineNumber": 250
+        },
+        {
+          "caller": "_handleRequest",
+          "callee": "_sendJson",
+          "lineNumber": 255
+        },
+        {
+          "caller": "_handleRequest",
+          "callee": "debugPrint",
+          "lineNumber": 256
+        },
+        {
+          "caller": "_handleRequest",
+          "callee": "decodeEncryptedSyncPayload",
+          "lineNumber": 262
+        },
+        {
+          "caller": "_handleRequest",
+          "callee": "_sendJson",
+          "lineNumber": 264
+        },
+        {
+          "caller": "_handleRequest",
+          "callee": "mergeGuests",
+          "lineNumber": 271
+        },
+        {
+          "caller": "_handleRequest",
+          "callee": "getAll",
+          "lineNumber": 272
+        },
+        {
+          "caller": "_handleRequest",
+          "callee": "add",
+          "lineNumber": 273
+        },
+        {
+          "caller": "_handleRequest",
+          "callee": "write",
+          "lineNumber": 277
+        },
+        {
+          "caller": "_handleRequest",
+          "callee": "encodeEncryptedSyncPayload",
+          "lineNumber": 277
+        },
+        {
+          "caller": "_handleRequest",
+          "callee": "close",
+          "lineNumber": 278
+        },
+        {
+          "caller": "_handleRequest",
+          "callee": "debugPrint",
+          "lineNumber": 280
+        },
+        {
+          "caller": "_handleRequest",
+          "callee": "_sendJson",
+          "lineNumber": 282
+        },
+        {
+          "caller": "_readBody",
+          "callee": "BytesBuilder",
+          "lineNumber": 294
+        },
+        {
+          "caller": "_readBody",
+          "callee": "clear",
+          "lineNumber": 300
+        },
+        {
+          "caller": "_readBody",
+          "callee": "add",
+          "lineNumber": 302
+        },
+        {
+          "caller": "_readBody",
+          "callee": "decode",
+          "lineNumber": 306
+        },
+        {
+          "caller": "_readBody",
+          "callee": "takeBytes",
+          "lineNumber": 306
+        },
+        {
+          "caller": "_sendJson",
+          "callee": "write",
+          "lineNumber": 312
+        },
+        {
+          "caller": "_sendJson",
+          "callee": "jsonEncode",
+          "lineNumber": 312
+        },
+        {
+          "caller": "_sendJson",
+          "callee": "close",
+          "lineNumber": 313
+        },
+        {
+          "caller": "_generateToken",
+          "callee": "secure",
+          "lineNumber": 317
+        },
+        {
+          "caller": "_generateToken",
+          "callee": "nextInt",
+          "lineNumber": 318
+        },
+        {
+          "caller": "_generateToken",
+          "callee": "encode",
+          "lineNumber": 319
+        },
+        {
+          "caller": "_generateToken",
+          "callee": "replaceAll",
+          "lineNumber": 319
+        },
+        {
+          "caller": "_discoverIps",
+          "callee": "list",
+          "lineNumber": 325
+        },
+        {
+          "caller": "_discoverIps",
+          "callee": "contains",
+          "lineNumber": 331
+        },
+        {
+          "caller": "_discoverIps",
+          "callee": "add",
+          "lineNumber": 331
+        },
+        {
+          "caller": "_discoverIps",
+          "callee": "debugPrint",
+          "lineNumber": 335
+        },
+        {
+          "caller": "_discoverIps",
+          "callee": "sort",
+          "lineNumber": 337
+        },
+        {
+          "caller": "_discoverIps",
+          "callee": "_ipPriority",
+          "lineNumber": 337
+        },
+        {
+          "caller": "_discoverIps",
+          "callee": "compareTo",
+          "lineNumber": 337
+        },
+        {
+          "caller": "_discoverIps",
+          "callee": "_ipPriority",
+          "lineNumber": 337
+        },
+        {
+          "caller": "_ipPriority",
+          "callee": "startsWith",
+          "lineNumber": 342
+        },
+        {
+          "caller": "_ipPriority",
+          "callee": "startsWith",
+          "lineNumber": 343
+        },
+        {
+          "caller": "_ipPriority",
+          "callee": "split",
+          "lineNumber": 344
+        },
+        {
+          "caller": "_ipPriority",
+          "callee": "tryParse",
+          "lineNumber": 346
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 11,
+        "functionCount": 17,
+        "classCount": 4
+      }
+    },
+    {
+      "path": "lib/core/utils/backup_service.dart",
+      "language": "dart",
+      "fileCategory": "code",
+      "totalLines": 132,
+      "nonEmptyLines": 124,
+      "functions": [
+        {
+          "name": "buildBackupJson",
+          "startLine": 19,
+          "endLine": 24,
+          "params": [
+            "appVersion",
+            "schemaVersion",
+            "guests",
+            "settings"
+          ]
+        },
+        {
+          "name": "parseBackupJson",
+          "startLine": 53,
+          "endLine": 53,
+          "params": [
+            "json"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "BackupPayload",
+          "startLine": 5,
+          "endLine": 17,
+          "methods": [],
+          "properties": [
+            "guests",
+            "settings",
+            "appVersion",
+            "schemaVersion"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "BackupPayload",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "buildBackupJson",
+          "line": 19,
+          "isDefault": false
+        },
+        {
+          "name": "parseBackupJson",
+          "line": 53,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "buildBackupJson",
+          "callee": "jsonEncode",
+          "lineNumber": 25
+        },
+        {
+          "caller": "buildBackupJson",
+          "callee": "now",
+          "lineNumber": 29
+        },
+        {
+          "caller": "buildBackupJson",
+          "callee": "toUtc",
+          "lineNumber": 29
+        },
+        {
+          "caller": "buildBackupJson",
+          "callee": "toIso8601String",
+          "lineNumber": 29
+        },
+        {
+          "caller": "buildBackupJson",
+          "callee": "map",
+          "lineNumber": 32
+        },
+        {
+          "caller": "buildBackupJson",
+          "callee": "toList",
+          "lineNumber": 46
+        },
+        {
+          "caller": "buildBackupJson",
+          "callee": "map",
+          "lineNumber": 48
+        },
+        {
+          "caller": "buildBackupJson",
+          "callee": "toList",
+          "lineNumber": 49
+        },
+        {
+          "caller": "parseBackupJson",
+          "callee": "jsonDecode",
+          "lineNumber": 54
+        },
+        {
+          "caller": "parseBackupJson",
+          "callee": "FormatException",
+          "lineNumber": 56
+        },
+        {
+          "caller": "parseBackupJson",
+          "callee": "FormatException",
+          "lineNumber": 59
+        },
+        {
+          "caller": "parseBackupJson",
+          "callee": "FormatException",
+          "lineNumber": 62
+        },
+        {
+          "caller": "parseBackupJson",
+          "callee": "FormatException",
+          "lineNumber": 67
+        },
+        {
+          "caller": "parseBackupJson",
+          "callee": "FormatException",
+          "lineNumber": 73
+        },
+        {
+          "caller": "parseBackupJson",
+          "callee": "FormatException",
+          "lineNumber": 82
+        },
+        {
+          "caller": "parseBackupJson",
+          "callee": "add",
+          "lineNumber": 84
+        },
+        {
+          "caller": "parseBackupJson",
+          "callee": "FormatException",
+          "lineNumber": 85
+        },
+        {
+          "caller": "parseBackupJson",
+          "callee": "add",
+          "lineNumber": 94
+        },
+        {
+          "caller": "parseBackupJson",
+          "callee": "Guest",
+          "lineNumber": 95
+        },
+        {
+          "caller": "parseBackupJson",
+          "callee": "FormatException",
+          "lineNumber": 113
+        },
+        {
+          "caller": "parseBackupJson",
+          "callee": "FormatException",
+          "lineNumber": 117
+        },
+        {
+          "caller": "parseBackupJson",
+          "callee": "add",
+          "lineNumber": 119
+        },
+        {
+          "caller": "parseBackupJson",
+          "callee": "AppSetting",
+          "lineNumber": 119
+        },
+        {
+          "caller": "parseBackupJson",
+          "callee": "BackupPayload",
+          "lineNumber": 122
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 3,
+        "functionCount": 2,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "lib/core/utils/badge_background.dart",
+      "language": "dart",
+      "fileCategory": "code",
+      "totalLines": 28,
+      "nonEmptyLines": 25,
+      "functions": [
+        {
+          "name": "resolveBackgroundBytes",
+          "startLine": 9,
+          "endLine": 9,
+          "params": [
+            "config"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "resolveBackgroundBytes",
+          "line": 9,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "resolveBackgroundBytes",
+          "callee": "base64Decode",
+          "lineNumber": 13
+        },
+        {
+          "caller": "resolveBackgroundBytes",
+          "callee": "load",
+          "lineNumber": 23
+        },
+        {
+          "caller": "resolveBackgroundBytes",
+          "callee": "asUint8List",
+          "lineNumber": 24
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "lib/core/utils/badge_pdf_exporter.dart",
+      "language": "dart",
+      "fileCategory": "code",
+      "totalLines": 365,
+      "nonEmptyLines": 337,
+      "functions": [
+        {
+          "name": "generate",
+          "startLine": 40,
+          "endLine": 46,
+          "params": [
+            "guests",
+            "config",
+            "logoBytes",
+            "backgroundBytes",
+            "filename"
+          ]
+        },
+        {
+          "name": "_resolveLogo",
+          "startLine": 135,
+          "endLine": 135,
+          "params": [
+            "config",
+            "bytes"
+          ]
+        },
+        {
+          "name": "_resolveBackground",
+          "startLine": 150,
+          "endLine": 153,
+          "params": [
+            "config",
+            "bytes"
+          ]
+        },
+        {
+          "name": "_buildBadgeWithCutLines",
+          "startLine": 167,
+          "endLine": 174,
+          "params": [
+            "guest",
+            "config",
+            "badgeWidth",
+            "badgeHeight",
+            "logoImage",
+            "backgroundImage"
+          ]
+        },
+        {
+          "name": "_paintCutLines",
+          "startLine": 199,
+          "endLine": 199,
+          "params": [
+            "canvas",
+            "size"
+          ]
+        },
+        {
+          "name": "_buildBadgeWidget",
+          "startLine": 215,
+          "endLine": 221,
+          "params": [
+            "guest",
+            "config",
+            "badgeWidth",
+            "badgeHeight",
+            "logoImage"
+          ]
+        },
+        {
+          "name": "_textAlign",
+          "startLine": 351,
+          "endLine": 351,
+          "params": [
+            "align"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "BadgePdfExporter",
+          "startLine": 16,
+          "endLine": 365,
+          "methods": [
+            "generate",
+            "_resolveLogo",
+            "_resolveBackground",
+            "_buildBadgeWithCutLines",
+            "_paintCutLines",
+            "_buildBadgeWidget",
+            "_textAlign"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "generate",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "BadgePdfExporter",
+          "line": 16,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "generate",
+          "callee": "Document",
+          "lineNumber": 47
+        },
+        {
+          "caller": "generate",
+          "callee": "mmToPt",
+          "lineNumber": 56
+        },
+        {
+          "caller": "generate",
+          "callee": "mmToPt",
+          "lineNumber": 57
+        },
+        {
+          "caller": "generate",
+          "callee": "mmToPt",
+          "lineNumber": 58
+        },
+        {
+          "caller": "generate",
+          "callee": "_resolveLogo",
+          "lineNumber": 81
+        },
+        {
+          "caller": "generate",
+          "callee": "_resolveBackground",
+          "lineNumber": 82
+        },
+        {
+          "caller": "generate",
+          "callee": "skip",
+          "lineNumber": 88
+        },
+        {
+          "caller": "generate",
+          "callee": "take",
+          "lineNumber": 88
+        },
+        {
+          "caller": "generate",
+          "callee": "toList",
+          "lineNumber": 88
+        },
+        {
+          "caller": "generate",
+          "callee": "addPage",
+          "lineNumber": 90
+        },
+        {
+          "caller": "generate",
+          "callee": "Page",
+          "lineNumber": 91
+        },
+        {
+          "caller": "generate",
+          "callee": "Stack",
+          "lineNumber": 95
+        },
+        {
+          "caller": "generate",
+          "callee": "Container",
+          "lineNumber": 97
+        },
+        {
+          "caller": "generate",
+          "callee": "asMap",
+          "lineNumber": 102
+        },
+        {
+          "caller": "generate",
+          "callee": "map",
+          "lineNumber": 102
+        },
+        {
+          "caller": "generate",
+          "callee": "Positioned",
+          "lineNumber": 111
+        },
+        {
+          "caller": "generate",
+          "callee": "_buildBadgeWithCutLines",
+          "lineNumber": 114
+        },
+        {
+          "caller": "generate",
+          "callee": "save",
+          "lineNumber": 131
+        },
+        {
+          "caller": "_resolveLogo",
+          "callee": "MemoryImage",
+          "lineNumber": 137
+        },
+        {
+          "caller": "_resolveLogo",
+          "callee": "base64Decode",
+          "lineNumber": 141
+        },
+        {
+          "caller": "_resolveLogo",
+          "callee": "MemoryImage",
+          "lineNumber": 143
+        },
+        {
+          "caller": "_resolveBackground",
+          "callee": "MemoryImage",
+          "lineNumber": 154
+        },
+        {
+          "caller": "_resolveBackground",
+          "callee": "base64Decode",
+          "lineNumber": 158
+        },
+        {
+          "caller": "_resolveBackground",
+          "callee": "MemoryImage",
+          "lineNumber": 160
+        },
+        {
+          "caller": "_buildBadgeWithCutLines",
+          "callee": "Stack",
+          "lineNumber": 175
+        },
+        {
+          "caller": "_buildBadgeWithCutLines",
+          "callee": "Positioned",
+          "lineNumber": 178
+        },
+        {
+          "caller": "_buildBadgeWithCutLines",
+          "callee": "Opacity",
+          "lineNumber": 183
+        },
+        {
+          "caller": "_buildBadgeWithCutLines",
+          "callee": "clamp",
+          "lineNumber": 184
+        },
+        {
+          "caller": "_buildBadgeWithCutLines",
+          "callee": "Image",
+          "lineNumber": 185
+        },
+        {
+          "caller": "_buildBadgeWithCutLines",
+          "callee": "_buildBadgeWidget",
+          "lineNumber": 188
+        },
+        {
+          "caller": "_buildBadgeWithCutLines",
+          "callee": "CustomPaint",
+          "lineNumber": 189
+        },
+        {
+          "caller": "_buildBadgeWithCutLines",
+          "callee": "PdfPoint",
+          "lineNumber": 190
+        },
+        {
+          "caller": "_buildBadgeWithCutLines",
+          "callee": "_paintCutLines",
+          "lineNumber": 192
+        },
+        {
+          "caller": "_paintCutLines",
+          "callee": "mmToPt",
+          "lineNumber": 200
+        },
+        {
+          "caller": "_paintCutLines",
+          "callee": "mmToPt",
+          "lineNumber": 201
+        },
+        {
+          "caller": "_paintCutLines",
+          "callee": "drawRect",
+          "lineNumber": 209
+        },
+        {
+          "caller": "_paintCutLines",
+          "callee": "strokePath",
+          "lineNumber": 210
+        },
+        {
+          "caller": "_paintCutLines",
+          "callee": "setLineDashPattern",
+          "lineNumber": 211
+        },
+        {
+          "caller": "_buildBadgeWidget",
+          "callee": "_textAlign",
+          "lineNumber": 223
+        },
+        {
+          "caller": "_buildBadgeWidget",
+          "callee": "add",
+          "lineNumber": 227
+        },
+        {
+          "caller": "_buildBadgeWidget",
+          "callee": "Container",
+          "lineNumber": 228
+        },
+        {
+          "caller": "_buildBadgeWidget",
+          "callee": "Image",
+          "lineNumber": 231
+        },
+        {
+          "caller": "_buildBadgeWidget",
+          "callee": "add",
+          "lineNumber": 234
+        },
+        {
+          "caller": "_buildBadgeWidget",
+          "callee": "SizedBox",
+          "lineNumber": 234
+        },
+        {
+          "caller": "_buildBadgeWidget",
+          "callee": "add",
+          "lineNumber": 236
+        },
+        {
+          "caller": "_buildBadgeWidget",
+          "callee": "Text",
+          "lineNumber": 237
+        },
+        {
+          "caller": "_buildBadgeWidget",
+          "callee": "pw",
+          "lineNumber": 239
+        },
+        {
+          "caller": "_buildBadgeWidget",
+          "callee": "add",
+          "lineNumber": 249
+        },
+        {
+          "caller": "_buildBadgeWidget",
+          "callee": "SizedBox",
+          "lineNumber": 249
+        },
+        {
+          "caller": "_buildBadgeWidget",
+          "callee": "add",
+          "lineNumber": 254
+        },
+        {
+          "caller": "_buildBadgeWidget",
+          "callee": "Text",
+          "lineNumber": 255
+        },
+        {
+          "caller": "_buildBadgeWidget",
+          "callee": "pw",
+          "lineNumber": 257
+        },
+        {
+          "caller": "_buildBadgeWidget",
+          "callee": "add",
+          "lineNumber": 274
+        },
+        {
+          "caller": "_buildBadgeWidget",
+          "callee": "SizedBox",
+          "lineNumber": 274
+        },
+        {
+          "caller": "_buildBadgeWidget",
+          "callee": "add",
+          "lineNumber": 275
+        },
+        {
+          "caller": "_buildBadgeWidget",
+          "callee": "Text",
+          "lineNumber": 276
+        },
+        {
+          "caller": "_buildBadgeWidget",
+          "callee": "pw",
+          "lineNumber": 278
+        },
+        {
+          "caller": "_buildBadgeWidget",
+          "callee": "add",
+          "lineNumber": 292
+        },
+        {
+          "caller": "_buildBadgeWidget",
+          "callee": "SizedBox",
+          "lineNumber": 292
+        },
+        {
+          "caller": "_buildBadgeWidget",
+          "callee": "add",
+          "lineNumber": 293
+        },
+        {
+          "caller": "_buildBadgeWidget",
+          "callee": "Text",
+          "lineNumber": 294
+        },
+        {
+          "caller": "_buildBadgeWidget",
+          "callee": "pw",
+          "lineNumber": 296
+        },
+        {
+          "caller": "_buildBadgeWidget",
+          "callee": "qrPixels",
+          "lineNumber": 310
+        },
+        {
+          "caller": "_buildBadgeWidget",
+          "callee": "add",
+          "lineNumber": 311
+        },
+        {
+          "caller": "_buildBadgeWidget",
+          "callee": "Expanded",
+          "lineNumber": 312
+        },
+        {
+          "caller": "_buildBadgeWidget",
+          "callee": "Padding",
+          "lineNumber": 313
+        },
+        {
+          "caller": "_buildBadgeWidget",
+          "callee": "pw",
+          "lineNumber": 314
+        },
+        {
+          "caller": "_buildBadgeWidget",
+          "callee": "Align",
+          "lineNumber": 315
+        },
+        {
+          "caller": "_buildBadgeWidget",
+          "callee": "Alignment",
+          "lineNumber": 316
+        },
+        {
+          "caller": "_buildBadgeWidget",
+          "callee": "BarcodeWidget",
+          "lineNumber": 320
+        },
+        {
+          "caller": "_buildBadgeWidget",
+          "callee": "qrCode",
+          "lineNumber": 321
+        },
+        {
+          "caller": "_buildBadgeWidget",
+          "callee": "toQrPayload",
+          "lineNumber": 323
+        },
+        {
+          "caller": "_buildBadgeWidget",
+          "callee": "toQrString",
+          "lineNumber": 323
+        },
+        {
+          "caller": "_buildBadgeWidget",
+          "callee": "pw",
+          "lineNumber": 328
+        },
+        {
+          "caller": "_buildBadgeWidget",
+          "callee": "Container",
+          "lineNumber": 336
+        },
+        {
+          "caller": "_buildBadgeWidget",
+          "callee": "pw",
+          "lineNumber": 339
+        },
+        {
+          "caller": "_buildBadgeWidget",
+          "callee": "Column",
+          "lineNumber": 340
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 7,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "lib/core/utils/card_slicer.dart",
+      "language": "dart",
+      "fileCategory": "code",
+      "totalLines": 193,
+      "nonEmptyLines": 170,
+      "functions": [
+        {
+          "name": "cols",
+          "startLine": 19,
+          "endLine": 19,
+          "params": []
+        },
+        {
+          "name": "rows",
+          "startLine": 20,
+          "endLine": 20,
+          "params": []
+        },
+        {
+          "name": "CardGrid.uniform",
+          "startLine": 22,
+          "endLine": 22,
+          "params": [
+            "cols",
+            "rows"
+          ]
+        },
+        {
+          "name": "detectGrid",
+          "startLine": 55,
+          "endLine": 55,
+          "params": [
+            "page"
+          ]
+        },
+        {
+          "name": "slice",
+          "startLine": 67,
+          "endLine": 67,
+          "params": [
+            "page",
+            "grid"
+          ]
+        },
+        {
+          "name": "sanitizePrefix",
+          "startLine": 97,
+          "endLine": 97,
+          "params": [
+            "raw"
+          ]
+        },
+        {
+          "name": "_segments",
+          "startLine": 106,
+          "endLine": 109,
+          "params": [
+            "page",
+            "horizontal"
+          ]
+        },
+        {
+          "name": "_cuts",
+          "startLine": 157,
+          "endLine": 157,
+          "params": [
+            "segments",
+            "dimension"
+          ]
+        },
+        {
+          "name": "_isBlank",
+          "startLine": 166,
+          "endLine": 166,
+          "params": [
+            "image"
+          ]
+        },
+        {
+          "name": "renderSizeFor",
+          "startLine": 182,
+          "endLine": 186,
+          "params": [
+            "pageWidth",
+            "pageHeight",
+            "dpi"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "CardGrid",
+          "startLine": 4,
+          "endLine": 30,
+          "methods": [
+            "cols",
+            "rows",
+            "CardGrid.uniform"
+          ],
+          "properties": [
+            "cutX",
+            "cutY",
+            "autoDetected"
+          ]
+        },
+        {
+          "name": "SliceResult",
+          "startLine": 32,
+          "endLine": 38,
+          "methods": [],
+          "properties": [
+            "cards",
+            "skippedBlank"
+          ]
+        },
+        {
+          "name": "CardSlicer",
+          "startLine": 41,
+          "endLine": 193,
+          "methods": [
+            "detectGrid",
+            "slice",
+            "sanitizePrefix",
+            "_segments",
+            "_cuts",
+            "_isBlank",
+            "renderSizeFor"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "cols",
+          "line": 19,
+          "isDefault": false
+        },
+        {
+          "name": "rows",
+          "line": 20,
+          "isDefault": false
+        },
+        {
+          "name": "CardGrid.uniform",
+          "line": 22,
+          "isDefault": false
+        },
+        {
+          "name": "CardGrid",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "SliceResult",
+          "line": 32,
+          "isDefault": false
+        },
+        {
+          "name": "detectGrid",
+          "line": 55,
+          "isDefault": false
+        },
+        {
+          "name": "slice",
+          "line": 67,
+          "isDefault": false
+        },
+        {
+          "name": "sanitizePrefix",
+          "line": 97,
+          "isDefault": false
+        },
+        {
+          "name": "renderSizeFor",
+          "line": 182,
+          "isDefault": false
+        },
+        {
+          "name": "CardSlicer",
+          "line": 41,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "CardGrid.uniform",
+          "callee": "CardGrid",
+          "lineNumber": 24
+        },
+        {
+          "caller": "detectGrid",
+          "callee": "_segments",
+          "lineNumber": 56
+        },
+        {
+          "caller": "detectGrid",
+          "callee": "_segments",
+          "lineNumber": 57
+        },
+        {
+          "caller": "detectGrid",
+          "callee": "uniform",
+          "lineNumber": 59
+        },
+        {
+          "caller": "detectGrid",
+          "callee": "CardGrid",
+          "lineNumber": 61
+        },
+        {
+          "caller": "detectGrid",
+          "callee": "_cuts",
+          "lineNumber": 62
+        },
+        {
+          "caller": "detectGrid",
+          "callee": "_cuts",
+          "lineNumber": 63
+        },
+        {
+          "caller": "slice",
+          "callee": "round",
+          "lineNumber": 68
+        },
+        {
+          "caller": "slice",
+          "callee": "round",
+          "lineNumber": 69
+        },
+        {
+          "caller": "slice",
+          "callee": "copyCrop",
+          "lineNumber": 78
+        },
+        {
+          "caller": "slice",
+          "callee": "_isBlank",
+          "lineNumber": 85
+        },
+        {
+          "caller": "slice",
+          "callee": "add",
+          "lineNumber": 89
+        },
+        {
+          "caller": "slice",
+          "callee": "SliceResult",
+          "lineNumber": 92
+        },
+        {
+          "caller": "sanitizePrefix",
+          "callee": "trim",
+          "lineNumber": 99
+        },
+        {
+          "caller": "sanitizePrefix",
+          "callee": "replaceAll",
+          "lineNumber": 100
+        },
+        {
+          "caller": "sanitizePrefix",
+          "callee": "RegExp",
+          "lineNumber": 100
+        },
+        {
+          "caller": "sanitizePrefix",
+          "callee": "trim",
+          "lineNumber": 101
+        },
+        {
+          "caller": "sanitizePrefix",
+          "callee": "replaceAll",
+          "lineNumber": 102
+        },
+        {
+          "caller": "_segments",
+          "callee": "ceil",
+          "lineNumber": 112
+        },
+        {
+          "caller": "_segments",
+          "callee": "getPixel",
+          "lineNumber": 118
+        },
+        {
+          "caller": "_segments",
+          "callee": "getPixel",
+          "lineNumber": 118
+        },
+        {
+          "caller": "_segments",
+          "callee": "getLuminanceRgb",
+          "lineNumber": 119
+        },
+        {
+          "caller": "_segments",
+          "callee": "add",
+          "lineNumber": 124
+        },
+        {
+          "caller": "_segments",
+          "callee": "ceil",
+          "lineNumber": 127
+        },
+        {
+          "caller": "_segments",
+          "callee": "ceil",
+          "lineNumber": 128
+        },
+        {
+          "caller": "_segments",
+          "callee": "add",
+          "lineNumber": 136
+        },
+        {
+          "caller": "_segments",
+          "callee": "add",
+          "lineNumber": 140
+        },
+        {
+          "caller": "_segments",
+          "callee": "add",
+          "lineNumber": 147
+        },
+        {
+          "caller": "_segments",
+          "callee": "for",
+          "lineNumber": 152
+        },
+        {
+          "caller": "_segments",
+          "callee": "if",
+          "lineNumber": 153
+        },
+        {
+          "caller": "_isBlank",
+          "callee": "getPixel",
+          "lineNumber": 171
+        },
+        {
+          "caller": "_isBlank",
+          "callee": "getLuminanceRgb",
+          "lineNumber": 172
+        },
+        {
+          "caller": "renderSizeFor",
+          "callee": "round",
+          "lineNumber": 189
+        },
+        {
+          "caller": "renderSizeFor",
+          "callee": "round",
+          "lineNumber": 190
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 10,
+        "functionCount": 10,
+        "classCount": 3
+      }
+    },
+    {
+      "path": "lib/core/utils/csv_converter.dart",
+      "language": "dart",
+      "fileCategory": "code",
+      "totalLines": 159,
+      "nonEmptyLines": 137,
+      "functions": [
+        {
+          "name": "decode",
+          "startLine": 38,
+          "endLine": 38,
+          "params": [
+            "content"
+          ]
+        },
+        {
+          "name": "encode",
+          "startLine": 46,
+          "endLine": 46,
+          "params": [
+            "rows"
+          ]
+        },
+        {
+          "name": "detect",
+          "startLine": 49,
+          "endLine": 49,
+          "params": [
+            "rows"
+          ]
+        },
+        {
+          "name": "_isSeatingHeader",
+          "startLine": 58,
+          "endLine": 58,
+          "params": [
+            "row"
+          ]
+        },
+        {
+          "name": "convertSeating",
+          "startLine": 78,
+          "endLine": 78,
+          "params": [
+            "rows"
+          ]
+        },
+        {
+          "name": "convertGeneric",
+          "startLine": 120,
+          "endLine": 123,
+          "params": [
+            "rows",
+            "mapping"
+          ]
+        },
+        {
+          "name": "positionForMeja",
+          "startLine": 144,
+          "endLine": 144,
+          "params": [
+            "meja"
+          ]
+        },
+        {
+          "name": "_cell",
+          "startLine": 150,
+          "endLine": 150,
+          "params": [
+            "row",
+            "index"
+          ]
+        },
+        {
+          "name": "_mejaOf",
+          "startLine": 155,
+          "endLine": 155,
+          "params": [
+            "cell"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "CsvFormat",
+          "startLine": 4,
+          "endLine": 4,
+          "methods": [],
+          "properties": [
+            "seating",
+            "generic"
+          ]
+        },
+        {
+          "name": "ColumnMapping",
+          "startLine": 7,
+          "endLine": 21,
+          "methods": [],
+          "properties": [
+            "nama",
+            "instansi",
+            "noMeja",
+            "kehadiran",
+            "idPrefix"
+          ]
+        },
+        {
+          "name": "CsvConverter",
+          "startLine": 32,
+          "endLine": 159,
+          "methods": [
+            "decode",
+            "encode",
+            "detect",
+            "_isSeatingHeader",
+            "convertSeating",
+            "convertGeneric",
+            "positionForMeja",
+            "_cell",
+            "_mejaOf"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "CsvFormat",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "ColumnMapping",
+          "line": 7,
+          "isDefault": false
+        },
+        {
+          "name": "decode",
+          "line": 38,
+          "isDefault": false
+        },
+        {
+          "name": "encode",
+          "line": 46,
+          "isDefault": false
+        },
+        {
+          "name": "detect",
+          "line": 49,
+          "isDefault": false
+        },
+        {
+          "name": "convertSeating",
+          "line": 78,
+          "isDefault": false
+        },
+        {
+          "name": "convertGeneric",
+          "line": 120,
+          "isDefault": false
+        },
+        {
+          "name": "positionForMeja",
+          "line": 144,
+          "isDefault": false
+        },
+        {
+          "name": "CsvConverter",
+          "line": 32,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "decode",
+          "callee": "decode",
+          "lineNumber": 39
+        },
+        {
+          "caller": "decode",
+          "callee": "trim",
+          "lineNumber": 42
+        },
+        {
+          "caller": "encode",
+          "callee": "encode",
+          "lineNumber": 46
+        },
+        {
+          "caller": "detect",
+          "callee": "_isSeatingHeader",
+          "lineNumber": 51
+        },
+        {
+          "caller": "_isSeatingHeader",
+          "callee": "_mejaOf",
+          "lineNumber": 60
+        },
+        {
+          "caller": "_isSeatingHeader",
+          "callee": "_mejaOf",
+          "lineNumber": 66
+        },
+        {
+          "caller": "convertSeating",
+          "callee": "_mejaOf",
+          "lineNumber": 85
+        },
+        {
+          "caller": "convertSeating",
+          "callee": "add",
+          "lineNumber": 86
+        },
+        {
+          "caller": "convertSeating",
+          "callee": "every",
+          "lineNumber": 93
+        },
+        {
+          "caller": "convertSeating",
+          "callee": "_mejaOf",
+          "lineNumber": 94
+        },
+        {
+          "caller": "convertSeating",
+          "callee": "tryParse",
+          "lineNumber": 100
+        },
+        {
+          "caller": "convertSeating",
+          "callee": "add",
+          "lineNumber": 105
+        },
+        {
+          "caller": "convertSeating",
+          "callee": "positionForMeja",
+          "lineNumber": 106
+        },
+        {
+          "caller": "convertGeneric",
+          "callee": "skip",
+          "lineNumber": 128
+        },
+        {
+          "caller": "convertGeneric",
+          "callee": "_cell",
+          "lineNumber": 129
+        },
+        {
+          "caller": "convertGeneric",
+          "callee": "add",
+          "lineNumber": 132
+        },
+        {
+          "caller": "convertGeneric",
+          "callee": "toString",
+          "lineNumber": 133
+        },
+        {
+          "caller": "convertGeneric",
+          "callee": "padLeft",
+          "lineNumber": 133
+        },
+        {
+          "caller": "convertGeneric",
+          "callee": "_cell",
+          "lineNumber": 135
+        },
+        {
+          "caller": "convertGeneric",
+          "callee": "_cell",
+          "lineNumber": 136
+        },
+        {
+          "caller": "convertGeneric",
+          "callee": "_cell",
+          "lineNumber": 137
+        },
+        {
+          "caller": "_mejaOf",
+          "callee": "startsWith",
+          "lineNumber": 156
+        },
+        {
+          "caller": "_mejaOf",
+          "callee": "tryParse",
+          "lineNumber": 157
+        },
+        {
+          "caller": "_mejaOf",
+          "callee": "substring",
+          "lineNumber": 157
+        },
+        {
+          "caller": "_mejaOf",
+          "callee": "trim",
+          "lineNumber": 157
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 9,
+        "functionCount": 9,
+        "classCount": 3
+      }
+    },
+    {
+      "path": "lib/core/utils/csv_exporter.dart",
+      "language": "dart",
+      "fileCategory": "code",
+      "totalLines": 136,
+      "nonEmptyLines": 126,
+      "functions": [
+        {
+          "name": "exportGuestsToCsv",
+          "startLine": 7,
+          "endLine": 7,
+          "params": [
+            "guests"
+          ]
+        },
+        {
+          "name": "exportFinalReportCsv",
+          "startLine": 35,
+          "endLine": 54,
+          "params": [
+            "eventName",
+            "eventDate",
+            "eventLocation",
+            "stats",
+            "instansiStats",
+            "hourlyCounts",
+            "guests"
+          ]
+        },
+        {
+          "name": "exportStatsToCsv",
+          "startLine": 112,
+          "endLine": 114,
+          "params": [
+            "instansiStats"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "exportGuestsToCsv",
+          "line": 7,
+          "isDefault": false
+        },
+        {
+          "name": "exportFinalReportCsv",
+          "line": 35,
+          "isDefault": false
+        },
+        {
+          "name": "exportStatsToCsv",
+          "line": 112,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "exportGuestsToCsv",
+          "callee": "map",
+          "lineNumber": 17
+        },
+        {
+          "caller": "exportGuestsToCsv",
+          "callee": "toString",
+          "lineNumber": 19
+        },
+        {
+          "caller": "exportGuestsToCsv",
+          "callee": "toIso8601String",
+          "lineNumber": 25
+        },
+        {
+          "caller": "exportGuestsToCsv",
+          "callee": "Csv",
+          "lineNumber": 29
+        },
+        {
+          "caller": "exportGuestsToCsv",
+          "callee": "encode",
+          "lineNumber": 30
+        },
+        {
+          "caller": "exportFinalReportCsv",
+          "callee": "DateFormat",
+          "lineNumber": 55
+        },
+        {
+          "caller": "exportFinalReportCsv",
+          "callee": "toString",
+          "lineNumber": 64
+        },
+        {
+          "caller": "exportFinalReportCsv",
+          "callee": "toString",
+          "lineNumber": 65
+        },
+        {
+          "caller": "exportFinalReportCsv",
+          "callee": "toString",
+          "lineNumber": 66
+        },
+        {
+          "caller": "exportFinalReportCsv",
+          "callee": "toStringAsFixed",
+          "lineNumber": 67
+        },
+        {
+          "caller": "exportFinalReportCsv",
+          "callee": "toList",
+          "lineNumber": 73
+        },
+        {
+          "caller": "exportFinalReportCsv",
+          "callee": "add",
+          "lineNumber": 75
+        },
+        {
+          "caller": "exportFinalReportCsv",
+          "callee": "toString",
+          "lineNumber": 75
+        },
+        {
+          "caller": "exportFinalReportCsv",
+          "callee": "padLeft",
+          "lineNumber": 75
+        },
+        {
+          "caller": "exportFinalReportCsv",
+          "callee": "add",
+          "lineNumber": 77
+        },
+        {
+          "caller": "exportFinalReportCsv",
+          "callee": "fold",
+          "lineNumber": 77
+        },
+        {
+          "caller": "exportFinalReportCsv",
+          "callee": "add",
+          "lineNumber": 78
+        },
+        {
+          "caller": "exportFinalReportCsv",
+          "callee": "add",
+          "lineNumber": 80
+        },
+        {
+          "caller": "exportFinalReportCsv",
+          "callee": "add",
+          "lineNumber": 81
+        },
+        {
+          "caller": "exportFinalReportCsv",
+          "callee": "toList",
+          "lineNumber": 82
+        },
+        {
+          "caller": "exportFinalReportCsv",
+          "callee": "compareTo",
+          "lineNumber": 83
+        },
+        {
+          "caller": "exportFinalReportCsv",
+          "callee": "add",
+          "lineNumber": 85
+        },
+        {
+          "caller": "exportFinalReportCsv",
+          "callee": "toString",
+          "lineNumber": 87
+        },
+        {
+          "caller": "exportFinalReportCsv",
+          "callee": "toString",
+          "lineNumber": 88
+        },
+        {
+          "caller": "exportFinalReportCsv",
+          "callee": "toString",
+          "lineNumber": 89
+        },
+        {
+          "caller": "exportFinalReportCsv",
+          "callee": "toStringAsFixed",
+          "lineNumber": 90
+        },
+        {
+          "caller": "exportFinalReportCsv",
+          "callee": "add",
+          "lineNumber": 93
+        },
+        {
+          "caller": "exportFinalReportCsv",
+          "callee": "add",
+          "lineNumber": 95
+        },
+        {
+          "caller": "exportFinalReportCsv",
+          "callee": "add",
+          "lineNumber": 96
+        },
+        {
+          "caller": "exportFinalReportCsv",
+          "callee": "add",
+          "lineNumber": 98
+        },
+        {
+          "caller": "exportFinalReportCsv",
+          "callee": "toString",
+          "lineNumber": 99
+        },
+        {
+          "caller": "exportFinalReportCsv",
+          "callee": "format",
+          "lineNumber": 103
+        },
+        {
+          "caller": "exportFinalReportCsv",
+          "callee": "Csv",
+          "lineNumber": 107
+        },
+        {
+          "caller": "exportFinalReportCsv",
+          "callee": "encode",
+          "lineNumber": 108
+        },
+        {
+          "caller": "exportStatsToCsv",
+          "callee": "toList",
+          "lineNumber": 122
+        },
+        {
+          "caller": "exportStatsToCsv",
+          "callee": "compareTo",
+          "lineNumber": 123
+        },
+        {
+          "caller": "exportStatsToCsv",
+          "callee": "map",
+          "lineNumber": 124
+        },
+        {
+          "caller": "exportStatsToCsv",
+          "callee": "toString",
+          "lineNumber": 127
+        },
+        {
+          "caller": "exportStatsToCsv",
+          "callee": "toString",
+          "lineNumber": 128
+        },
+        {
+          "caller": "exportStatsToCsv",
+          "callee": "toString",
+          "lineNumber": 129
+        },
+        {
+          "caller": "exportStatsToCsv",
+          "callee": "toStringAsFixed",
+          "lineNumber": 130
+        },
+        {
+          "caller": "exportStatsToCsv",
+          "callee": "Csv",
+          "lineNumber": 134
+        },
+        {
+          "caller": "exportStatsToCsv",
+          "callee": "encode",
+          "lineNumber": 135
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 3,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "lib/core/utils/csv_importer.dart",
+      "language": "dart",
+      "fileCategory": "code",
+      "totalLines": 129,
+      "nonEmptyLines": 113,
+      "functions": [
+        {
+          "name": "parseGuestCsv",
+          "startLine": 19,
+          "endLine": 19,
+          "params": [
+            "csvString"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "parseGuestCsv",
+          "line": 19,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "parseGuestCsv",
+          "callee": "Csv",
+          "lineNumber": 26
+        },
+        {
+          "caller": "parseGuestCsv",
+          "callee": "decode",
+          "lineNumber": 29
+        },
+        {
+          "caller": "cell",
+          "callee": "replaceAll",
+          "lineNumber": 37
+        },
+        {
+          "caller": "cell",
+          "callee": "trim",
+          "lineNumber": 37
+        },
+        {
+          "caller": "parseGuestCsv",
+          "callee": "map",
+          "lineNumber": 41
+        },
+        {
+          "caller": "parseGuestCsv",
+          "callee": "toString",
+          "lineNumber": 41
+        },
+        {
+          "caller": "parseGuestCsv",
+          "callee": "replaceAll",
+          "lineNumber": 41
+        },
+        {
+          "caller": "parseGuestCsv",
+          "callee": "trim",
+          "lineNumber": 41
+        },
+        {
+          "caller": "parseGuestCsv",
+          "callee": "toLowerCase",
+          "lineNumber": 41
+        },
+        {
+          "caller": "parseGuestCsv",
+          "callee": "toList",
+          "lineNumber": 42
+        },
+        {
+          "caller": "parseGuestCsv",
+          "callee": "where",
+          "lineNumber": 45
+        },
+        {
+          "caller": "parseGuestCsv",
+          "callee": "contains",
+          "lineNumber": 45
+        },
+        {
+          "caller": "parseGuestCsv",
+          "callee": "toList",
+          "lineNumber": 46
+        },
+        {
+          "caller": "parseGuestCsv",
+          "callee": "join",
+          "lineNumber": 51
+        },
+        {
+          "caller": "parseGuestCsv",
+          "callee": "indexOf",
+          "lineNumber": 56
+        },
+        {
+          "caller": "parseGuestCsv",
+          "callee": "indexOf",
+          "lineNumber": 57
+        },
+        {
+          "caller": "parseGuestCsv",
+          "callee": "contains",
+          "lineNumber": 58
+        },
+        {
+          "caller": "parseGuestCsv",
+          "callee": "indexOf",
+          "lineNumber": 59
+        },
+        {
+          "caller": "parseGuestCsv",
+          "callee": "indexOf",
+          "lineNumber": 60
+        },
+        {
+          "caller": "parseGuestCsv",
+          "callee": "indexOf",
+          "lineNumber": 61
+        },
+        {
+          "caller": "parseGuestCsv",
+          "callee": "contains",
+          "lineNumber": 62
+        },
+        {
+          "caller": "parseGuestCsv",
+          "callee": "indexOf",
+          "lineNumber": 63
+        },
+        {
+          "caller": "parseGuestCsv",
+          "callee": "indexOf",
+          "lineNumber": 64
+        },
+        {
+          "caller": "parseGuestCsv",
+          "callee": "indexOf",
+          "lineNumber": 65
+        },
+        {
+          "caller": "parseGuestCsv",
+          "callee": "every",
+          "lineNumber": 69
+        },
+        {
+          "caller": "parseGuestCsv",
+          "callee": "trim",
+          "lineNumber": 69
+        },
+        {
+          "caller": "parseGuestCsv",
+          "callee": "cell",
+          "lineNumber": 71
+        },
+        {
+          "caller": "parseGuestCsv",
+          "callee": "add",
+          "lineNumber": 73
+        },
+        {
+          "caller": "parseGuestCsv",
+          "callee": "cell",
+          "lineNumber": 77
+        },
+        {
+          "caller": "parseGuestCsv",
+          "callee": "add",
+          "lineNumber": 79
+        },
+        {
+          "caller": "parseGuestCsv",
+          "callee": "cell",
+          "lineNumber": 83
+        },
+        {
+          "caller": "parseGuestCsv",
+          "callee": "cell",
+          "lineNumber": 84
+        },
+        {
+          "caller": "parseGuestCsv",
+          "callee": "cell",
+          "lineNumber": 85
+        },
+        {
+          "caller": "parseGuestCsv",
+          "callee": "toLowerCase",
+          "lineNumber": 89
+        },
+        {
+          "caller": "parseGuestCsv",
+          "callee": "add",
+          "lineNumber": 98
+        },
+        {
+          "caller": "parseGuestCsv",
+          "callee": "cell",
+          "lineNumber": 105
+        },
+        {
+          "caller": "parseGuestCsv",
+          "callee": "QrPayload",
+          "lineNumber": 106
+        },
+        {
+          "caller": "parseGuestCsv",
+          "callee": "toJson",
+          "lineNumber": 116
+        },
+        {
+          "caller": "parseGuestCsv",
+          "callee": "any",
+          "lineNumber": 117
+        },
+        {
+          "caller": "parseGuestCsv",
+          "callee": "addAll",
+          "lineNumber": 121
+        },
+        {
+          "caller": "parseGuestCsv",
+          "callee": "add",
+          "lineNumber": 122
+        },
+        {
+          "caller": "parseGuestCsv",
+          "callee": "add",
+          "lineNumber": 125
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "lib/core/utils/help_utils.dart",
+      "language": "dart",
+      "fileCategory": "code",
+      "totalLines": 21,
+      "nonEmptyLines": 21,
+      "functions": [
+        {
+          "name": "buildFeedbackMessage",
+          "startLine": 2,
+          "endLine": 6,
+          "params": [
+            "version",
+            "operatingSystem",
+            "guestCount"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "buildFeedbackMessage",
+          "line": 2,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "buildFeedbackMessage",
+          "callee": "StringBuffer",
+          "lineNumber": 7
+        },
+        {
+          "caller": "buildFeedbackMessage",
+          "callee": "writeln",
+          "lineNumber": 17
+        },
+        {
+          "caller": "buildFeedbackMessage",
+          "callee": "writeln",
+          "lineNumber": 19
+        },
+        {
+          "caller": "buildFeedbackMessage",
+          "callee": "toString",
+          "lineNumber": 20
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "projectRoot": "/home/tovi/Projects/buku_tamu_qr",
+  "batchFiles": [
+    {"path": "landing/README.md", "language": "markdown", "sizeLines": 66, "fileCategory": "docs"},
+    {"path": "landing/index.html", "language": "html", "sizeLines": 257, "fileCategory": "markup"},
+    {"path": "landing/privacy.html", "language": "html", "sizeLines": 125, "fileCategory": "markup"}
+  ],
+  "batchImportData": {
+    "landing/README.md": [],
+    "landing/index.html": [],
+    "landing/privacy.html": []
+  }
+}

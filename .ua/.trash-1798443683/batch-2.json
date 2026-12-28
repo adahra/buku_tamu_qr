@@ -1,0 +1,202 @@
+{
+  "nodes": [
+    {
+      "id": "document:.omp/plans/APP_ICON_GOLDEN_RATIO_PLAN.md",
+      "type": "document",
+      "name": "APP_ICON_GOLDEN_RATIO_PLAN.md",
+      "filePath": ".omp/plans/APP_ICON_GOLDEN_RATIO_PLAN.md",
+      "summary": "Implementation plan for creating an app icon with golden ratio geometry, covering SVG source creation, raster exports, flutter_launcher_icons configuration, and verification steps for the Flutter project.",
+      "tags": ["documentation", "app-icon", "planning", "flutter", "design"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.omp/plans/FEATURE_BRAINSTORMING_PLAN.md",
+      "type": "document",
+      "name": "FEATURE_BRAINSTORMING_PLAN.md",
+      "filePath": ".omp/plans/FEATURE_BRAINSTORMING_PLAN.md",
+      "summary": "Feature brainstorming plan for the buku_tamu_qr Flutter app, outlining the approach to identify and evaluate new features based on user feedback and market analysis, with critical files and verification steps.",
+      "tags": ["documentation", "feature-planning", "brainstorming", "flutter"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.omp/plans/FEATURE_BRAINSTORMING_PLAN_BUKU_PLAN.md",
+      "type": "document",
+      "name": "FEATURE_BRAINSTORMING_PLAN_BUKU_PLAN.md",
+      "filePath": ".omp/plans/FEATURE_BRAINSTORMING_PLAN_BUKU_PLAN.md",
+      "summary": "Duplicate feature brainstorming plan for buku_tamu_qr, covering the same feature discovery and evaluation process as the primary brainstorming plan with critical files and verification steps.",
+      "tags": ["documentation", "feature-planning", "brainstorming", "flutter"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.omp/plans/FILE_PICKER_UPGRADE_PLAN.md",
+      "type": "document",
+      "name": "FILE_PICKER_UPGRADE_PLAN.md",
+      "filePath": ".omp/plans/FILE_PICKER_UPGRADE_PLAN.md",
+      "summary": "Plan to upgrade the file_picker dependency to v13.x to resolve compileSdk warning in the Android build configuration, covering dependency updates in pubspec.yaml and android/app/build.gradle.kts adjustments.",
+      "tags": ["documentation", "dependency-upgrade", "flutter", "android", "build"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.omp/plans/QR_GUEST_REGISTRATION_PLAN.md",
+      "type": "document",
+      "name": "QR_GUEST_REGISTRATION_PLAN.md",
+      "filePath": ".omp/plans/QR_GUEST_REGISTRATION_PLAN.md",
+      "summary": "Comprehensive implementation plan for QR-based guest registration feature, covering dependencies, Android camera permissions, database schema, QR payload model, repository layer, screens, state management, form validation, duplicate handling, UI components, and tests.",
+      "tags": ["documentation", "implementation-plan", "qr-registration", "flutter", "feature"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:.omp/plans/SCAN_BOX_FRAME_PLAN-1.md",
+      "type": "document",
+      "name": "SCAN_BOX_FRAME_PLAN-1.md",
+      "filePath": ".omp/plans/SCAN_BOX_FRAME_PLAN-1.md",
+      "summary": "Revised plan for implementing QR scan box frame using scanWindow parameter, addressing MediaQuery reference issue in overlay component and coordinating LayoutBuilder integration with MobileScanner widget in the Flutter project.",
+      "tags": ["documentation", "qr-scan", "scan-box", "flutter", "ui"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:.omp/plans/SCAN_BOX_FRAME_PLAN.md",
+      "type": "document",
+      "name": "SCAN_BOX_FRAME_PLAN.md",
+      "filePath": ".omp/plans/SCAN_BOX_FRAME_PLAN.md",
+      "summary": "Initial plan for QR scan box frame implementation, outlining steps to add scanWindow parameter to MobileScanner widget and update overlay dimensions for the Flutter project.",
+      "tags": ["documentation", "qr-scan", "scan-box", "flutter", "ui"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:.omp/plans/APP_ICON_GOLDEN_RATIO_PLAN.md",
+      "target": "file:pubspec.yaml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:.omp/plans/FEATURE_BRAINSTORMING_PLAN.md",
+      "target": "file:lib/presentation/screens/home_screen.dart",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.omp/plans/FEATURE_BRAINSTORMING_PLAN.md",
+      "target": "file:lib/presentation/screens/form_screen.dart",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.omp/plans/FEATURE_BRAINSTORMING_PLAN.md",
+      "target": "file:lib/domain/models/qr_payload.dart",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.omp/plans/FEATURE_BRAINSTORMING_PLAN_BUKU_PLAN.md",
+      "target": "file:lib/presentation/screens/home_screen.dart",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.omp/plans/FEATURE_BRAINSTORMING_PLAN_BUKU_PLAN.md",
+      "target": "file:lib/presentation/screens/form_screen.dart",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.omp/plans/FEATURE_BRAINSTORMING_PLAN_BUKU_PLAN.md",
+      "target": "file:lib/domain/models/qr_payload.dart",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.omp/plans/FILE_PICKER_UPGRADE_PLAN.md",
+      "target": "file:pubspec.yaml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:.omp/plans/FILE_PICKER_UPGRADE_PLAN.md",
+      "target": "file:android/app/build.gradle.kts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:.omp/plans/QR_GUEST_REGISTRATION_PLAN.md",
+      "target": "file:pubspec.yaml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:.omp/plans/QR_GUEST_REGISTRATION_PLAN.md",
+      "target": "file:android/app/src/main/AndroidManifest.xml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:.omp/plans/QR_GUEST_REGISTRATION_PLAN.md",
+      "target": "file:lib/data/database/app_database.dart",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:.omp/plans/QR_GUEST_REGISTRATION_PLAN.md",
+      "target": "file:lib/domain/models/qr_payload.dart",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:.omp/plans/QR_GUEST_REGISTRATION_PLAN.md",
+      "target": "file:lib/presentation/screens/scan_screen.dart",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:.omp/plans/QR_GUEST_REGISTRATION_PLAN.md",
+      "target": "file:lib/presentation/screens/form_screen.dart",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:.omp/plans/QR_GUEST_REGISTRATION_PLAN.md",
+      "target": "file:lib/presentation/screens/home_screen.dart",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:.omp/plans/QR_GUEST_REGISTRATION_PLAN.md",
+      "target": "file:lib/data/repositories/guest_repository.dart",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:.omp/plans/SCAN_BOX_FRAME_PLAN-1.md",
+      "target": "file:lib/presentation/screens/scan_screen.dart",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.omp/plans/SCAN_BOX_FRAME_PLAN.md",
+      "target": "file:lib/presentation/screens/scan_screen.dart",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "projectRoot": "/home/tovi/Projects/buku_tamu_qr",
+  "batchFiles": [
+    {
+      "path": "lib/core/constants/app_info.dart",
+      "language": "dart",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/core/constants/app_strings.dart",
+      "language": "dart",
+      "sizeLines": 282,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/core/constants/breakpoints.dart",
+      "language": "dart",
+      "sizeLines": 54,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/core/layout/badge_layout.dart",
+      "language": "dart",
+      "sizeLines": 118,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/core/models/badge_config.dart",
+      "language": "dart",
+      "sizeLines": 194,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/core/models/filter_params.dart",
+      "language": "dart",
+      "sizeLines": 88,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/core/printing/badge_thermal_renderer.dart",
+      "language": "dart",
+      "sizeLines": 310,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/core/printing/bluetooth_printer_transport.dart",
+      "language": "dart",
+      "sizeLines": 82,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/core/printing/escpos_text.dart",
+      "language": "dart",
+      "sizeLines": 164,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/core/printing/fake_printer_transport.dart",
+      "language": "dart",
+      "sizeLines": 54,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/core/printing/print_service.dart",
+      "language": "dart",
+      "sizeLines": 121,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/core/printing/printer_settings.dart",
+      "language": "dart",
+      "sizeLines": 44,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/core/printing/printer_transport.dart",
+      "language": "dart",
+      "sizeLines": 98,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/core/providers.dart",
+      "language": "dart",
+      "sizeLines": 178,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/core/router/app_router.dart",
+      "language": "dart",
+      "sizeLines": 162,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/core/services/file_service.dart",
+      "language": "dart",
+      "sizeLines": 64,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/core/services/sync_service.dart",
+      "language": "dart",
+      "sizeLines": 351,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/core/utils/backup_service.dart",
+      "language": "dart",
+      "sizeLines": 132,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/core/utils/badge_background.dart",
+      "language": "dart",
+      "sizeLines": 28,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/core/utils/badge_pdf_exporter.dart",
+      "language": "dart",
+      "sizeLines": 365,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/core/utils/card_slicer.dart",
+      "language": "dart",
+      "sizeLines": 193,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/core/utils/csv_converter.dart",
+      "language": "dart",
+      "sizeLines": 159,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/core/utils/csv_exporter.dart",
+      "language": "dart",
+      "sizeLines": 136,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/core/utils/csv_importer.dart",
+      "language": "dart",
+      "sizeLines": 129,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/core/utils/help_utils.dart",
+      "language": "dart",
+      "sizeLines": 21,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "lib/core/constants/app_info.dart": [],
+    "lib/core/constants/app_strings.dart": [],
+    "lib/core/constants/breakpoints.dart": [],
+    "lib/core/layout/badge_layout.dart": [],
+    "lib/core/models/badge_config.dart": [],
+    "lib/core/models/filter_params.dart": [],
+    "lib/core/printing/badge_thermal_renderer.dart": [],
+    "lib/core/printing/bluetooth_printer_transport.dart": [],
+    "lib/core/printing/escpos_text.dart": [],
+    "lib/core/printing/fake_printer_transport.dart": [],
+    "lib/core/printing/print_service.dart": [],
+    "lib/core/printing/printer_settings.dart": [],
+    "lib/core/printing/printer_transport.dart": [],
+    "lib/core/providers.dart": [],
+    "lib/core/router/app_router.dart": [],
+    "lib/core/services/file_service.dart": [],
+    "lib/core/services/sync_service.dart": [],
+    "lib/core/utils/backup_service.dart": [],
+    "lib/core/utils/badge_background.dart": [],
+    "lib/core/utils/badge_pdf_exporter.dart": [],
+    "lib/core/utils/card_slicer.dart": [],
+    "lib/core/utils/csv_converter.dart": [],
+    "lib/core/utils/csv_exporter.dart": [],
+    "lib/core/utils/csv_importer.dart": [],
+    "lib/core/utils/help_utils.dart": []
+  }
+}

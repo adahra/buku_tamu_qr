@@ -1,0 +1,384 @@
+{
+  "nodes": [
+    {
+      "id": "file:test/scan_form_save_integration_test.dart",
+      "type": "file",
+      "name": "scan_form_save_integration_test.dart",
+      "filePath": "test/scan_form_save_integration_test.dart",
+      "summary": "Integration test covering the scan form save flow: router navigation, guest repository, and QR payload handling.",
+      "tags": ["test", "integration", "scan"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:test/scan_form_save_integration_test.dart:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "test/scan_form_save_integration_test.dart",
+      "lineRange": [14, 14],
+      "summary": "Test entry point for scan form save widget scenarios.",
+      "tags": ["test", "entry-point"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:test/scan_screen_lifecycle_test.dart",
+      "type": "file",
+      "name": "scan_screen_lifecycle_test.dart",
+      "filePath": "test/scan_screen_lifecycle_test.dart",
+      "summary": "Tests ScanScreen app-lifecycle state handling using a fake scanner controller double.",
+      "tags": ["test", "scan", "lifecycle"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:test/scan_screen_lifecycle_test.dart:start",
+      "type": "function",
+      "name": "start",
+      "filePath": "test/scan_screen_lifecycle_test.dart",
+      "lineRange": [19, 22],
+      "summary": "Pump-and-settle helper that advances the app lifecycle state.",
+      "tags": ["helper", "lifecycle"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:test/scan_screen_lifecycle_test.dart:stop",
+      "type": "function",
+      "name": "stop",
+      "filePath": "test/scan_screen_lifecycle_test.dart",
+      "lineRange": [27, 27],
+      "summary": "Stops the scanner and settles the widget tester.",
+      "tags": ["helper", "lifecycle"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:test/scan_screen_lifecycle_test.dart:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "test/scan_screen_lifecycle_test.dart",
+      "lineRange": [34, 34],
+      "summary": "Widget test entry point driving app lifecycle state changes.",
+      "tags": ["test", "entry-point"],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:test/scan_screen_lifecycle_test.dart:_FakeScannerController",
+      "type": "class",
+      "name": "_FakeScannerController",
+      "filePath": "test/scan_screen_lifecycle_test.dart",
+      "summary": "Fake MobileScanner controller stub for scan lifecycle tests.",
+      "tags": ["double", "scanner"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:test/stats_pdf_exporter_test.dart",
+      "type": "file",
+      "name": "stats_pdf_exporter_test.dart",
+      "filePath": "test/stats_pdf_exporter_test.dart",
+      "summary": "Tests statistics PDF report generation via buildFinalReportPdf against expected byte output.",
+      "tags": ["test", "pdf", "statistics"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:test/stats_pdf_exporter_test.dart:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "test/stats_pdf_exporter_test.dart",
+      "lineRange": [5, 5],
+      "summary": "Test entry point for stats PDF exporter expectations.",
+      "tags": ["test", "entry-point"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:test/sync_protocol_test.dart",
+      "type": "file",
+      "name": "sync_protocol_test.dart",
+      "filePath": "test/sync_protocol_test.dart",
+      "summary": "Tests sync payload encode/decode round-trips and guest timestamp conversions.",
+      "tags": ["test", "sync", "protocol"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:test/sync_protocol_test.dart:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "test/sync_protocol_test.dart",
+      "lineRange": [7, 7],
+      "summary": "Test entry point for sync protocol encode/decode scenarios.",
+      "tags": ["test", "entry-point"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:test/sync_screen_test.dart",
+      "type": "file",
+      "name": "sync_screen_test.dart",
+      "filePath": "test/sync_screen_test.dart",
+      "summary": "Tests SyncScreen pairing and host-session flow with fake scanner and sync service doubles.",
+      "tags": ["test", "sync", "widget"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:test/sync_screen_test.dart:disposed",
+      "type": "function",
+      "name": "disposed",
+      "filePath": "test/sync_screen_test.dart",
+      "lineRange": [33, 33],
+      "summary": "Getter reporting whether the sync service was disposed.",
+      "tags": ["helper"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:test/sync_screen_test.dart:dispose",
+      "type": "function",
+      "name": "dispose",
+      "filePath": "test/sync_screen_test.dart",
+      "lineRange": [36, 36],
+      "summary": "Disposes the fake sync service instance.",
+      "tags": ["helper"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:test/sync_screen_test.dart:start",
+      "type": "function",
+      "name": "start",
+      "filePath": "test/sync_screen_test.dart",
+      "lineRange": [42, 45],
+      "summary": "Starts a sync session handling scanner exceptions.",
+      "tags": ["helper", "lifecycle"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:test/sync_screen_test.dart:stop",
+      "type": "function",
+      "name": "stop",
+      "filePath": "test/sync_screen_test.dart",
+      "lineRange": [67, 67],
+      "summary": "Stops the running sync session.",
+      "tags": ["helper", "lifecycle"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:test/sync_screen_test.dart:startHost",
+      "type": "function",
+      "name": "startHost",
+      "filePath": "test/sync_screen_test.dart",
+      "lineRange": [94, 97],
+      "summary": "Starts the sync host session and unawaits its close stream.",
+      "tags": ["helper", "sync"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:test/sync_screen_test.dart:joinWithQr",
+      "type": "function",
+      "name": "joinWithQr",
+      "filePath": "test/sync_screen_test.dart",
+      "lineRange": [122, 122],
+      "summary": "Joins a sync session from a pairing QR payload.",
+      "tags": ["helper", "sync"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:test/sync_screen_test.dart:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "test/sync_screen_test.dart",
+      "lineRange": [174, 174],
+      "summary": "Test entry point driving SyncScreen pairing scenarios.",
+      "tags": ["test", "entry-point"],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:test/sync_screen_test.dart:_FakeScannerController",
+      "type": "class",
+      "name": "_FakeScannerController",
+      "filePath": "test/sync_screen_test.dart",
+      "summary": "Fake MobileScanner controller stub for sync screen tests.",
+      "tags": ["double", "scanner"],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:test/sync_screen_test.dart:_FakeSyncService",
+      "type": "class",
+      "name": "_FakeSyncService",
+      "filePath": "test/sync_screen_test.dart",
+      "summary": "Fake SyncService double capturing sync host and guest interactions.",
+      "tags": ["double", "sync"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:test/sync_service_test.dart",
+      "type": "file",
+      "name": "sync_service_test.dart",
+      "filePath": "test/sync_service_test.dart",
+      "summary": "Tests SyncService guest synchronization, seeding, and stop/clear lifecycle behavior.",
+      "tags": ["test", "sync", "service"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:test/sync_service_test.dart:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "test/sync_service_test.dart",
+      "lineRange": [13, 13],
+      "summary": "Test entry point for SyncService scenarios.",
+      "tags": ["test", "entry-point"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:test/tools_screen_test.dart",
+      "type": "file",
+      "name": "tools_screen_test.dart",
+      "filePath": "test/tools_screen_test.dart",
+      "summary": "Tests the tools screen router and its GoRoute navigation targets.",
+      "tags": ["test", "navigation", "router"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:test/tools_screen_test.dart:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "test/tools_screen_test.dart",
+      "lineRange": [7, 7],
+      "summary": "Widget test entry point for tools screen routes.",
+      "tags": ["test", "entry-point"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:test/unit_test.dart",
+      "type": "file",
+      "name": "unit_test.dart",
+      "filePath": "test/unit_test.dart",
+      "summary": "Unit tests for QrPayload JSON serialization, contains assertions, and copyWith behavior.",
+      "tags": ["test", "qr", "serialization"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:test/unit_test.dart:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "test/unit_test.dart",
+      "lineRange": [15, 15],
+      "summary": "Test entry point for QrPayload unit expectations.",
+      "tags": ["test", "entry-point"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:test/widget_test.dart",
+      "type": "file",
+      "name": "widget_test.dart",
+      "filePath": "test/widget_test.dart",
+      "summary": "Widget tests for the app shell, guest tiles, and bottom navigation taps.",
+      "tags": ["test", "widget", "shell"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:test/widget_test.dart:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "test/widget_test.dart",
+      "lineRange": [21, 21],
+      "summary": "Widget test entry point for the app shell and guest list.",
+      "tags": ["test", "entry-point"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:test_simple.dart",
+      "type": "file",
+      "name": "test_simple.dart",
+      "filePath": "test_simple.dart",
+      "summary": "Smoke test file with a single test and expect assertion.",
+      "tags": ["test", "smoke"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:test_simple.dart:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "test_simple.dart",
+      "lineRange": [3, 3],
+      "summary": "Single-test smoke entry point.",
+      "tags": ["test", "entry-point"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tool/convert_seating_to_import.dart",
+      "type": "file",
+      "name": "convert_seating_to_import.dart",
+      "filePath": "tool/convert_seating_to_import.dart",
+      "summary": "CLI tool that reads a seating export, parses rows into meja positions, and writes an import-ready CSV.",
+      "tags": ["utility", "cli", "import"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tool/convert_seating_to_import.dart:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "tool/convert_seating_to_import.dart",
+      "lineRange": [21, 21],
+      "summary": "CLI entry point: reads file, parses rows, writes import output.",
+      "tags": ["utility", "entry-point"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tool/ekstrak_gambar.py",
+      "type": "file",
+      "name": "ekstrak_gambar.py",
+      "filePath": "tool/ekstrak_gambar.py",
+      "summary": "Python helper that sanitizes image file names by stripping whitespace and replacing characters.",
+      "tags": ["utility", "script", "python"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tool/ekstrak_gambar.py:bersihkan_nama",
+      "type": "function",
+      "name": "bersihkan_nama",
+      "filePath": "tool/ekstrak_gambar.py",
+      "lineRange": [13, 20],
+      "summary": "Sanitizes a file name string (Indonesian 'bersihkan nama' = clean name).",
+      "tags": ["utility", "string"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {"source": "file:test/scan_form_save_integration_test.dart", "target": "function:test/scan_form_save_integration_test.dart:main", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test/scan_form_save_integration_test.dart", "target": "function:test/scan_form_save_integration_test.dart:main", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:test/scan_screen_lifecycle_test.dart", "target": "function:test/scan_screen_lifecycle_test.dart:start", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test/scan_screen_lifecycle_test.dart", "target": "function:test/scan_screen_lifecycle_test.dart:start", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:test/scan_screen_lifecycle_test.dart", "target": "function:test/scan_screen_lifecycle_test.dart:stop", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test/scan_screen_lifecycle_test.dart", "target": "function:test/scan_screen_lifecycle_test.dart:stop", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:test/scan_screen_lifecycle_test.dart", "target": "function:test/scan_screen_lifecycle_test.dart:main", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test/scan_screen_lifecycle_test.dart", "target": "function:test/scan_screen_lifecycle_test.dart:main", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:test/scan_screen_lifecycle_test.dart", "target": "class:test/scan_screen_lifecycle_test.dart:_FakeScannerController", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test/stats_pdf_exporter_test.dart", "target": "function:test/stats_pdf_exporter_test.dart:main", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test/stats_pdf_exporter_test.dart", "target": "function:test/stats_pdf_exporter_test.dart:main", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:test/sync_protocol_test.dart", "target": "function:test/sync_protocol_test.dart:main", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test/sync_protocol_test.dart", "target": "function:test/sync_protocol_test.dart:main", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:test/sync_screen_test.dart", "target": "function:test/sync_screen_test.dart:disposed", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test/sync_screen_test.dart", "target": "function:test/sync_screen_test.dart:disposed", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:test/sync_screen_test.dart", "target": "function:test/sync_screen_test.dart:dispose", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test/sync_screen_test.dart", "target": "function:test/sync_screen_test.dart:dispose", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:test/sync_screen_test.dart", "target": "function:test/sync_screen_test.dart:start", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test/sync_screen_test.dart", "target": "function:test/sync_screen_test.dart:start", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:test/sync_screen_test.dart", "target": "function:test/sync_screen_test.dart:stop", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test/sync_screen_test.dart", "target": "function:test/sync_screen_test.dart:stop", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:test/sync_screen_test.dart", "target": "function:test/sync_screen_test.dart:startHost", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test/sync_screen_test.dart", "target": "function:test/sync_screen_test.dart:startHost", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:test/sync_screen_test.dart", "target": "function:test/sync_screen_test.dart:joinWithQr", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test/sync_screen_test.dart", "target": "function:test/sync_screen_test.dart:joinWithQr", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:test/sync_screen_test.dart", "target": "function:test/sync_screen_test.dart:main", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test/sync_screen_test.dart", "target": "function:test/sync_screen_test.dart:main", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:test/sync_screen_test.dart", "target": "class:test/sync_screen_test.dart:_FakeScannerController", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test/sync_screen_test.dart", "target": "class:test/sync_screen_test.dart:_FakeSyncService", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test/sync_service_test.dart", "target": "function:test/sync_service_test.dart:main", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test/sync_service_test.dart", "target": "function:test/sync_service_test.dart:main", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:test/tools_screen_test.dart", "target": "function:test/tools_screen_test.dart:main", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test/tools_screen_test.dart", "target": "function:test/tools_screen_test.dart:main", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:test/unit_test.dart", "target": "function:test/unit_test.dart:main", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test/unit_test.dart", "target": "function:test/unit_test.dart:main", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:test/widget_test.dart", "target": "function:test/widget_test.dart:main", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test/widget_test.dart", "target": "function:test/widget_test.dart:main", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:test_simple.dart", "target": "function:test_simple.dart:main", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test_simple.dart", "target": "function:test_simple.dart:main", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:tool/convert_seating_to_import.dart", "target": "function:tool/convert_seating_to_import.dart:main", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:tool/convert_seating_to_import.dart", "target": "function:tool/convert_seating_to_import.dart:main", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:tool/ekstrak_gambar.py", "target": "function:tool/ekstrak_gambar.py:bersihkan_nama", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:tool/ekstrak_gambar.py", "target": "function:tool/ekstrak_gambar.py:bersihkan_nama", "type": "exports", "direction": "forward", "weight": 0.8}
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "batchIndex": 11,
+  "part": 1,
+  "nodes": [
+    {
+      "id": "file:lib/presentation/screens/scan_screen.dart",
+      "type": "file",
+      "path": "lib/presentation/screens/scan_screen.dart",
+      "language": "dart",
+      "sizeLines": 312,
+      "fileCategory": "code",
+      "summary": "QR check-in scan screen: camera permission handling, torch and zoom controls, barcode detection, and navigation to check-in results.",
+      "tags": ["screen", "camera", "qr", "entry-point"],
+      "complexity": "complex",
+      "languageNotes": "Dart async camera lifecycle; barcode stream handled in isolate-friendly callback; overlay repaints on detection state."
+    },
+    {
+      "id": "class:lib/presentation/screens/scan_screen.dart:ScanScreen",
+      "type": "class",
+      "path": "lib/presentation/screens/scan_screen.dart",
+      "language": "dart",
+      "summary": "Route screen widget: scan entry point injecting PermissionRequester and CameraControllerFactory.",
+      "tags": ["widget", "screen", "entry-point"],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:lib/presentation/screens/scan_screen.dart:_ScanScreenState",
+      "type": "class",
+      "path": "lib/presentation/screens/scan_screen.dart",
+      "language": "dart",
+      "summary": "Scan screen state: camera lifecycle, torch/zoom toggle, barcode detection flow, permission and error overlays.",
+      "tags": ["state", "camera", "widget"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:lib/presentation/screens/scan_screen.dart:_ScanOverlay",
+      "type": "class",
+      "path": "lib/presentation/screens/scan_screen.dart",
+      "language": "dart",
+      "summary": "Overlay painter widget: animated scanning rectangle drawn over the camera preview.",
+      "tags": ["widget", "overlay", "painter"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:lib/presentation/screens/scan_screen.dart:_CornerPainter",
+      "type": "class",
+      "path": "lib/presentation/screens/scan_screen.dart",
+      "language": "dart",
+      "summary": "Custom painter: animated corner brackets framing the scan region.",
+      "tags": ["widget", "painter", "graphics"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:lib/presentation/screens/stats_screen.dart",
+      "type": "file",
+      "path": "lib/presentation/screens/stats_screen.dart",
+      "language": "dart",
+      "sizeLines": 842,
+      "fileCategory": "code",
+      "summary": "Statistics screen: event check-in metrics, hourly timeline, instansi breakdown, and CSV/PDF export.",
+      "tags": ["screen", "statistics", "report", "export"],
+      "complexity": "complex",
+      "languageNotes": "Large consumer widget aggregating guest-repository stats into cards and timeline rows."
+    },
+    {
+      "id": "class:lib/presentation/screens/stats_screen.dart:StatsScreen",
+      "type": "class",
+      "path": "lib/presentation/screens/stats_screen.dart",
+      "language": "dart",
+      "summary": "Statistics screen consumer widget: metrics, charts, breakdowns, and export actions.",
+      "tags": ["widget", "screen", "statistics"],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:lib/presentation/screens/stats_screen.dart:_StatCard",
+      "type": "class",
+      "path": "lib/presentation/screens/stats_screen.dart",
+      "language": "dart",
+      "summary": "Stat card: labeled metric value with icon and accent color.",
+      "tags": ["widget", "card"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:lib/presentation/screens/stats_screen.dart:_DetailRow",
+      "type": "class",
+      "path": "lib/presentation/screens/stats_screen.dart",
+      "language": "dart",
+      "summary": "Detail row: label-value pair in the report meta section.",
+      "tags": ["widget", "row"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:lib/presentation/screens/sync_screen.dart",
+      "type": "file",
+      "path": "lib/presentation/screens/sync_screen.dart",
+      "language": "dart",
+      "sizeLines": 615,
+      "fileCategory": "code",
+      "summary": "P2P sync screen: host mode displays a shareable QR payload, join mode scans and merges guest lists.",
+      "tags": ["screen", "sync", "p2p", "widget"],
+      "complexity": "complex",
+      "languageNotes": "Host/join dual flow with camera scanning, QR code display, and offline merge/retry logic."
+    },
+    {
+      "id": "class:lib/presentation/screens/sync_screen.dart:SyncScreen",
+      "type": "class",
+      "path": "lib/presentation/screens/sync_screen.dart",
+      "language": "dart",
+      "summary": "Sync screen route widget: host/join mode choice entry.",
+      "tags": ["widget", "screen", "entry-point"],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:lib/presentation/screens/sync_screen.dart:_SyncScreenState",
+      "type": "class",
+      "path": "lib/presentation/screens/sync_screen.dart",
+      "language": "dart",
+      "summary": "Sync screen state: camera host/join flows, permission handling, QR display, and merge/retry logic.",
+      "tags": ["state", "sync", "camera"],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:lib/presentation/screens/sync_screen.dart:_ChoiceCard",
+      "type": "class",
+      "path": "lib/presentation/screens/sync_screen.dart",
+      "language": "dart",
+      "summary": "Choice card: icon, title, description, and action button for host/join selection.",
+      "tags": ["widget", "card"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:lib/presentation/screens/tools_screen.dart",
+      "type": "file",
+      "path": "lib/presentation/screens/tools_screen.dart",
+      "language": "dart",
+      "sizeLines": 45,
+      "fileCategory": "code",
+      "summary": "Tools screen: navigation entries for CSV conversion and PDF extraction tools.",
+      "tags": ["screen", "navigation", "widget"],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:lib/presentation/screens/tools_screen.dart:ToolsScreen",
+      "type": "class",
+      "path": "lib/presentation/screens/tools_screen.dart",
+      "language": "dart",
+      "summary": "Tools screen: list of tool navigation cards.",
+      "tags": ["widget", "screen"],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {"source": "file:lib/presentation/screens/scan_screen.dart", "target": "class:lib/presentation/screens/scan_screen.dart:ScanScreen", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:lib/presentation/screens/scan_screen.dart", "target": "class:lib/presentation/screens/scan_screen.dart:_ScanScreenState", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:lib/presentation/screens/scan_screen.dart", "target": "class:lib/presentation/screens/scan_screen.dart:_ScanOverlay", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:lib/presentation/screens/scan_screen.dart", "target": "class:lib/presentation/screens/scan_screen.dart:_CornerPainter", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:lib/presentation/screens/stats_screen.dart", "target": "class:lib/presentation/screens/stats_screen.dart:StatsScreen", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:lib/presentation/screens/stats_screen.dart", "target": "class:lib/presentation/screens/stats_screen.dart:_StatCard", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:lib/presentation/screens/stats_screen.dart", "target": "class:lib/presentation/screens/stats_screen.dart:_DetailRow", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:lib/presentation/screens/sync_screen.dart", "target": "class:lib/presentation/screens/sync_screen.dart:SyncScreen", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:lib/presentation/screens/sync_screen.dart", "target": "class:lib/presentation/screens/sync_screen.dart:_SyncScreenState", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:lib/presentation/screens/sync_screen.dart", "target": "class:lib/presentation/screens/sync_screen.dart:_ChoiceCard", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:lib/presentation/screens/tools_screen.dart", "target": "class:lib/presentation/screens/tools_screen.dart:ToolsScreen", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:lib/presentation/screens/scan_screen.dart", "target": "class:lib/presentation/screens/scan_screen.dart:ScanScreen", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:lib/presentation/screens/stats_screen.dart", "target": "class:lib/presentation/screens/stats_screen.dart:StatsScreen", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:lib/presentation/screens/sync_screen.dart", "target": "class:lib/presentation/screens/sync_screen.dart:SyncScreen", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:lib/presentation/screens/tools_screen.dart", "target": "class:lib/presentation/screens/tools_screen.dart:ToolsScreen", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:lib/presentation/screens/sync_screen.dart", "target": "file:lib/presentation/screens/scan_screen.dart", "type": "depends_on", "direction": "forward", "weight": 0.6}
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 1,
+  "filesSkipped": [
+    "landing/index.html",
+    "landing/privacy.html"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 1,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 1
+    }
+  },
+  "results": [
+    {
+      "path": "landing/README.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 66,
+      "nonEmptyLines": 45,
+      "sections": [
+        {
+          "heading": "Hadir — Landing Page",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Fitur Halaman",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Prasyarat & Instalasi",
+          "level": 2,
+          "line": 17
+        },
+        {
+          "heading": "Konfigurasi",
+          "level": 2,
+          "line": 26
+        },
+        {
+          "heading": "Cara Menjalankan & Testing",
+          "level": 2,
+          "line": 39
+        },
+        {
+          "heading": "Struktur Direktori",
+          "level": 2,
+          "line": 52
+        },
+        {
+          "heading": "Catatan",
+          "level": 2,
+          "line": 63
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 7
+      }
+    }
+  ]
+}

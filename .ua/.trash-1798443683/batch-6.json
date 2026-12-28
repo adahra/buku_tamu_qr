@@ -1,0 +1,238 @@
+{
+  "nodes": [
+    {
+      "id": "document:docs/specs/2024-12-02-launch-jan-issue001-brand-verification.md",
+      "type": "document",
+      "name": "2024-12-02-launch-jan-issue001-brand-verification.md",
+      "filePath": "docs/specs/2024-12-02-launch-jan-issue001-brand-verification.md",
+      "summary": "Documents the ISSUE-001 decision to verify and reserve brand assets, listing actions taken, follow-up items, and acceptance criteria.",
+      "tags": ["documentation", "brand", "acceptance", "specification"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/specs/2024-12-02-launch-jan-issue002-brand-assets.md",
+      "type": "document",
+      "name": "2024-12-02-launch-jan-issue002-brand-assets.md",
+      "filePath": "docs/specs/2024-12-02-launch-jan-issue002-brand-assets.md",
+      "summary": "Documents the completed ISSUE-002 design of the app icon and brand assets, including delivered files and acceptance checklist.",
+      "tags": ["documentation", "brand", "design-assets", "acceptance"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/specs/2026-11-30-search-filter-custom-fields-design.md",
+      "type": "document",
+      "name": "2026-11-30-search-filter-custom-fields-design.md",
+      "filePath": "docs/specs/2026-11-30-search-filter-custom-fields-design.md",
+      "summary": "Specifies the search/filter, pagination, and custom fields dynamic form feature, covering database schema changes, domain models, repository, UI screens, import/export, and admin configuration.",
+      "tags": ["documentation", "search-filter", "custom-fields", "database-migration", "ui-design"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/specs/2026-12-03-launch-jan-issue004-thermal-printer-design.md",
+      "type": "document",
+      "name": "2026-12-03-launch-jan-issue004-thermal-printer-design.md",
+      "filePath": "docs/specs/2026-12-03-launch-jan-issue004-thermal-printer-design.md",
+      "summary": "Designs Bluetooth thermal printer integration for ISSUE-004, covering architecture, contracts, data flow, byte pipeline, UI state, tests, and dependencies.",
+      "tags": ["documentation", "thermal-printer", "bluetooth", "architecture", "integration"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/specs/2026-12-08-backup-restore-design.md",
+      "type": "document",
+      "name": "2026-12-08-backup-restore-design.md",
+      "filePath": "docs/specs/2026-12-08-backup-restore-design.md",
+      "summary": "Designs backup and restore for ISSUE-009, comparing raw SQLite copy, logical JSON snapshot chosen, and CSV approaches, with backup format, components, safety, and rollout.",
+      "tags": ["documentation", "backup", "restore", "database", "migration"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/specs/2026-12-10-background-kartu-qr-design.md",
+      "type": "document",
+      "name": "2026-12-10-background-kartu-qr-design.md",
+      "filePath": "docs/specs/2026-12-10-background-kartu-qr-design.md",
+      "summary": "Specifies the QR card background design, including data model, assets, image resolution, QR PDF export changes, UI preview button, error handling, tests, and acceptance criteria.",
+      "tags": ["documentation", "qr-card", "background-image", "pdf-export", "ui"],
+      "complexity": "moderate",
+      "languageNotes": "Source document written in Indonesian; summary translated to English per project directive."
+    },
+    {
+      "id": "document:docs/specs/2026-12-15-thermal-printer-design.md",
+      "type": "document",
+      "name": "2026-12-15-thermal-printer-design.md",
+      "filePath": "docs/specs/2026-12-15-thermal-printer-design.md",
+      "summary": "Designs thermal badge printing, covering purpose, architecture, contracts, permissions and detection, persistence, data flow, byte pipeline, UI, tests, dependencies, and implementation notes.",
+      "tags": ["documentation", "thermal-printer", "badge-printing", "implementation", "esc-pos"],
+      "complexity": "complex",
+      "languageNotes": "Source document written in Indonesian; summary translated to English per project directive."
+    },
+    {
+      "id": "document:docs/specs/2026-12-15-tools-menu-design.md",
+      "type": "document",
+      "name": "2026-12-15-tools-menu-design.md",
+      "filePath": "docs/specs/2026-12-15-tools-menu-design.md",
+      "summary": "Specifies the tools menu with CSV conversion and PDF card extraction flows, including architecture, contracts, error handling, tests, and completion gate.",
+      "tags": ["documentation", "tools-menu", "csv-conversion", "pdf-extraction"],
+      "complexity": "moderate",
+      "languageNotes": "Source document written in Indonesian; summary translated to English per project directive."
+    },
+    {
+      "id": "document:docs/specs/2026-12-23-checkin-cepat-sync-p2p-design.md",
+      "type": "document",
+      "name": "2026-12-23-checkin-cepat-sync-p2p-design.md",
+      "filePath": "docs/specs/2026-12-23-checkin-cepat-sync-p2p-design.md",
+      "summary": "Specifies quick check-in mode and P2P synchronization over hotspot plus QR, covering purpose, architecture, contracts, check-in and sync flows, testing, and risks.",
+      "tags": ["documentation", "quick-checkin", "p2p-sync", "hotspot", "architecture"],
+      "complexity": "moderate",
+      "languageNotes": "Source document written in Indonesian; summary translated to English per project directive."
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:docs/specs/2026-11-30-search-filter-custom-fields-design.md",
+      "target": "file:lib/data/database/app_database.dart",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/specs/2026-11-30-search-filter-custom-fields-design.md",
+      "target": "file:lib/data/repositories/guest_repository.dart",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/specs/2026-11-30-search-filter-custom-fields-design.md",
+      "target": "file:lib/domain/models/guest.dart",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/specs/2026-11-30-search-filter-custom-fields-design.md",
+      "target": "file:lib/presentation/screens/home_screen.dart",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/specs/2026-11-30-search-filter-custom-fields-design.md",
+      "target": "file:lib/presentation/screens/form_screen.dart",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/specs/2026-12-03-launch-jan-issue004-thermal-printer-design.md",
+      "target": "file:lib/core/printing/bluetooth_printer_transport.dart",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/specs/2026-12-03-launch-jan-issue004-thermal-printer-design.md",
+      "target": "file:lib/core/printing/badge_thermal_renderer.dart",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/specs/2026-12-03-launch-jan-issue004-thermal-printer-design.md",
+      "target": "file:lib/core/printing/print_service.dart",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/specs/2026-12-03-launch-jan-issue004-thermal-printer-design.md",
+      "target": "file:lib/presentation/screens/printer_settings_screen.dart",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/specs/2026-12-08-backup-restore-design.md",
+      "target": "file:lib/data/database/app_database.dart",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/specs/2026-12-08-backup-restore-design.md",
+      "target": "file:lib/core/utils/backup_service.dart",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/specs/2026-12-10-background-kartu-qr-design.md",
+      "target": "file:lib/presentation/screens/pdf_card_extract_screen.dart",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/specs/2026-12-15-thermal-printer-design.md",
+      "target": "file:lib/core/printing/bluetooth_printer_transport.dart",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/specs/2026-12-15-thermal-printer-design.md",
+      "target": "file:lib/core/printing/badge_thermal_renderer.dart",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/specs/2026-12-15-thermal-printer-design.md",
+      "target": "file:lib/core/printing/print_service.dart",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/specs/2026-12-15-thermal-printer-design.md",
+      "target": "file:lib/core/printing/printer_settings.dart",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/specs/2026-12-15-tools-menu-design.md",
+      "target": "file:lib/presentation/screens/csv_convert_screen.dart",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/specs/2026-12-15-tools-menu-design.md",
+      "target": "file:lib/presentation/screens/pdf_card_extract_screen.dart",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/specs/2026-12-23-checkin-cepat-sync-p2p-design.md",
+      "target": "file:lib/presentation/screens/checkin_screen.dart",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/specs/2026-12-23-checkin-cepat-sync-p2p-design.md",
+      "target": "file:lib/presentation/screens/sync_screen.dart",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/specs/2026-12-23-checkin-cepat-sync-p2p-design.md",
+      "target": "file:lib/data/database/app_database.dart",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

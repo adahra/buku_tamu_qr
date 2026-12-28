@@ -1,0 +1,131 @@
+{
+  "nodes": [
+    {
+      "id": "document:docs/plans/2026-11-30-search-filter-custom-fields.md",
+      "type": "document",
+      "name": "2026-11-30-search-filter-custom-fields.md",
+      "filePath": "docs/plans/2026-11-30-search-filter-custom-fields.md",
+      "summary": "Implementation plan for search, filter, pagination, and custom fields in the Hadir guest check-in system. Covers database migration from v1 to v2, domain models for GuestModel and QrPayload with custom fields, repository filtered queries with pagination, provider filter state management, HomeScreen search bar and filter chips, custom field configuration model and admin screen, dynamic Custom Fields rendering and validation in FormScreen, custom fields save on upsert, CSV import/export with custom fields support, and QR/PDF payload integration with custom fields.",
+      "tags": ["planning", "search", "filter", "pagination", "custom-fields", "database-migration", "domain-model"],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/plans/2026-12-07-kiosk-fix-report.md",
+      "type": "document",
+      "name": "2026-12-07-kiosk-fix-report.md",
+      "filePath": "docs/plans/2026-12-07-kiosk-fix-report.md",
+      "summary": "Fix report for kiosk mode implementation: Fix 1 corrects post-save navigation - kiosk mode now pops the /form route back to kiosk screen instead of navigating to /; Fix 2 adds haptic and system sound feedback plus error snackbar when QR value is null or empty before JSON parsing, keeping scanner active. Both fixes verified with flutter analyze and flutter test.",
+      "tags": ["kiosk", "fix", "navigation", "qr-validation", "haptic-feedback"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/plans/2026-12-07-reception-kiosk-stats-filter-export.md",
+      "type": "document",
+      "name": "2026-12-07-reception-kiosk-stats-filter-export.md",
+      "filePath": "docs/plans/2026-12-07-reception-kiosk-stats-filter-export.md",
+      "summary": "Implementation plan for production-ready reception kiosk with auto-checkin, real-time attendance dashboard, and filtered CSV export. Builds on existing Riverpod + Drift + go_router stack. Features: full-screen MobileScanner KioskScreen with auto-submit to form screen, statsProvider extended with todayCount, thisWeekCount, uniqueInstansiCount, StatsScreen with three new summary cards, MoreScreen filtered CSV export, and comprehensive unit/widget tests.",
+      "tags": ["kiosk", "stats", "csv-export", "auto-checkin", "riverpod", "drift", "go_router"],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/plans/2026-12-08-backup-restore.md",
+      "type": "document",
+      "name": "2026-12-08-backup-restore.md",
+      "filePath": "docs/plans/2026-12-08-backup-restore.md",
+      "summary": "Implementation plan for backup and restore functionality in Hadir. Covers backup encoding/parse service, repository restore with row export, MoreScreen backup/restore UI, version-change backup prompt, and documentation updates. Ensures user data can be safely backed up and restored across app versions.",
+      "tags": ["backup", "restore", "data-persistence", "ui"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/plans/2026-12-10-background-kartu-qr.md",
+      "type": "document",
+      "name": "2026-12-10-background-kartu-qr.md",
+      "filePath": "docs/plans/2026-12-10-background-kartu-qr.md",
+      "summary": "Implementation plan for background QR card extraction from PDF. Defines BadgeConfig model, manages preset assets and image resolution, integrates into buildQrPdf function, creates QrCardPreview widget with dialog, controls UI in BadgeSettingsColumn, wires screens for final verification, and includes self-review. All operations run offline on the device without external dependencies.",
+      "tags": ["badge", "qr", "pdf", "background-processing", "image-processing"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/plans/2026-12-10-skill-mining-backlog.md",
+      "type": "document",
+      "name": "2026-12-10-skill-mining-backlog.md",
+      "filePath": "docs/plans/2026-12-10-skill-mining-backlog.md",
+      "summary": "Draft skill mining backlog documenting candidate skills for agent promotion from backlog to active skill status. Includes candidate 1: flutter-pdf-export-verification, candidate 2: split-commits-by-topic, and exclusion criteria: intentionally not created items. Documents promotion requirements: backlog → skill progression criteria and promotion prerequisites.",
+      "tags": ["backlog", "skill-mining", "promotion", "agent-development"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/plans/2026-12-15-thermal-printer.md",
+      "type": "document",
+      "name": "2026-12-15-thermal-printer.md",
+      "filePath": "docs/plans/2026-12-15-thermal-printer.md",
+      "summary": "Implementation plan for thermal printer badge printing with Bluetooth connectivity. Covers dependency and manifest permissions, transport contract and print results, fake transport for testing, sanitizer and text cutter (ESC/POS commands), badge thermal renderer, Bluetooth transport, PrintService configuration, Provider + persistence layer, printer settings screen, print button on guest detail and badge designer screens, and full verification. Manual verification required as hardware-dependent.",
+      "tags": ["thermal-printer", "printing", "blueetooth", "ESC/POS", "hardware"],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/plans/2026-12-15-tools-menu.md",
+      "type": "document",
+      "name": "2026-12-15-tools-menu.md",
+      "filePath": "docs/plans/2026-12-15-tools-menu.md",
+      "summary": "Implementation plan for Tools menu (Lainnya → Alat) featuring CSV conversion and PDF card extraction. Adds pdfrx and flutter_file_dialog dependencies, initializes pdfrx in main.dart, creates CsvConverter and CardSlicer pure utilities with TDD, implements FileService createDir and toolsDir, defines ToolsScreen with two sub-menus (CSV Convert, PDF Extract), builds CSV convert and PDF card extract screens, updates app router with 3 new routes, adds Tools entry to MoreScreen, and provides full documentation + execution notes. All tests pass: 236 Flutter tests, 54 analyzer info baseline.",
+      "tags": ["tools-menu", "csv-conversion", "pdf-extraction", "flutter", "tdd"],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/plans/2026-12-23-checkin-cepat-sync-p2p.md",
+      "type": "document",
+      "name": "2026-12-23-checkin-cepat-sync-p2p.md",
+      "filePath": "docs/plans/2026-12-23-checkin-cepat-sync-p2p.md",
+      "summary": "Implementation plan for fast check-in and P2P data synchronization in Hadir. Covers schema v6 with checkinAt model, repository check-in/merge/upsert with statistics by time, pure sync protocol, SyncService (local HTTP host + join), fast check-in screen accessible from Beranda, sync screen accessible from Lainnya, documentation and final verification. Enables efficient check-in flow and peer-to-peer data synchronization between devices.",
+      "tags": ["checkin", "p2p-sync", "real-time", "synchronization", "local-http"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/plans/2026-12-28-template-portrait.md",
+      "type": "document",
+      "name": "2026-12-28-template-portrait.md",
+      "filePath": "docs/plans/2026-12-28-template-portrait.md",
+      "summary": "Implementation plan for portrait template preset in Hadir badge system. Adds orientation field to BadgeConfig model, makes BadgeLayout orientation-aware, renders portrait badges in PDF export, exports portrait cards in QR PDF, implements portrait output in Thermal Renderer, adds portrait template preset chip UI, provides comprehensive test coverage, and completes integration & verification with self-review. Ensures badge system supports both landscape and portrait orientations.",
+      "tags": ["portrait-template", "badge-rendering", "pdf-export", "orientation"],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:docs/plans/2026-12-07-reception-kiosk-stats-filter-export.md",
+      "target": "document:docs/plans/2026-12-07-kiosk-fix-report.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/plans/2026-12-07-kiosk-fix-report.md",
+      "target": "document:docs/plans/2026-12-07-reception-kiosk-stats-filter-export.md",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:docs/plans/2026-12-10-background-kartu-qr.md",
+      "target": "document:docs/plans/2026-12-28-template-portrait.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/plans/2026-12-15-thermal-printer.md",
+      "target": "document:docs/plans/2026-12-28-template-portrait.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/plans/2026-12-15-thermal-printer.md",
+      "target": "document:docs/plans/2026-12-10-background-kartu-qr.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

@@ -1,0 +1,3378 @@
+{
+  "scriptCompleted": true,
+  "entryPointCandidates": [
+    {
+      "id": "document:README.md",
+      "name": "README.md",
+      "score": 7,
+      "summary": "Project README for Hadir — offline-first Flutter Android QR guest check-in app; covers features, installation, QR/CSV/PDF formats, directory structure, Drift schema, dependencies, and CI/CD."
+    },
+    {
+      "id": "document:AGENTS.md",
+      "name": "AGENTS.md",
+      "score": 4,
+      "summary": "Agent roster and architectural context file for the Hadir Flutter project, covering tech stack, directory structure, data flow, build/test commands, code conventions, and Forge Anything operating rules."
+    },
+    {
+      "id": "document:AUDIT_FLUTTER.md",
+      "name": "AUDIT_FLUTTER.md",
+      "score": 4,
+      "summary": "Comprehensive read-only Flutter audit report covering security, performance, architecture, code quality, and dependency checks across lib/, test/, android/, pubspec.yaml, and CI."
+    },
+    {
+      "id": "document:BLOG_DRAFT.md",
+      "name": "BLOG_DRAFT.md",
+      "score": 4,
+      "summary": "Blog draft post telling the story of building an offline-first QR guest check-in app with Flutter, Drift, Riverpod, and AES-256 encryption, including metadata and three title options."
+    },
+    {
+      "id": "document:COMPLETED_SUMMARY.md",
+      "name": "COMPLETED_SUMMARY.md",
+      "score": 4,
+      "summary": "Completion summary for QR position controls added to the badge designer, listing modified files and change details."
+    }
+  ],
+  "fanInRanking": [
+    {
+      "id": "file:lib/core/utils/sync_protocol.dart",
+      "name": "lib/core/utils/sync_protocol.dart",
+      "fanIn": 8
+    },
+    {
+      "id": "function:integration_test/app_bootstrap.dart:pumpTestApp",
+      "name": "pumpTestApp",
+      "fanIn": 5
+    },
+    {
+      "id": "file:lib/data/database/app_database.dart",
+      "name": "lib/data/database/app_database.dart",
+      "fanIn": 4
+    },
+    {
+      "id": "file:lib/presentation/screens/form_screen.dart",
+      "name": "lib/presentation/screens/form_screen.dart",
+      "fanIn": 4
+    },
+    {
+      "id": "file:lib/presentation/screens/home_screen.dart",
+      "name": "lib/presentation/screens/home_screen.dart",
+      "fanIn": 4
+    },
+    {
+      "id": "file:lib/presentation/screens/scan_screen.dart",
+      "name": "lib/presentation/screens/scan_screen.dart",
+      "fanIn": 4
+    },
+    {
+      "id": "class:lib/core/utils/card_slicer.dart:CardGrid",
+      "name": "CardGrid",
+      "fanIn": 3
+    },
+    {
+      "id": "class:lib/presentation/widgets/guest_tile.dart:GuestTile",
+      "name": "GuestTile",
+      "fanIn": 3
+    },
+    {
+      "id": "file:lib/domain/models/qr_payload.dart",
+      "name": "lib/domain/models/qr_payload.dart",
+      "fanIn": 3
+    },
+    {
+      "id": "function:lib/core/layout/badge_layout.dart:mmToDp",
+      "name": "mmToDp",
+      "fanIn": 3
+    },
+    {
+      "id": "class:lib/core/models/filter_params.dart:FilterParams",
+      "name": "FilterParams",
+      "fanIn": 2
+    },
+    {
+      "id": "class:lib/core/printing/printer_transport.dart:PrinterDevice",
+      "name": "PrinterDevice",
+      "fanIn": 2
+    },
+    {
+      "id": "class:lib/core/services/sync_service.dart:SyncException",
+      "name": "SyncException",
+      "fanIn": 2
+    },
+    {
+      "id": "class:lib/core/utils/card_slicer.dart:SliceResult",
+      "name": "SliceResult",
+      "fanIn": 2
+    },
+    {
+      "id": "class:lib/presentation/widgets/badge_logo_picker.dart:BadgeLogoPicker",
+      "name": "BadgeLogoPicker",
+      "fanIn": 2
+    },
+    {
+      "id": "class:lib/presentation/widgets/badge_preview.dart:BadgePreview",
+      "name": "BadgePreview",
+      "fanIn": 2
+    },
+    {
+      "id": "config:pubspec.yaml",
+      "name": "pubspec.yaml",
+      "fanIn": 2
+    },
+    {
+      "id": "document:docs/plans/2026-12-28-template-portrait.md",
+      "name": "2026-12-28-template-portrait.md",
+      "fanIn": 2
+    },
+    {
+      "id": "file:landing/privacy.html",
+      "name": "privacy.html",
+      "fanIn": 2
+    },
+    {
+      "id": "file:lib/core/printing/badge_thermal_renderer.dart",
+      "name": "badge_thermal_renderer.dart",
+      "fanIn": 2
+    }
+  ],
+  "fanOutRanking": [
+    {
+      "id": "file:lib/core/layout/badge_layout.dart",
+      "name": "badge_layout.dart",
+      "fanOut": 16
+    },
+    {
+      "id": "file:lib/core/services/sync_service.dart",
+      "name": "sync_service.dart",
+      "fanOut": 16
+    },
+    {
+      "id": "file:lib/data/database/app_database.g.dart",
+      "name": "lib/data/database/app_database.g.dart",
+      "fanOut": 16
+    },
+    {
+      "id": "file:lib/core/printing/badge_thermal_renderer.dart",
+      "name": "badge_thermal_renderer.dart",
+      "fanOut": 11
+    },
+    {
+      "id": "file:lib/core/utils/card_slicer.dart",
+      "name": "card_slicer.dart",
+      "fanOut": 10
+    },
+    {
+      "id": "file:lib/core/utils/csv_converter.dart",
+      "name": "csv_converter.dart",
+      "fanOut": 9
+    },
+    {
+      "id": "file:lib/core/utils/sync_protocol.dart",
+      "name": "lib/core/utils/sync_protocol.dart",
+      "fanOut": 9
+    },
+    {
+      "id": "file:test/sync_screen_test.dart",
+      "name": "sync_screen_test.dart",
+      "fanOut": 9
+    },
+    {
+      "id": "file:lib/core/constants/breakpoints.dart",
+      "name": "breakpoints.dart",
+      "fanOut": 8
+    },
+    {
+      "id": "file:lib/core/models/badge_config.dart",
+      "name": "badge_config.dart",
+      "fanOut": 8
+    },
+    {
+      "id": "document:.omp/plans/QR_GUEST_REGISTRATION_PLAN.md",
+      "name": "QR_GUEST_REGISTRATION_PLAN.md",
+      "fanOut": 7
+    },
+    {
+      "id": "file:lib/core/printing/bluetooth_printer_transport.dart",
+      "name": "bluetooth_printer_transport.dart",
+      "fanOut": 7
+    },
+    {
+      "id": "file:lib/core/printing/fake_printer_transport.dart",
+      "name": "fake_printer_transport.dart",
+      "fanOut": 7
+    },
+    {
+      "id": "file:lib/core/services/file_service.dart",
+      "name": "file_service.dart",
+      "fanOut": 7
+    },
+    {
+      "id": "file:lib/presentation/widgets/pin_verification_dialog.dart",
+      "name": "pin_verification_dialog.dart",
+      "fanOut": 6
+    },
+    {
+      "id": "document:docs/specs/2026-11-30-search-filter-custom-fields-design.md",
+      "name": "2026-11-30-search-filter-custom-fields-design.md",
+      "fanOut": 5
+    },
+    {
+      "id": "file:lib/core/models/filter_params.dart",
+      "name": "filter_params.dart",
+      "fanOut": 5
+    },
+    {
+      "id": "file:lib/presentation/widgets/badge_preview.dart",
+      "name": "lib/presentation/widgets/badge_preview.dart",
+      "fanOut": 5
+    },
+    {
+      "id": "file:lib/presentation/widgets/qr_card_preview.dart",
+      "name": "qr_card_preview.dart",
+      "fanOut": 5
+    },
+    {
+      "id": "file:test/checkin_screen_test.dart",
+      "name": "checkin_screen_test.dart",
+      "fanOut": 5
+    }
+  ],
+  "bfsTraversal": {
+    "startNode": "file:lib/data/database/app_database.g.dart",
+    "order": [
+      "file:lib/data/database/app_database.g.dart",
+      "class:lib/data/database/app_database.g.dart:$GuestsTable",
+      "class:lib/data/database/app_database.g.dart:Guest",
+      "class:lib/data/database/app_database.g.dart:GuestsCompanion",
+      "class:lib/data/database/app_database.g.dart:$AppSettingsTable",
+      "class:lib/data/database/app_database.g.dart:AppSetting",
+      "class:lib/data/database/app_database.g.dart:AppSettingsCompanion",
+      "class:lib/data/database/app_database.g.dart:_$AppDatabase",
+      "class:lib/data/database/app_database.g.dart:$$GuestsTableFilterComposer",
+      "class:lib/data/database/app_database.g.dart:$$GuestsTableOrderingComposer",
+      "class:lib/data/database/app_database.g.dart:$$GuestsTableAnnotationComposer",
+      "class:lib/data/database/app_database.g.dart:$$GuestsTableTableManager",
+      "class:lib/data/database/app_database.g.dart:$$AppSettingsTableFilterComposer",
+      "class:lib/data/database/app_database.g.dart:$$AppSettingsTableOrderingComposer",
+      "class:lib/data/database/app_database.g.dart:$$AppSettingsTableAnnotationComposer",
+      "class:lib/data/database/app_database.g.dart:$$AppSettingsTableTableManager",
+      "class:lib/data/database/app_database.g.dart:$AppDatabaseManager"
+    ],
+    "depthMap": {
+      "file:lib/data/database/app_database.g.dart": 0,
+      "class:lib/data/database/app_database.g.dart:$GuestsTable": 1,
+      "class:lib/data/database/app_database.g.dart:Guest": 1,
+      "class:lib/data/database/app_database.g.dart:GuestsCompanion": 1,
+      "class:lib/data/database/app_database.g.dart:$AppSettingsTable": 1,
+      "class:lib/data/database/app_database.g.dart:AppSetting": 1,
+      "class:lib/data/database/app_database.g.dart:AppSettingsCompanion": 1,
+      "class:lib/data/database/app_database.g.dart:_$AppDatabase": 1,
+      "class:lib/data/database/app_database.g.dart:$$GuestsTableFilterComposer": 1,
+      "class:lib/data/database/app_database.g.dart:$$GuestsTableOrderingComposer": 1,
+      "class:lib/data/database/app_database.g.dart:$$GuestsTableAnnotationComposer": 1,
+      "class:lib/data/database/app_database.g.dart:$$GuestsTableTableManager": 1,
+      "class:lib/data/database/app_database.g.dart:$$AppSettingsTableFilterComposer": 1,
+      "class:lib/data/database/app_database.g.dart:$$AppSettingsTableOrderingComposer": 1,
+      "class:lib/data/database/app_database.g.dart:$$AppSettingsTableAnnotationComposer": 1,
+      "class:lib/data/database/app_database.g.dart:$$AppSettingsTableTableManager": 1,
+      "class:lib/data/database/app_database.g.dart:$AppDatabaseManager": 1
+    },
+    "byDepth": {
+      "0": [
+        "file:lib/data/database/app_database.g.dart"
+      ],
+      "1": [
+        "class:lib/data/database/app_database.g.dart:$GuestsTable",
+        "class:lib/data/database/app_database.g.dart:Guest",
+        "class:lib/data/database/app_database.g.dart:GuestsCompanion",
+        "class:lib/data/database/app_database.g.dart:$AppSettingsTable",
+        "class:lib/data/database/app_database.g.dart:AppSetting",
+        "class:lib/data/database/app_database.g.dart:AppSettingsCompanion",
+        "class:lib/data/database/app_database.g.dart:_$AppDatabase",
+        "class:lib/data/database/app_database.g.dart:$$GuestsTableFilterComposer",
+        "class:lib/data/database/app_database.g.dart:$$GuestsTableOrderingComposer",
+        "class:lib/data/database/app_database.g.dart:$$GuestsTableAnnotationComposer",
+        "class:lib/data/database/app_database.g.dart:$$GuestsTableTableManager",
+        "class:lib/data/database/app_database.g.dart:$$AppSettingsTableFilterComposer",
+        "class:lib/data/database/app_database.g.dart:$$AppSettingsTableOrderingComposer",
+        "class:lib/data/database/app_database.g.dart:$$AppSettingsTableAnnotationComposer",
+        "class:lib/data/database/app_database.g.dart:$$AppSettingsTableTableManager",
+        "class:lib/data/database/app_database.g.dart:$AppDatabaseManager"
+      ]
+    }
+  },
+  "nonCodeFiles": {
+    "documentation": [
+      {
+        "id": "document:.omp/plans/APP_ICON_GOLDEN_RATIO_PLAN.md",
+        "name": "APP_ICON_GOLDEN_RATIO_PLAN.md",
+        "summary": "Implementation plan for creating an app icon with golden ratio geometry, covering SVG source creation, raster exports, flutter_launcher_icons configuration, and verification steps for the Flutter project."
+      },
+      {
+        "id": "document:.omp/plans/FEATURE_BRAINSTORMING_PLAN.md",
+        "name": "FEATURE_BRAINSTORMING_PLAN.md",
+        "summary": "Feature brainstorming plan for the buku_tamu_qr Flutter app, outlining the approach to identify and evaluate new features based on user feedback and market analysis, with critical files and verification steps."
+      },
+      {
+        "id": "document:.omp/plans/FEATURE_BRAINSTORMING_PLAN_BUKU_PLAN.md",
+        "name": "FEATURE_BRAINSTORMING_PLAN_BUKU_PLAN.md",
+        "summary": "Duplicate feature brainstorming plan for buku_tamu_qr, covering the same feature discovery and evaluation process as the primary brainstorming plan with critical files and verification steps."
+      },
+      {
+        "id": "document:.omp/plans/FILE_PICKER_UPGRADE_PLAN.md",
+        "name": "FILE_PICKER_UPGRADE_PLAN.md",
+        "summary": "Plan to upgrade the file_picker dependency to v13.x to resolve compileSdk warning in the Android build configuration, covering dependency updates in pubspec.yaml and android/app/build.gradle.kts adjustments."
+      },
+      {
+        "id": "document:.omp/plans/QR_GUEST_REGISTRATION_PLAN.md",
+        "name": "QR_GUEST_REGISTRATION_PLAN.md",
+        "summary": "Comprehensive implementation plan for QR-based guest registration feature, covering dependencies, Android camera permissions, database schema, QR payload model, repository layer, screens, state management, form validation, duplicate handling, UI components, and tests."
+      },
+      {
+        "id": "document:.omp/plans/SCAN_BOX_FRAME_PLAN-1.md",
+        "name": "SCAN_BOX_FRAME_PLAN-1.md",
+        "summary": "Revised plan for implementing QR scan box frame using scanWindow parameter, addressing MediaQuery reference issue in overlay component and coordinating LayoutBuilder integration with MobileScanner widget in the Flutter project."
+      },
+      {
+        "id": "document:.omp/plans/SCAN_BOX_FRAME_PLAN.md",
+        "name": "SCAN_BOX_FRAME_PLAN.md",
+        "summary": "Initial plan for QR scan box frame implementation, outlining steps to add scanWindow parameter to MobileScanner widget and update overlay dimensions for the Flutter project."
+      },
+      {
+        "id": "document:AGENTS.md",
+        "name": "AGENTS.md",
+        "summary": "Agent roster and architectural context file for the Hadir Flutter project, covering tech stack, directory structure, data flow, build/test commands, code conventions, and Forge Anything operating rules."
+      },
+      {
+        "id": "document:AUDIT_FLUTTER.md",
+        "name": "AUDIT_FLUTTER.md",
+        "summary": "Comprehensive read-only Flutter audit report covering security, performance, architecture, code quality, and dependency checks across lib/, test/, android/, pubspec.yaml, and CI."
+      },
+      {
+        "id": "document:BLOG_DRAFT.md",
+        "name": "BLOG_DRAFT.md",
+        "summary": "Blog draft post telling the story of building an offline-first QR guest check-in app with Flutter, Drift, Riverpod, and AES-256 encryption, including metadata and three title options."
+      },
+      {
+        "id": "document:COMPLETED_SUMMARY.md",
+        "name": "COMPLETED_SUMMARY.md",
+        "summary": "Completion summary for QR position controls added to the badge designer, listing modified files and change details."
+      },
+      {
+        "id": "document:LAUNCH_ISSUES.md",
+        "name": "LAUNCH_ISSUES.md",
+        "summary": "Launch sprint issue tracker for the January launch of Hadir, covering brand identity, scope, packaging, and pre-launch tasks organized as epics and issues."
+      },
+      {
+        "id": "document:README.md",
+        "name": "README.md",
+        "summary": "Project README for Hadir — offline-first Flutter Android QR guest check-in app; covers features, installation, QR/CSV/PDF formats, directory structure, Drift schema, dependencies, and CI/CD."
+      },
+      {
+        "id": "document:SPEC_FEATURE.md",
+        "name": "SPEC_FEATURE.md",
+        "summary": "Feature specification for PIN-protected deletion, per-instansi attendance statistics, and statistics export (CSV/PDF) with problem statement and solution design."
+      },
+      {
+        "id": "document:TASK3_REPORT.md",
+        "name": "TASK3_REPORT.md",
+        "summary": "Task 3 completion report fixing filtered CSV export to export all filtered rows instead of the current page, with files changed and checks run."
+      },
+      {
+        "id": "document:concepts_brief.md",
+        "name": "concepts_brief.md",
+        "summary": "Concepts brief on badge content overflow handling and QR size consistency for the badge designer, including synthesized reviewer feedback."
+      },
+      {
+        "id": "document:feature_suggestions.md",
+        "name": "feature_suggestions.md",
+        "summary": "Feature suggestions list documenting current capabilities and proposed enhancements for the buku_tamu_qr roadmap."
+      },
+      {
+        "id": "document:docs/2026-12-28-template-portrait-badge-design.md",
+        "name": "2026-12-28-template-portrait-badge-design.md",
+        "summary": "Design analysis for Template Portrait Badge Preset, covering visual analysis, element positioning for 54×90mm badges, color specifications, design decisions, data model changes for BadgeBackgroundPreset enum, and implementation workflow."
+      },
+      {
+        "id": "document:docs/2026-12-28-template-portrait-badge.md",
+        "name": "2026-12-28-template-portrait-badge.md",
+        "summary": "Implementation plan for Template Portrait Badge Preset with 4 tasks: adding enum preset and background assets, registering BadgePreset, supporting portrait orientation in BadgeLayout, and end-to-end verification."
+      },
+      {
+        "id": "document:docs/cerita-update-blog.md",
+        "name": "cerita-update-blog.md",
+        "summary": "Blog post in Indonesian covering app updates: badge customization like business cards, friendlier QR codes, improved long guest list scrolling, data security improvements, and a social media promo draft."
+      },
+      {
+        "id": "document:docs/dependency_upgrade_plan.md",
+        "name": "dependency_upgrade_plan.md",
+        "summary": "Dependency upgrade plan for Hadir app listing direct dependencies to upgrade, verification procedure per batch, YAGNI exclusions, and CI gate criteria for Batch 4."
+      },
+      {
+        "id": "document:docs/design_template_portrait.md",
+        "name": "design_template_portrait.md",
+        "summary": "Design specification for Template Portrait Preset covering overview, template analysis, badge specifications, element positioning (QR code, margins, text alignment), comparison with existing presets, and usage instructions."
+      },
+      {
+        "id": "document:docs/plans/2026-11-30-search-filter-custom-fields.md",
+        "name": "2026-11-30-search-filter-custom-fields.md",
+        "summary": "Implementation plan for search, filter, pagination, and custom fields in the Hadir guest check-in system. Covers database migration from v1 to v2, domain models for GuestModel and QrPayload with custom fields, repository filtered queries with pagination, provider filter state management, HomeScreen search bar and filter chips, custom field configuration model and admin screen, dynamic Custom Fields rendering and validation in FormScreen, custom fields save on upsert, CSV import/export with custom fields support, and QR/PDF payload integration with custom fields."
+      },
+      {
+        "id": "document:docs/plans/2026-12-07-kiosk-fix-report.md",
+        "name": "2026-12-07-kiosk-fix-report.md",
+        "summary": "Fix report for kiosk mode implementation: Fix 1 corrects post-save navigation - kiosk mode now pops the /form route back to kiosk screen instead of navigating to /; Fix 2 adds haptic and system sound feedback plus error snackbar when QR value is null or empty before JSON parsing, keeping scanner active. Both fixes verified with flutter analyze and flutter test."
+      },
+      {
+        "id": "document:docs/plans/2026-12-07-reception-kiosk-stats-filter-export.md",
+        "name": "2026-12-07-reception-kiosk-stats-filter-export.md",
+        "summary": "Implementation plan for production-ready reception kiosk with auto-checkin, real-time attendance dashboard, and filtered CSV export. Builds on existing Riverpod + Drift + go_router stack. Features: full-screen MobileScanner KioskScreen with auto-submit to form screen, statsProvider extended with todayCount, thisWeekCount, uniqueInstansiCount, StatsScreen with three new summary cards, MoreScreen filtered CSV export, and comprehensive unit/widget tests."
+      },
+      {
+        "id": "document:docs/plans/2026-12-08-backup-restore.md",
+        "name": "2026-12-08-backup-restore.md",
+        "summary": "Implementation plan for backup and restore functionality in Hadir. Covers backup encoding/parse service, repository restore with row export, MoreScreen backup/restore UI, version-change backup prompt, and documentation updates. Ensures user data can be safely backed up and restored across app versions."
+      },
+      {
+        "id": "document:docs/plans/2026-12-10-background-kartu-qr.md",
+        "name": "2026-12-10-background-kartu-qr.md",
+        "summary": "Implementation plan for background QR card extraction from PDF. Defines BadgeConfig model, manages preset assets and image resolution, integrates into buildQrPdf function, creates QrCardPreview widget with dialog, controls UI in BadgeSettingsColumn, wires screens for final verification, and includes self-review. All operations run offline on the device without external dependencies."
+      },
+      {
+        "id": "document:docs/plans/2026-12-10-skill-mining-backlog.md",
+        "name": "2026-12-10-skill-mining-backlog.md",
+        "summary": "Draft skill mining backlog documenting candidate skills for agent promotion from backlog to active skill status. Includes candidate 1: flutter-pdf-export-verification, candidate 2: split-commits-by-topic, and exclusion criteria: intentionally not created items. Documents promotion requirements: backlog → skill progression criteria and promotion prerequisites."
+      },
+      {
+        "id": "document:docs/plans/2026-12-15-thermal-printer.md",
+        "name": "2026-12-15-thermal-printer.md",
+        "summary": "Implementation plan for thermal printer badge printing with Bluetooth connectivity. Covers dependency and manifest permissions, transport contract and print results, fake transport for testing, sanitizer and text cutter (ESC/POS commands), badge thermal renderer, Bluetooth transport, PrintService configuration, Provider + persistence layer, printer settings screen, print button on guest detail and badge designer screens, and full verification. Manual verification required as hardware-dependent."
+      },
+      {
+        "id": "document:docs/plans/2026-12-15-tools-menu.md",
+        "name": "2026-12-15-tools-menu.md",
+        "summary": "Implementation plan for Tools menu (Lainnya → Alat) featuring CSV conversion and PDF card extraction. Adds pdfrx and flutter_file_dialog dependencies, initializes pdfrx in main.dart, creates CsvConverter and CardSlicer pure utilities with TDD, implements FileService createDir and toolsDir, defines ToolsScreen with two sub-menus (CSV Convert, PDF Extract), builds CSV convert and PDF card extract screens, updates app router with 3 new routes, adds Tools entry to MoreScreen, and provides full documentation + execution notes. All tests pass: 236 Flutter tests, 54 analyzer info baseline."
+      },
+      {
+        "id": "document:docs/plans/2026-12-23-checkin-cepat-sync-p2p.md",
+        "name": "2026-12-23-checkin-cepat-sync-p2p.md",
+        "summary": "Implementation plan for fast check-in and P2P data synchronization in Hadir. Covers schema v6 with checkinAt model, repository check-in/merge/upsert with statistics by time, pure sync protocol, SyncService (local HTTP host + join), fast check-in screen accessible from Beranda, sync screen accessible from Lainnya, documentation and final verification. Enables efficient check-in flow and peer-to-peer data synchronization between devices."
+      },
+      {
+        "id": "document:docs/plans/2026-12-28-template-portrait.md",
+        "name": "2026-12-28-template-portrait.md",
+        "summary": "Implementation plan for portrait template preset in Hadir badge system. Adds orientation field to BadgeConfig model, makes BadgeLayout orientation-aware, renders portrait badges in PDF export, exports portrait cards in QR PDF, implements portrait output in Thermal Renderer, adds portrait template preset chip UI, provides comprehensive test coverage, and completes integration & verification with self-review. Ensures badge system supports both landscape and portrait orientations."
+      },
+      {
+        "id": "document:docs/specs/2024-12-02-launch-jan-issue001-brand-verification.md",
+        "name": "2024-12-02-launch-jan-issue001-brand-verification.md",
+        "summary": "Documents the ISSUE-001 decision to verify and reserve brand assets, listing actions taken, follow-up items, and acceptance criteria."
+      },
+      {
+        "id": "document:docs/specs/2024-12-02-launch-jan-issue002-brand-assets.md",
+        "name": "2024-12-02-launch-jan-issue002-brand-assets.md",
+        "summary": "Documents the completed ISSUE-002 design of the app icon and brand assets, including delivered files and acceptance checklist."
+      },
+      {
+        "id": "document:docs/specs/2026-11-30-search-filter-custom-fields-design.md",
+        "name": "2026-11-30-search-filter-custom-fields-design.md",
+        "summary": "Specifies the search/filter, pagination, and custom fields dynamic form feature, covering database schema changes, domain models, repository, UI screens, import/export, and admin configuration."
+      },
+      {
+        "id": "document:docs/specs/2026-12-03-launch-jan-issue004-thermal-printer-design.md",
+        "name": "2026-12-03-launch-jan-issue004-thermal-printer-design.md",
+        "summary": "Designs Bluetooth thermal printer integration for ISSUE-004, covering architecture, contracts, data flow, byte pipeline, UI state, tests, and dependencies."
+      },
+      {
+        "id": "document:docs/specs/2026-12-08-backup-restore-design.md",
+        "name": "2026-12-08-backup-restore-design.md",
+        "summary": "Designs backup and restore for ISSUE-009, comparing raw SQLite copy, logical JSON snapshot chosen, and CSV approaches, with backup format, components, safety, and rollout."
+      },
+      {
+        "id": "document:docs/specs/2026-12-10-background-kartu-qr-design.md",
+        "name": "2026-12-10-background-kartu-qr-design.md",
+        "summary": "Specifies the QR card background design, including data model, assets, image resolution, QR PDF export changes, UI preview button, error handling, tests, and acceptance criteria."
+      },
+      {
+        "id": "document:docs/specs/2026-12-15-thermal-printer-design.md",
+        "name": "2026-12-15-thermal-printer-design.md",
+        "summary": "Designs thermal badge printing, covering purpose, architecture, contracts, permissions and detection, persistence, data flow, byte pipeline, UI, tests, dependencies, and implementation notes."
+      },
+      {
+        "id": "document:docs/specs/2026-12-15-tools-menu-design.md",
+        "name": "2026-12-15-tools-menu-design.md",
+        "summary": "Specifies the tools menu with CSV conversion and PDF card extraction flows, including architecture, contracts, error handling, tests, and completion gate."
+      },
+      {
+        "id": "document:docs/specs/2026-12-23-checkin-cepat-sync-p2p-design.md",
+        "name": "2026-12-23-checkin-cepat-sync-p2p-design.md",
+        "summary": "Specifies quick check-in mode and P2P synchronization over hotspot plus QR, covering purpose, architecture, contracts, check-in and sync flows, testing, and risks."
+      },
+      {
+        "id": "document:landing/README.md",
+        "name": "README.md",
+        "summary": "Markdown documentation for the Hadir landing page, describing the QR guest check-in app, its features, setup, and file structure."
+      },
+      {
+        "id": "file:spec/SPEC-guest-list-ops.md",
+        "name": "SPEC-guest-list-ops.md",
+        "summary": "Guest list operations specification covering import, check-in, and sync flows."
+      },
+      {
+        "id": "file:spec/capability-map.md",
+        "name": "capability-map.md",
+        "summary": "Short capability map outlining the Hadir app's functional areas."
+      },
+      {
+        "id": "file:tasks/plan.md",
+        "name": "plan.md",
+        "summary": "Implementation task plan with sections for scope, milestones, and open items."
+      },
+      {
+        "id": "file:tasks/todo.md",
+        "name": "todo.md",
+        "summary": "Todo list tracking pending work items across the codebase."
+      }
+    ],
+    "infrastructure": [
+      {
+        "id": "pipeline:.github/workflows/deploy-pages.yml",
+        "name": ".github/workflows/deploy-pages.yml",
+        "summary": "GitHub Actions workflow deploying the landing page to GitHub Pages on pushes to main affecting the landing/ directory or manual dispatch. Runs checkout, Pages configuration, artifact upload, and deployment steps."
+      },
+      {
+        "id": "pipeline:.github/workflows/release.yml",
+        "name": ".github/workflows/release.yml",
+        "summary": "GitHub Actions workflow building and releasing the Flutter APK when a version tag is pushed or manual dispatch. Sets up Java and Flutter, runs formatting check, analysis, tests, dependency check, builds release APK per-ABI, and creates a GitHub Release with APK artifacts."
+      }
+    ],
+    "data": [],
+    "config": [
+      {
+        "id": "config:analysis_options.yaml",
+        "name": "analysis_options.yaml",
+        "summary": "Dart analyzer configuration extending flutter_lints with strict error rules such as dead code, non-null assertions, and const constructors for the Hadir codebase."
+      },
+      {
+        "id": "config:pubspec.yaml",
+        "name": "pubspec.yaml",
+        "summary": "Flutter project configuration defining the Hadir app name, version, Dart SDK constraint, runtime dependencies such as mobile_scanner, drift, go_router, flutter_riverpod, pdf, and encrypt, plus dev dependencies including build_runner and flutter_launcher_icons."
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "nodes": [
+        "document:docs/plans/2026-12-07-kiosk-fix-report.md",
+        "document:docs/plans/2026-12-07-reception-kiosk-stats-filter-export.md"
+      ],
+      "edgeCount": 2
+    },
+    {
+      "nodes": [
+        "file:lib/core/utils/qr_crypto.dart",
+        "function:lib/core/utils/qr_crypto.dart:encrypt"
+      ],
+      "edgeCount": 2
+    },
+    {
+      "nodes": [
+        "file:lib/core/utils/qr_crypto.dart",
+        "function:lib/core/utils/qr_crypto.dart:decrypt"
+      ],
+      "edgeCount": 2
+    },
+    {
+      "nodes": [
+        "file:lib/core/utils/qr_layout.dart",
+        "function:lib/core/utils/qr_layout.dart:drawQrOnCanvas"
+      ],
+      "edgeCount": 2
+    },
+    {
+      "nodes": [
+        "file:lib/core/utils/qr_layout.dart",
+        "function:lib/core/utils/qr_layout.dart:qrToPicture"
+      ],
+      "edgeCount": 2
+    },
+    {
+      "nodes": [
+        "file:lib/core/utils/qr_pdf_exporter.dart",
+        "function:lib/core/utils/qr_pdf_exporter.dart:buildQrPdf"
+      ],
+      "edgeCount": 2
+    },
+    {
+      "nodes": [
+        "file:lib/core/utils/stats_pdf_exporter.dart",
+        "function:lib/core/utils/stats_pdf_exporter.dart:buildFinalReportPdf"
+      ],
+      "edgeCount": 2
+    },
+    {
+      "nodes": [
+        "file:lib/core/utils/sync_protocol.dart",
+        "function:lib/core/utils/sync_protocol.dart:encodeSyncPayload"
+      ],
+      "edgeCount": 2
+    },
+    {
+      "nodes": [
+        "file:lib/core/utils/sync_protocol.dart",
+        "function:lib/core/utils/sync_protocol.dart:decodeSyncPayload"
+      ],
+      "edgeCount": 2
+    },
+    {
+      "nodes": [
+        "file:lib/core/utils/sync_protocol.dart",
+        "function:lib/core/utils/sync_protocol.dart:encodePairingQr"
+      ],
+      "edgeCount": 2
+    }
+  ],
+  "layers": {
+    "count": 7,
+    "list": [
+      {
+        "id": "layer:ci-cd",
+        "name": "CI/CD",
+        "description": "GitHub Actions workflows for release APK builds and GitHub Pages deployment."
+      },
+      {
+        "id": "layer:documentation",
+        "name": "Documentation",
+        "description": "Project documentation, feature specs, implementation plans, AGENTS.md guidance, and the landing page."
+      },
+      {
+        "id": "layer:test",
+        "name": "Test",
+        "description": "Unit, widget, and integration tests covering guest repository, badge PDF export, sync protocol, and screen lifecycle."
+      },
+      {
+        "id": "layer:config",
+        "name": "Configuration",
+        "description": "Project configuration: pubspec.yaml, analysis options, agent and tool configs, and Flutter metadata."
+      },
+      {
+        "id": "layer:android",
+        "name": "Android",
+        "description": "Android native build configuration, Gradle files, manifest, and app resources."
+      },
+      {
+        "id": "layer:application",
+        "name": "Application",
+        "description": "Flutter application source: core services, data and domain models, and presentation screens and widgets for the Hadir guest check-in app."
+      },
+      {
+        "id": "layer:utility",
+        "name": "Utility",
+        "description": "Utility scripts for seating conversion and image extraction, plus task and plan files."
+      }
+    ]
+  },
+  "nodeSummaryIndex": {
+    "pipeline:.github/workflows/deploy-pages.yml": {
+      "name": ".github/workflows/deploy-pages.yml",
+      "type": "pipeline",
+      "summary": "GitHub Actions workflow deploying the landing page to GitHub Pages on pushes to main affecting the landing/ directory or manual dispatch. Runs checkout, Pages configuration, artifact upload, and deployment steps."
+    },
+    "pipeline:.github/workflows/release.yml": {
+      "name": ".github/workflows/release.yml",
+      "type": "pipeline",
+      "summary": "GitHub Actions workflow building and releasing the Flutter APK when a version tag is pushed or manual dispatch. Sets up Java and Flutter, runs formatting check, analysis, tests, dependency check, builds release APK per-ABI, and creates a GitHub Release with APK artifacts."
+    },
+    "document:.omp/plans/APP_ICON_GOLDEN_RATIO_PLAN.md": {
+      "name": "APP_ICON_GOLDEN_RATIO_PLAN.md",
+      "type": "document",
+      "summary": "Implementation plan for creating an app icon with golden ratio geometry, covering SVG source creation, raster exports, flutter_launcher_icons configuration, and verification steps for the Flutter project."
+    },
+    "document:.omp/plans/FEATURE_BRAINSTORMING_PLAN.md": {
+      "name": "FEATURE_BRAINSTORMING_PLAN.md",
+      "type": "document",
+      "summary": "Feature brainstorming plan for the buku_tamu_qr Flutter app, outlining the approach to identify and evaluate new features based on user feedback and market analysis, with critical files and verification steps."
+    },
+    "document:.omp/plans/FEATURE_BRAINSTORMING_PLAN_BUKU_PLAN.md": {
+      "name": "FEATURE_BRAINSTORMING_PLAN_BUKU_PLAN.md",
+      "type": "document",
+      "summary": "Duplicate feature brainstorming plan for buku_tamu_qr, covering the same feature discovery and evaluation process as the primary brainstorming plan with critical files and verification steps."
+    },
+    "document:.omp/plans/FILE_PICKER_UPGRADE_PLAN.md": {
+      "name": "FILE_PICKER_UPGRADE_PLAN.md",
+      "type": "document",
+      "summary": "Plan to upgrade the file_picker dependency to v13.x to resolve compileSdk warning in the Android build configuration, covering dependency updates in pubspec.yaml and android/app/build.gradle.kts adjustments."
+    },
+    "document:.omp/plans/QR_GUEST_REGISTRATION_PLAN.md": {
+      "name": "QR_GUEST_REGISTRATION_PLAN.md",
+      "type": "document",
+      "summary": "Comprehensive implementation plan for QR-based guest registration feature, covering dependencies, Android camera permissions, database schema, QR payload model, repository layer, screens, state management, form validation, duplicate handling, UI components, and tests."
+    },
+    "document:.omp/plans/SCAN_BOX_FRAME_PLAN-1.md": {
+      "name": "SCAN_BOX_FRAME_PLAN-1.md",
+      "type": "document",
+      "summary": "Revised plan for implementing QR scan box frame using scanWindow parameter, addressing MediaQuery reference issue in overlay component and coordinating LayoutBuilder integration with MobileScanner widget in the Flutter project."
+    },
+    "document:.omp/plans/SCAN_BOX_FRAME_PLAN.md": {
+      "name": "SCAN_BOX_FRAME_PLAN.md",
+      "type": "document",
+      "summary": "Initial plan for QR scan box frame implementation, outlining steps to add scanWindow parameter to MobileScanner widget and update overlay dimensions for the Flutter project."
+    },
+    "document:AGENTS.md": {
+      "name": "AGENTS.md",
+      "type": "document",
+      "summary": "Agent roster and architectural context file for the Hadir Flutter project, covering tech stack, directory structure, data flow, build/test commands, code conventions, and Forge Anything operating rules."
+    },
+    "document:AUDIT_FLUTTER.md": {
+      "name": "AUDIT_FLUTTER.md",
+      "type": "document",
+      "summary": "Comprehensive read-only Flutter audit report covering security, performance, architecture, code quality, and dependency checks across lib/, test/, android/, pubspec.yaml, and CI."
+    },
+    "document:BLOG_DRAFT.md": {
+      "name": "BLOG_DRAFT.md",
+      "type": "document",
+      "summary": "Blog draft post telling the story of building an offline-first QR guest check-in app with Flutter, Drift, Riverpod, and AES-256 encryption, including metadata and three title options."
+    },
+    "document:COMPLETED_SUMMARY.md": {
+      "name": "COMPLETED_SUMMARY.md",
+      "type": "document",
+      "summary": "Completion summary for QR position controls added to the badge designer, listing modified files and change details."
+    },
+    "document:LAUNCH_ISSUES.md": {
+      "name": "LAUNCH_ISSUES.md",
+      "type": "document",
+      "summary": "Launch sprint issue tracker for the January launch of Hadir, covering brand identity, scope, packaging, and pre-launch tasks organized as epics and issues."
+    },
+    "document:README.md": {
+      "name": "README.md",
+      "type": "document",
+      "summary": "Project README for Hadir — offline-first Flutter Android QR guest check-in app; covers features, installation, QR/CSV/PDF formats, directory structure, Drift schema, dependencies, and CI/CD."
+    },
+    "document:SPEC_FEATURE.md": {
+      "name": "SPEC_FEATURE.md",
+      "type": "document",
+      "summary": "Feature specification for PIN-protected deletion, per-instansi attendance statistics, and statistics export (CSV/PDF) with problem statement and solution design."
+    },
+    "document:TASK3_REPORT.md": {
+      "name": "TASK3_REPORT.md",
+      "type": "document",
+      "summary": "Task 3 completion report fixing filtered CSV export to export all filtered rows instead of the current page, with files changed and checks run."
+    },
+    "config:analysis_options.yaml": {
+      "name": "analysis_options.yaml",
+      "type": "config",
+      "summary": "Dart analyzer configuration extending flutter_lints with strict error rules such as dead code, non-null assertions, and const constructors for the Hadir codebase."
+    },
+    "document:concepts_brief.md": {
+      "name": "concepts_brief.md",
+      "type": "document",
+      "summary": "Concepts brief on badge content overflow handling and QR size consistency for the badge designer, including synthesized reviewer feedback."
+    },
+    "document:feature_suggestions.md": {
+      "name": "feature_suggestions.md",
+      "type": "document",
+      "summary": "Feature suggestions list documenting current capabilities and proposed enhancements for the buku_tamu_qr roadmap."
+    },
+    "config:pubspec.yaml": {
+      "name": "pubspec.yaml",
+      "type": "config",
+      "summary": "Flutter project configuration defining the Hadir app name, version, Dart SDK constraint, runtime dependencies such as mobile_scanner, drift, go_router, flutter_riverpod, pdf, and encrypt, plus dev dependencies including build_runner and flutter_launcher_icons."
+    },
+    "document:docs/2026-12-28-template-portrait-badge-design.md": {
+      "name": "2026-12-28-template-portrait-badge-design.md",
+      "type": "document",
+      "summary": "Design analysis for Template Portrait Badge Preset, covering visual analysis, element positioning for 54×90mm badges, color specifications, design decisions, data model changes for BadgeBackgroundPreset enum, and implementation workflow."
+    },
+    "document:docs/2026-12-28-template-portrait-badge.md": {
+      "name": "2026-12-28-template-portrait-badge.md",
+      "type": "document",
+      "summary": "Implementation plan for Template Portrait Badge Preset with 4 tasks: adding enum preset and background assets, registering BadgePreset, supporting portrait orientation in BadgeLayout, and end-to-end verification."
+    },
+    "document:docs/cerita-update-blog.md": {
+      "name": "cerita-update-blog.md",
+      "type": "document",
+      "summary": "Blog post in Indonesian covering app updates: badge customization like business cards, friendlier QR codes, improved long guest list scrolling, data security improvements, and a social media promo draft."
+    },
+    "document:docs/dependency_upgrade_plan.md": {
+      "name": "dependency_upgrade_plan.md",
+      "type": "document",
+      "summary": "Dependency upgrade plan for Hadir app listing direct dependencies to upgrade, verification procedure per batch, YAGNI exclusions, and CI gate criteria for Batch 4."
+    },
+    "document:docs/design_template_portrait.md": {
+      "name": "design_template_portrait.md",
+      "type": "document",
+      "summary": "Design specification for Template Portrait Preset covering overview, template analysis, badge specifications, element positioning (QR code, margins, text alignment), comparison with existing presets, and usage instructions."
+    },
+    "document:docs/plans/2026-11-30-search-filter-custom-fields.md": {
+      "name": "2026-11-30-search-filter-custom-fields.md",
+      "type": "document",
+      "summary": "Implementation plan for search, filter, pagination, and custom fields in the Hadir guest check-in system. Covers database migration from v1 to v2, domain models for GuestModel and QrPayload with custom fields, repository filtered queries with pagination, provider filter state management, HomeScreen search bar and filter chips, custom field configuration model and admin screen, dynamic Custom Fields rendering and validation in FormScreen, custom fields save on upsert, CSV import/export with custom fields support, and QR/PDF payload integration with custom fields."
+    },
+    "document:docs/plans/2026-12-07-kiosk-fix-report.md": {
+      "name": "2026-12-07-kiosk-fix-report.md",
+      "type": "document",
+      "summary": "Fix report for kiosk mode implementation: Fix 1 corrects post-save navigation - kiosk mode now pops the /form route back to kiosk screen instead of navigating to /; Fix 2 adds haptic and system sound feedback plus error snackbar when QR value is null or empty before JSON parsing, keeping scanner active. Both fixes verified with flutter analyze and flutter test."
+    },
+    "document:docs/plans/2026-12-07-reception-kiosk-stats-filter-export.md": {
+      "name": "2026-12-07-reception-kiosk-stats-filter-export.md",
+      "type": "document",
+      "summary": "Implementation plan for production-ready reception kiosk with auto-checkin, real-time attendance dashboard, and filtered CSV export. Builds on existing Riverpod + Drift + go_router stack. Features: full-screen MobileScanner KioskScreen with auto-submit to form screen, statsProvider extended with todayCount, thisWeekCount, uniqueInstansiCount, StatsScreen with three new summary cards, MoreScreen filtered CSV export, and comprehensive unit/widget tests."
+    },
+    "document:docs/plans/2026-12-08-backup-restore.md": {
+      "name": "2026-12-08-backup-restore.md",
+      "type": "document",
+      "summary": "Implementation plan for backup and restore functionality in Hadir. Covers backup encoding/parse service, repository restore with row export, MoreScreen backup/restore UI, version-change backup prompt, and documentation updates. Ensures user data can be safely backed up and restored across app versions."
+    },
+    "document:docs/plans/2026-12-10-background-kartu-qr.md": {
+      "name": "2026-12-10-background-kartu-qr.md",
+      "type": "document",
+      "summary": "Implementation plan for background QR card extraction from PDF. Defines BadgeConfig model, manages preset assets and image resolution, integrates into buildQrPdf function, creates QrCardPreview widget with dialog, controls UI in BadgeSettingsColumn, wires screens for final verification, and includes self-review. All operations run offline on the device without external dependencies."
+    },
+    "document:docs/plans/2026-12-10-skill-mining-backlog.md": {
+      "name": "2026-12-10-skill-mining-backlog.md",
+      "type": "document",
+      "summary": "Draft skill mining backlog documenting candidate skills for agent promotion from backlog to active skill status. Includes candidate 1: flutter-pdf-export-verification, candidate 2: split-commits-by-topic, and exclusion criteria: intentionally not created items. Documents promotion requirements: backlog → skill progression criteria and promotion prerequisites."
+    },
+    "document:docs/plans/2026-12-15-thermal-printer.md": {
+      "name": "2026-12-15-thermal-printer.md",
+      "type": "document",
+      "summary": "Implementation plan for thermal printer badge printing with Bluetooth connectivity. Covers dependency and manifest permissions, transport contract and print results, fake transport for testing, sanitizer and text cutter (ESC/POS commands), badge thermal renderer, Bluetooth transport, PrintService configuration, Provider + persistence layer, printer settings screen, print button on guest detail and badge designer screens, and full verification. Manual verification required as hardware-dependent."
+    },
+    "document:docs/plans/2026-12-15-tools-menu.md": {
+      "name": "2026-12-15-tools-menu.md",
+      "type": "document",
+      "summary": "Implementation plan for Tools menu (Lainnya → Alat) featuring CSV conversion and PDF card extraction. Adds pdfrx and flutter_file_dialog dependencies, initializes pdfrx in main.dart, creates CsvConverter and CardSlicer pure utilities with TDD, implements FileService createDir and toolsDir, defines ToolsScreen with two sub-menus (CSV Convert, PDF Extract), builds CSV convert and PDF card extract screens, updates app router with 3 new routes, adds Tools entry to MoreScreen, and provides full documentation + execution notes. All tests pass: 236 Flutter tests, 54 analyzer info baseline."
+    },
+    "document:docs/plans/2026-12-23-checkin-cepat-sync-p2p.md": {
+      "name": "2026-12-23-checkin-cepat-sync-p2p.md",
+      "type": "document",
+      "summary": "Implementation plan for fast check-in and P2P data synchronization in Hadir. Covers schema v6 with checkinAt model, repository check-in/merge/upsert with statistics by time, pure sync protocol, SyncService (local HTTP host + join), fast check-in screen accessible from Beranda, sync screen accessible from Lainnya, documentation and final verification. Enables efficient check-in flow and peer-to-peer data synchronization between devices."
+    },
+    "document:docs/plans/2026-12-28-template-portrait.md": {
+      "name": "2026-12-28-template-portrait.md",
+      "type": "document",
+      "summary": "Implementation plan for portrait template preset in Hadir badge system. Adds orientation field to BadgeConfig model, makes BadgeLayout orientation-aware, renders portrait badges in PDF export, exports portrait cards in QR PDF, implements portrait output in Thermal Renderer, adds portrait template preset chip UI, provides comprehensive test coverage, and completes integration & verification with self-review. Ensures badge system supports both landscape and portrait orientations."
+    },
+    "document:docs/specs/2024-12-02-launch-jan-issue001-brand-verification.md": {
+      "name": "2024-12-02-launch-jan-issue001-brand-verification.md",
+      "type": "document",
+      "summary": "Documents the ISSUE-001 decision to verify and reserve brand assets, listing actions taken, follow-up items, and acceptance criteria."
+    },
+    "document:docs/specs/2024-12-02-launch-jan-issue002-brand-assets.md": {
+      "name": "2024-12-02-launch-jan-issue002-brand-assets.md",
+      "type": "document",
+      "summary": "Documents the completed ISSUE-002 design of the app icon and brand assets, including delivered files and acceptance checklist."
+    },
+    "document:docs/specs/2026-11-30-search-filter-custom-fields-design.md": {
+      "name": "2026-11-30-search-filter-custom-fields-design.md",
+      "type": "document",
+      "summary": "Specifies the search/filter, pagination, and custom fields dynamic form feature, covering database schema changes, domain models, repository, UI screens, import/export, and admin configuration."
+    },
+    "document:docs/specs/2026-12-03-launch-jan-issue004-thermal-printer-design.md": {
+      "name": "2026-12-03-launch-jan-issue004-thermal-printer-design.md",
+      "type": "document",
+      "summary": "Designs Bluetooth thermal printer integration for ISSUE-004, covering architecture, contracts, data flow, byte pipeline, UI state, tests, and dependencies."
+    },
+    "document:docs/specs/2026-12-08-backup-restore-design.md": {
+      "name": "2026-12-08-backup-restore-design.md",
+      "type": "document",
+      "summary": "Designs backup and restore for ISSUE-009, comparing raw SQLite copy, logical JSON snapshot chosen, and CSV approaches, with backup format, components, safety, and rollout."
+    },
+    "document:docs/specs/2026-12-10-background-kartu-qr-design.md": {
+      "name": "2026-12-10-background-kartu-qr-design.md",
+      "type": "document",
+      "summary": "Specifies the QR card background design, including data model, assets, image resolution, QR PDF export changes, UI preview button, error handling, tests, and acceptance criteria."
+    },
+    "document:docs/specs/2026-12-15-thermal-printer-design.md": {
+      "name": "2026-12-15-thermal-printer-design.md",
+      "type": "document",
+      "summary": "Designs thermal badge printing, covering purpose, architecture, contracts, permissions and detection, persistence, data flow, byte pipeline, UI, tests, dependencies, and implementation notes."
+    },
+    "document:docs/specs/2026-12-15-tools-menu-design.md": {
+      "name": "2026-12-15-tools-menu-design.md",
+      "type": "document",
+      "summary": "Specifies the tools menu with CSV conversion and PDF card extraction flows, including architecture, contracts, error handling, tests, and completion gate."
+    },
+    "document:docs/specs/2026-12-23-checkin-cepat-sync-p2p-design.md": {
+      "name": "2026-12-23-checkin-cepat-sync-p2p-design.md",
+      "type": "document",
+      "summary": "Specifies quick check-in mode and P2P synchronization over hotspot plus QR, covering purpose, architecture, contracts, check-in and sync flows, testing, and risks."
+    },
+    "document:landing/README.md": {
+      "name": "README.md",
+      "type": "document",
+      "summary": "Markdown documentation for the Hadir landing page, describing the QR guest check-in app, its features, setup, and file structure."
+    },
+    "file:landing/index.html": {
+      "name": "index.html",
+      "type": "file",
+      "summary": "Static HTML landing page for the Hadir app with a hero and Play Store call-to-action, six feature cards, a screenshot gallery, and a footer linking to GitHub, support email, and the privacy policy."
+    },
+    "file:landing/privacy.html": {
+      "name": "privacy.html",
+      "type": "file",
+      "summary": "Standalone HTML privacy policy page covering data collection, offline storage, usage, sharing, security, user rights, children, policy changes, and contact."
+    },
+    "file:.agents/mcp.json": {
+      "name": "mcp.json",
+      "type": "file",
+      "summary": "MCP client configuration listing Model Context Protocol servers and their launch commands for agent tooling."
+    },
+    "file:.config/dart_skills/skills_config.json": {
+      "name": "skills_config.json",
+      "type": "file",
+      "summary": "Dart skills registry configuration defining available agent skills and their metadata."
+    },
+    "file:.omp/mcp.json": {
+      "name": "mcp.json",
+      "type": "file",
+      "summary": "OMP MCP server configuration exposing agent capabilities and tools over the Model Context Protocol."
+    },
+    "file:.metadata": {
+      "name": ".metadata",
+      "type": "file",
+      "summary": "Flutter project metadata tracking framework revision, release channel, migration platforms per platform, and unmanaged files."
+    },
+    "file:android/app/build.gradle.kts": {
+      "name": "build.gradle.kts",
+      "type": "file",
+      "summary": "Android app module build script applying the Flutter Gradle plugin, configuring compileSdk 37, Java 17 compatibility, signing configs, and release minification with ProGuard."
+    },
+    "file:android/app/proguard-rules.pro": {
+      "name": "proguard-rules.pro",
+      "type": "file",
+      "summary": "ProGuard keep rules applied to the release Android build to preserve classes and members from shrinking."
+    },
+    "file:android/app/src/debug/AndroidManifest.xml": {
+      "name": "AndroidManifest.xml",
+      "type": "file",
+      "summary": "Debug-variant Android manifest supplementing the main manifest for debug builds."
+    },
+    "file:android/app/src/main/AndroidManifest.xml": {
+      "name": "AndroidManifest.xml",
+      "type": "file",
+      "summary": "Primary Android manifest declaring the id.hadir.app package, MainActivity entry point, exported components, and required permissions."
+    },
+    "file:android/app/src/main/kotlin/id/hadir/app/MainActivity.kt": {
+      "name": "MainActivity.kt",
+      "type": "file",
+      "summary": "Android entry point: a thin FlutterActivity subclass bootstrapping the Flutter engine for the Hadir app."
+    },
+    "file:android/app/src/main/res/drawable-v21/launch_background.xml": {
+      "name": "launch_background.xml",
+      "type": "file",
+      "summary": "Launch screen background drawable for API 21 and higher."
+    },
+    "file:android/app/src/main/res/drawable/launch_background.xml": {
+      "name": "launch_background.xml",
+      "type": "file",
+      "summary": "Default launch screen background drawable displayed while the Flutter app starts."
+    },
+    "file:android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml": {
+      "name": "ic_launcher.xml",
+      "type": "file",
+      "summary": "Adaptive app launcher icon manifest for API 26 and higher."
+    },
+    "file:android/app/src/main/res/values-night/styles.xml": {
+      "name": "styles.xml",
+      "type": "file",
+      "summary": "Night-theme style resources applied to the Android app in dark mode."
+    },
+    "file:android/app/src/main/res/values/colors.xml": {
+      "name": "colors.xml",
+      "type": "file",
+      "summary": "App color resource definitions used by Android themes and layouts."
+    },
+    "file:android/app/src/main/res/values/styles.xml": {
+      "name": "styles.xml",
+      "type": "file",
+      "summary": "Default theme style resources defining the base appearance of the Android app."
+    },
+    "file:android/app/src/profile/AndroidManifest.xml": {
+      "name": "AndroidManifest.xml",
+      "type": "file",
+      "summary": "Profile-variant Android manifest used for performance profiling builds."
+    },
+    "file:android/build.gradle.kts": {
+      "name": "build.gradle.kts",
+      "type": "file",
+      "summary": "Project-level Gradle build script configuring shared repositories, relocated build directories, and the clean task."
+    },
+    "file:android/gradle.properties": {
+      "name": "gradle.properties",
+      "type": "file",
+      "summary": "Gradle JVM and daemon properties for the Android build."
+    },
+    "file:android/gradle/wrapper/gradle-wrapper.properties": {
+      "name": "gradle-wrapper.properties",
+      "type": "file",
+      "summary": "Gradle wrapper configuration pinning the Gradle distribution version used by the build."
+    },
+    "file:android/settings.gradle.kts": {
+      "name": "settings.gradle.kts",
+      "type": "file",
+      "summary": "Gradle settings resolving the Flutter SDK path from local.properties, applying the Flutter plugin loader, and including the :app module."
+    },
+    "file:integration_test/app_bootstrap.dart": {
+      "name": "app_bootstrap.dart",
+      "type": "file",
+      "summary": "Test harness bootstrapper that pumps the Hadir app under ProviderScope with an isolated in-memory database for widget and integration tests."
+    },
+    "file:integration_test/data_ops_test.dart": {
+      "name": "data_ops_test.dart",
+      "type": "file",
+      "summary": "Integration tests covering on-device guest data operations: statistics display, backup and restore round-trips, and bulk delete."
+    },
+    "file:integration_test/guest_management_test.dart": {
+      "name": "guest_management_test.dart",
+      "type": "file",
+      "summary": "Integration tests covering the guest lifecycle: registration form entry, detail view, and guest list management."
+    },
+    "file:integration_test/navigation_smoke_test.dart": {
+      "name": "navigation_smoke_test.dart",
+      "type": "file",
+      "summary": "Navigation smoke tests exercising the main tabs and More-screen routes including tools, help, badge designer, pin change, printer, and CSV import."
+    },
+    "file:integration_test/registration_flow_test.dart": {
+      "name": "registration_flow_test.dart",
+      "type": "file",
+      "summary": "Integration tests covering the registration flow: QR scan-inject, form prefill, save, and guest list display."
+    },
+    "function:integration_test/app_bootstrap.dart:pumpTestApp": {
+      "name": "pumpTestApp",
+      "type": "function",
+      "summary": "Bootstraps the app under test with an in-memory database and Riverpod overrides, then pumps and settles the widget tree and returns the database."
+    },
+    "function:integration_test/data_ops_test.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Test entry point running the on-device data operations group: statistics, backup/restore, and delete-all scenarios."
+    },
+    "function:integration_test/guest_management_test.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Test entry point running the on-device guest management group: registration form, detail view, and list scenarios."
+    },
+    "function:integration_test/navigation_smoke_test.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Test entry point running the navigation smoke group across the main tabs and More-screen routes."
+    },
+    "function:integration_test/registration_flow_test.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Test entry point running the registration flow group: scan-inject, prefill, save, and list display."
+    },
+    "class:android/app/src/main/kotlin/id/hadir/app/MainActivity.kt:MainActivity": {
+      "name": "MainActivity",
+      "type": "class",
+      "summary": "Thin FlutterActivity subclass serving as the Android entry point that bootstraps the Flutter engine."
+    },
+    "file:lib/core/constants/app_info.dart": {
+      "name": "app_info.dart",
+      "type": "file",
+      "summary": "Holds the application version constant used for display and backup schema versioning."
+    },
+    "file:lib/core/router/app_router.dart": {
+      "name": "app_router.dart",
+      "type": "file",
+      "summary": "GoRouter route declarations for check-in, guest list, badge preview, settings, and printer setup screens."
+    },
+    "file:lib/core/constants/app_strings.dart": {
+      "name": "app_strings.dart",
+      "type": "file",
+      "summary": "Centralized user-facing string constants for labels, messages, and placeholders across the guest check-in UI."
+    },
+    "class:lib/core/constants/app_strings.dart:AppStrings": {
+      "name": "AppStrings",
+      "type": "class",
+      "summary": "Container for all static UI string constants used across the app."
+    },
+    "file:lib/core/utils/backup_service.dart": {
+      "name": "backup_service.dart",
+      "type": "file",
+      "summary": "Serializes guests and settings into a versioned JSON backup and parses restore payloads."
+    },
+    "class:lib/core/utils/backup_service.dart:BackupPayload": {
+      "name": "BackupPayload",
+      "type": "class",
+      "summary": "Backup payload shape holding guests, settings, app version, and schema version."
+    },
+    "function:lib/core/utils/backup_service.dart:buildBackupJson": {
+      "name": "buildBackupJson",
+      "type": "function",
+      "summary": "Builds a versioned JSON backup string from guests and settings."
+    },
+    "function:lib/core/utils/backup_service.dart:parseBackupJson": {
+      "name": "parseBackupJson",
+      "type": "function",
+      "summary": "Parses a backup JSON string into its payload, throwing on invalid format."
+    },
+    "file:lib/core/utils/badge_background.dart": {
+      "name": "badge_background.dart",
+      "type": "file",
+      "summary": "Resolves badge background image bytes from a preset color or base64-encoded image."
+    },
+    "function:lib/core/utils/badge_background.dart:resolveBackgroundBytes": {
+      "name": "resolveBackgroundBytes",
+      "type": "function",
+      "summary": "Decodes background bytes from config preset or base64 image data."
+    },
+    "file:lib/core/models/badge_config.dart": {
+      "name": "badge_config.dart",
+      "type": "file",
+      "summary": "Badge domain model: orientation and background presets, mutable configuration, copy-with support, and preset lookup by name."
+    },
+    "class:lib/core/models/badge_config.dart:BadgeOrientation": {
+      "name": "BadgeOrientation",
+      "type": "class",
+      "summary": "Badge orientation constant: landscape."
+    },
+    "class:lib/core/models/badge_config.dart:BadgeBackgroundPreset": {
+      "name": "BadgeBackgroundPreset",
+      "type": "class",
+      "summary": "Badge background preset constant: none."
+    },
+    "class:lib/core/models/badge_config.dart:BadgeConfig": {
+      "name": "BadgeConfig",
+      "type": "class",
+      "summary": "Full badge configuration covering logo, background, text fields, QR sizing, margins, and orientation."
+    },
+    "class:lib/core/models/badge_config.dart:BadgePreset": {
+      "name": "BadgePreset",
+      "type": "class",
+      "summary": "Named badge presets resolved by name through fromName."
+    },
+    "function:lib/core/models/badge_config.dart:copyWith": {
+      "name": "copyWith",
+      "type": "function",
+      "summary": "Returns a copy of BadgeConfig with selected fields overridden."
+    },
+    "function:lib/core/models/badge_config.dart:hashCode": {
+      "name": "hashCode",
+      "type": "function",
+      "summary": "Hash code used for BadgeConfig equality comparisons."
+    },
+    "function:lib/core/models/badge_config.dart:toString": {
+      "name": "toString",
+      "type": "function",
+      "summary": "String representation of a BadgeConfig instance."
+    },
+    "function:lib/core/models/badge_config.dart:fromName": {
+      "name": "fromName",
+      "type": "function",
+      "summary": "Looks up a BadgePreset by its preset name string."
+    },
+    "file:lib/core/layout/badge_layout.dart": {
+      "name": "badge_layout.dart",
+      "type": "file",
+      "summary": "Geometry helpers for badge dimensions, QR density, margins, and text styles derived from paper size and orientation."
+    },
+    "class:lib/core/layout/badge_layout.dart:BadgeLayout": {
+      "name": "BadgeLayout",
+      "type": "class",
+      "summary": "Static layout engine converting mm to dp/pt, sizing badge and QR content, and building text styles."
+    },
+    "function:lib/core/layout/badge_layout.dart:mmToDp": {
+      "name": "mmToDp",
+      "type": "function",
+      "summary": "Converts millimeters to device-independent pixels."
+    },
+    "function:lib/core/layout/badge_layout.dart:mmToPt": {
+      "name": "mmToPt",
+      "type": "function",
+      "summary": "Converts millimeters to PDF points."
+    },
+    "function:lib/core/layout/badge_layout.dart:badgeWidth": {
+      "name": "badgeWidth",
+      "type": "function",
+      "summary": "Returns badge width in millimeters for a given orientation."
+    },
+    "function:lib/core/layout/badge_layout.dart:badgeHeight": {
+      "name": "badgeHeight",
+      "type": "function",
+      "summary": "Returns badge height in millimeters for a given orientation."
+    },
+    "function:lib/core/layout/badge_layout.dart:badgeWidthDp": {
+      "name": "badgeWidthDp",
+      "type": "function",
+      "summary": "Computes badge width in device-independent pixels at a given scale."
+    },
+    "function:lib/core/layout/badge_layout.dart:badgeHeightDp": {
+      "name": "badgeHeightDp",
+      "type": "function",
+      "summary": "Computes badge height in device-independent pixels at a given scale."
+    },
+    "function:lib/core/layout/badge_layout.dart:qrPixels": {
+      "name": "qrPixels",
+      "type": "function",
+      "summary": "Computes QR module pixel count fitting within badge width at a size percentage."
+    },
+    "function:lib/core/layout/badge_layout.dart:contentMargins": {
+      "name": "contentMargins",
+      "type": "function",
+      "summary": "Returns horizontal and vertical content margins at a given scale."
+    },
+    "function:lib/core/layout/badge_layout.dart:contentWidth": {
+      "name": "contentWidth",
+      "type": "function",
+      "summary": "Returns usable content width in pixels after margins."
+    },
+    "function:lib/core/layout/badge_layout.dart:contentWidthPixels": {
+      "name": "contentWidthPixels",
+      "type": "function",
+      "summary": "Converts content width to physical pixels for a target pixel ratio."
+    },
+    "function:lib/core/layout/badge_layout.dart:pixelRatioForDpi": {
+      "name": "pixelRatioForDpi",
+      "type": "function",
+      "summary": "Derives the pixel ratio for a target DPI value."
+    },
+    "function:lib/core/layout/badge_layout.dart:textStyle": {
+      "name": "textStyle",
+      "type": "function",
+      "summary": "Builds a TextStyle with size, weight, and color."
+    },
+    "function:lib/core/layout/badge_layout.dart:nameStyle": {
+      "name": "nameStyle",
+      "type": "function",
+      "summary": "Text style used for the guest name line on a badge."
+    },
+    "function:lib/core/layout/badge_layout.dart:smallStyle": {
+      "name": "smallStyle",
+      "type": "function",
+      "summary": "Text style used for small detail lines such as institution and table number."
+    },
+    "function:lib/core/layout/badge_layout.dart:fitsWithin": {
+      "name": "fitsWithin",
+      "type": "function",
+      "summary": "Measures whether a text string fits within a given width using a text painter."
+    },
+    "file:lib/core/utils/badge_pdf_exporter.dart": {
+      "name": "badge_pdf_exporter.dart",
+      "type": "file",
+      "summary": "PDF badge exporter producing paginated guest badges with logos, backgrounds, and cut lines."
+    },
+    "class:lib/core/utils/badge_pdf_exporter.dart:BadgePdfExporter": {
+      "name": "BadgePdfExporter",
+      "type": "class",
+      "summary": "Exports multi-page badge PDF documents with logo/background resolution and cut-line painting."
+    },
+    "function:lib/core/utils/badge_pdf_exporter.dart:generate": {
+      "name": "generate",
+      "type": "function",
+      "summary": "Generates a paginated badge PDF document for the given guests and configuration."
+    },
+    "file:lib/core/printing/badge_thermal_renderer.dart": {
+      "name": "badge_thermal_renderer.dart",
+      "type": "file",
+      "summary": "Thermal badge renderer producing ESC/POS byte output with QR codes, logos, text, and cut commands."
+    },
+    "class:lib/core/printing/badge_thermal_renderer.dart:EscPosRenderException": {
+      "name": "EscPosRenderException",
+      "type": "class",
+      "summary": "Exception thrown when ESC/POS badge rendering fails, carrying an error message."
+    },
+    "class:lib/core/printing/badge_thermal_renderer.dart:BadgeThermalRenderer": {
+      "name": "BadgeThermalRenderer",
+      "type": "class",
+      "summary": "Renders guest badges to ESC/POS commands: QR code, logo image, text, feed, and trim."
+    },
+    "function:lib/core/printing/badge_thermal_renderer.dart:EscPosRenderException.toString": {
+      "name": "EscPosRenderException.toString",
+      "type": "function",
+      "summary": "Exception message accessor for EscPosRenderException."
+    },
+    "function:lib/core/printing/badge_thermal_renderer.dart:BadgeThermalRenderer": {
+      "name": "BadgeThermalRenderer",
+      "type": "function",
+      "summary": "Constructs the renderer with an optional capability profile."
+    },
+    "function:lib/core/printing/badge_thermal_renderer.dart:qrScale": {
+      "name": "qrScale",
+      "type": "function",
+      "summary": "Computes the largest integer QR scale with modules times scale not exceeding maxDots."
+    },
+    "function:lib/core/printing/badge_thermal_renderer.dart:maxQrDots": {
+      "name": "maxQrDots",
+      "type": "function",
+      "summary": "Returns the maximum QR dot count for a given paper width."
+    },
+    "function:lib/core/printing/badge_thermal_renderer.dart:render": {
+      "name": "render",
+      "type": "function",
+      "summary": "Renders a full badge to ESC/POS bytes: header, QR, logo, text, feed, and trim."
+    },
+    "function:lib/core/printing/badge_thermal_renderer.dart:_decodeLogoBase64": {
+      "name": "_decodeLogoBase64",
+      "type": "function",
+      "summary": "Decodes a base64-encoded logo PNG or JPEG, skipping corrupt input."
+    },
+    "function:lib/core/printing/badge_thermal_renderer.dart:_prepareLogo": {
+      "name": "_prepareLogo",
+      "type": "function",
+      "summary": "Decodes, resizes, and binarizes a logo image for thermal printing."
+    },
+    "function:lib/core/printing/badge_thermal_renderer.dart:_qrImage": {
+      "name": "_qrImage",
+      "type": "function",
+      "summary": "Renders QR data as a black-and-white raster image."
+    },
+    "function:lib/core/printing/badge_thermal_renderer.dart:_padToRasterWidth": {
+      "name": "_padToRasterWidth",
+      "type": "function",
+      "summary": "Pads a raster image width to a multiple of eight for the ESC/POS writer."
+    },
+    "file:lib/core/printing/bluetooth_printer_transport.dart": {
+      "name": "bluetooth_printer_transport.dart",
+      "type": "file",
+      "summary": "Bluetooth printer transport: device discovery, connection, byte writing, and availability reporting."
+    },
+    "class:lib/core/printing/bluetooth_printer_transport.dart:BluetoothPrinterTransport": {
+      "name": "BluetoothPrinterTransport",
+      "type": "class",
+      "summary": "Implements PrinterTransport over Bluetooth: scans devices, connects, writes bytes, and reports availability."
+    },
+    "function:lib/core/printing/bluetooth_printer_transport.dart:kind": {
+      "name": "kind",
+      "type": "function",
+      "summary": "Returns the printer kind: bluetooth."
+    },
+    "function:lib/core/printing/bluetooth_printer_transport.dart:availability": {
+      "name": "availability",
+      "type": "function",
+      "summary": "Reports whether a Bluetooth printer is available, ready, or unavailable."
+    },
+    "function:lib/core/printing/bluetooth_printer_transport.dart:discover": {
+      "name": "discover",
+      "type": "function",
+      "summary": "Scans and returns discoverable Bluetooth printer devices."
+    },
+    "function:lib/core/printing/bluetooth_printer_transport.dart:connect": {
+      "name": "connect",
+      "type": "function",
+      "summary": "Connects to the selected Bluetooth printer device."
+    },
+    "function:lib/core/printing/bluetooth_printer_transport.dart:write": {
+      "name": "write",
+      "type": "function",
+      "summary": "Writes raw bytes to the connected Bluetooth printer."
+    },
+    "function:lib/core/printing/bluetooth_printer_transport.dart:disconnect": {
+      "name": "disconnect",
+      "type": "function",
+      "summary": "Disconnects from the Bluetooth printer."
+    },
+    "file:lib/core/constants/breakpoints.dart": {
+      "name": "breakpoints.dart",
+      "type": "file",
+      "summary": "Screen-size classification into compact, medium, and expanded classes, plus two-pane layout thresholds."
+    },
+    "class:lib/core/constants/breakpoints.dart:WindowSizeClass": {
+      "name": "WindowSizeClass",
+      "type": "class",
+      "summary": "Enum-like class defining screen width classes: compact, medium, expanded."
+    },
+    "class:lib/core/constants/breakpoints.dart:WindowSizeClassLayout": {
+      "name": "WindowSizeClassLayout",
+      "type": "class",
+      "summary": "Computes two-pane eligibility and maximum content width from screen width."
+    },
+    "function:lib/core/constants/breakpoints.dart:fromWidth": {
+      "name": "fromWidth",
+      "type": "function",
+      "summary": "Maps a physical screen width to a WindowSizeClass."
+    },
+    "function:lib/core/constants/breakpoints.dart:isCompact": {
+      "name": "isCompact",
+      "type": "function",
+      "summary": "True when the screen width class is compact."
+    },
+    "function:lib/core/constants/breakpoints.dart:isMediumOrLarger": {
+      "name": "isMediumOrLarger",
+      "type": "function",
+      "summary": "True when the screen width class is medium or larger."
+    },
+    "function:lib/core/constants/breakpoints.dart:isExpanded": {
+      "name": "isExpanded",
+      "type": "function",
+      "summary": "True when the screen width class is expanded."
+    },
+    "function:lib/core/constants/breakpoints.dart:shouldUseTwoPane": {
+      "name": "shouldUseTwoPane",
+      "type": "function",
+      "summary": "True when the layout should use a two-pane presentation."
+    },
+    "function:lib/core/constants/breakpoints.dart:maxContentWidth": {
+      "name": "maxContentWidth",
+      "type": "function",
+      "summary": "Returns the maximum content width for a given screen width."
+    },
+    "file:lib/core/utils/card_slicer.dart": {
+      "name": "card_slicer.dart",
+      "type": "file",
+      "summary": "Cuts printable pages into badge cards: grid detection, slicing, blank-card filtering, and render-size computation."
+    },
+    "class:lib/core/utils/card_slicer.dart:CardGrid": {
+      "name": "CardGrid",
+      "type": "class",
+      "summary": "Grid description with columns, rows, uniform constructor, and cut positions."
+    },
+    "class:lib/core/utils/card_slicer.dart:SliceResult": {
+      "name": "SliceResult",
+      "type": "class",
+      "summary": "Slicing result holding produced cards and the skipped blank count."
+    },
+    "class:lib/core/utils/card_slicer.dart:CardSlicer": {
+      "name": "CardSlicer",
+      "type": "class",
+      "summary": "Detects grids on a page, slices into cards, drops blanks, and computes render sizes."
+    },
+    "function:lib/core/utils/card_slicer.dart:cols": {
+      "name": "cols",
+      "type": "function",
+      "summary": "Column count accessor."
+    },
+    "function:lib/core/utils/card_slicer.dart:rows": {
+      "name": "rows",
+      "type": "function",
+      "summary": "Row count accessor."
+    },
+    "function:lib/core/utils/card_slicer.dart:CardGrid.uniform": {
+      "name": "CardGrid.uniform",
+      "type": "function",
+      "summary": "Creates a uniform grid with the given column and row counts."
+    },
+    "function:lib/core/utils/card_slicer.dart:detectGrid": {
+      "name": "detectGrid",
+      "type": "function",
+      "summary": "Detects the badge grid on a page image."
+    },
+    "function:lib/core/utils/card_slicer.dart:slice": {
+      "name": "slice",
+      "type": "function",
+      "summary": "Slices a page into cards using the detected grid."
+    },
+    "function:lib/core/utils/card_slicer.dart:sanitizePrefix": {
+      "name": "sanitizePrefix",
+      "type": "function",
+      "summary": "Sanitizes a string for use as a filename prefix."
+    },
+    "function:lib/core/utils/card_slicer.dart:renderSizeFor": {
+      "name": "renderSizeFor",
+      "type": "function",
+      "summary": "Computes badge render size from page dimensions and DPI."
+    },
+    "file:lib/core/utils/csv_converter.dart": {
+      "name": "csv_converter.dart",
+      "type": "file",
+      "summary": "CSV conversion that auto-detects seating versus generic formats, maps columns, and converts rows to guest records."
+    },
+    "class:lib/core/utils/csv_converter.dart:CsvFormat": {
+      "name": "CsvFormat",
+      "type": "class",
+      "summary": "CSV format constants: seating and generic."
+    },
+    "class:lib/core/utils/csv_converter.dart:ColumnMapping": {
+      "name": "ColumnMapping",
+      "type": "class",
+      "summary": "Column name mapping: name, institution, table number, attendance, id prefix."
+    },
+    "class:lib/core/utils/csv_converter.dart:CsvConverter": {
+      "name": "CsvConverter",
+      "type": "class",
+      "summary": "Converts CSV rows into guest records with seating-table detection and column mapping."
+    },
+    "function:lib/core/utils/csv_converter.dart:decode": {
+      "name": "decode",
+      "type": "function",
+      "summary": "Decodes CSV content into rows."
+    },
+    "function:lib/core/utils/csv_converter.dart:encode": {
+      "name": "encode",
+      "type": "function",
+      "summary": "Encodes rows into CSV content."
+    },
+    "function:lib/core/utils/csv_converter.dart:detect": {
+      "name": "detect",
+      "type": "function",
+      "summary": "Detects whether rows use the seating format."
+    },
+    "function:lib/core/utils/csv_converter.dart:convertSeating": {
+      "name": "convertSeating",
+      "type": "function",
+      "summary": "Converts seating-format rows into guest records keyed by table number."
+    },
+    "function:lib/core/utils/csv_converter.dart:convertGeneric": {
+      "name": "convertGeneric",
+      "type": "function",
+      "summary": "Converts generic-format rows using a column mapping."
+    },
+    "function:lib/core/utils/csv_converter.dart:positionForMeja": {
+      "name": "positionForMeja",
+      "type": "function",
+      "summary": "Computes the seating position for a table number."
+    },
+    "file:lib/core/utils/csv_exporter.dart": {
+      "name": "csv_exporter.dart",
+      "type": "file",
+      "summary": "CSV exporters for the guest list, final event report, and institution statistics."
+    },
+    "function:lib/core/utils/csv_exporter.dart:exportGuestsToCsv": {
+      "name": "exportGuestsToCsv",
+      "type": "function",
+      "summary": "Exports guests to CSV content."
+    },
+    "function:lib/core/utils/csv_exporter.dart:exportFinalReportCsv": {
+      "name": "exportFinalReportCsv",
+      "type": "function",
+      "summary": "Exports the final event report CSV with date, location, stats, and hourly counts."
+    },
+    "function:lib/core/utils/csv_exporter.dart:exportStatsToCsv": {
+      "name": "exportStatsToCsv",
+      "type": "function",
+      "summary": "Exports institution statistics to CSV content."
+    },
+    "file:lib/core/utils/csv_importer.dart": {
+      "name": "csv_importer.dart",
+      "type": "file",
+      "summary": "Guest CSV importer parsing and normalizing imported guest rows."
+    },
+    "function:lib/core/utils/csv_importer.dart:parseGuestCsv": {
+      "name": "parseGuestCsv",
+      "type": "function",
+      "summary": "Parses a guest CSV string into normalized guest records."
+    },
+    "file:lib/core/printing/escpos_text.dart": {
+      "name": "escpos_text.dart",
+      "type": "file",
+      "summary": "ESC/POS text helpers: ASCII sanitization, character-per-dot estimation, dot-width truncation, and line wrapping."
+    },
+    "function:lib/core/printing/escpos_text.dart:sanitizeToAscii": {
+      "name": "sanitizeToAscii",
+      "type": "function",
+      "summary": "Replaces non-ASCII characters with approximations for ESC/POS printers."
+    },
+    "function:lib/core/printing/escpos_text.dart:charsForDots": {
+      "name": "charsForDots",
+      "type": "function",
+      "summary": "Estimates the character count that fits within a dot width at a font width."
+    },
+    "function:lib/core/printing/escpos_text.dart:truncateDots": {
+      "name": "truncateDots",
+      "type": "function",
+      "summary": "Truncates input to fit within a dot width after ASCII sanitization."
+    },
+    "function:lib/core/printing/escpos_text.dart:wrapLines": {
+      "name": "wrapLines",
+      "type": "function",
+      "summary": "Wraps input into lines bounded by dot width, font width, and maximum line count."
+    },
+    "file:lib/core/printing/fake_printer_transport.dart": {
+      "name": "fake_printer_transport.dart",
+      "type": "file",
+      "summary": "In-memory fake printer transport for testing: configurable availability, connect or write failures, and write logging."
+    },
+    "class:lib/core/printing/fake_printer_transport.dart:FakePrinterTransport": {
+      "name": "FakePrinterTransport",
+      "type": "class",
+      "summary": "Test double for PrinterTransport: records writes, simulates failures, and reports configurable availability."
+    },
+    "function:lib/core/printing/fake_printer_transport.dart:FakePrinterTransport": {
+      "name": "FakePrinterTransport",
+      "type": "function",
+      "summary": "Constructs the fake transport with kind, availability, devices, and failure flags."
+    },
+    "function:lib/core/printing/fake_printer_transport.dart:availability": {
+      "name": "availability",
+      "type": "function",
+      "summary": "Returns the configured availability result."
+    },
+    "function:lib/core/printing/fake_printer_transport.dart:discover": {
+      "name": "discover",
+      "type": "function",
+      "summary": "Returns the configured device list."
+    },
+    "function:lib/core/printing/fake_printer_transport.dart:connect": {
+      "name": "connect",
+      "type": "function",
+      "summary": "Connects or throws StateError if failOnConnect is set."
+    },
+    "function:lib/core/printing/fake_printer_transport.dart:write": {
+      "name": "write",
+      "type": "function",
+      "summary": "Appends bytes to the writes log or throws StateError if failOnWrite is set."
+    },
+    "function:lib/core/printing/fake_printer_transport.dart:disconnect": {
+      "name": "disconnect",
+      "type": "function",
+      "summary": "Increments the disconnect counter."
+    },
+    "file:lib/core/services/file_service.dart": {
+      "name": "file_service.dart",
+      "type": "file",
+      "summary": "Platform file I/O service: existence checks, read and write bytes, directory creation, and deletion."
+    },
+    "class:lib/core/services/file_service.dart:FileService": {
+      "name": "FileService",
+      "type": "class",
+      "summary": "Wraps dart:io file operations with debug logging: exists, readAsBytes, writeAsBytes, toolsDir, createDir, delete."
+    },
+    "function:lib/core/services/file_service.dart:exists": {
+      "name": "exists",
+      "type": "function",
+      "summary": "Checks whether a path exists on the file system."
+    },
+    "function:lib/core/services/file_service.dart:readAsBytes": {
+      "name": "readAsBytes",
+      "type": "function",
+      "summary": "Reads a file's bytes with debug logging."
+    },
+    "function:lib/core/services/file_service.dart:writeAsBytes": {
+      "name": "writeAsBytes",
+      "type": "function",
+      "summary": "Writes bytes to a file with debug logging."
+    },
+    "function:lib/core/services/file_service.dart:toolsDir": {
+      "name": "toolsDir",
+      "type": "function",
+      "summary": "Returns the application documents directory joined with a subdirectory name."
+    },
+    "function:lib/core/services/file_service.dart:createDir": {
+      "name": "createDir",
+      "type": "function",
+      "summary": "Creates a directory, including parents, if it does not exist."
+    },
+    "function:lib/core/services/file_service.dart:delete": {
+      "name": "delete",
+      "type": "function",
+      "summary": "Deletes a file system entity."
+    },
+    "file:lib/core/models/filter_params.dart": {
+      "name": "filter_params.dart",
+      "type": "file",
+      "summary": "Guest-list filtering and pagination: search, attendance, date range, table number, sort, limit, and offset."
+    },
+    "class:lib/core/models/filter_params.dart:SortField": {
+      "name": "SortField",
+      "type": "class",
+      "summary": "Sort field constants: scannedAt, name, institution, table number, createdAt."
+    },
+    "class:lib/core/models/filter_params.dart:FilterParams": {
+      "name": "FilterParams",
+      "type": "class",
+      "summary": "Filter and pagination state for the guest list with copyWith, hashCode, and toString."
+    },
+    "function:lib/core/models/filter_params.dart:copyWith": {
+      "name": "copyWith",
+      "type": "function",
+      "summary": "Returns a copy with selected filter fields overridden."
+    },
+    "function:lib/core/models/filter_params.dart:hashCode": {
+      "name": "hashCode",
+      "type": "function",
+      "summary": "Hash code used for FilterParams equality comparisons."
+    },
+    "function:lib/core/models/filter_params.dart:toString": {
+      "name": "toString",
+      "type": "function",
+      "summary": "String representation of FilterParams."
+    },
+    "file:lib/core/utils/help_utils.dart": {
+      "name": "help_utils.dart",
+      "type": "file",
+      "summary": "Builds feedback email content carrying app version, operating system, and guest count."
+    },
+    "function:lib/core/utils/help_utils.dart:buildFeedbackMessage": {
+      "name": "buildFeedbackMessage",
+      "type": "function",
+      "summary": "Builds a feedback message string with app version, operating system, and guest count."
+    },
+    "file:lib/core/printing/print_service.dart": {
+      "name": "print_service.dart",
+      "type": "file",
+      "summary": "Orchestrates badge printing across transports: availability discovery, rendering, and failure handling."
+    },
+    "class:lib/core/printing/print_service.dart:PrintService": {
+      "name": "PrintService",
+      "type": "class",
+      "summary": "Prints badges by selecting an available transport, rendering via a builder, and translating failures into PrintFailure results."
+    },
+    "function:lib/core/printing/print_service.dart:PrintService": {
+      "name": "PrintService",
+      "type": "function",
+      "summary": "Constructs PrintService with transports, badge byte builder, and clock."
+    },
+    "function:lib/core/printing/print_service.dart:availablePrinters": {
+      "name": "availablePrinters",
+      "type": "function",
+      "summary": "Returns the union of available printers across all transports."
+    },
+    "function:lib/core/printing/print_service.dart:printBadge": {
+      "name": "printBadge",
+      "type": "function",
+      "summary": "Renders and prints a badge to the selected device, returning success or PrintFailure."
+    },
+    "file:lib/core/printing/printer_settings.dart": {
+      "name": "printer_settings.dart",
+      "type": "file",
+      "summary": "Parses and encodes printer device selection and paper width settings to and from JSON preferences."
+    },
+    "function:lib/core/printing/printer_settings.dart:parsePrinterDevice": {
+      "name": "parsePrinterDevice",
+      "type": "function",
+      "summary": "Parses printer device JSON into a PrinterDevice, returning null on corrupt input."
+    },
+    "function:lib/core/printing/printer_settings.dart:encodePrinterDevice": {
+      "name": "encodePrinterDevice",
+      "type": "function",
+      "summary": "Encodes a PrinterDevice into JSON preferences."
+    },
+    "function:lib/core/printing/printer_settings.dart:parsePaperWidth": {
+      "name": "parsePaperWidth",
+      "type": "function",
+      "summary": "Parses a paper width string, defaulting to 58 millimeters."
+    },
+    "file:lib/core/printing/printer_transport.dart": {
+      "name": "printer_transport.dart",
+      "type": "file",
+      "summary": "Printer domain model: printer kinds, device descriptors, and print failure reasons."
+    },
+    "class:lib/core/printing/printer_transport.dart:PrinterKind": {
+      "name": "PrinterKind",
+      "type": "class",
+      "summary": "Printer kind constants: bluetooth and builtin."
+    },
+    "class:lib/core/printing/printer_transport.dart:PrinterDevice": {
+      "name": "PrinterDevice",
+      "type": "class",
+      "summary": "Printer descriptor holding id, name, and kind with a toString override."
+    },
+    "class:lib/core/printing/printer_transport.dart:PrintFailureReason": {
+      "name": "PrintFailureReason",
+      "type": "class",
+      "summary": "Print failure reason constants covering permission, connection, write, render, and paper errors."
+    },
+    "function:lib/core/printing/printer_transport.dart:toString": {
+      "name": "toString",
+      "type": "function",
+      "summary": "Human-readable device description."
+    },
+    "file:lib/core/providers.dart": {
+      "name": "providers.dart",
+      "type": "file",
+      "summary": "Riverpod provider definitions plus pin-protected guest-list invalidation state."
+    },
+    "class:lib/core/providers.dart:PinNotifier": {
+      "name": "PinNotifier",
+      "type": "class",
+      "summary": "Pin-protected notifier that initializes, verifies, and changes the guest-list access PIN."
+    },
+    "function:lib/core/providers.dart:PinNotifier": {
+      "name": "PinNotifier",
+      "type": "function",
+      "summary": "Constructs the notifier and loads the stored PIN."
+    },
+    "function:lib/core/providers.dart:invalidateGuestLists": {
+      "name": "invalidateGuestLists",
+      "type": "function",
+      "summary": "Invalidates all guest-list providers so lists refresh on next read."
+    },
+    "function:lib/core/providers.dart:changePin": {
+      "name": "changePin",
+      "type": "function",
+      "summary": "Changes the stored PIN after validating the current PIN and confirmation."
+    },
+    "file:lib/core/services/sync_service.dart": {
+      "name": "sync_service.dart",
+      "type": "file",
+      "summary": "Local Wi-Fi sync service: hosts a sync server, pairs peers via QR code, and exchanges guest data."
+    },
+    "class:lib/core/services/sync_service.dart:SyncException": {
+      "name": "SyncException",
+      "type": "class",
+      "summary": "Exception thrown by the sync service, carrying an error message."
+    },
+    "class:lib/core/services/sync_service.dart:SyncHostSession": {
+      "name": "SyncHostSession",
+      "type": "class",
+      "summary": "Host session state: QR payload, peer IPs, port, results, and stop future."
+    },
+    "class:lib/core/services/sync_service.dart:_HostState": {
+      "name": "_HostState",
+      "type": "class",
+      "summary": "Internal host state: server socket, results, token, and stop future."
+    },
+    "class:lib/core/services/sync_service.dart:SyncService": {
+      "name": "SyncService",
+      "type": "class",
+      "summary": "Starts and stops the sync host, handles peer requests, and serves guest data over HTTP."
+    },
+    "function:lib/core/services/sync_service.dart:SyncException.toString": {
+      "name": "SyncException.toString",
+      "type": "function",
+      "summary": "SyncException message accessor."
+    },
+    "function:lib/core/services/sync_service.dart:SyncHostSession": {
+      "name": "SyncHostSession",
+      "type": "function",
+      "summary": "Constructs a host session with QR data, peer IPs, port, results, and stop callback."
+    },
+    "function:lib/core/services/sync_service.dart:_stopInternal": {
+      "name": "_stopInternal",
+      "type": "function",
+      "summary": "Stops the host server and releases its resources."
+    },
+    "function:lib/core/services/sync_service.dart:SyncService": {
+      "name": "SyncService",
+      "type": "function",
+      "summary": "Constructs the sync service with the guest repository."
+    },
+    "function:lib/core/services/sync_service.dart:startHost": {
+      "name": "startHost",
+      "type": "function",
+      "summary": "Starts the sync host on discovered IPs and returns a pairing QR code."
+    },
+    "function:lib/core/services/sync_service.dart:joinWithQr": {
+      "name": "joinWithQr",
+      "type": "function",
+      "summary": "Joins a sync session from a scanned pairing QR code."
+    },
+    "function:lib/core/services/sync_service.dart:stop": {
+      "name": "stop",
+      "type": "function",
+      "summary": "Stops the active sync host and releases its resources."
+    },
+    "function:lib/core/services/sync_service.dart:_sendSyncRequest": {
+      "name": "_sendSyncRequest",
+      "type": "function",
+      "summary": "Sends a sync request to a peer and reads the response."
+    },
+    "function:lib/core/services/sync_service.dart:_handleRequest": {
+      "name": "_handleRequest",
+      "type": "function",
+      "summary": "Handles an incoming sync HTTP request from a peer."
+    },
+    "function:lib/core/services/sync_service.dart:_readBody": {
+      "name": "_readBody",
+      "type": "function",
+      "summary": "Reads an HTTP request body as a string."
+    },
+    "function:lib/core/services/sync_service.dart:_sendJson": {
+      "name": "_sendJson",
+      "type": "function",
+      "summary": "Sends a JSON response on an HTTP response object."
+    },
+    "function:lib/core/services/sync_service.dart:_discoverIps": {
+      "name": "_discoverIps",
+      "type": "function",
+      "summary": "Discovers local network addresses for sync host advertisement."
+    },
+    "file:lib/core/utils/qr_crypto.dart": {
+      "name": "lib/core/utils/qr_crypto.dart",
+      "type": "file",
+      "summary": "Offline QR payload encryption helpers for the Hadir guest check-in app."
+    },
+    "class:lib/core/utils/qr_crypto.dart:QrCrypto": {
+      "name": "QrCrypto",
+      "type": "class",
+      "summary": "Static AES encryption and decryption utilities for QR payloads."
+    },
+    "function:lib/core/utils/qr_crypto.dart:encrypt": {
+      "name": "encrypt",
+      "type": "function",
+      "summary": "Encrypts a plaintext string into a ciphertext for QR payloads."
+    },
+    "function:lib/core/utils/qr_crypto.dart:decrypt": {
+      "name": "decrypt",
+      "type": "function",
+      "summary": "Decrypts a QR payload ciphertext back to plaintext."
+    },
+    "file:lib/core/utils/qr_layout.dart": {
+      "name": "lib/core/utils/qr_layout.dart",
+      "type": "file",
+      "summary": "Canvas drawing and picture utilities for rendering QR codes on badges."
+    },
+    "function:lib/core/utils/qr_layout.dart:drawQrOnCanvas": {
+      "name": "drawQrOnCanvas",
+      "type": "function",
+      "summary": "Draws a QR code onto a Flutter canvas at a given size."
+    },
+    "function:lib/core/utils/qr_layout.dart:qrToPicture": {
+      "name": "qrToPicture",
+      "type": "function",
+      "summary": "Renders a QR code to a picture for PDF and badge export."
+    },
+    "file:lib/core/utils/qr_pdf_exporter.dart": {
+      "name": "lib/core/utils/qr_pdf_exporter.dart",
+      "type": "file",
+      "summary": "Builds PDF badge sheets from QR payloads for thermal printing."
+    },
+    "function:lib/core/utils/qr_pdf_exporter.dart:buildQrPdf": {
+      "name": "buildQrPdf",
+      "type": "function",
+      "summary": "Exports guest QR badges into a multi-page PDF document."
+    },
+    "file:lib/core/utils/stats_pdf_exporter.dart": {
+      "name": "lib/core/utils/stats_pdf_exporter.dart",
+      "type": "file",
+      "summary": "Generates final check-in statistics report PDFs."
+    },
+    "function:lib/core/utils/stats_pdf_exporter.dart:buildFinalReportPdf": {
+      "name": "buildFinalReportPdf",
+      "type": "function",
+      "summary": "Renders the end-of-event check-in summary report as PDF."
+    },
+    "file:lib/core/utils/sync_protocol.dart": {
+      "name": "lib/core/utils/sync_protocol.dart",
+      "type": "file",
+      "summary": "Encodes, decodes, encrypts, and decrypts sync payloads and pairing QR codes."
+    },
+    "class:lib/core/utils/sync_protocol.dart:PairingInfo": {
+      "name": "PairingInfo",
+      "type": "class",
+      "summary": "Holds pairing data (device id and secret) exchanged via QR code."
+    },
+    "function:lib/core/utils/sync_protocol.dart:encodeSyncPayload": {
+      "name": "encodeSyncPayload",
+      "type": "function",
+      "summary": "Serializes a sync payload into its wire format."
+    },
+    "function:lib/core/utils/sync_protocol.dart:decodeSyncPayload": {
+      "name": "decodeSyncPayload",
+      "type": "function",
+      "summary": "Parses a sync payload from its wire format."
+    },
+    "function:lib/core/utils/sync_protocol.dart:encodePairingQr": {
+      "name": "encodePairingQr",
+      "type": "function",
+      "summary": "Encodes pairing information into a QR payload string."
+    },
+    "function:lib/core/utils/sync_protocol.dart:decodePairingQr": {
+      "name": "decodePairingQr",
+      "type": "function",
+      "summary": "Decodes pairing information from a QR payload string."
+    },
+    "function:lib/core/utils/sync_protocol.dart:encryptSyncPayload": {
+      "name": "encryptSyncPayload",
+      "type": "function",
+      "summary": "Encrypts a sync payload for transport."
+    },
+    "function:lib/core/utils/sync_protocol.dart:decryptSyncPayload": {
+      "name": "decryptSyncPayload",
+      "type": "function",
+      "summary": "Decrypts a transport-encrypted sync payload."
+    },
+    "function:lib/core/utils/sync_protocol.dart:encodeEncryptedSyncPayload": {
+      "name": "encodeEncryptedSyncPayload",
+      "type": "function",
+      "summary": "Serializes and encrypts a sync payload in one step."
+    },
+    "function:lib/core/utils/sync_protocol.dart:decodeEncryptedSyncPayload": {
+      "name": "decodeEncryptedSyncPayload",
+      "type": "function",
+      "summary": "Decrypts and deserializes an encrypted sync payload."
+    },
+    "file:lib/data/database/app_database.dart": {
+      "name": "lib/data/database/app_database.dart",
+      "type": "file",
+      "summary": "Drift SQLite database definition with Guests and AppSettings tables and migrations."
+    },
+    "class:lib/data/database/app_database.dart:Guests": {
+      "name": "Guests",
+      "type": "class",
+      "summary": "Drift table definition for guest records with QR payload, name, and check-in fields."
+    },
+    "class:lib/data/database/app_database.dart:AppSettings": {
+      "name": "AppSettings",
+      "type": "class",
+      "summary": "Drift table for key/value app settings with key as primary key."
+    },
+    "class:lib/data/database/app_database.dart:AppDatabase": {
+      "name": "AppDatabase",
+      "type": "class",
+      "summary": "Drift database schema version 6 with onCreate and onUpgrade migration strategy."
+    },
+    "file:lib/data/database/app_database.g.dart": {
+      "name": "lib/data/database/app_database.g.dart",
+      "type": "file",
+      "summary": "Generated Drift database code: tables, companions, filters, orderings, annotations, and table managers."
+    },
+    "class:lib/data/database/app_database.g.dart:$GuestsTable": {
+      "name": "$GuestsTable",
+      "type": "class",
+      "summary": "Generated Drift table implementation for the Guests table."
+    },
+    "class:lib/data/database/app_database.g.dart:Guest": {
+      "name": "Guest",
+      "type": "class",
+      "summary": "Generated data class for a guest row."
+    },
+    "class:lib/data/database/app_database.g.dart:GuestsCompanion": {
+      "name": "GuestsCompanion",
+      "type": "class",
+      "summary": "Generated companion class for inserting and updating guest rows."
+    },
+    "class:lib/data/database/app_database.g.dart:$AppSettingsTable": {
+      "name": "$AppSettingsTable",
+      "type": "class",
+      "summary": "Generated Drift table implementation for the AppSettings table."
+    },
+    "class:lib/data/database/app_database.g.dart:AppSetting": {
+      "name": "AppSetting",
+      "type": "class",
+      "summary": "Generated data class for an app settings row."
+    },
+    "class:lib/data/database/app_database.g.dart:AppSettingsCompanion": {
+      "name": "AppSettingsCompanion",
+      "type": "class",
+      "summary": "Generated companion class for inserting and updating settings rows."
+    },
+    "class:lib/data/database/app_database.g.dart:_$AppDatabase": {
+      "name": "_$AppDatabase",
+      "type": "class",
+      "summary": "Generated base database class implementing the AppDatabase schema."
+    },
+    "class:lib/data/database/app_database.g.dart:$$GuestsTableFilterComposer": {
+      "name": "$$GuestsTableFilterComposer",
+      "type": "class",
+      "summary": "Generated filter composer for Guests table queries."
+    },
+    "class:lib/data/database/app_database.g.dart:$$GuestsTableOrderingComposer": {
+      "name": "$$GuestsTableOrderingComposer",
+      "type": "class",
+      "summary": "Generated ordering composer for Guests table queries."
+    },
+    "class:lib/data/database/app_database.g.dart:$$GuestsTableAnnotationComposer": {
+      "name": "$$GuestsTableAnnotationComposer",
+      "type": "class",
+      "summary": "Generated annotation composer for Guests table queries."
+    },
+    "class:lib/data/database/app_database.g.dart:$$GuestsTableTableManager": {
+      "name": "$$GuestsTableTableManager",
+      "type": "class",
+      "summary": "Generated table manager for Guests table operations."
+    },
+    "class:lib/data/database/app_database.g.dart:$$AppSettingsTableFilterComposer": {
+      "name": "$$AppSettingsTableFilterComposer",
+      "type": "class",
+      "summary": "Generated filter composer for AppSettings table queries."
+    },
+    "class:lib/data/database/app_database.g.dart:$$AppSettingsTableOrderingComposer": {
+      "name": "$$AppSettingsTableOrderingComposer",
+      "type": "class",
+      "summary": "Generated ordering composer for AppSettings table queries."
+    },
+    "class:lib/data/database/app_database.g.dart:$$AppSettingsTableAnnotationComposer": {
+      "name": "$$AppSettingsTableAnnotationComposer",
+      "type": "class",
+      "summary": "Generated annotation composer for AppSettings table queries."
+    },
+    "class:lib/data/database/app_database.g.dart:$$AppSettingsTableTableManager": {
+      "name": "$$AppSettingsTableTableManager",
+      "type": "class",
+      "summary": "Generated table manager for AppSettings table operations."
+    },
+    "class:lib/data/database/app_database.g.dart:$AppDatabaseManager": {
+      "name": "$AppDatabaseManager",
+      "type": "class",
+      "summary": "Generated database manager for AppDatabase."
+    },
+    "file:lib/data/repositories/guest_repository.dart": {
+      "name": "lib/data/repositories/guest_repository.dart",
+      "type": "file",
+      "summary": "Repository handling guest check-ins, merges, CSV imports, exports, and settings persistence."
+    },
+    "file:lib/domain/models/guest.dart": {
+      "name": "lib/domain/models/guest.dart",
+      "type": "file",
+      "summary": "GuestModel domain model mapping between drift rows and UI state."
+    },
+    "class:lib/domain/models/guest.dart:GuestModel": {
+      "name": "GuestModel",
+      "type": "class",
+      "summary": "Domain model for a guest, converts to and from drift Guest rows."
+    },
+    "file:lib/domain/models/qr_payload.dart": {
+      "name": "lib/domain/models/qr_payload.dart",
+      "type": "file",
+      "summary": "Domain model parsing encrypted or plain JSON QR payloads."
+    },
+    "class:lib/domain/models/qr_payload.dart:QrPayload": {
+      "name": "QrPayload",
+      "type": "class",
+      "summary": "Parses a QR payload string, auto-detecting encrypted or plain JSON format."
+    },
+    "file:lib/main.dart": {
+      "name": "lib/main.dart",
+      "type": "file",
+      "summary": "Application entry point initializing PDF rendering, localization, and the router."
+    },
+    "class:lib/main.dart:MyApp": {
+      "name": "MyApp",
+      "type": "class",
+      "summary": "Root Flutter widget configuring theme, router, and ProviderScope."
+    },
+    "function:lib/main.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Initializes bindings, pdfrx, date formatting, and runs the app."
+    },
+    "file:lib/presentation/screens/badge_designer_screen.dart": {
+      "name": "lib/presentation/screens/badge_designer_screen.dart",
+      "type": "file",
+      "summary": "Screen to design badge layout with live preview and print or export actions."
+    },
+    "class:lib/presentation/screens/badge_designer_screen.dart:BadgeDesignerScreen": {
+      "name": "BadgeDesignerScreen",
+      "type": "class",
+      "summary": "ConsumerStatefulWidget hosting the badge designer UI."
+    },
+    "class:lib/presentation/screens/badge_designer_screen.dart:_BadgeDesignerScreenState": {
+      "name": "_BadgeDesignerScreenState",
+      "type": "class",
+      "summary": "State managing badge config, logo bytes, printing, and export progress."
+    },
+    "file:lib/presentation/screens/checkin_screen.dart": {
+      "name": "lib/presentation/screens/checkin_screen.dart",
+      "type": "file",
+      "summary": "Fast check-in screen where scanning a QR marks a guest present."
+    },
+    "class:lib/presentation/screens/checkin_screen.dart:CheckinScreen": {
+      "name": "CheckinScreen",
+      "type": "class",
+      "summary": "Stateful widget managing camera scanner, permissions, and check-in results."
+    },
+    "class:lib/presentation/screens/checkin_screen.dart:_CheckinScreenState": {
+      "name": "_CheckinScreenState",
+      "type": "class",
+      "summary": "State handling scanner lifecycle, last sync settings, and auto-continue timer."
+    },
+    "file:lib/presentation/screens/csv_convert_screen.dart": {
+      "name": "lib/presentation/screens/csv_convert_screen.dart",
+      "type": "file",
+      "summary": "CSV import and format conversion screen with column mapping and preview."
+    },
+    "class:lib/presentation/screens/csv_convert_screen.dart:CsvConvertScreen": {
+      "name": "CsvConvertScreen",
+      "type": "class",
+      "summary": "ConsumerStatefulWidget hosting the CSV convert UI."
+    },
+    "class:lib/presentation/screens/csv_convert_screen.dart:_CsvConvertScreenState": {
+      "name": "_CsvConvertScreenState",
+      "type": "class",
+      "summary": "State managing CSV source, output columns, format, and preview."
+    },
+    "file:lib/presentation/screens/form_screen.dart": {
+      "name": "lib/presentation/screens/form_screen.dart",
+      "type": "file",
+      "summary": "Guest entry form prefilled from a QR payload with validation and save."
+    },
+    "class:lib/presentation/screens/form_screen.dart:FormScreen": {
+      "name": "FormScreen",
+      "type": "class",
+      "summary": "ConsumerStatefulWidget for creating or editing a guest record."
+    },
+    "class:lib/presentation/screens/form_screen.dart:_FormScreenState": {
+      "name": "_FormScreenState",
+      "type": "class",
+      "summary": "Form state with validation, save, and kiosk mode support."
+    },
+    "file:lib/presentation/screens/guest_detail_screen.dart": {
+      "name": "lib/presentation/screens/guest_detail_screen.dart",
+      "type": "file",
+      "summary": "Guest detail view with QR display and badge printing."
+    },
+    "class:lib/presentation/screens/guest_detail_screen.dart:GuestDetailScreen": {
+      "name": "GuestDetailScreen",
+      "type": "class",
+      "summary": "ConsumerStatefulWidget showing one guest's details."
+    },
+    "class:lib/presentation/screens/guest_detail_screen.dart:_GuestDetailScreenState": {
+      "name": "_GuestDetailScreenState",
+      "type": "class",
+      "summary": "State handling print actions and guest data display."
+    },
+    "class:lib/presentation/screens/guest_detail_screen.dart:_DetailRow": {
+      "name": "_DetailRow",
+      "type": "class",
+      "summary": "Small read-only row widget rendering one detail field with label and value."
+    },
+    "file:lib/presentation/screens/help_screen.dart": {
+      "name": "lib/presentation/screens/help_screen.dart",
+      "type": "file",
+      "summary": "Offline FAQ and app info screen with a shareable changelog link."
+    },
+    "class:lib/presentation/screens/help_screen.dart:HelpScreen": {
+      "name": "HelpScreen",
+      "type": "class",
+      "summary": "ConsumerWidget rendering feature FAQs and app version info."
+    },
+    "file:lib/presentation/screens/home_screen.dart": {
+      "name": "lib/presentation/screens/home_screen.dart",
+      "type": "file",
+      "summary": "Guest grid and list view with search, filtering, selection, and pagination."
+    },
+    "class:lib/presentation/screens/home_screen.dart:HomeScreen": {
+      "name": "HomeScreen",
+      "type": "class",
+      "summary": "ConsumerStatefulWidget hosting the guest list UI."
+    },
+    "class:lib/presentation/screens/home_screen.dart:_HomeScreenState": {
+      "name": "_HomeScreenState",
+      "type": "class",
+      "summary": "State for search, scroll pagination, selection, and deletion."
+    },
+    "file:lib/presentation/screens/import_screen.dart": {
+      "name": "lib/presentation/screens/import_screen.dart",
+      "type": "file",
+      "summary": "CSV import screen with parsing, duplicate detection, and PDF export."
+    },
+    "class:lib/presentation/screens/import_screen.dart:ImportScreen": {
+      "name": "ImportScreen",
+      "type": "class",
+      "summary": "ConsumerStatefulWidget hosting the CSV import UI."
+    },
+    "class:lib/presentation/screens/import_screen.dart:_ImportScreenState": {
+      "name": "_ImportScreenState",
+      "type": "class",
+      "summary": "State managing parsed payloads, errors, duplicates, and import progress."
+    },
+    "file:lib/presentation/screens/kiosk_screen.dart": {
+      "name": "lib/presentation/screens/kiosk_screen.dart",
+      "type": "file",
+      "summary": "Kiosk-mode check-in screen with camera scanner and lifecycle handling."
+    },
+    "class:lib/presentation/screens/kiosk_screen.dart:KioskScreen": {
+      "name": "KioskScreen",
+      "type": "class",
+      "summary": "Stateful widget for kiosk-mode QR check-in."
+    },
+    "class:lib/presentation/screens/kiosk_screen.dart:_KioskScreenState": {
+      "name": "_KioskScreenState",
+      "type": "class",
+      "summary": "State for scanner lifecycle, permission requests, and torch control."
+    },
+    "class:lib/presentation/screens/kiosk_screen.dart:_KioskOverlay": {
+      "name": "_KioskOverlay",
+      "type": "class",
+      "summary": "Camera overlay UI drawn on top of the kiosk scanner."
+    },
+    "class:lib/presentation/screens/kiosk_screen.dart:_CornerPainter": {
+      "name": "_CornerPainter",
+      "type": "class",
+      "summary": "Custom painter drawing scanner corner indicators on the overlay."
+    },
+    "file:lib/presentation/screens/main_navigation_screen.dart": {
+      "name": "lib/presentation/screens/main_navigation_screen.dart",
+      "type": "file",
+      "summary": "Shell with navigation rail and go_router nested branch navigation."
+    },
+    "class:lib/presentation/screens/main_navigation_screen.dart:MainNavigationScreen": {
+      "name": "MainNavigationScreen",
+      "type": "class",
+      "summary": "ConsumerStatefulWidget rendering the navigation rail and nested navigator."
+    },
+    "class:lib/presentation/screens/main_navigation_screen.dart:_MainNavigationScreenState": {
+      "name": "_MainNavigationScreenState",
+      "type": "class",
+      "summary": "State handling rail tab selection and go_branch navigation."
+    },
+    "file:lib/presentation/screens/more_screen.dart": {
+      "name": "lib/presentation/screens/more_screen.dart",
+      "type": "file",
+      "summary": "Settings menu for CSV export, backup, app info, and sharing."
+    },
+    "class:lib/presentation/screens/more_screen.dart:MoreScreen": {
+      "name": "MoreScreen",
+      "type": "class",
+      "summary": "ConsumerWidget rendering the more tab list of actions."
+    },
+    "file:lib/presentation/screens/pdf_card_extract_screen.dart": {
+      "name": "lib/presentation/screens/pdf_card_extract_screen.dart",
+      "type": "file",
+      "summary": "PDF card slicing and preview screen for extracting badge cards."
+    },
+    "class:lib/presentation/screens/pdf_card_extract_screen.dart:PdfCardExtractScreen": {
+      "name": "PdfCardExtractScreen",
+      "type": "class",
+      "summary": "ConsumerStatefulWidget hosting the PDF card extract UI."
+    },
+    "class:lib/presentation/screens/pdf_card_extract_screen.dart:_PdfCardExtractScreenState": {
+      "name": "_PdfCardExtractScreenState",
+      "type": "class",
+      "summary": "State managing PDF render, DPI options, card grid, and cutting."
+    },
+    "class:lib/presentation/screens/pdf_card_extract_screen.dart:_GridLinesPainter": {
+      "name": "_GridLinesPainter",
+      "type": "class",
+      "summary": "Painter rendering grid lines over the PDF preview image."
+    },
+    "file:lib/presentation/screens/pin_change_screen.dart": {
+      "name": "lib/presentation/screens/pin_change_screen.dart",
+      "type": "file",
+      "summary": "PIN change form with old, new, and confirm PIN validation."
+    },
+    "class:lib/presentation/screens/pin_change_screen.dart:PinChangeScreen": {
+      "name": "PinChangeScreen",
+      "type": "class",
+      "summary": "ConsumerStatefulWidget for changing the app PIN."
+    },
+    "class:lib/presentation/screens/pin_change_screen.dart:_PinChangeScreenState": {
+      "name": "_PinChangeScreenState",
+      "type": "class",
+      "summary": "State for the PIN change flow and provider calls."
+    },
+    "file:lib/presentation/screens/printer_settings_screen.dart": {
+      "name": "lib/presentation/screens/printer_settings_screen.dart",
+      "type": "file",
+      "summary": "Thermal printer device, paper width, and test print settings screen."
+    },
+    "class:lib/presentation/screens/printer_settings_screen.dart:PrinterSettingsScreen": {
+      "name": "PrinterSettingsScreen",
+      "type": "class",
+      "summary": "ConsumerStatefulWidget for printer device and paper selection."
+    },
+    "class:lib/presentation/screens/printer_settings_screen.dart:_PrinterSettingsScreenState": {
+      "name": "_PrinterSettingsScreenState",
+      "type": "class",
+      "summary": "State for device and paper selection, Bluetooth permissions, and test print."
+    },
+    "file:lib/presentation/screens/scan_screen.dart": {
+      "name": "lib/presentation/screens/scan_screen.dart",
+      "type": "file",
+      "summary": "QR check-in scan screen: camera permission handling, torch and zoom controls, barcode detection, and navigation to check-in results."
+    },
+    "class:lib/presentation/screens/scan_screen.dart:ScanScreen": {
+      "name": "ScanScreen",
+      "type": "class",
+      "summary": "Route screen widget: scan entry point injecting PermissionRequester and CameraControllerFactory."
+    },
+    "class:lib/presentation/screens/scan_screen.dart:_ScanScreenState": {
+      "name": "_ScanScreenState",
+      "type": "class",
+      "summary": "Scan screen state: camera lifecycle, torch/zoom toggle, barcode detection flow, permission and error overlays."
+    },
+    "class:lib/presentation/screens/scan_screen.dart:_ScanOverlay": {
+      "name": "_ScanOverlay",
+      "type": "class",
+      "summary": "Overlay painter widget: animated scanning rectangle drawn over the camera preview."
+    },
+    "class:lib/presentation/screens/scan_screen.dart:_CornerPainter": {
+      "name": "_CornerPainter",
+      "type": "class",
+      "summary": "Custom painter: animated corner brackets framing the scan region."
+    },
+    "file:lib/presentation/screens/stats_screen.dart": {
+      "name": "lib/presentation/screens/stats_screen.dart",
+      "type": "file",
+      "summary": "Statistics screen: event check-in metrics, hourly timeline, instansi breakdown, and CSV/PDF export."
+    },
+    "class:lib/presentation/screens/stats_screen.dart:StatsScreen": {
+      "name": "StatsScreen",
+      "type": "class",
+      "summary": "Statistics screen consumer widget: metrics, charts, breakdowns, and export actions."
+    },
+    "class:lib/presentation/screens/stats_screen.dart:_StatCard": {
+      "name": "_StatCard",
+      "type": "class",
+      "summary": "Stat card: labeled metric value with icon and accent color."
+    },
+    "class:lib/presentation/screens/stats_screen.dart:_DetailRow": {
+      "name": "_DetailRow",
+      "type": "class",
+      "summary": "Detail row: label-value pair in the report meta section."
+    },
+    "file:lib/presentation/screens/sync_screen.dart": {
+      "name": "lib/presentation/screens/sync_screen.dart",
+      "type": "file",
+      "summary": "P2P sync screen: host mode displays a shareable QR payload, join mode scans and merges guest lists."
+    },
+    "class:lib/presentation/screens/sync_screen.dart:SyncScreen": {
+      "name": "SyncScreen",
+      "type": "class",
+      "summary": "Sync screen route widget: host/join mode choice entry."
+    },
+    "class:lib/presentation/screens/sync_screen.dart:_SyncScreenState": {
+      "name": "_SyncScreenState",
+      "type": "class",
+      "summary": "Sync screen state: camera host/join flows, permission handling, QR display, and merge/retry logic."
+    },
+    "class:lib/presentation/screens/sync_screen.dart:_ChoiceCard": {
+      "name": "_ChoiceCard",
+      "type": "class",
+      "summary": "Choice card: icon, title, description, and action button for host/join selection."
+    },
+    "file:lib/presentation/screens/tools_screen.dart": {
+      "name": "lib/presentation/screens/tools_screen.dart",
+      "type": "file",
+      "summary": "Tools screen: navigation entries for CSV conversion and PDF extraction tools."
+    },
+    "class:lib/presentation/screens/tools_screen.dart:ToolsScreen": {
+      "name": "ToolsScreen",
+      "type": "class",
+      "summary": "Tools screen: list of tool navigation cards."
+    },
+    "file:lib/presentation/widgets/all_qr_dialog.dart": {
+      "name": "lib/presentation/widgets/all_qr_dialog.dart",
+      "type": "file",
+      "summary": "Dialog listing all scanned QR payloads with per-item QR rendering and PDF export action."
+    },
+    "class:lib/presentation/widgets/all_qr_dialog.dart:AllQrDialog": {
+      "name": "AllQrDialog",
+      "type": "class",
+      "summary": "Dialog: all scanned QR payloads list with export PDF action."
+    },
+    "class:lib/presentation/widgets/all_qr_dialog.dart:_AllQrDialogState": {
+      "name": "_AllQrDialogState",
+      "type": "class",
+      "summary": "Dialog state: payload list rendering with QR images and PDF export button."
+    },
+    "file:lib/presentation/widgets/badge_export_actions.dart": {
+      "name": "lib/presentation/widgets/badge_export_actions.dart",
+      "type": "file",
+      "summary": "Badge export actions: PDF badge sheet and QR-code PDF export with progress handling."
+    },
+    "class:lib/presentation/widgets/badge_export_actions.dart:BadgeExportActions": {
+      "name": "BadgeExportActions",
+      "type": "class",
+      "summary": "Badge export actions: static PDF and QR PDF exporters with progress callbacks."
+    },
+    "function:lib/presentation/widgets/badge_export_actions.dart:exportBadgePdf": {
+      "name": "exportBadgePdf",
+      "type": "function",
+      "summary": "Static exporter: renders badge config PDF sheet."
+    },
+    "function:lib/presentation/widgets/badge_export_actions.dart:exportQrPdf": {
+      "name": "exportQrPdf",
+      "type": "function",
+      "summary": "Static exporter: renders QR-code PDF from badge config."
+    },
+    "file:lib/presentation/widgets/badge_logo_picker.dart": {
+      "name": "lib/presentation/widgets/badge_logo_picker.dart",
+      "type": "file",
+      "summary": "Logo picker widget: display, pick, and remove event logo for badge design."
+    },
+    "class:lib/presentation/widgets/badge_logo_picker.dart:BadgeLogoPicker": {
+      "name": "BadgeLogoPicker",
+      "type": "class",
+      "summary": "Logo picker: image display, pick, and remove for badge configuration."
+    },
+    "file:lib/presentation/widgets/badge_preview.dart": {
+      "name": "lib/presentation/widgets/badge_preview.dart",
+      "type": "file",
+      "summary": "Badge preview widget rendering a 90x54mm badge to screen, PNG bytes at 300 DPI, with sample guest data."
+    },
+    "class:lib/presentation/widgets/badge_preview.dart:BadgePreview": {
+      "name": "BadgePreview",
+      "type": "class",
+      "summary": "Badge preview: 90x54mm badge render to screen with sample guest data."
+    },
+    "class:lib/presentation/widgets/badge_preview.dart:BadgeCapture": {
+      "name": "BadgeCapture",
+      "type": "class",
+      "summary": "Badge capture widget: renders badge to image bytes for export."
+    },
+    "class:lib/presentation/widgets/badge_preview.dart:_BadgeCaptureState": {
+      "name": "_BadgeCaptureState",
+      "type": "class",
+      "summary": "Badge capture state: screenshot capture and PNG byte output."
+    },
+    "function:lib/presentation/widgets/badge_preview.dart:sampleGuest": {
+      "name": "sampleGuest",
+      "type": "function",
+      "summary": "Sample guest fixture for badge preview and print tests."
+    },
+    "function:lib/presentation/widgets/badge_preview.dart:renderToImage": {
+      "name": "renderToImage",
+      "type": "function",
+      "summary": "Renders badge to PNG bytes at configurable DPI for PDF/thermal export."
+    },
+    "file:lib/presentation/widgets/badge_preview_section.dart": {
+      "name": "lib/presentation/widgets/badge_preview_section.dart",
+      "type": "file",
+      "summary": "Badge preview section with responsive one/two-pane layout and guest print count."
+    },
+    "class:lib/presentation/widgets/badge_preview_section.dart:BadgePreviewSection": {
+      "name": "BadgePreviewSection",
+      "type": "class",
+      "summary": "Badge preview section: responsive preview with guest count summary."
+    },
+    "file:lib/presentation/widgets/badge_settings_column.dart": {
+      "name": "lib/presentation/widgets/badge_settings_column.dart",
+      "type": "file",
+      "summary": "Badge settings column: preset, logo, event name, visibility toggles, QR sizing/position, background, and text alignment."
+    },
+    "class:lib/presentation/widgets/badge_settings_column.dart:BadgeSettingsColumn": {
+      "name": "BadgeSettingsColumn",
+      "type": "class",
+      "summary": "Badge settings column: presets, logo, event name, toggles, QR and background settings."
+    },
+    "class:lib/presentation/widgets/badge_settings_column.dart:_ToggleTile": {
+      "name": "_ToggleTile",
+      "type": "class",
+      "summary": "Toggle tile: switch list tile bound to a badge config field."
+    },
+    "file:lib/presentation/widgets/checkin_result_card.dart": {
+      "name": "lib/presentation/widgets/checkin_result_card.dart",
+      "type": "file",
+      "summary": "Check-in result card: success/already-registered/not-found feedback with continue and register actions."
+    },
+    "class:lib/presentation/widgets/checkin_result_card.dart:CheckinResultCard": {
+      "name": "CheckinResultCard",
+      "type": "class",
+      "summary": "Check-in result card: success / already registered / not found outcomes with continue and register actions."
+    },
+    "class:lib/presentation/widgets/checkin_result_card.dart:_ResultContent": {
+      "name": "_ResultContent",
+      "type": "class",
+      "summary": "Result content: icon, title, instansi, meja, and status for a check-in outcome."
+    },
+    "file:lib/presentation/widgets/clear_all_dialog.dart": {
+      "name": "lib/presentation/widgets/clear_all_dialog.dart",
+      "type": "file",
+      "summary": "Clear-all confirmation dialog with PIN verification and guest repository wipe."
+    },
+    "class:lib/presentation/widgets/clear_all_dialog.dart:ClearAllDialog": {
+      "name": "ClearAllDialog",
+      "type": "class",
+      "summary": "Clear-all dialog: PIN-gated confirmation that wipes all guest data."
+    },
+    "function:lib/presentation/widgets/clear_all_dialog.dart:show": {
+      "name": "show",
+      "type": "function",
+      "summary": "Static entry point: shows PIN-gated clear-all confirmation dialog."
+    },
+    "file:lib/presentation/widgets/csv_import_dialog.dart": {
+      "name": "lib/presentation/widgets/csv_import_dialog.dart",
+      "type": "file",
+      "summary": "CSV import confirmation dialog showing parsed payloads, duplicates, and errors before saving."
+    },
+    "class:lib/presentation/widgets/csv_import_dialog.dart:CsvImportDialog": {
+      "name": "CsvImportDialog",
+      "type": "class",
+      "summary": "CSV import confirmation: parsed payloads, duplicates, and errors before save."
+    },
+    "file:lib/presentation/widgets/filter_chips.dart": {
+      "name": "lib/presentation/widgets/filter_chips.dart",
+      "type": "file",
+      "summary": "Filter chips row: search, kehadiran, meja, and date-range filter pills with delete actions."
+    },
+    "class:lib/presentation/widgets/filter_chips.dart:_FilterChip": {
+      "name": "_FilterChip",
+      "type": "class",
+      "summary": "Filter chip: deletable filter pill with label."
+    },
+    "class:lib/presentation/widgets/filter_chips.dart:FilterChips": {
+      "name": "FilterChips",
+      "type": "class",
+      "summary": "Filter chips row: search, attendance, meja, and date-range filter pills."
+    },
+    "file:lib/presentation/widgets/form_kehadiran_dropdown.dart": {
+      "name": "lib/presentation/widgets/form_kehadiran_dropdown.dart",
+      "type": "file",
+      "summary": "Kehadiran (attendance) dropdown form field with required validation."
+    },
+    "class:lib/presentation/widgets/form_kehadiran_dropdown.dart:FormKehadiranDropdown": {
+      "name": "FormKehadiranDropdown",
+      "type": "class",
+      "summary": "Attendance dropdown form field with required validation."
+    },
+    "file:lib/presentation/widgets/form_save_button.dart": {
+      "name": "lib/presentation/widgets/form_save_button.dart",
+      "type": "file",
+      "summary": "Save button with loading state and save icon."
+    },
+    "class:lib/presentation/widgets/form_save_button.dart:FormSaveButton": {
+      "name": "FormSaveButton",
+      "type": "class",
+      "summary": "Save button with circular progress loading state."
+    },
+    "file:lib/presentation/widgets/form_text_fields.dart": {
+      "name": "lib/presentation/widgets/form_text_fields.dart",
+      "type": "file",
+      "summary": "Guest form text fields: nama, instansi, no meja with validators."
+    },
+    "class:lib/presentation/widgets/form_text_fields.dart:FormTextFields": {
+      "name": "FormTextFields",
+      "type": "class",
+      "summary": "Guest form text fields: nama, instansi, no meja with validation."
+    },
+    "file:lib/presentation/widgets/form_validator.dart": {
+      "name": "lib/presentation/widgets/form_validator.dart",
+      "type": "file",
+      "summary": "Form validation rules: nama, no meja, and kehadiran validators."
+    },
+    "class:lib/presentation/widgets/form_validator.dart:FormValidator": {
+      "name": "FormValidator",
+      "type": "class",
+      "summary": "Form validators: nama, no meja, and kehadiran validation rules."
+    },
+    "function:lib/presentation/widgets/form_validator.dart:validateNama": {
+      "name": "validateNama",
+      "type": "function",
+      "summary": "Validates nama: required, minimum 2 characters."
+    },
+    "function:lib/presentation/widgets/form_validator.dart:validateNoMeja": {
+      "name": "validateNoMeja",
+      "type": "function",
+      "summary": "Validates no meja: optional, max 20 chars, allowed pattern."
+    },
+    "function:lib/presentation/widgets/form_validator.dart:validateKehadiran": {
+      "name": "validateKehadiran",
+      "type": "function",
+      "summary": "Validates kehadiran: required selection."
+    },
+    "file:lib/presentation/widgets/guest_grid_view.dart": {
+      "name": "lib/presentation/widgets/guest_grid_view.dart",
+      "type": "file",
+      "summary": "Guest grid view with selection mode, deletion, refresh, and load-more."
+    },
+    "class:lib/presentation/widgets/guest_grid_view.dart:GuestGridView": {
+      "name": "GuestGridView",
+      "type": "class",
+      "summary": "Guest grid view: selection, deletion, refresh, and load-more."
+    },
+    "class:lib/presentation/widgets/guest_grid_view.dart:GuestGridItem": {
+      "name": "GuestGridItem",
+      "type": "class",
+      "summary": "Guest grid item: tile with delete, selection, and tap actions."
+    },
+    "file:lib/presentation/widgets/guest_list_view.dart": {
+      "name": "lib/presentation/widgets/guest_list_view.dart",
+      "type": "file",
+      "summary": "Guest list view with swipe-to-delete (PIN protected) and snack-bar feedback."
+    },
+    "class:lib/presentation/widgets/guest_list_view.dart:GuestListView": {
+      "name": "GuestListView",
+      "type": "class",
+      "summary": "Guest list view: swipe-to-delete with PIN confirmation."
+    },
+    "class:lib/presentation/widgets/guest_list_view.dart:GuestListItem": {
+      "name": "GuestListItem",
+      "type": "class",
+      "summary": "Guest list item: dismissible row with delete confirmation."
+    },
+    "file:lib/presentation/widgets/guest_tile.dart": {
+      "name": "lib/presentation/widgets/guest_tile.dart",
+      "type": "file",
+      "summary": "Guest tile: avatar/checkbox, name, check-in status, tap and long-press actions."
+    },
+    "class:lib/presentation/widgets/guest_tile.dart:GuestTile": {
+      "name": "GuestTile",
+      "type": "class",
+      "summary": "Guest tile: avatar or checkbox, name, status, tap and long-press."
+    },
+    "file:lib/presentation/widgets/home_app_bar_title.dart": {
+      "name": "lib/presentation/widgets/home_app_bar_title.dart",
+      "type": "file",
+      "summary": "Home app bar title showing Registrasi Tamu and active-filter badge."
+    },
+    "class:lib/presentation/widgets/home_app_bar_title.dart:HomeAppBarTitle": {
+      "name": "HomeAppBarTitle",
+      "type": "class",
+      "summary": "Home app bar title with active-filter indicator."
+    },
+    "file:lib/presentation/widgets/home_search_bar.dart": {
+      "name": "lib/presentation/widgets/home_search_bar.dart",
+      "type": "file",
+      "summary": "Search bar updating filterParams search query with clear action."
+    },
+    "class:lib/presentation/widgets/home_search_bar.dart:HomeSearchBar": {
+      "name": "HomeSearchBar",
+      "type": "class",
+      "summary": "Search bar: updates filterParams search query with clear action."
+    },
+    "file:lib/presentation/widgets/home_selection_toolbar.dart": {
+      "name": "lib/presentation/widgets/home_selection_toolbar.dart",
+      "type": "file",
+      "summary": "Selection and normal toolbars: exit, select-all, mark hadir, export, delete, kiosk, sort, filter."
+    },
+    "class:lib/presentation/widgets/home_selection_toolbar.dart:HomeSelectionToolbar": {
+      "name": "HomeSelectionToolbar",
+      "type": "class",
+      "summary": "Selection toolbar: exit, select-all, mark hadir, export, delete."
+    },
+    "class:lib/presentation/widgets/home_selection_toolbar.dart:HomeNormalToolbar": {
+      "name": "HomeNormalToolbar",
+      "type": "class",
+      "summary": "Normal toolbar: kiosk, sort, filter, export filtered, clear all."
+    },
+    "file:lib/presentation/widgets/import_action_buttons.dart": {
+      "name": "lib/presentation/widgets/import_action_buttons.dart",
+      "type": "file",
+      "summary": "Import action buttons: pick CSV and download template."
+    },
+    "class:lib/presentation/widgets/import_action_buttons.dart:ImportActionButtons": {
+      "name": "ImportActionButtons",
+      "type": "class",
+      "summary": "Import buttons: pick CSV and download template CSV."
+    },
+    "file:lib/presentation/widgets/import_error_card.dart": {
+      "name": "import_error_card.dart",
+      "type": "file",
+      "summary": "Displays a card listing import errors for the guest QR import flow."
+    },
+    "function:lib/presentation/widgets/import_error_card.dart:build": {
+      "name": "build",
+      "type": "function",
+      "summary": "Builds the import error card UI (Card with error list)."
+    },
+    "class:lib/presentation/widgets/import_error_card.dart:ImportErrorCard": {
+      "name": "ImportErrorCard",
+      "type": "class",
+      "summary": "Stateless widget rendering the import error card with an error list."
+    },
+    "file:lib/presentation/widgets/import_export_actions.dart": {
+      "name": "import_export_actions.dart",
+      "type": "file",
+      "summary": "Action-bar widget offering generate-all-QR and PDF export entry points."
+    },
+    "function:lib/presentation/widgets/import_export_actions.dart:build": {
+      "name": "build",
+      "type": "function",
+      "summary": "Builds the import/export action bar (generate QR, export PDF)."
+    },
+    "class:lib/presentation/widgets/import_export_actions.dart:ImportExportActions": {
+      "name": "ImportExportActions",
+      "type": "class",
+      "summary": "Widget exposing generate-all-QR and export-PDF action callbacks."
+    },
+    "file:lib/presentation/widgets/import_format_card.dart": {
+      "name": "import_format_card.dart",
+      "type": "file",
+      "summary": "Card prompting the user to download the CSV import template."
+    },
+    "function:lib/presentation/widgets/import_format_card.dart:build": {
+      "name": "build",
+      "type": "function",
+      "summary": "Builds the import format card with a template download action."
+    },
+    "class:lib/presentation/widgets/import_format_card.dart:ImportFormatCard": {
+      "name": "ImportFormatCard",
+      "type": "class",
+      "summary": "Card prompting the user to download the CSV import template."
+    },
+    "file:lib/presentation/widgets/import_parsed_list.dart": {
+      "name": "import_parsed_list.dart",
+      "type": "file",
+      "summary": "Scrollable list of parsed import payloads with a QR preview action per item."
+    },
+    "function:lib/presentation/widgets/import_parsed_list.dart:build": {
+      "name": "build",
+      "type": "function",
+      "summary": "Builds the scrollable parsed import payloads list."
+    },
+    "class:lib/presentation/widgets/import_parsed_list.dart:ImportParsedList": {
+      "name": "ImportParsedList",
+      "type": "class",
+      "summary": "Stateless list widget rendering parsed import payloads with QR preview actions."
+    },
+    "file:lib/presentation/widgets/pin_verification_dialog.dart": {
+      "name": "pin_verification_dialog.dart",
+      "type": "file",
+      "summary": "Stateful PIN entry dialog that verifies a code and dismisses on success."
+    },
+    "function:lib/presentation/widgets/pin_verification_dialog.dart:createState": {
+      "name": "createState",
+      "type": "function",
+      "summary": "Creates the _PinVerificationDialogState object."
+    },
+    "function:lib/presentation/widgets/pin_verification_dialog.dart:dispose": {
+      "name": "dispose",
+      "type": "function",
+      "summary": "Releases the PIN text controller."
+    },
+    "function:lib/presentation/widgets/pin_verification_dialog.dart:_verify": {
+      "name": "_verify",
+      "type": "function",
+      "summary": "Verifies the entered PIN and pops the dialog on success."
+    },
+    "function:lib/presentation/widgets/pin_verification_dialog.dart:build": {
+      "name": "build",
+      "type": "function",
+      "summary": "Builds the PIN verification AlertDialog."
+    },
+    "class:lib/presentation/widgets/pin_verification_dialog.dart:PinVerificationDialog": {
+      "name": "PinVerificationDialog",
+      "type": "class",
+      "summary": "Stateless PIN entry dialog widget."
+    },
+    "class:lib/presentation/widgets/pin_verification_dialog.dart:_PinVerificationDialogState": {
+      "name": "_PinVerificationDialogState",
+      "type": "class",
+      "summary": "State managing the PIN controller, verification, and error display."
+    },
+    "file:lib/presentation/widgets/qr_card_preview.dart": {
+      "name": "qr_card_preview.dart",
+      "type": "file",
+      "summary": "Zoomable QR card preview widget plus a showQrCardPreview dialog launcher."
+    },
+    "function:lib/presentation/widgets/qr_card_preview.dart:build": {
+      "name": "build",
+      "type": "function",
+      "summary": "Builds the zoomable QR card preview UI."
+    },
+    "function:lib/presentation/widgets/qr_card_preview.dart:_crossAxisAlignment": {
+      "name": "_crossAxisAlignment",
+      "type": "function",
+      "summary": "Maps an alignment value to a Flex cross-axis alignment."
+    },
+    "function:lib/presentation/widgets/qr_card_preview.dart:_decode": {
+      "name": "_decode",
+      "type": "function",
+      "summary": "Decodes a base64-encoded image byte buffer."
+    },
+    "function:lib/presentation/widgets/qr_card_preview.dart:showQrCardPreview": {
+      "name": "showQrCardPreview",
+      "type": "function",
+      "summary": "Shows the QR card preview dialog for a guest payload."
+    },
+    "class:lib/presentation/widgets/qr_card_preview.dart:QrCardPreview": {
+      "name": "QrCardPreview",
+      "type": "class",
+      "summary": "Stateful zoomable QR card preview widget."
+    },
+    "file:lib/presentation/widgets/qr_preview_dialog.dart": {
+      "name": "qr_preview_dialog.dart",
+      "type": "file",
+      "summary": "Simple dialog rendering a QR image with a dismiss button."
+    },
+    "function:lib/presentation/widgets/qr_preview_dialog.dart:build": {
+      "name": "build",
+      "type": "function",
+      "summary": "Builds the QR preview dialog with image and dismiss button."
+    },
+    "class:lib/presentation/widgets/qr_preview_dialog.dart:QrPreviewDialog": {
+      "name": "QrPreviewDialog",
+      "type": "class",
+      "summary": "Stateless dialog rendering a guest QR image."
+    },
+    "file:spec/SPEC-guest-list-ops.md": {
+      "name": "SPEC-guest-list-ops.md",
+      "type": "document",
+      "summary": "Guest list operations specification covering import, check-in, and sync flows."
+    },
+    "file:spec/capability-map.md": {
+      "name": "capability-map.md",
+      "type": "document",
+      "summary": "Short capability map outlining the Hadir app's functional areas."
+    },
+    "file:tasks/plan.md": {
+      "name": "plan.md",
+      "type": "document",
+      "summary": "Implementation task plan with sections for scope, milestones, and open items."
+    },
+    "file:tasks/todo.md": {
+      "name": "todo.md",
+      "type": "document",
+      "summary": "Todo list tracking pending work items across the codebase."
+    },
+    "file:test/backup_service_test.dart": {
+      "name": "backup_service_test.dart",
+      "type": "file",
+      "summary": "Tests for guest backup JSON encoding, decoding, and round-trip integrity."
+    },
+    "function:test/backup_service_test.dart:_guest": {
+      "name": "_guest",
+      "type": "function",
+      "summary": "Builds a test Guest fixture with all fields."
+    },
+    "function:test/backup_service_test.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Runs backup JSON encode/decode round-trip tests."
+    },
+    "file:test/badge_background_test.dart": {
+      "name": "badge_background_test.dart",
+      "type": "file",
+      "summary": "Tests for badge background byte resolution against presets."
+    },
+    "function:test/badge_background_test.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Tests badge background byte resolution against presets."
+    },
+    "file:test/badge_layout_test.dart": {
+      "name": "badge_layout_test.dart",
+      "type": "file",
+      "summary": "Tests for badge width and height calculations in logical pixels."
+    },
+    "function:test/badge_layout_test.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Tests badge width and height calculations."
+    },
+    "file:test/badge_pdf_exporter_test.dart": {
+      "name": "badge_pdf_exporter_test.dart",
+      "type": "file",
+      "summary": "Tests for badge PDF export including copy-with variants and base64 output."
+    },
+    "function:test/badge_pdf_exporter_test.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Tests badge PDF export and copy-with variants."
+    },
+    "file:test/badge_preset_test.dart": {
+      "name": "badge_preset_test.dart",
+      "type": "file",
+      "summary": "Tests for badge preset lookup by name."
+    },
+    "function:test/badge_preset_test.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Tests badge preset lookup by name."
+    },
+    "file:test/card_slicer_test.dart": {
+      "name": "card_slicer_test.dart",
+      "type": "file",
+      "summary": "Tests for card slicing logic and grid detection on rendered pages."
+    },
+    "function:test/card_slicer_test.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Tests card slicing and grid detection on rendered pages."
+    },
+    "file:test/checkin_screen_test.dart": {
+      "name": "checkin_screen_test.dart",
+      "type": "file",
+      "summary": "Widget tests for the check-in screen, camera scanner, and result cards."
+    },
+    "function:test/checkin_screen_test.dart:dispose": {
+      "name": "dispose",
+      "type": "function",
+      "summary": "Disposes the fake scanner controller."
+    },
+    "function:test/checkin_screen_test.dart:start": {
+      "name": "start",
+      "type": "function",
+      "summary": "Starts the fake scanner with camera direction and lens type."
+    },
+    "function:test/checkin_screen_test.dart:stop": {
+      "name": "stop",
+      "type": "function",
+      "summary": "Stops the fake scanner."
+    },
+    "function:test/checkin_screen_test.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Widget tests for the check-in screen flow and result cards."
+    },
+    "class:test/checkin_screen_test.dart:_FakeScannerController": {
+      "name": "_FakeScannerController",
+      "type": "class",
+      "summary": "Fake mobile scanner controller capturing start/stop calls for tests."
+    },
+    "file:test/checkin_sync_repository_test.dart": {
+      "name": "checkin_sync_repository_test.dart",
+      "type": "file",
+      "summary": "Tests for guest repository upsert, merge, and statistics behavior."
+    },
+    "function:test/checkin_sync_repository_test.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Tests guest repository upsert, merge, and statistics behavior."
+    },
+    "file:test/csv_converter_test.dart": {
+      "name": "csv_converter_test.dart",
+      "type": "file",
+      "summary": "Tests for CSV import/export conversion, seating, and column mapping."
+    },
+    "function:test/csv_converter_test.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Tests CSV conversion, seating, and column mapping."
+    },
+    "file:test/csv_importer_test.dart": {
+      "name": "csv_importer_test.dart",
+      "type": "file",
+      "summary": "Tests for CSV guest import parsing and error handling."
+    },
+    "function:test/csv_importer_test.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Tests CSV guest import parsing and error handling."
+    },
+    "file:test/database_migration_test.dart": {
+      "name": "database_migration_test.dart",
+      "type": "file",
+      "summary": "Drift database migration tests using a custom schema-version executor."
+    },
+    "function:test/database_migration_test.dart:beforeOpen": {
+      "name": "beforeOpen",
+      "type": "function",
+      "summary": "Configures the test database executor with a schema version."
+    },
+    "function:test/database_migration_test.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Runs the Drift database migration test suite."
+    },
+    "class:test/database_migration_test.dart:_TestExecutorUser": {
+      "name": "_TestExecutorUser",
+      "type": "class",
+      "summary": "Test database executor user carrying a schema version."
+    },
+    "file:test/extracted_widgets_test.dart": {
+      "name": "extracted_widgets_test.dart",
+      "type": "file",
+      "summary": "Tests for extracted form-validation widgets and toolbar tooltips."
+    },
+    "function:test/extracted_widgets_test.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Tests extracted form-validation widgets and toolbar tooltips."
+    },
+    "file:test/file_service_tools_test.dart": {
+      "name": "file_service_tools_test.dart",
+      "type": "file",
+      "summary": "Tests for FileService temporary directory and file helpers."
+    },
+    "function:test/file_service_tools_test.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Tests FileService temporary directory and file helpers."
+    },
+    "file:test/help_feedback_test.dart": {
+      "name": "help_feedback_test.dart",
+      "type": "file",
+      "summary": "Tests for the feedback message builder used by the help screen."
+    },
+    "function:test/help_feedback_test.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Tests the help feedback message builder."
+    },
+    "file:test/pdf_card_render_test.dart": {
+      "name": "pdf_card_render_test.dart",
+      "type": "file",
+      "summary": "Verifies PDF card render output by comparing pixel luminance and byte content against expected values."
+    },
+    "function:test/pdf_card_render_test.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Test entry point driving PDF card render expectations."
+    },
+    "file:test/printing/badge_thermal_renderer_test.dart": {
+      "name": "badge_thermal_renderer_test.dart",
+      "type": "file",
+      "summary": "Tests the BadgeThermalRenderer output: ESC/POS byte sequences, payload building, and image encoding."
+    },
+    "function:test/printing/badge_thermal_renderer_test.dart:indexOfSequence": {
+      "name": "indexOfSequence",
+      "type": "function",
+      "summary": "Locates a needle subsequence within a haystack byte list from a start offset."
+    },
+    "function:test/printing/badge_thermal_renderer_test.dart:payloadFor": {
+      "name": "payloadFor",
+      "type": "function",
+      "summary": "Builds a QrPayload JSON map for a given guest ID."
+    },
+    "function:test/printing/badge_thermal_renderer_test.dart:guest": {
+      "name": "guest",
+      "type": "function",
+      "summary": "Constructs a GuestModel test fixture including a QR payload."
+    },
+    "function:test/printing/badge_thermal_renderer_test.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Test entry point exercising the thermal renderer against guest fixtures."
+    },
+    "file:test/printing/contract_test.dart": {
+      "name": "contract_test.dart",
+      "type": "file",
+      "summary": "Covers print result contracts: PrintFailure, PrintSuccess, PrinterUnavailable, PrinterReady, and PrinterDevice types."
+    },
+    "function:test/printing/contract_test.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Test entry point asserting print contract type behavior."
+    },
+    "file:test/printing/escpos_text_test.dart": {
+      "name": "escpos_text_test.dart",
+      "type": "file",
+      "summary": "Tests ESC/POS text helpers: ASCII sanitization, dot truncation, dot-per-character width, and line wrapping."
+    },
+    "function:test/printing/escpos_text_test.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Test entry point asserting text formatting helpers."
+    },
+    "file:test/printing/fake_transport_test.dart": {
+      "name": "fake_transport_test.dart",
+      "type": "file",
+      "summary": "Tests the FakePrinterTransport double used to capture ESC/POS output instead of a real printer."
+    },
+    "function:test/printing/fake_transport_test.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Test entry point for fake transport connect, write, and discover behavior."
+    },
+    "file:test/printing/guest_detail_print_test.dart": {
+      "name": "guest_detail_print_test.dart",
+      "type": "file",
+      "summary": "Widget tests for the guest detail print screen using a fake transport and provider overrides."
+    },
+    "function:test/printing/guest_detail_print_test.dart:guest": {
+      "name": "guest",
+      "type": "function",
+      "summary": "Builds a guest fixture with date, model, and QR payload."
+    },
+    "function:test/printing/guest_detail_print_test.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Widget test entry point rendering GuestDetailScreen and tapping print actions."
+    },
+    "file:test/printing/print_service_test.dart": {
+      "name": "print_service_test.dart",
+      "type": "file",
+      "summary": "Tests PrintService printing flows with guest fixture, service builder, and print helper functions."
+    },
+    "function:test/printing/print_service_test.dart:guest": {
+      "name": "guest",
+      "type": "function",
+      "summary": "Builds a guest fixture for print service tests."
+    },
+    "function:test/printing/print_service_test.dart:service": {
+      "name": "service",
+      "type": "function",
+      "summary": "Builds a PrintService instance bound to the fake transport."
+    },
+    "function:test/printing/print_service_test.dart:print": {
+      "name": "print",
+      "type": "function",
+      "summary": "Prints a guest badge via the print service."
+    },
+    "function:test/printing/print_service_test.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Test entry point driving print service scenarios."
+    },
+    "file:test/printing/printer_settings_screen_test.dart": {
+      "name": "printer_settings_screen_test.dart",
+      "type": "file",
+      "summary": "Widget tests for the printer settings screen with provider overrides and a fake printer transport."
+    },
+    "function:test/printing/printer_settings_screen_test.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Widget test entry point for printer settings interactions."
+    },
+    "file:test/printing/printer_settings_test.dart": {
+      "name": "printer_settings_test.dart",
+      "type": "file",
+      "summary": "Tests printer device and paper-width parsing and encoding round-trips."
+    },
+    "function:test/printing/printer_settings_test.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Test entry point for parse and encode printer settings expectations."
+    },
+    "file:test/providers_test.dart": {
+      "name": "providers_test.dart",
+      "type": "file",
+      "summary": "Tests Riverpod providers covering guest insertion and filtered guest list behavior."
+    },
+    "function:test/providers_test.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Test entry point for provider container and guest list scenarios."
+    },
+    "file:test/qr_pdf_exporter_test.dart": {
+      "name": "qr_pdf_exporter_test.dart",
+      "type": "file",
+      "summary": "Tests QR PDF export: generate and buildQrPdf output against expected byte content."
+    },
+    "function:test/qr_pdf_exporter_test.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Test entry point for QR PDF exporter expectations."
+    },
+    "file:test/repository_test.dart": {
+      "name": "repository_test.dart",
+      "type": "file",
+      "summary": "Tests GuestRepository upsert and update behavior with seeded QR payload data."
+    },
+    "function:test/repository_test.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Test entry point for repository seed, upsert, and update scenarios."
+    },
+    "file:test/scan_form_save_integration_test.dart": {
+      "name": "scan_form_save_integration_test.dart",
+      "type": "file",
+      "summary": "Integration test covering the scan form save flow: router navigation, guest repository, and QR payload handling."
+    },
+    "function:test/scan_form_save_integration_test.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Test entry point for scan form save widget scenarios."
+    },
+    "file:test/scan_screen_lifecycle_test.dart": {
+      "name": "scan_screen_lifecycle_test.dart",
+      "type": "file",
+      "summary": "Tests ScanScreen app-lifecycle state handling using a fake scanner controller double."
+    },
+    "function:test/scan_screen_lifecycle_test.dart:start": {
+      "name": "start",
+      "type": "function",
+      "summary": "Pump-and-settle helper that advances the app lifecycle state."
+    },
+    "function:test/scan_screen_lifecycle_test.dart:stop": {
+      "name": "stop",
+      "type": "function",
+      "summary": "Stops the scanner and settles the widget tester."
+    },
+    "function:test/scan_screen_lifecycle_test.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Widget test entry point driving app lifecycle state changes."
+    },
+    "class:test/scan_screen_lifecycle_test.dart:_FakeScannerController": {
+      "name": "_FakeScannerController",
+      "type": "class",
+      "summary": "Fake MobileScanner controller stub for scan lifecycle tests."
+    },
+    "file:test/stats_pdf_exporter_test.dart": {
+      "name": "stats_pdf_exporter_test.dart",
+      "type": "file",
+      "summary": "Tests statistics PDF report generation via buildFinalReportPdf against expected byte output."
+    },
+    "function:test/stats_pdf_exporter_test.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Test entry point for stats PDF exporter expectations."
+    },
+    "file:test/sync_protocol_test.dart": {
+      "name": "sync_protocol_test.dart",
+      "type": "file",
+      "summary": "Tests sync payload encode/decode round-trips and guest timestamp conversions."
+    },
+    "function:test/sync_protocol_test.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Test entry point for sync protocol encode/decode scenarios."
+    },
+    "file:test/sync_screen_test.dart": {
+      "name": "sync_screen_test.dart",
+      "type": "file",
+      "summary": "Tests SyncScreen pairing and host-session flow with fake scanner and sync service doubles."
+    },
+    "function:test/sync_screen_test.dart:disposed": {
+      "name": "disposed",
+      "type": "function",
+      "summary": "Getter reporting whether the sync service was disposed."
+    },
+    "function:test/sync_screen_test.dart:dispose": {
+      "name": "dispose",
+      "type": "function",
+      "summary": "Disposes the fake sync service instance."
+    },
+    "function:test/sync_screen_test.dart:start": {
+      "name": "start",
+      "type": "function",
+      "summary": "Starts a sync session handling scanner exceptions."
+    },
+    "function:test/sync_screen_test.dart:stop": {
+      "name": "stop",
+      "type": "function",
+      "summary": "Stops the running sync session."
+    },
+    "function:test/sync_screen_test.dart:startHost": {
+      "name": "startHost",
+      "type": "function",
+      "summary": "Starts the sync host session and unawaits its close stream."
+    },
+    "function:test/sync_screen_test.dart:joinWithQr": {
+      "name": "joinWithQr",
+      "type": "function",
+      "summary": "Joins a sync session from a pairing QR payload."
+    },
+    "function:test/sync_screen_test.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Test entry point driving SyncScreen pairing scenarios."
+    },
+    "class:test/sync_screen_test.dart:_FakeScannerController": {
+      "name": "_FakeScannerController",
+      "type": "class",
+      "summary": "Fake MobileScanner controller stub for sync screen tests."
+    },
+    "class:test/sync_screen_test.dart:_FakeSyncService": {
+      "name": "_FakeSyncService",
+      "type": "class",
+      "summary": "Fake SyncService double capturing sync host and guest interactions."
+    },
+    "file:test/sync_service_test.dart": {
+      "name": "sync_service_test.dart",
+      "type": "file",
+      "summary": "Tests SyncService guest synchronization, seeding, and stop/clear lifecycle behavior."
+    },
+    "function:test/sync_service_test.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Test entry point for SyncService scenarios."
+    },
+    "file:test/tools_screen_test.dart": {
+      "name": "tools_screen_test.dart",
+      "type": "file",
+      "summary": "Tests the tools screen router and its GoRoute navigation targets."
+    },
+    "function:test/tools_screen_test.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Widget test entry point for tools screen routes."
+    },
+    "file:test/unit_test.dart": {
+      "name": "unit_test.dart",
+      "type": "file",
+      "summary": "Unit tests for QrPayload JSON serialization, contains assertions, and copyWith behavior."
+    },
+    "function:test/unit_test.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Test entry point for QrPayload unit expectations."
+    },
+    "file:test/widget_test.dart": {
+      "name": "widget_test.dart",
+      "type": "file",
+      "summary": "Widget tests for the app shell, guest tiles, and bottom navigation taps."
+    },
+    "function:test/widget_test.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Widget test entry point for the app shell and guest list."
+    },
+    "file:test_simple.dart": {
+      "name": "test_simple.dart",
+      "type": "file",
+      "summary": "Smoke test file with a single test and expect assertion."
+    },
+    "function:test_simple.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Single-test smoke entry point."
+    },
+    "file:tool/convert_seating_to_import.dart": {
+      "name": "convert_seating_to_import.dart",
+      "type": "file",
+      "summary": "CLI tool that reads a seating export, parses rows into meja positions, and writes an import-ready CSV."
+    },
+    "function:tool/convert_seating_to_import.dart:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "CLI entry point: reads file, parses rows, writes import output."
+    },
+    "file:tool/ekstrak_gambar.py": {
+      "name": "ekstrak_gambar.py",
+      "type": "file",
+      "summary": "Python helper that sanitizes image file names by stripping whitespace and replacing characters."
+    },
+    "function:tool/ekstrak_gambar.py:bersihkan_nama": {
+      "name": "bersihkan_nama",
+      "type": "function",
+      "summary": "Sanitizes a file name string (Indonesian 'bersihkan nama' = clean name)."
+    }
+  },
+  "totalNodes": 540,
+  "totalEdges": 676
+}

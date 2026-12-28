@@ -1,0 +1,55 @@
+{
+  "nodes": [
+    {
+      "id": "document:landing/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "landing/README.md",
+      "summary": "Markdown documentation for the Hadir landing page, describing the QR guest check-in app, its features, setup, and file structure.",
+      "tags": ["documentation", "entry-point", "overview"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:landing/index.html",
+      "type": "file",
+      "name": "index.html",
+      "filePath": "landing/index.html",
+      "summary": "Static HTML landing page for the Hadir app with a hero and Play Store call-to-action, six feature cards, a screenshot gallery, and a footer linking to GitHub, support email, and the privacy policy.",
+      "tags": ["landing-page", "markup", "static-site"],
+      "complexity": "moderate",
+      "languageNotes": "Single-file HTML with embedded CSS and inline vanilla JavaScript for optional Play Store click analytics via gtag."
+    },
+    {
+      "id": "file:landing/privacy.html",
+      "type": "file",
+      "name": "privacy.html",
+      "filePath": "landing/privacy.html",
+      "summary": "Standalone HTML privacy policy page covering data collection, offline storage, usage, sharing, security, user rights, children, policy changes, and contact.",
+      "tags": ["privacy-policy", "documentation", "markup"],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:landing/README.md",
+      "target": "file:landing/index.html",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:landing/README.md",
+      "target": "file:landing/privacy.html",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:landing/index.html",
+      "target": "file:landing/privacy.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "projectRoot": "/home/tovi/Projects/buku_tamu_qr",
+  "batchFiles": [
+    {"path": "AGENTS.md", "language": "markdown", "sizeLines": 221, "fileCategory": "docs"},
+    {"path": "AUDIT_FLUTTER.md", "language": "markdown", "sizeLines": 248, "fileCategory": "docs"},
+    {"path": "BLOG_DRAFT.md", "language": "markdown", "sizeLines": 214, "fileCategory": "docs"},
+    {"path": "COMPLETED_SUMMARY.md", "language": "markdown", "sizeLines": 38, "fileCategory": "docs"},
+    {"path": "LAUNCH_ISSUES.md", "language": "markdown", "sizeLines": 206, "fileCategory": "docs"},
+    {"path": "README.md", "language": "markdown", "sizeLines": 343, "fileCategory": "docs"},
+    {"path": "SPEC_FEATURE.md", "language": "markdown", "sizeLines": 74, "fileCategory": "docs"},
+    {"path": "TASK3_REPORT.md", "language": "markdown", "sizeLines": 17, "fileCategory": "docs"},
+    {"path": "analysis_options.yaml", "language": "yaml", "sizeLines": 27, "fileCategory": "config"},
+    {"path": "concepts_brief.md", "language": "markdown", "sizeLines": 139, "fileCategory": "docs"},
+    {"path": "feature_suggestions.md", "language": "markdown", "sizeLines": 92, "fileCategory": "docs"},
+    {"path": "pubspec.yaml", "language": "yaml", "sizeLines": 59, "fileCategory": "config"}
+  ],
+  "batchImportData": {
+    "AGENTS.md": [],
+    "AUDIT_FLUTTER.md": [],
+    "BLOG_DRAFT.md": [],
+    "COMPLETED_SUMMARY.md": [],
+    "LAUNCH_ISSUES.md": [],
+    "README.md": [],
+    "SPEC_FEATURE.md": [],
+    "TASK3_REPORT.md": [],
+    "analysis_options.yaml": [],
+    "concepts_brief.md": [],
+    "feature_suggestions.md": [],
+    "pubspec.yaml": []
+  }
+}

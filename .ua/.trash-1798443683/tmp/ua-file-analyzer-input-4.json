@@ -1,0 +1,17 @@
+{
+  "projectRoot": "/home/tovi/Projects/buku_tamu_qr",
+  "batchFiles": [
+    {"path": "docs/2026-12-28-template-portrait-badge-design.md", "language": "markdown", "sizeLines": 118, "fileCategory": "docs"},
+    {"path": "docs/2026-12-28-template-portrait-badge.md", "language": "markdown", "sizeLines": 364, "fileCategory": "docs"},
+    {"path": "docs/cerita-update-blog.md", "language": "markdown", "sizeLines": 86, "fileCategory": "docs"},
+    {"path": "docs/dependency_upgrade_plan.md", "language": "markdown", "sizeLines": 41, "fileCategory": "docs"},
+    {"path": "docs/design_template_portrait.md", "language": "markdown", "sizeLines": 85, "fileCategory": "docs"}
+  ],
+  "batchImportData": {
+    "docs/2026-12-28-template-portrait-badge-design.md": [],
+    "docs/2026-12-28-template-portrait-badge.md": [],
+    "docs/cerita-update-blog.md": [],
+    "docs/dependency_upgrade_plan.md": [],
+    "docs/design_template_portrait.md": []
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "nodes": [
+    {"id":"file:lib/core/utils/qr_crypto.dart","type":"file","label":"qr_crypto.dart","path":"lib/core/utils/qr_crypto.dart","language":"dart","sizeLines":30,"summary":"Offline QR payload encryption helpers for the Hadir guest check-in app.","tags":["crypto","encryption","offline","qr-payload"],"complexity":"moderate"},
+    {"id":"class:lib/core/utils/qr_crypto.dart:QrCrypto","type":"class","label":"QrCrypto","path":"lib/core/utils/qr_crypto.dart","name":"QrCrypto","summary":"Static AES encryption and decryption utilities for QR payloads.","tags":["crypto","encryption","aes"],"complexity":"moderate"},
+    {"id":"function:lib/core/utils/qr_crypto.dart:encrypt","type":"function","label":"encrypt","path":"lib/core/utils/qr_crypto.dart","name":"encrypt","summary":"Encrypts a plaintext string into a ciphertext for QR payloads.","tags":["encryption","exported"],"complexity":"simple","exported":true},
+    {"id":"function:lib/core/utils/qr_crypto.dart:decrypt","type":"function","label":"decrypt","path":"lib/core/utils/qr_crypto.dart","name":"decrypt","summary":"Decrypts a QR payload ciphertext back to plaintext.","tags":["decryption","exported"],"complexity":"simple","exported":true},
+
+    {"id":"file:lib/core/utils/qr_layout.dart","type":"file","label":"qr_layout.dart","path":"lib/core/utils/qr_layout.dart","language":"dart","sizeLines":74,"summary":"Canvas drawing and picture utilities for rendering QR codes on badges.","tags":["qr","canvas","drawing"],"complexity":"moderate"},
+    {"id":"function:lib/core/utils/qr_layout.dart:drawQrOnCanvas","type":"function","label":"drawQrOnCanvas","path":"lib/core/utils/qr_layout.dart","name":"drawQrOnCanvas","summary":"Draws a QR code onto a Flutter canvas at a given size.","tags":["qr","canvas","exported"],"complexity":"simple","exported":true},
+    {"id":"function:lib/core/utils/qr_layout.dart:qrToPicture","type":"function","label":"qrToPicture","path":"lib/core/utils/qr_layout.dart","name":"qrToPicture","summary":"Renders a QR code to a picture for PDF and badge export.","tags":["qr","picture","exported"],"complexity":"simple","exported":true},
+
+    {"id":"file:lib/core/utils/qr_pdf_exporter.dart","type":"file","label":"qr_pdf_exporter.dart","path":"lib/core/utils/qr_pdf_exporter.dart","language":"dart","sizeLines":205,"summary":"Builds PDF badge sheets from QR payloads for thermal printing.","tags":["pdf","exporter","badge"],"complexity":"complex"},
+    {"id":"function:lib/core/utils/qr_pdf_exporter.dart:buildQrPdf","type":"function","label":"buildQrPdf","path":"lib/core/utils/qr_pdf_exporter.dart","name":"buildQrPdf","summary":"Exports guest QR badges into a multi-page PDF document.","tags":["pdf","export","badge","exported"],"complexity":"complex","exported":true},
+
+    {"id":"file:lib/core/utils/stats_pdf_exporter.dart","type":"file","label":"stats_pdf_exporter.dart","path":"lib/core/utils/stats_pdf_exporter.dart","language":"dart","sizeLines":78,"summary":"Generates final check-in statistics report PDFs.","tags":["pdf","report","stats"],"complexity":"complex"},
+    {"id":"function:lib/core/utils/stats_pdf_exporter.dart:buildFinalReportPdf","type":"function","label":"buildFinalReportPdf","path":"lib/core/utils/stats_pdf_exporter.dart","name":"buildFinalReportPdf","summary":"Renders the end-of-event check-in summary report as PDF.","tags":["pdf","report","exported"],"complexity":"complex","exported":true},
+
+    {"id":"file:lib/core/utils/sync_protocol.dart","type":"file","label":"sync_protocol.dart","path":"lib/core/utils/sync_protocol.dart","language":"dart","sizeLines":120,"summary":"Encodes, decodes, encrypts, and decrypts sync payloads and pairing QR codes.","tags":["sync","crypto","qr","encoding"],"complexity":"complex"},
+    {"id":"class:lib/core/utils/sync_protocol.dart:PairingInfo","type":"class","label":"PairingInfo","path":"lib/core/utils/sync_protocol.dart","name":"PairingInfo","summary":"Holds pairing data (device id and secret) exchanged via QR code.","tags":["pairing","model"],"complexity":"simple"},
+    {"id":"function:lib/core/utils/sync_protocol.dart:encodeSyncPayload","type":"function","label":"encodeSyncPayload","path":"lib/core/utils/sync_protocol.dart","name":"encodeSyncPayload","summary":"Serializes a sync payload into its wire format.","tags":["sync","encoding","exported"],"complexity":"simple","exported":true},
+    {"id":"function:lib/core/utils/sync_protocol.dart:decodeSyncPayload","type":"function","label":"decodeSyncPayload","path":"lib/core/utils/sync_protocol.dart","name":"decodeSyncPayload","summary":"Parses a sync payload from its wire format.","tags":["sync","decoding","exported"],"complexity":"simple","exported":true},
+    {"id":"function:lib/core/utils/sync_protocol.dart:encodePairingQr","type":"function","label":"encodePairingQr","path":"lib/core/utils/sync_protocol.dart","name":"encodePairingQr","summary":"Encodes pairing information into a QR payload string.","tags":["qr","pairing","encoding","exported"],"complexity":"simple","exported":true},
+    {"id":"function:lib/core/utils/sync_protocol.dart:decodePairingQr","type":"function","label":"decodePairingQr","path":"lib/core/utils/sync_protocol.dart","name":"decodePairingQr","summary":"Decodes pairing information from a QR payload string.","tags":["qr","pairing","decoding","exported"],"complexity":"simple","exported":true},
+    {"id":"function:lib/core/utils/sync_protocol.dart:encryptSyncPayload","type":"function","label":"encryptSyncPayload","path":"lib/core/utils/sync_protocol.dart","name":"encryptSyncPayload","summary":"Encrypts a sync payload for transport.","tags":["sync","encryption","exported"],"complexity":"simple","exported":true},
+    {"id":"function:lib/core/utils/sync_protocol.dart:decryptSyncPayload","type":"function","label":"decryptSyncPayload","path":"lib/core/utils/sync_protocol.dart","name":"decryptSyncPayload","summary":"Decrypts a transport-encrypted sync payload.","tags":["sync","decryption","exported"],"complexity":"simple","exported":true},
+    {"id":"function:lib/core/utils/sync_protocol.dart:encodeEncryptedSyncPayload","type":"function","label":"encodeEncryptedSyncPayload","path":"lib/core/utils/sync_protocol.dart","name":"encodeEncryptedSyncPayload","summary":"Serializes and encrypts a sync payload in one step.","tags":["sync","encryption","exported"],"complexity":"simple","exported":true},
+    {"id":"function:lib/core/utils/sync_protocol.dart:decodeEncryptedSyncPayload","type":"function","label":"decodeEncryptedSyncPayload","path":"lib/core/utils/sync_protocol.dart","name":"decodeEncryptedSyncPayload","summary":"Decrypts and deserializes an encrypted sync payload.","tags":["sync","decryption","exported"],"complexity":"simple","exported":true},
+
+    {"id":"file:lib/data/database/app_database.dart","type":"file","label":"app_database.dart","path":"lib/data/database/app_database.dart","language":"dart","sizeLines":90,"summary":"Drift SQLite database definition with Guests and AppSettings tables and migrations.","tags":["database","drift","sqlite","migration"],"complexity":"complex"},
+    {"id":"class:lib/data/database/app_database.dart:Guests","type":"class","label":"Guests","path":"lib/data/database/app_database.dart","name":"Guests","summary":"Drift table definition for guest records with QR payload, name, and check-in fields.","tags":["database","table","guests"],"complexity":"simple"},
+    {"id":"class:lib/data/database/app_database.dart:AppSettings","type":"class","label":"AppSettings","path":"lib/data/database/app_database.dart","name":"AppSettings","summary":"Drift table for key/value app settings with key as primary key.","tags":["database","table","settings"],"complexity":"simple"},
+    {"id":"class:lib/data/database/app_database.dart:AppDatabase","type":"class","label":"AppDatabase","path":"lib/data/database/app_database.dart","name":"AppDatabase","summary":"Drift database schema version 6 with onCreate and onUpgrade migration strategy.","tags":["database","migration","schema"],"complexity":"moderate"},
+
+    {"id":"file:lib/data/database/app_database.g.dart","type":"file","label":"app_database.g.dart","path":"lib/data/database/app_database.g.dart","language":"dart","sizeLines":710,"summary":"Generated Drift database code: tables, companions, filters, orderings, annotations, and table managers.","tags":["database","generated","drift"],"complexity":"complex"},
+    {"id":"class:lib/data/database/app_database.g.dart:$GuestsTable","type":"class","label":"$GuestsTable","path":"lib/data/database/app_database.g.dart","name":"$GuestsTable","summary":"Generated Drift table implementation for the Guests table.","tags":["database","generated","table"],"complexity":"simple"},
+    {"id":"class:lib/data/database/app_database.g.dart:Guest","type":"class","label":"Guest","path":"lib/data/database/app_database.g.dart","name":"Guest","summary":"Generated data class for a guest row.","tags":["database","generated","model"],"complexity":"simple"},
+    {"id":"class:lib/data/database/app_database.g.dart:GuestsCompanion","type":"class","label":"GuestsCompanion","path":"lib/data/database/app_database.g.dart","name":"GuestsCompanion","summary":"Generated companion class for inserting and updating guest rows.","tags":["database","generated","companion"],"complexity":"simple"},
+    {"id":"class:lib/data/database/app_database.g.dart:$AppSettingsTable","type":"class","label":"$AppSettingsTable","path":"lib/data/database/app_database.g.dart","name":"$AppSettingsTable","summary":"Generated Drift table implementation for the AppSettings table.","tags":["database","generated","table"],"complexity":"simple"},
+    {"id":"class:lib/data/database/app_database.g.dart:AppSetting","type":"class","label":"AppSetting","path":"lib/data/database/app_database.g.dart","name":"AppSetting","summary":"Generated data class for an app settings row.","tags":["database","generated","model"],"complexity":"simple"},
+    {"id":"class:lib/data/database/app_database.g.dart:AppSettingsCompanion","type":"class","label":"AppSettingsCompanion","path":"lib/data/database/app_database.g.dart","name":"AppSettingsCompanion","summary":"Generated companion class for inserting and updating settings rows.","tags":["database","generated","companion"],"complexity":"simple"},
+    {"id":"class:lib/data/database/app_database.g.dart:_$AppDatabase","type":"class","label":"_$AppDatabase","path":"lib/data/database/app_database.g.dart","name":"_$AppDatabase","summary":"Generated base database class implementing the AppDatabase schema.","tags":["database","generated","base"],"complexity":"moderate"},
+    {"id":"class:lib/data/database/app_database.g.dart:$$GuestsTableFilterComposer","type":"class","label":"$$GuestsTableFilterComposer","path":"lib/data/database/app_database.g.dart","name":"$$GuestsTableFilterComposer","summary":"Generated filter composer for Guests table queries.","tags":["database","generated","filter"],"complexity":"simple"},
+    {"id":"class:lib/data/database/app_database.g.dart:$$GuestsTableOrderingComposer","type":"class","label":"$$GuestsTableOrderingComposer","path":"lib/data/database/app_database.g.dart","name":"$$GuestsTableOrderingComposer","summary":"Generated ordering composer for Guests table queries.","tags":["database","generated","ordering"],"complexity":"simple"},
+    {"id":"class:lib/data/database/app_database.g.dart:$$GuestsTableAnnotationComposer","type":"class","label":"$$GuestsTableAnnotationComposer","path":"lib/data/database/app_database.g.dart","name":"$$GuestsTableAnnotationComposer","summary":"Generated annotation composer for Guests table queries.","tags":["database","generated","annotation"],"complexity":"simple"},
+    {"id":"class:lib/data/database/app_database.g.dart:$$GuestsTableTableManager","type":"class","label":"$$GuestsTableTableManager","path":"lib/data/database/app_database.g.dart","name":"$$GuestsTableTableManager","summary":"Generated table manager for Guests table operations.","tags":["database","generated","manager"],"complexity":"simple"},
+    {"id":"class:lib/data/database/app_database.g.dart:$$AppSettingsTableFilterComposer","type":"class","label":"$$AppSettingsTableFilterComposer","path":"lib/data/database/app_database.g.dart","name":"$$AppSettingsTableFilterComposer","summary":"Generated filter composer for AppSettings table queries.","tags":["database","generated","filter"],"complexity":"simple"},
+    {"id":"class:lib/data/database/app_database.g.dart:$$AppSettingsTableOrderingComposer","type":"class","label":"$$AppSettingsTableOrderingComposer","path":"lib/data/database/app_database.g.dart","name":"$$AppSettingsTableOrderingComposer","summary":"Generated ordering composer for AppSettings table queries.","tags":["database","generated","ordering"],"complexity":"simple"},
+    {"id":"class:lib/data/database/app_database.g.dart:$$AppSettingsTableAnnotationComposer","type":"class","label":"$$AppSettingsTableAnnotationComposer","path":"lib/data/database/app_database.g.dart","name":"$$AppSettingsTableAnnotationComposer","summary":"Generated annotation composer for AppSettings table queries.","tags":["database","generated","annotation"],"complexity":"simple"},
+    {"id":"class:lib/data/database/app_database.g.dart:$$AppSettingsTableTableManager","type":"class","label":"$$AppSettingsTableTableManager","path":"lib/data/database/app_database.g.dart","name":"$$AppSettingsTableTableManager","summary":"Generated table manager for AppSettings table operations.","tags":["database","generated","manager"],"complexity":"simple"},
+    {"id":"class:lib/data/database/app_database.g.dart:$AppDatabaseManager","type":"class","label":"$AppDatabaseManager","path":"lib/data/database/app_database.g.dart","name":"$AppDatabaseManager","summary":"Generated database manager for AppDatabase.","tags":["database","generated","manager"],"complexity":"simple"},
+
+    {"id":"file:lib/data/repositories/guest_repository.dart","type":"file","label":"guest_repository.dart","path":"lib/data/repositories/guest_repository.dart","language":"dart","sizeLines":731,"summary":"Repository handling guest check-ins, merges, CSV imports, exports, and settings persistence.","tags":["repository","guests","persistence"],"complexity":"complex"},
+    {"id":"file:lib/domain/models/guest.dart","type":"file","label":"guest.dart","path":"lib/domain/models/guest.dart","language":"dart","sizeLines":133,"summary":"GuestModel domain model mapping between drift rows and UI state.","tags":["model","guest","domain"],"complexity":"simple"},
+    {"id":"class:lib/domain/models/guest.dart:GuestModel","type":"class","label":"GuestModel","path":"lib/domain/models/guest.dart","name":"GuestModel","summary":"Domain model for a guest, converts to and from drift Guest rows.","tags":["model","guest"],"complexity":"simple"},
+
+    {"id":"file:lib/domain/models/qr_payload.dart","type":"file","label":"qr_payload.dart","path":"lib/domain/models/qr_payload.dart","language":"dart","sizeLines":169,"summary":"Domain model parsing encrypted or plain JSON QR payloads.","tags":["model","qr-payload","crypto"],"complexity":"moderate"},
+    {"id":"class:lib/domain/models/qr_payload.dart:QrPayload","type":"class","label":"QrPayload","path":"lib/domain/models/qr_payload.dart","name":"QrPayload","summary":"Parses a QR payload string, auto-detecting encrypted or plain JSON format.","tags":["model","qr-payload","parsing"],"complexity":"moderate"},
+
+    {"id":"file:lib/main.dart","type":"file","label":"main.dart","path":"lib/main.dart","language":"dart","sizeLines":45,"summary":"Application entry point initializing PDF rendering, localization, and the router.","tags":["entry-point","initialization"],"complexity":"simple"},
+    {"id":"class:lib/main.dart:MyApp","type":"class","label":"MyApp","path":"lib/main.dart","name":"MyApp","summary":"Root Flutter widget configuring theme, router, and ProviderScope.","tags":["widget","root","app"],"complexity":"simple"},
+    {"id":"function:lib/main.dart:main","type":"function","label":"main","path":"lib/main.dart","name":"main","summary":"Initializes bindings, pdfrx, date formatting, and runs the app.","tags":["entry-point","exported"],"complexity":"simple","exported":true},
+
+    {"id":"file:lib/presentation/screens/badge_designer_screen.dart","type":"file","label":"badge_designer_screen.dart","path":"lib/presentation/screens/badge_designer_screen.dart","language":"dart","sizeLines":316,"summary":"Screen to design badge layout with live preview and print or export actions.","tags":["screen","badge","design"],"complexity":"complex"},
+    {"id":"class:lib/presentation/screens/badge_designer_screen.dart:BadgeDesignerScreen","type":"class","label":"BadgeDesignerScreen","path":"lib/presentation/screens/badge_designer_screen.dart","name":"BadgeDesignerScreen","summary":"ConsumerStatefulWidget hosting the badge designer UI.","tags":["screen","widget"],"complexity":"simple"},
+    {"id":"class:lib/presentation/screens/badge_designer_screen.dart:_BadgeDesignerScreenState","type":"class","label":"_BadgeDesignerScreenState","path":"lib/presentation/screens/badge_designer_screen.dart","name":"_BadgeDesignerScreenState","summary":"State managing badge config, logo bytes, printing, and export progress.","tags":["screen","state"],"complexity":"complex"},
+
+    {"id":"file:lib/presentation/screens/checkin_screen.dart","type":"file","label":"checkin_screen.dart","path":"lib/presentation/screens/checkin_screen.dart","language":"dart","sizeLines":381,"summary":"Fast check-in screen where scanning a QR marks a guest present.","tags":["screen","checkin","scanner"],"complexity":"complex"},
+    {"id":"class:lib/presentation/screens/checkin_screen.dart:CheckinScreen","type":"class","label":"CheckinScreen","path":"lib/presentation/screens/checkin_screen.dart","name":"CheckinScreen","summary":"Stateful widget managing camera scanner, permissions, and check-in results.","tags":["screen","scanner"],"complexity":"complex"},
+    {"id":"class:lib/presentation/screens/checkin_screen.dart:_CheckinScreenState","type":"class","label":"_CheckinScreenState","path":"lib/presentation/screens/checkin_screen.dart","name":"_CheckinScreenState","summary":"State handling scanner lifecycle, last sync settings, and auto-continue timer.","tags":["screen","state"],"complexity":"complex"}
+  ],
+  "edges": [
+    {"source":"file:lib/core/utils/qr_crypto.dart","target":"class:lib/core/utils/qr_crypto.dart:QrCrypto","type":"contains","weight":1.0},
+    {"source":"file:lib/core/utils/qr_crypto.dart","target":"function:lib/core/utils/qr_crypto.dart:encrypt","type":"contains","weight":1.0},
+    {"source":"file:lib/core/utils/qr_crypto.dart","target":"function:lib/core/utils/qr_crypto.dart:decrypt","type":"contains","weight":1.0},
+    {"source":"function:lib/core/utils/qr_crypto.dart:encrypt","target":"file:lib/core/utils/qr_crypto.dart","type":"exports","weight":0.8},
+    {"source":"function:lib/core/utils/qr_crypto.dart:decrypt","target":"file:lib/core/utils/qr_crypto.dart","type":"exports","weight":0.8},
+
+    {"source":"file:lib/core/utils/qr_layout.dart","target":"function:lib/core/utils/qr_layout.dart:drawQrOnCanvas","type":"contains","weight":1.0},
+    {"source":"file:lib/core/utils/qr_layout.dart","target":"function:lib/core/utils/qr_layout.dart:qrToPicture","type":"contains","weight":1.0},
+    {"source":"function:lib/core/utils/qr_layout.dart:drawQrOnCanvas","target":"file:lib/core/utils/qr_layout.dart","type":"exports","weight":0.8},
+    {"source":"function:lib/core/utils/qr_layout.dart:qrToPicture","target":"file:lib/core/utils/qr_layout.dart","type":"exports","weight":0.8},
+
+    {"source":"file:lib/core/utils/qr_pdf_exporter.dart","target":"function:lib/core/utils/qr_pdf_exporter.dart:buildQrPdf","type":"contains","weight":1.0},
+    {"source":"function:lib/core/utils/qr_pdf_exporter.dart:buildQrPdf","target":"file:lib/core/utils/qr_pdf_exporter.dart","type":"exports","weight":0.8},
+
+    {"source":"file:lib/core/utils/stats_pdf_exporter.dart","target":"function:lib/core/utils/stats_pdf_exporter.dart:buildFinalReportPdf","type":"contains","weight":1.0},
+    {"source":"function:lib/core/utils/stats_pdf_exporter.dart:buildFinalReportPdf","target":"file:lib/core/utils/stats_pdf_exporter.dart","type":"exports","weight":0.8},
+
+    {"source":"file:lib/core/utils/sync_protocol.dart","target":"class:lib/core/utils/sync_protocol.dart:PairingInfo","type":"contains","weight":1.0},
+    {"source":"file:lib/core/utils/sync_protocol.dart","target":"function:lib/core/utils/sync_protocol.dart:encodeSyncPayload","type":"contains","weight":1.0},
+    {"source":"file:lib/core/utils/sync_protocol.dart","target":"function:lib/core/utils/sync_protocol.dart:decodeSyncPayload","type":"contains","weight":1.0},
+    {"source":"file:lib/core/utils/sync_protocol.dart","target":"function:lib/core/utils/sync_protocol.dart:encodePairingQr","type":"contains","weight":1.0},
+    {"source":"file:lib/core/utils/sync_protocol.dart","target":"function:lib/core/utils/sync_protocol.dart:decodePairingQr","type":"contains","weight":1.0},
+    {"source":"file:lib/core/utils/sync_protocol.dart","target":"function:lib/core/utils/sync_protocol.dart:encryptSyncPayload","type":"contains","weight":1.0},
+    {"source":"file:lib/core/utils/sync_protocol.dart","target":"function:lib/core/utils/sync_protocol.dart:decryptSyncPayload","type":"contains","weight":1.0},
+    {"source":"file:lib/core/utils/sync_protocol.dart","target":"function:lib/core/utils/sync_protocol.dart:encodeEncryptedSyncPayload","type":"contains","weight":1.0},
+    {"source":"file:lib/core/utils/sync_protocol.dart","target":"function:lib/core/utils/sync_protocol.dart:decodeEncryptedSyncPayload","type":"contains","weight":1.0},
+    {"source":"function:lib/core/utils/sync_protocol.dart:encodeSyncPayload","target":"file:lib/core/utils/sync_protocol.dart","type":"exports","weight":0.8},
+    {"source":"function:lib/core/utils/sync_protocol.dart:decodeSyncPayload","target":"file:lib/core/utils/sync_protocol.dart","type":"exports","weight":0.8},
+    {"source":"function:lib/core/utils/sync_protocol.dart:encodePairingQr","target":"file:lib/core/utils/sync_protocol.dart","type":"exports","weight":0.8},
+    {"source":"function:lib/core/utils/sync_protocol.dart:decodePairingQr","target":"file:lib/core/utils/sync_protocol.dart","type":"exports","weight":0.8},
+    {"source":"function:lib/core/utils/sync_protocol.dart:encryptSyncPayload","target":"file:lib/core/utils/sync_protocol.dart","type":"exports","weight":0.8},
+    {"source":"function:lib/core/utils/sync_protocol.dart:decryptSyncPayload","target":"file:lib/core/utils/sync_protocol.dart","type":"exports","weight":0.8},
+    {"source":"function:lib/core/utils/sync_protocol.dart:encodeEncryptedSyncPayload","target":"file:lib/core/utils/sync_protocol.dart","type":"exports","weight":0.8},
+    {"source":"function:lib/core/utils/sync_protocol.dart:decodeEncryptedSyncPayload","target":"file:lib/core/utils/sync_protocol.dart","type":"exports","weight":0.8},
+
+    {"source":"file:lib/data/database/app_database.dart","target":"class:lib/data/database/app_database.dart:Guests","type":"contains","weight":1.0},
+    {"source":"file:lib/data/database/app_database.dart","target":"class:lib/data/database/app_database.dart:AppSettings","type":"contains","weight":1.0},
+    {"source":"file:lib/data/database/app_database.dart","target":"class:lib/data/database/app_database.dart:AppDatabase","type":"contains","weight":1.0},
+
+    {"source":"file:lib/data/database/app_database.g.dart","target":"class:lib/data/database/app_database.g.dart:$GuestsTable","type":"contains","weight":1.0},
+    {"source":"file:lib/data/database/app_database.g.dart","target":"class:lib/data/database/app_database.g.dart:Guest","type":"contains","weight":1.0},
+    {"source":"file:lib/data/database/app_database.g.dart","target":"class:lib/data/database/app_database.g.dart:GuestsCompanion","type":"contains","weight":1.0},
+    {"source":"file:lib/data/database/app_database.g.dart","target":"class:lib/data/database/app_database.g.dart:$AppSettingsTable","type":"contains","weight":1.0},
+    {"source":"file:lib/data/database/app_database.g.dart","target":"class:lib/data/database/app_database.g.dart:AppSetting","type":"contains","weight":1.0},
+    {"source":"file:lib/data/database/app_database.g.dart","target":"class:lib/data/database/app_database.g.dart:AppSettingsCompanion","type":"contains","weight":1.0},
+    {"source":"file:lib/data/database/app_database.g.dart","target":"class:lib/data/database/app_database.g.dart:_$AppDatabase","type":"contains","weight":1.0},
+    {"source":"file:lib/data/database/app_database.g.dart","target":"class:lib/data/database/app_database.g.dart:$$GuestsTableFilterComposer","type":"contains","weight":1.0},
+    {"source":"file:lib/data/database/app_database.g.dart","target":"class:lib/data/database/app_database.g.dart:$$GuestsTableOrderingComposer","type":"contains","weight":1.0},
+    {"source":"file:lib/data/database/app_database.g.dart","target":"class:lib/data/database/app_database.g.dart:$$GuestsTableAnnotationComposer","type":"contains","weight":1.0},
+    {"source":"file:lib/data/database/app_database.g.dart","target":"class:lib/data/database/app_database.g.dart:$$GuestsTableTableManager","type":"contains","weight":1.0},
+    {"source":"file:lib/data/database/app_database.g.dart","target":"class:lib/data/database/app_database.g.dart:$$AppSettingsTableFilterComposer","type":"contains","weight":1.0},
+    {"source":"file:lib/data/database/app_database.g.dart","target":"class:lib/data/database/app_database.g.dart:$$AppSettingsTableOrderingComposer","type":"contains","weight":1.0},
+    {"source":"file:lib/data/database/app_database.g.dart","target":"class:lib/data/database/app_database.g.dart:$$AppSettingsTableAnnotationComposer","type":"contains","weight":1.0},
+    {"source":"file:lib/data/database/app_database.g.dart","target":"class:lib/data/database/app_database.g.dart:$$AppSettingsTableTableManager","type":"contains","weight":1.0},
+    {"source":"file:lib/data/database/app_database.g.dart","target":"class:lib/data/database/app_database.g.dart:$AppDatabaseManager","type":"contains","weight":1.0},
+
+    {"source":"file:lib/domain/models/guest.dart","target":"class:lib/domain/models/guest.dart:GuestModel","type":"contains","weight":1.0},
+
+    {"source":"file:lib/domain/models/qr_payload.dart","target":"class:lib/domain/models/qr_payload.dart:QrPayload","type":"contains","weight":1.0},
+
+    {"source":"file:lib/main.dart","target":"class:lib/main.dart:MyApp","type":"contains","weight":1.0},
+    {"source":"file:lib/main.dart","target":"function:lib/main.dart:main","type":"contains","weight":1.0},
+    {"source":"function:lib/main.dart:main","target":"file:lib/main.dart","type":"exports","weight":0.8},
+
+    {"source":"file:lib/presentation/screens/badge_designer_screen.dart","target":"class:lib/presentation/screens/badge_designer_screen.dart:BadgeDesignerScreen","type":"contains","weight":1.0},
+    {"source":"file:lib/presentation/screens/badge_designer_screen.dart","target":"class:lib/presentation/screens/badge_designer_screen.dart:_BadgeDesignerScreenState","type":"contains","weight":1.0},
+
+    {"source":"file:lib/presentation/screens/checkin_screen.dart","target":"class:lib/presentation/screens/checkin_screen.dart:CheckinScreen","type":"contains","weight":1.0},
+    {"source":"file:lib/presentation/screens/checkin_screen.dart","target":"class:lib/presentation/screens/checkin_screen.dart:_CheckinScreenState","type":"contains","weight":1.0}
+  ]
+}

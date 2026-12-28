@@ -1,0 +1,1030 @@
+{
+  "nodes": [
+    {
+      "id": "file:lib/core/models/filter_params.dart",
+      "type": "file",
+      "name": "filter_params.dart",
+      "filePath": "lib/core/models/filter_params.dart",
+      "summary": "Guest-list filtering and pagination: search, attendance, date range, table number, sort, limit, and offset.",
+      "tags": [
+        "data-model",
+        "pagination",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:lib/core/models/filter_params.dart:SortField",
+      "type": "class",
+      "name": "SortField",
+      "filePath": "lib/core/models/filter_params.dart",
+      "summary": "Sort field constants: scannedAt, name, institution, table number, createdAt.",
+      "tags": [
+        "data-model"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:lib/core/models/filter_params.dart:FilterParams",
+      "type": "class",
+      "name": "FilterParams",
+      "filePath": "lib/core/models/filter_params.dart",
+      "summary": "Filter and pagination state for the guest list with copyWith, hashCode, and toString.",
+      "tags": [
+        "data-model",
+        "pagination"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:lib/core/models/filter_params.dart:copyWith",
+      "type": "function",
+      "name": "copyWith",
+      "filePath": "lib/core/models/filter_params.dart",
+      "summary": "Returns a copy with selected filter fields overridden.",
+      "tags": [
+        "data-model",
+        "pagination"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/models/filter_params.dart:hashCode",
+      "type": "function",
+      "name": "hashCode",
+      "filePath": "lib/core/models/filter_params.dart",
+      "summary": "Hash code used for FilterParams equality comparisons.",
+      "tags": [
+        "data-model"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/models/filter_params.dart:toString",
+      "type": "function",
+      "name": "toString",
+      "filePath": "lib/core/models/filter_params.dart",
+      "summary": "String representation of FilterParams.",
+      "tags": [
+        "data-model",
+        "debug"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:lib/core/utils/help_utils.dart",
+      "type": "file",
+      "name": "help_utils.dart",
+      "filePath": "lib/core/utils/help_utils.dart",
+      "summary": "Builds feedback email content carrying app version, operating system, and guest count.",
+      "tags": [
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/utils/help_utils.dart:buildFeedbackMessage",
+      "type": "function",
+      "name": "buildFeedbackMessage",
+      "filePath": "lib/core/utils/help_utils.dart",
+      "summary": "Builds a feedback message string with app version, operating system, and guest count.",
+      "tags": [
+        "utility",
+        "feedback"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:lib/core/printing/print_service.dart",
+      "type": "file",
+      "name": "print_service.dart",
+      "filePath": "lib/core/printing/print_service.dart",
+      "summary": "Orchestrates badge printing across transports: availability discovery, rendering, and failure handling.",
+      "tags": [
+        "printing",
+        "service",
+        "factory"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:lib/core/printing/print_service.dart:PrintService",
+      "type": "class",
+      "name": "PrintService",
+      "filePath": "lib/core/printing/print_service.dart",
+      "summary": "Prints badges by selecting an available transport, rendering via a builder, and translating failures into PrintFailure results.",
+      "tags": [
+        "printing",
+        "service"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:lib/core/printing/print_service.dart:PrintService",
+      "type": "function",
+      "name": "PrintService",
+      "filePath": "lib/core/printing/print_service.dart",
+      "summary": "Constructs PrintService with transports, badge byte builder, and clock.",
+      "tags": [
+        "printing",
+        "service"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/printing/print_service.dart:availablePrinters",
+      "type": "function",
+      "name": "availablePrinters",
+      "filePath": "lib/core/printing/print_service.dart",
+      "summary": "Returns the union of available printers across all transports.",
+      "tags": [
+        "printing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/printing/print_service.dart:printBadge",
+      "type": "function",
+      "name": "printBadge",
+      "filePath": "lib/core/printing/print_service.dart",
+      "summary": "Renders and prints a badge to the selected device, returning success or PrintFailure.",
+      "tags": [
+        "printing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:lib/core/printing/printer_settings.dart",
+      "type": "file",
+      "name": "printer_settings.dart",
+      "filePath": "lib/core/printing/printer_settings.dart",
+      "summary": "Parses and encodes printer device selection and paper width settings to and from JSON preferences.",
+      "tags": [
+        "serialization",
+        "config",
+        "printing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/printing/printer_settings.dart:parsePrinterDevice",
+      "type": "function",
+      "name": "parsePrinterDevice",
+      "filePath": "lib/core/printing/printer_settings.dart",
+      "summary": "Parses printer device JSON into a PrinterDevice, returning null on corrupt input.",
+      "tags": [
+        "serialization",
+        "printing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/printing/printer_settings.dart:encodePrinterDevice",
+      "type": "function",
+      "name": "encodePrinterDevice",
+      "filePath": "lib/core/printing/printer_settings.dart",
+      "summary": "Encodes a PrinterDevice into JSON preferences.",
+      "tags": [
+        "serialization",
+        "printing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/printing/printer_settings.dart:parsePaperWidth",
+      "type": "function",
+      "name": "parsePaperWidth",
+      "filePath": "lib/core/printing/printer_settings.dart",
+      "summary": "Parses a paper width string, defaulting to 58 millimeters.",
+      "tags": [
+        "serialization",
+        "printing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:lib/core/printing/printer_transport.dart",
+      "type": "file",
+      "name": "printer_transport.dart",
+      "filePath": "lib/core/printing/printer_transport.dart",
+      "summary": "Printer domain model: printer kinds, device descriptors, and print failure reasons.",
+      "tags": [
+        "data-model",
+        "printing",
+        "type-definition"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:lib/core/printing/printer_transport.dart:PrinterKind",
+      "type": "class",
+      "name": "PrinterKind",
+      "filePath": "lib/core/printing/printer_transport.dart",
+      "summary": "Printer kind constants: bluetooth and builtin.",
+      "tags": [
+        "data-model",
+        "printing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:lib/core/printing/printer_transport.dart:PrinterDevice",
+      "type": "class",
+      "name": "PrinterDevice",
+      "filePath": "lib/core/printing/printer_transport.dart",
+      "summary": "Printer descriptor holding id, name, and kind with a toString override.",
+      "tags": [
+        "data-model",
+        "printing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:lib/core/printing/printer_transport.dart:PrintFailureReason",
+      "type": "class",
+      "name": "PrintFailureReason",
+      "filePath": "lib/core/printing/printer_transport.dart",
+      "summary": "Print failure reason constants covering permission, connection, write, render, and paper errors.",
+      "tags": [
+        "data-model",
+        "printing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/printing/printer_transport.dart:toString",
+      "type": "function",
+      "name": "toString",
+      "filePath": "lib/core/printing/printer_transport.dart",
+      "summary": "Human-readable device description.",
+      "tags": [
+        "data-model",
+        "printing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:lib/core/providers.dart",
+      "type": "file",
+      "name": "providers.dart",
+      "filePath": "lib/core/providers.dart",
+      "summary": "Riverpod provider definitions plus pin-protected guest-list invalidation state.",
+      "tags": [
+        "state-management",
+        "service",
+        "security"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:lib/core/providers.dart:PinNotifier",
+      "type": "class",
+      "name": "PinNotifier",
+      "filePath": "lib/core/providers.dart",
+      "summary": "Pin-protected notifier that initializes, verifies, and changes the guest-list access PIN.",
+      "tags": [
+        "service",
+        "security"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/providers.dart:PinNotifier",
+      "type": "function",
+      "name": "PinNotifier",
+      "filePath": "lib/core/providers.dart",
+      "summary": "Constructs the notifier and loads the stored PIN.",
+      "tags": [
+        "security",
+        "service"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/providers.dart:invalidateGuestLists",
+      "type": "function",
+      "name": "invalidateGuestLists",
+      "filePath": "lib/core/providers.dart",
+      "summary": "Invalidates all guest-list providers so lists refresh on next read.",
+      "tags": [
+        "state-management"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/providers.dart:changePin",
+      "type": "function",
+      "name": "changePin",
+      "filePath": "lib/core/providers.dart",
+      "summary": "Changes the stored PIN after validating the current PIN and confirmation.",
+      "tags": [
+        "security"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:lib/core/services/sync_service.dart",
+      "type": "file",
+      "name": "sync_service.dart",
+      "filePath": "lib/core/services/sync_service.dart",
+      "summary": "Local Wi-Fi sync service: hosts a sync server, pairs peers via QR code, and exchanges guest data.",
+      "tags": [
+        "service",
+        "networking",
+        "sync"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:lib/core/services/sync_service.dart:SyncException",
+      "type": "class",
+      "name": "SyncException",
+      "filePath": "lib/core/services/sync_service.dart",
+      "summary": "Exception thrown by the sync service, carrying an error message.",
+      "tags": [
+        "service",
+        "networking"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:lib/core/services/sync_service.dart:SyncHostSession",
+      "type": "class",
+      "name": "SyncHostSession",
+      "filePath": "lib/core/services/sync_service.dart",
+      "summary": "Host session state: QR payload, peer IPs, port, results, and stop future.",
+      "tags": [
+        "service",
+        "networking"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:lib/core/services/sync_service.dart:_HostState",
+      "type": "class",
+      "name": "_HostState",
+      "filePath": "lib/core/services/sync_service.dart",
+      "summary": "Internal host state: server socket, results, token, and stop future.",
+      "tags": [
+        "service",
+        "networking"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:lib/core/services/sync_service.dart:SyncService",
+      "type": "class",
+      "name": "SyncService",
+      "filePath": "lib/core/services/sync_service.dart",
+      "summary": "Starts and stops the sync host, handles peer requests, and serves guest data over HTTP.",
+      "tags": [
+        "service",
+        "networking"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:lib/core/services/sync_service.dart:SyncException.toString",
+      "type": "function",
+      "name": "SyncException.toString",
+      "filePath": "lib/core/services/sync_service.dart",
+      "summary": "SyncException message accessor.",
+      "tags": [
+        "service",
+        "networking"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/services/sync_service.dart:SyncHostSession",
+      "type": "function",
+      "name": "SyncHostSession",
+      "filePath": "lib/core/services/sync_service.dart",
+      "summary": "Constructs a host session with QR data, peer IPs, port, results, and stop callback.",
+      "tags": [
+        "service",
+        "networking"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/services/sync_service.dart:_stopInternal",
+      "type": "function",
+      "name": "_stopInternal",
+      "filePath": "lib/core/services/sync_service.dart",
+      "summary": "Stops the host server and releases its resources.",
+      "tags": [
+        "service",
+        "networking"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/services/sync_service.dart:SyncService",
+      "type": "function",
+      "name": "SyncService",
+      "filePath": "lib/core/services/sync_service.dart",
+      "summary": "Constructs the sync service with the guest repository.",
+      "tags": [
+        "service",
+        "networking"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/services/sync_service.dart:startHost",
+      "type": "function",
+      "name": "startHost",
+      "filePath": "lib/core/services/sync_service.dart",
+      "summary": "Starts the sync host on discovered IPs and returns a pairing QR code.",
+      "tags": [
+        "service",
+        "networking"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/services/sync_service.dart:joinWithQr",
+      "type": "function",
+      "name": "joinWithQr",
+      "filePath": "lib/core/services/sync_service.dart",
+      "summary": "Joins a sync session from a scanned pairing QR code.",
+      "tags": [
+        "service",
+        "networking"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/services/sync_service.dart:stop",
+      "type": "function",
+      "name": "stop",
+      "filePath": "lib/core/services/sync_service.dart",
+      "summary": "Stops the active sync host and releases its resources.",
+      "tags": [
+        "service",
+        "networking"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/services/sync_service.dart:_sendSyncRequest",
+      "type": "function",
+      "name": "_sendSyncRequest",
+      "filePath": "lib/core/services/sync_service.dart",
+      "summary": "Sends a sync request to a peer and reads the response.",
+      "tags": [
+        "service",
+        "networking"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/services/sync_service.dart:_handleRequest",
+      "type": "function",
+      "name": "_handleRequest",
+      "filePath": "lib/core/services/sync_service.dart",
+      "summary": "Handles an incoming sync HTTP request from a peer.",
+      "tags": [
+        "service",
+        "networking"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/services/sync_service.dart:_readBody",
+      "type": "function",
+      "name": "_readBody",
+      "filePath": "lib/core/services/sync_service.dart",
+      "summary": "Reads an HTTP request body as a string.",
+      "tags": [
+        "service",
+        "networking"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/services/sync_service.dart:_sendJson",
+      "type": "function",
+      "name": "_sendJson",
+      "filePath": "lib/core/services/sync_service.dart",
+      "summary": "Sends a JSON response on an HTTP response object.",
+      "tags": [
+        "service",
+        "networking"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/services/sync_service.dart:_discoverIps",
+      "type": "function",
+      "name": "_discoverIps",
+      "filePath": "lib/core/services/sync_service.dart",
+      "summary": "Discovers local network addresses for sync host advertisement.",
+      "tags": [
+        "service",
+        "networking"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:lib/core/models/filter_params.dart",
+      "target": "class:lib/core/models/filter_params.dart:SortField",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/models/filter_params.dart",
+      "target": "class:lib/core/models/filter_params.dart:SortField",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/models/filter_params.dart",
+      "target": "class:lib/core/models/filter_params.dart:FilterParams",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/models/filter_params.dart",
+      "target": "class:lib/core/models/filter_params.dart:FilterParams",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/models/filter_params.dart",
+      "target": "function:lib/core/models/filter_params.dart:copyWith",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/models/filter_params.dart",
+      "target": "function:lib/core/models/filter_params.dart:copyWith",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/models/filter_params.dart",
+      "target": "function:lib/core/models/filter_params.dart:hashCode",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/models/filter_params.dart",
+      "target": "function:lib/core/models/filter_params.dart:hashCode",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/models/filter_params.dart",
+      "target": "function:lib/core/models/filter_params.dart:toString",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/models/filter_params.dart",
+      "target": "function:lib/core/models/filter_params.dart:toString",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:lib/core/models/filter_params.dart:copyWith",
+      "target": "class:lib/core/models/filter_params.dart:FilterParams",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/utils/help_utils.dart",
+      "target": "function:lib/core/utils/help_utils.dart:buildFeedbackMessage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/utils/help_utils.dart",
+      "target": "function:lib/core/utils/help_utils.dart:buildFeedbackMessage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/printing/print_service.dart",
+      "target": "class:lib/core/printing/print_service.dart:PrintService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/printing/print_service.dart",
+      "target": "class:lib/core/printing/print_service.dart:PrintService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/printing/print_service.dart",
+      "target": "function:lib/core/printing/print_service.dart:PrintService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/printing/print_service.dart",
+      "target": "function:lib/core/printing/print_service.dart:PrintService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/printing/print_service.dart",
+      "target": "function:lib/core/printing/print_service.dart:availablePrinters",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/printing/print_service.dart",
+      "target": "function:lib/core/printing/print_service.dart:availablePrinters",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/printing/print_service.dart",
+      "target": "function:lib/core/printing/print_service.dart:printBadge",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/printing/print_service.dart",
+      "target": "function:lib/core/printing/print_service.dart:printBadge",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/printing/printer_settings.dart",
+      "target": "function:lib/core/printing/printer_settings.dart:parsePrinterDevice",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/printing/printer_settings.dart",
+      "target": "function:lib/core/printing/printer_settings.dart:parsePrinterDevice",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/printing/printer_settings.dart",
+      "target": "function:lib/core/printing/printer_settings.dart:encodePrinterDevice",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/printing/printer_settings.dart",
+      "target": "function:lib/core/printing/printer_settings.dart:encodePrinterDevice",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/printing/printer_settings.dart",
+      "target": "function:lib/core/printing/printer_settings.dart:parsePaperWidth",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/printing/printer_settings.dart",
+      "target": "function:lib/core/printing/printer_settings.dart:parsePaperWidth",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:lib/core/printing/printer_settings.dart:parsePrinterDevice",
+      "target": "class:lib/core/printing/printer_transport.dart:PrinterDevice",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/printing/printer_transport.dart",
+      "target": "class:lib/core/printing/printer_transport.dart:PrinterKind",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/printing/printer_transport.dart",
+      "target": "class:lib/core/printing/printer_transport.dart:PrinterKind",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/printing/printer_transport.dart",
+      "target": "class:lib/core/printing/printer_transport.dart:PrinterDevice",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/printing/printer_transport.dart",
+      "target": "class:lib/core/printing/printer_transport.dart:PrinterDevice",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/printing/printer_transport.dart",
+      "target": "class:lib/core/printing/printer_transport.dart:PrintFailureReason",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/printing/printer_transport.dart",
+      "target": "class:lib/core/printing/printer_transport.dart:PrintFailureReason",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/printing/printer_transport.dart",
+      "target": "function:lib/core/printing/printer_transport.dart:toString",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/printing/printer_transport.dart",
+      "target": "function:lib/core/printing/printer_transport.dart:toString",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/providers.dart",
+      "target": "class:lib/core/providers.dart:PinNotifier",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/providers.dart",
+      "target": "class:lib/core/providers.dart:PinNotifier",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/providers.dart",
+      "target": "function:lib/core/providers.dart:PinNotifier",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/providers.dart",
+      "target": "function:lib/core/providers.dart:PinNotifier",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/providers.dart",
+      "target": "function:lib/core/providers.dart:invalidateGuestLists",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/providers.dart",
+      "target": "function:lib/core/providers.dart:invalidateGuestLists",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/providers.dart",
+      "target": "function:lib/core/providers.dart:changePin",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/providers.dart",
+      "target": "function:lib/core/providers.dart:changePin",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/services/sync_service.dart",
+      "target": "class:lib/core/services/sync_service.dart:SyncException",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/services/sync_service.dart",
+      "target": "class:lib/core/services/sync_service.dart:SyncException",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/services/sync_service.dart",
+      "target": "class:lib/core/services/sync_service.dart:SyncHostSession",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/services/sync_service.dart",
+      "target": "class:lib/core/services/sync_service.dart:SyncHostSession",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/services/sync_service.dart",
+      "target": "class:lib/core/services/sync_service.dart:_HostState",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/services/sync_service.dart",
+      "target": "class:lib/core/services/sync_service.dart:SyncService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/services/sync_service.dart",
+      "target": "class:lib/core/services/sync_service.dart:SyncService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/services/sync_service.dart",
+      "target": "function:lib/core/services/sync_service.dart:SyncException.toString",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/services/sync_service.dart",
+      "target": "function:lib/core/services/sync_service.dart:SyncException.toString",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/services/sync_service.dart",
+      "target": "function:lib/core/services/sync_service.dart:SyncHostSession",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/services/sync_service.dart",
+      "target": "function:lib/core/services/sync_service.dart:SyncHostSession",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/services/sync_service.dart",
+      "target": "function:lib/core/services/sync_service.dart:_stopInternal",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/services/sync_service.dart",
+      "target": "function:lib/core/services/sync_service.dart:SyncService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/services/sync_service.dart",
+      "target": "function:lib/core/services/sync_service.dart:SyncService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/services/sync_service.dart",
+      "target": "function:lib/core/services/sync_service.dart:startHost",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/services/sync_service.dart",
+      "target": "function:lib/core/services/sync_service.dart:startHost",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/services/sync_service.dart",
+      "target": "function:lib/core/services/sync_service.dart:joinWithQr",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/services/sync_service.dart",
+      "target": "function:lib/core/services/sync_service.dart:joinWithQr",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/services/sync_service.dart",
+      "target": "function:lib/core/services/sync_service.dart:stop",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/services/sync_service.dart",
+      "target": "function:lib/core/services/sync_service.dart:stop",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/services/sync_service.dart",
+      "target": "function:lib/core/services/sync_service.dart:_sendSyncRequest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/services/sync_service.dart",
+      "target": "function:lib/core/services/sync_service.dart:_handleRequest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/services/sync_service.dart",
+      "target": "function:lib/core/services/sync_service.dart:_readBody",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/services/sync_service.dart",
+      "target": "function:lib/core/services/sync_service.dart:_sendJson",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/services/sync_service.dart",
+      "target": "function:lib/core/services/sync_service.dart:_discoverIps",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:lib/core/services/sync_service.dart:startHost",
+      "target": "class:lib/core/services/sync_service.dart:SyncException",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:lib/core/services/sync_service.dart:startHost",
+      "target": "function:lib/core/services/sync_service.dart:stop",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

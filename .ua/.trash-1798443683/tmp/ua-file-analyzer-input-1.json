@@ -1,0 +1,11 @@
+{
+  "projectRoot": "/home/tovi/Projects/buku_tamu_qr",
+  "batchFiles": [
+    {"path": ".github/workflows/deploy-pages.yml", "language": "yaml", "sizeLines": 39, "fileCategory": "infra"},
+    {"path": ".github/workflows/release.yml", "language": "yaml", "sizeLines": 55, "fileCategory": "infra"}
+  ],
+  "batchImportData": {
+    ".github/workflows/deploy-pages.yml": [],
+    ".github/workflows/release.yml": []
+  }
+}

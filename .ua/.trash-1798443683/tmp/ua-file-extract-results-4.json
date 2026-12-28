@@ -1,0 +1,309 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 5,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 5,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 5
+    }
+  },
+  "results": [
+    {
+      "path": "docs/2026-12-28-template-portrait-badge-design.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 118,
+      "nonEmptyLines": 85,
+      "sections": [
+        {
+          "heading": "Desain: Template Portrait Badge Preset",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Tujuan",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Template Referensi",
+          "level": 2,
+          "line": 21
+        },
+        {
+          "heading": "Analisis Visual",
+          "level": 3,
+          "line": 27
+        },
+        {
+          "heading": "Peta Posisi Elemen (template → badge 54×90mm)",
+          "level": 3,
+          "line": 36
+        },
+        {
+          "heading": "Detail Warna",
+          "level": 3,
+          "line": 49
+        },
+        {
+          "heading": "Keputusan Desain",
+          "level": 2,
+          "line": 55
+        },
+        {
+          "heading": "Model Data (perubahan wajib)",
+          "level": 2,
+          "line": 69
+        },
+        {
+          "heading": "Enum Baru: `BadgeBackgroundPreset.template_portrait`",
+          "level": 3,
+          "line": 71
+        },
+        {
+          "heading": "Aset Tambahan",
+          "level": 3,
+          "line": 93
+        },
+        {
+          "heading": "Alur Implementasi",
+          "level": 2,
+          "line": 103
+        },
+        {
+          "heading": "Self-Review",
+          "level": 2,
+          "line": 112
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 12
+      }
+    },
+    {
+      "path": "docs/2026-12-28-template-portrait-badge.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 364,
+      "nonEmptyLines": 271,
+      "sections": [
+        {
+          "heading": "Template Portrait Badge Preset — Implementation Plan",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Task 1: Tambah enum preset & aset background",
+          "level": 3,
+          "line": 15
+        },
+        {
+          "heading": "Task 2: Tambah preset \"Template Portrait\" ke registry `BadgePreset`",
+          "level": 3,
+          "line": 125
+        },
+        {
+          "heading": "Task 3: Dukungan orientasi potret di `BadgeLayout`",
+          "level": 3,
+          "line": 210
+        },
+        {
+          "heading": "Task 4: Verifikasi end-to-end",
+          "level": 3,
+          "line": 292
+        },
+        {
+          "heading": "Self-Review",
+          "level": 2,
+          "line": 352
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 6
+      }
+    },
+    {
+      "path": "docs/cerita-update-blog.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 86,
+      "nonEmptyLines": 50,
+      "sections": [
+        {
+          "heading": "Kartu Tamu Makin Rapi, Acara Makin Tenang",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Metadata Blog",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Awalnya: hal kecil yang sering bikin repot",
+          "level": 2,
+          "line": 18
+        },
+        {
+          "heading": "Kartu tamu, kini bisa diatur seperti menata kartu nama",
+          "level": 2,
+          "line": 26
+        },
+        {
+          "heading": "Kode QR yang lebih ramah saat dipindai",
+          "level": 2,
+          "line": 36
+        },
+        {
+          "heading": "Daftar tamu panjang jadi lebih nyaman diikuti",
+          "level": 2,
+          "line": 44
+        },
+        {
+          "heading": "Data lebih aman, bantuan lebih dekat",
+          "level": 2,
+          "line": 52
+        },
+        {
+          "heading": "Penutup: update kecil, rasa tenang yang besar",
+          "level": 2,
+          "line": 60
+        },
+        {
+          "heading": "Bonus: Draf Promosi Media Sosial",
+          "level": 2,
+          "line": 70
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 9
+      }
+    },
+    {
+      "path": "docs/dependency_upgrade_plan.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 42,
+      "nonEmptyLines": 33,
+      "sections": [
+        {
+          "heading": "Dependency Upgrade Plan — Hadir (buku_tamu_qr)",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Direct dependencies to upgrade",
+          "level": 2,
+          "line": 5
+        },
+        {
+          "heading": "Procedure (per batch, verify after each)",
+          "level": 2,
+          "line": 21
+        },
+        {
+          "heading": "Not in scope (YAGNI)",
+          "level": 2,
+          "line": 31
+        },
+        {
+          "heading": "CI gate (Batch 4)",
+          "level": 2,
+          "line": 36
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "docs/design_template_portrait.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 85,
+      "nonEmptyLines": 61,
+      "sections": [
+        {
+          "heading": "Design Document: Template Portrait Preset",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "1. Overview",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "2. Template Analysis",
+          "level": 2,
+          "line": 9
+        },
+        {
+          "heading": "3. Badge Specifications",
+          "level": 2,
+          "line": 29
+        },
+        {
+          "heading": "4. Element Positioning (from template)",
+          "level": 2,
+          "line": 40
+        },
+        {
+          "heading": "QR Code Positioning",
+          "level": 3,
+          "line": 52
+        },
+        {
+          "heading": "Margins",
+          "level": 3,
+          "line": 58
+        },
+        {
+          "heading": "Text Alignment",
+          "level": 3,
+          "line": 65
+        },
+        {
+          "heading": "5. Comparison with Existing Presets",
+          "level": 2,
+          "line": 70
+        },
+        {
+          "heading": "6. Usage",
+          "level": 2,
+          "line": 81
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 10
+      }
+    }
+  ]
+}

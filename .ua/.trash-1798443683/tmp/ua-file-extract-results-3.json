@@ -1,0 +1,1136 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 12,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 12,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 12
+    }
+  },
+  "results": [
+    {
+      "path": "AGENTS.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 221,
+      "nonEmptyLines": 185,
+      "sections": [
+        {
+          "heading": "AGENTS.md — Hadir (Registrasi Tamu, Flutter Android)",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Ringkasan Proyek & Tech Stack",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Arsitektur & Struktur Direktori",
+          "level": 2,
+          "line": 9
+        },
+        {
+          "heading": "Perintah Build, Run, & Test",
+          "level": 2,
+          "line": 78
+        },
+        {
+          "heading": "Konvensi & Aturan Penulisan Kode",
+          "level": 2,
+          "line": 100
+        },
+        {
+          "heading": "Umum",
+          "level": 3,
+          "line": 102
+        },
+        {
+          "heading": "Database (Drift)",
+          "level": 3,
+          "line": 111
+        },
+        {
+          "heading": "Repository",
+          "level": 3,
+          "line": 119
+        },
+        {
+          "heading": "State Management (Riverpod)",
+          "level": 3,
+          "line": 129
+        },
+        {
+          "heading": "Routing (go_router)",
+          "level": 3,
+          "line": 135
+        },
+        {
+          "heading": "QR & Enkripsi",
+          "level": 3,
+          "line": 143
+        },
+        {
+          "heading": "Camera Lifecycle (Scan, Kiosk, Check-in & Sync Join)",
+          "level": 3,
+          "line": 149
+        },
+        {
+          "heading": "Form Validation",
+          "level": 3,
+          "line": 156
+        },
+        {
+          "heading": "Auto-Refresh Pattern",
+          "level": 3,
+          "line": 161
+        },
+        {
+          "heading": "CSV & PDF Export",
+          "level": 3,
+          "line": 166
+        },
+        {
+          "heading": "Menu Alat (tools)",
+          "level": 3,
+          "line": 173
+        },
+        {
+          "heading": "Check-in Cepat & Sinkronisasi P2P",
+          "level": 3,
+          "line": 180
+        },
+        {
+          "heading": "Backup / Restore",
+          "level": 3,
+          "line": 188
+        },
+        {
+          "heading": "PIN",
+          "level": 3,
+          "line": 193
+        },
+        {
+          "heading": "Error Handling",
+          "level": 3,
+          "line": 197
+        },
+        {
+          "heading": "Alur Kerja (Forge Anything)",
+          "level": 3,
+          "line": 202
+        },
+        {
+          "heading": "Hal yang Dihindari",
+          "level": 3,
+          "line": 210
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 22
+      }
+    },
+    {
+      "path": "AUDIT_FLUTTER.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 249,
+      "nonEmptyLines": 201,
+      "sections": [
+        {
+          "heading": "AUDIT_FLUTTER.md — Laporan Audit Proyek Flutter (Buku Tamu QR)",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "1. Ringkasan Eksekutif",
+          "level": 2,
+          "line": 10
+        },
+        {
+          "heading": "Distribusi Temuan (audit 2026-12-12)",
+          "level": 3,
+          "line": 24
+        },
+        {
+          "heading": "2. Temuan Kritis (Prioritas 1)",
+          "level": 2,
+          "line": 33
+        },
+        {
+          "heading": "P1-1: AES-256 Key DefaultValue — FIXED (Batch 1)",
+          "level": 3,
+          "line": 35
+        },
+        {
+          "heading": "3. Temuan Sedang (Prioritas 2)",
+          "level": 2,
+          "line": 42
+        },
+        {
+          "heading": "P2-1: God Widgets — Screen Classes Masih Besar",
+          "level": 3,
+          "line": 44
+        },
+        {
+          "heading": "P2-2: StatsProvider Memicu Recalculate Setiap Guest Berubah",
+          "level": 3,
+          "line": 59
+        },
+        {
+          "heading": "P2-3: ImportScreen `_saveAll` Tangkap Exception Secara Global",
+          "level": 3,
+          "line": 65
+        },
+        {
+          "heading": "P2-4: HomeScreen `_onRefresh` Menggunakan Invalidation Manual (Pola Lama)",
+          "level": 3,
+          "line": 80
+        },
+        {
+          "heading": "P2-5: Tanpa Dependency Freshness Check di CI",
+          "level": 3,
+          "line": 91
+        },
+        {
+          "heading": "4. Temuan Rendah (Prioritas 3)",
+          "level": 2,
+          "line": 98
+        },
+        {
+          "heading": "P3-1: UI Strings Hardcoded (Parsial — Fixed)",
+          "level": 3,
+          "line": 100
+        },
+        {
+          "heading": "P3-2: Magic Numbers Duplikasi di Badge Layout — FIXED",
+          "level": 3,
+          "line": 105
+        },
+        {
+          "heading": "P3-3: Missing `const` Constructors — FIXED",
+          "level": 3,
+          "line": 109
+        },
+        {
+          "heading": "P3-4: GuestTile Checkbox `onChanged` — FIXED",
+          "level": 3,
+          "line": 114
+        },
+        {
+          "heading": "P3-5: `analysis_options.yaml` Sudah Strict",
+          "level": 3,
+          "line": 119
+        },
+        {
+          "heading": "P3-6: Kunci Enkripsi Sudah Divalidasi Panjang",
+          "level": 3,
+          "line": 123
+        },
+        {
+          "heading": "5. Status Temuan dari Audit Sebelumnya (2026-12-05)",
+          "level": 2,
+          "line": 130
+        },
+        {
+          "heading": "6. Rencana Eksekusi Bertahap (Actionable Checklist)",
+          "level": 2,
+          "line": 157
+        },
+        {
+          "heading": "Batch 1: Security Fix (P1) — **DONE (Batch 1 selesai)**",
+          "level": 3,
+          "line": 161
+        },
+        {
+          "heading": "Batch 2: Architecture & State (P2) — **DONE (Batch 2 selesai)**",
+          "level": 3,
+          "line": 165
+        },
+        {
+          "heading": "Batch 3: Clean Code & Modernization (P3) — **DONE (Batch 3 selesai)**",
+          "level": 3,
+          "line": 175
+        },
+        {
+          "heading": "Batch 4: Dependency & CI Hardening — **DONE**",
+          "level": 3,
+          "line": 183
+        },
+        {
+          "heading": "Batch 5: Testing Baru untuk Kode Diekstrak — **DONE (Batch 5 selesai)**",
+          "level": 3,
+          "line": 195
+        },
+        {
+          "heading": "7. Verifikasi Pasca-Audit",
+          "level": 2,
+          "line": 206
+        },
+        {
+          "heading": "8. Next Steps — User Decision Required",
+          "level": 2,
+          "line": 218
+        },
+        {
+          "heading": "9. Temuan Sesi 2026-12-15 (Verifikasi Ulang)",
+          "level": 2,
+          "line": 227
+        },
+        {
+          "heading": "P2-6: Kunci test 31 byte → 8 test gagal — FIXED",
+          "level": 3,
+          "line": 231
+        },
+        {
+          "heading": "P2-7: Dua file test tidak ter-format di HEAD — FIXED",
+          "level": 3,
+          "line": 237
+        },
+        {
+          "heading": "P3-7: Skrip ad-hoc `tool/` mengotori analyze — FIXED",
+          "level": 3,
+          "line": 242
+        },
+        {
+          "heading": "Deduplikasi tambahan",
+          "level": 3,
+          "line": 246
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 32
+      }
+    },
+    {
+      "path": "BLOG_DRAFT.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 215,
+      "nonEmptyLines": 145,
+      "sections": [
+        {
+          "heading": "BLOG_DRAFT.md",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Metadata Blog",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "3 Opsi Judul",
+          "level": 2,
+          "line": 11
+        },
+        {
+          "heading": "Sudut Pandang Cerita",
+          "level": 2,
+          "line": 19
+        },
+        {
+          "heading": "Draf Artikel",
+          "level": 2,
+          "line": 25
+        },
+        {
+          "heading": "Hook",
+          "level": 3,
+          "line": 27
+        },
+        {
+          "heading": "1. Masalah yang Mau Saya Pecahkan",
+          "level": 3,
+          "line": 37
+        },
+        {
+          "heading": "2. Bagaimana Saya Bikinnya",
+          "level": 3,
+          "line": 50
+        },
+        {
+          "heading": "Alur Data Utama",
+          "level": 4,
+          "line": 54
+        },
+        {
+          "heading": "Model Domain: QrPayload",
+          "level": 4,
+          "line": 62
+        },
+        {
+          "heading": "Enkripsi Payload QR (AES-256-CBC)",
+          "level": 4,
+          "line": 91
+        },
+        {
+          "heading": "Database: Drift + SQLite",
+          "level": 4,
+          "line": 118
+        },
+        {
+          "heading": "Repository: Deteksi Duplakat via Upsert",
+          "level": 4,
+          "line": 140
+        },
+        {
+          "heading": "State Management: Riverpod",
+          "level": 4,
+          "line": 152
+        },
+        {
+          "heading": "Navigasi: GoRouter",
+          "level": 4,
+          "line": 164
+        },
+        {
+          "heading": "Ekspor: CSV dan PDF QR",
+          "level": 4,
+          "line": 168
+        },
+        {
+          "heading": "3. Beberapa Pelajaran Sambil Ngoding",
+          "level": 3,
+          "line": 174
+        },
+        {
+          "heading": "4. Kesimpulan",
+          "level": 3,
+          "line": 188
+        },
+        {
+          "heading": "Bonus: Draf Promosi Media Sosial",
+          "level": 2,
+          "line": 198
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 19
+      }
+    },
+    {
+      "path": "COMPLETED_SUMMARY.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 39,
+      "nonEmptyLines": 25,
+      "sections": [
+        {
+          "heading": "COMPLETED: QR Position Controls for Badge Designer",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Summary",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Files Modified",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Changes Detail",
+          "level": 2,
+          "line": 11
+        },
+        {
+          "heading": "badge_settings_column.dart (lines 189-234 removed)",
+          "level": 3,
+          "line": 13
+        },
+        {
+          "heading": "const fixes",
+          "level": 3,
+          "line": 18
+        },
+        {
+          "heading": "Verification",
+          "level": 2,
+          "line": 22
+        },
+        {
+          "heading": "Alignment Formula",
+          "level": 2,
+          "line": 31
+        },
+        {
+          "heading": "Build Artifact",
+          "level": 2,
+          "line": 37
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 9
+      }
+    },
+    {
+      "path": "LAUNCH_ISSUES.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 207,
+      "nonEmptyLines": 166,
+      "sections": [
+        {
+          "heading": "Launch Sprint Issues — Target Jan 2-5 Launch",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Epic: Brand & Identity (Week 1: Dec 2-8)",
+          "level": 2,
+          "line": 10
+        },
+        {
+          "heading": "ISSUE-001: Verify & Reserve Brand Assets",
+          "level": 3,
+          "line": 12
+        },
+        {
+          "heading": "ISSUE-002: Design App Icon & Brand Assets",
+          "level": 3,
+          "line": 20
+        },
+        {
+          "heading": "ISSUE-003: Update App Identity",
+          "level": 3,
+          "line": 28
+        },
+        {
+          "heading": "Epic: Core Polish & Thermal Print (Week 2: Dec 9-15)",
+          "level": 2,
+          "line": 38
+        },
+        {
+          "heading": "ISSUE-004: Bluetooth Thermal Printer Integration — **implementasi selesai 2026-12-15, verifikasi hardware tertunda**",
+          "level": 3,
+          "line": 40
+        },
+        {
+          "heading": "ISSUE-005: Badge Designer Polish",
+          "level": 3,
+          "line": 52
+        },
+        {
+          "heading": "ISSUE-006: Offline Stress Test (1000+ Scans)",
+          "level": 3,
+          "line": 60
+        },
+        {
+          "heading": "Epic: Export & Reporting (Week 3: Dec 16-22)",
+          "level": 2,
+          "line": 70
+        },
+        {
+          "heading": "ISSUE-007: Per-Event PDF Report",
+          "level": 3,
+          "line": 72
+        },
+        {
+          "heading": "ISSUE-008: CSV Import/Export Enhancement",
+          "level": 3,
+          "line": 82
+        },
+        {
+          "heading": "ISSUE-009: Backup & Restore Database",
+          "level": 3,
+          "line": 90
+        },
+        {
+          "heading": "Epic: Onboarding & Store Assets (Week 4: Dec 23-29)",
+          "level": 2,
+          "line": 98
+        },
+        {
+          "heading": "ISSUE-010: First-Run Wizard (2-Minute Setup)",
+          "level": 3,
+          "line": 100
+        },
+        {
+          "heading": "ISSUE-011: Play Store Listing Assets (Indonesian + English)",
+          "level": 3,
+          "line": 109
+        },
+        {
+          "heading": "ISSUE-012: In-App Help & Feedback",
+          "level": 3,
+          "line": 119
+        },
+        {
+          "heading": "Epic: Beta & Release (Dec 30 - Jan 5)",
+          "level": 2,
+          "line": 127
+        },
+        {
+          "heading": "ISSUE-013: Closed Beta Distribution",
+          "level": 3,
+          "line": 129
+        },
+        {
+          "heading": "ISSUE-014: Production Release Build",
+          "level": 3,
+          "line": 137
+        },
+        {
+          "heading": "ISSUE-015: Launch Landing Page (`hadir.id`)",
+          "level": 3,
+          "line": 144
+        },
+        {
+          "heading": "Dependencies & Blockers",
+          "level": 2,
+          "line": 153
+        },
+        {
+          "heading": "Definition of Done (Per Issue)",
+          "level": 2,
+          "line": 175
+        },
+        {
+          "heading": "Quick Start Commands",
+          "level": 2,
+          "line": 186
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 24
+      }
+    },
+    {
+      "path": "README.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 343,
+      "nonEmptyLines": 256,
+      "sections": [
+        {
+          "heading": "Hadir — Registrasi Tamu QR",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Fitur Utama",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Prasyarat",
+          "level": 2,
+          "line": 30
+        },
+        {
+          "heading": "Instalasi",
+          "level": 2,
+          "line": 43
+        },
+        {
+          "heading": "Konfigurasi",
+          "level": 2,
+          "line": 58
+        },
+        {
+          "heading": "Menjalankan & Testing",
+          "level": 2,
+          "line": 68
+        },
+        {
+          "heading": "Build dengan Kunci Enkripsi QR",
+          "level": 2,
+          "line": 92
+        },
+        {
+          "heading": "1. Generate kunci dari sha256sum",
+          "level": 3,
+          "line": 99
+        },
+        {
+          "heading": "2. Build dengan kunci tersebut",
+          "level": 3,
+          "line": 119
+        },
+        {
+          "heading": "3. Catatan",
+          "level": 3,
+          "line": 140
+        },
+        {
+          "heading": "Alat (Lainnya → Alat)",
+          "level": 2,
+          "line": 153
+        },
+        {
+          "heading": "Konversi CSV",
+          "level": 3,
+          "line": 157
+        },
+        {
+          "heading": "Ekstraksi Gambar Kartu",
+          "level": 3,
+          "line": 166
+        },
+        {
+          "heading": "Cetak Thermal Bluetooth",
+          "level": 3,
+          "line": 175
+        },
+        {
+          "heading": "Format QR Code",
+          "level": 2,
+          "line": 180
+        },
+        {
+          "heading": "Format CSV",
+          "level": 2,
+          "line": 203
+        },
+        {
+          "heading": "Alur Penggunaan",
+          "level": 2,
+          "line": 223
+        },
+        {
+          "heading": "Struktur Direktori Utama",
+          "level": 2,
+          "line": 242
+        },
+        {
+          "heading": "Skema Database (Drift, versi 6)",
+          "level": 2,
+          "line": 276
+        },
+        {
+          "heading": "Dependencies Utama",
+          "level": 2,
+          "line": 299
+        },
+        {
+          "heading": "Info Paket Android",
+          "level": 2,
+          "line": 327
+        },
+        {
+          "heading": "Lisensi",
+          "level": 2,
+          "line": 341
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 22
+      }
+    },
+    {
+      "path": "SPEC_FEATURE.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 75,
+      "nonEmptyLines": 56,
+      "sections": [
+        {
+          "heading": "SPEC: PIN-Protected Deletion & Company Statistics Export",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Problem Statement",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Solution",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "User Stories",
+          "level": 2,
+          "line": 13
+        },
+        {
+          "heading": "Implementation Decisions",
+          "level": 2,
+          "line": 20
+        },
+        {
+          "heading": "Architecture",
+          "level": 3,
+          "line": 22
+        },
+        {
+          "heading": "Database",
+          "level": 3,
+          "line": 33
+        },
+        {
+          "heading": "Export Format",
+          "level": 3,
+          "line": 37
+        },
+        {
+          "heading": "Testing",
+          "level": 3,
+          "line": 43
+        },
+        {
+          "heading": "Out of Scope",
+          "level": 2,
+          "line": 48
+        },
+        {
+          "heading": "Acceptance Criteria",
+          "level": 2,
+          "line": 55
+        },
+        {
+          "heading": "PIN Protection",
+          "level": 3,
+          "line": 57
+        },
+        {
+          "heading": "Company Statistics",
+          "level": 3,
+          "line": 63
+        },
+        {
+          "heading": "Export",
+          "level": 3,
+          "line": 68
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 14
+      }
+    },
+    {
+      "path": "TASK3_REPORT.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 18,
+      "nonEmptyLines": 13,
+      "sections": [
+        {
+          "heading": "Task 3 Report: Filtered CSV Export gap",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Status",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Files Changed",
+          "level": 2,
+          "line": 6
+        },
+        {
+          "heading": "Checks Run",
+          "level": 2,
+          "line": 10
+        },
+        {
+          "heading": "Commit",
+          "level": 2,
+          "line": 14
+        },
+        {
+          "heading": "Concerns",
+          "level": 2,
+          "line": 17
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 6
+      }
+    },
+    {
+      "path": "analysis_options.yaml",
+      "language": "yaml",
+      "fileCategory": "config",
+      "totalLines": 27,
+      "nonEmptyLines": 25,
+      "sections": [
+        {
+          "heading": "include",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "analyzer",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "linter",
+          "level": 1,
+          "line": 15
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 3
+      }
+    },
+    {
+      "path": "concepts_brief.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 140,
+      "nonEmptyLines": 94,
+      "sections": [
+        {
+          "heading": "Concepts Brief: Badge Content Overflow Handling and QR Size Consistency",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Reviewer Status",
+          "level": 2,
+          "line": 6
+        },
+        {
+          "heading": "Overview",
+          "level": 2,
+          "line": 18
+        },
+        {
+          "heading": "Analysis",
+          "level": 2,
+          "line": 28
+        },
+        {
+          "heading": "Current Path Inconsistencies",
+          "level": 3,
+          "line": 30
+        },
+        {
+          "heading": "Root Cause",
+          "level": 3,
+          "line": 38
+        },
+        {
+          "heading": "Key Findings (7-Lens Synthesis)",
+          "level": 3,
+          "line": 48
+        },
+        {
+          "heading": "Goals vs Non-Goals",
+          "level": 2,
+          "line": 64
+        },
+        {
+          "heading": "Goals",
+          "level": 3,
+          "line": 66
+        },
+        {
+          "heading": "Non-Goals",
+          "level": 3,
+          "line": 73
+        },
+        {
+          "heading": "Alternatives Weighed",
+          "level": 2,
+          "line": 80
+        },
+        {
+          "heading": "Key Decisions & Staging",
+          "level": 2,
+          "line": 92
+        },
+        {
+          "heading": "Decision 1: Create `BadgeLayout` utility",
+          "level": 3,
+          "line": 94
+        },
+        {
+          "heading": "Decision 2: Update `renderToImage()` to use utility",
+          "level": 3,
+          "line": 105
+        },
+        {
+          "heading": "Decision 3: Update `BadgeCapture` to compute pixelRatio from DPI",
+          "level": 3,
+          "line": 112
+        },
+        {
+          "heading": "Decision 4: Update `badge_pdf_exporter.dart _buildBadgeWidget`",
+          "level": 3,
+          "line": 118
+        },
+        {
+          "heading": "Staging",
+          "level": 3,
+          "line": 124
+        },
+        {
+          "heading": "Success Metrics",
+          "level": 3,
+          "line": 134
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 18
+      }
+    },
+    {
+      "path": "feature_suggestions.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 93,
+      "nonEmptyLines": 72,
+      "sections": [
+        {
+          "heading": "Feature Suggestions — buku_tamu_qr",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Current Capabilities (Baseline)",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "🟢 Quick Wins (Low Effort, High Value)",
+          "level": 2,
+          "line": 14
+        },
+        {
+          "heading": "🟡 Medium Features (Moderate Effort, High Value)",
+          "level": 2,
+          "line": 29
+        },
+        {
+          "heading": "🔴 Major Features (High Effort, Strategic Value)",
+          "level": 2,
+          "line": 44
+        },
+        {
+          "heading": "🎯 Recommended Priority Questions",
+          "level": 2,
+          "line": 56
+        },
+        {
+          "heading": "📋 Next Steps",
+          "level": 2,
+          "line": 88
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 7
+      }
+    },
+    {
+      "path": "pubspec.yaml",
+      "language": "yaml",
+      "fileCategory": "config",
+      "totalLines": 59,
+      "nonEmptyLines": 54,
+      "sections": [
+        {
+          "heading": "name",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "description",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "publish_to",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "version",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "environment",
+          "level": 1,
+          "line": 6
+        },
+        {
+          "heading": "dependencies",
+          "level": 1,
+          "line": 9
+        },
+        {
+          "heading": "dev_dependencies",
+          "level": 1,
+          "line": 39
+        },
+        {
+          "heading": "flutter_launcher_icons",
+          "level": 1,
+          "line": 49
+        },
+        {
+          "heading": "flutter",
+          "level": 1,
+          "line": 56
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 9
+      }
+    }
+  ]
+}

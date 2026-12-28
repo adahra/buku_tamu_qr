@@ -1,0 +1,2246 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 12,
+  "filesSkipped": [
+    ".metadata",
+    "android/app/proguard-rules.pro",
+    "android/app/src/debug/AndroidManifest.xml",
+    "android/app/src/main/AndroidManifest.xml",
+    "android/app/src/main/res/drawable-v21/launch_background.xml",
+    "android/app/src/main/res/drawable/launch_background.xml",
+    "android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+    "android/app/src/main/res/values-night/styles.xml",
+    "android/app/src/main/res/values/colors.xml",
+    "android/app/src/main/res/values/styles.xml",
+    "android/app/src/profile/AndroidManifest.xml",
+    "android/gradle.properties",
+    "android/gradle/wrapper/gradle-wrapper.properties"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 12,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 9,
+      "failed": 0,
+      "skipped": 3
+    }
+  },
+  "results": [
+    {
+      "path": ".agents/mcp.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 5,
+      "nonEmptyLines": 5,
+      "sections": [
+        {
+          "heading": "mcpServers",
+          "level": 1,
+          "line": 2
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    },
+    {
+      "path": ".config/dart_skills/skills_config.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 17,
+      "nonEmptyLines": 17,
+      "sections": [
+        {
+          "heading": "version",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "installations",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "suggestedRepos",
+          "level": 1,
+          "line": 13
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 3
+      }
+    },
+    {
+      "path": ".omp/mcp.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 10,
+      "nonEmptyLines": 10,
+      "sections": [
+        {
+          "heading": "mcpServers",
+          "level": 1,
+          "line": 2
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    },
+    {
+      "path": "android/app/build.gradle.kts",
+      "language": "kotlin",
+      "fileCategory": "code",
+      "totalLines": 77,
+      "nonEmptyLines": 68,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "android/app/src/main/kotlin/id/hadir/app/MainActivity.kt",
+      "language": "kotlin",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 3,
+      "classes": [
+        {
+          "name": "MainActivity",
+          "startLine": 5,
+          "endLine": 5,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "MainActivity",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "android/build.gradle.kts",
+      "language": "kotlin",
+      "fileCategory": "code",
+      "totalLines": 24,
+      "nonEmptyLines": 21,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "android/settings.gradle.kts",
+      "language": "kotlin",
+      "fileCategory": "code",
+      "totalLines": 26,
+      "nonEmptyLines": 22,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "integration_test/app_bootstrap.dart",
+      "language": "dart",
+      "fileCategory": "code",
+      "totalLines": 26,
+      "nonEmptyLines": 24,
+      "functions": [
+        {
+          "name": "pumpTestApp",
+          "startLine": 12,
+          "endLine": 15,
+          "params": [
+            "tester",
+            "overrides"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "pumpTestApp",
+          "line": 12,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "pumpTestApp",
+          "callee": "initializeDateFormatting",
+          "lineNumber": 16
+        },
+        {
+          "caller": "pumpTestApp",
+          "callee": "forTesting",
+          "lineNumber": 17
+        },
+        {
+          "caller": "pumpTestApp",
+          "callee": "memory",
+          "lineNumber": 17
+        },
+        {
+          "caller": "pumpTestApp",
+          "callee": "pumpWidget",
+          "lineNumber": 18
+        },
+        {
+          "caller": "pumpTestApp",
+          "callee": "ProviderScope",
+          "lineNumber": 19
+        },
+        {
+          "caller": "pumpTestApp",
+          "callee": "overrideWithValue",
+          "lineNumber": 20
+        },
+        {
+          "caller": "pumpTestApp",
+          "callee": "MyApp",
+          "lineNumber": 21
+        },
+        {
+          "caller": "pumpTestApp",
+          "callee": "pumpAndSettle",
+          "lineNumber": 24
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "integration_test/data_ops_test.dart",
+      "language": "dart",
+      "fileCategory": "code",
+      "totalLines": 123,
+      "nonEmptyLines": 104,
+      "functions": [
+        {
+          "name": "main",
+          "startLine": 14,
+          "endLine": 14,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "main",
+          "line": 14,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "main",
+          "callee": "ensureInitialized",
+          "lineNumber": 15
+        },
+        {
+          "caller": "main",
+          "callee": "group",
+          "lineNumber": 17
+        },
+        {
+          "caller": "main",
+          "callee": "testWidgets",
+          "lineNumber": 18
+        },
+        {
+          "caller": "main",
+          "callee": "pumpTestApp",
+          "lineNumber": 19
+        },
+        {
+          "caller": "main",
+          "callee": "addTearDown",
+          "lineNumber": 20
+        },
+        {
+          "caller": "main",
+          "callee": "close",
+          "lineNumber": 20
+        },
+        {
+          "caller": "main",
+          "callee": "containerOf",
+          "lineNumber": 22
+        },
+        {
+          "caller": "main",
+          "callee": "element",
+          "lineNumber": 23
+        },
+        {
+          "caller": "main",
+          "callee": "byType",
+          "lineNumber": 23
+        },
+        {
+          "caller": "main",
+          "callee": "read",
+          "lineNumber": 25
+        },
+        {
+          "caller": "main",
+          "callee": "upsertFromQr",
+          "lineNumber": 26
+        },
+        {
+          "caller": "main",
+          "callee": "QrPayload",
+          "lineNumber": 27
+        },
+        {
+          "caller": "main",
+          "callee": "upsertFromQr",
+          "lineNumber": 29
+        },
+        {
+          "caller": "main",
+          "callee": "QrPayload",
+          "lineNumber": 30
+        },
+        {
+          "caller": "main",
+          "callee": "invalidate",
+          "lineNumber": 32
+        },
+        {
+          "caller": "main",
+          "callee": "invalidate",
+          "lineNumber": 33
+        },
+        {
+          "caller": "main",
+          "callee": "invalidate",
+          "lineNumber": 34
+        },
+        {
+          "caller": "main",
+          "callee": "invalidate",
+          "lineNumber": 35
+        },
+        {
+          "caller": "main",
+          "callee": "invalidate",
+          "lineNumber": 36
+        },
+        {
+          "caller": "main",
+          "callee": "tap",
+          "lineNumber": 38
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 38
+        },
+        {
+          "caller": "main",
+          "callee": "pumpAndSettle",
+          "lineNumber": 39
+        },
+        {
+          "caller": "main",
+          "callee": "expect",
+          "lineNumber": 41
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 41
+        },
+        {
+          "caller": "main",
+          "callee": "expect",
+          "lineNumber": 42
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 42
+        },
+        {
+          "caller": "main",
+          "callee": "testWidgets",
+          "lineNumber": 45
+        },
+        {
+          "caller": "main",
+          "callee": "pumpTestApp",
+          "lineNumber": 48
+        },
+        {
+          "caller": "main",
+          "callee": "addTearDown",
+          "lineNumber": 49
+        },
+        {
+          "caller": "main",
+          "callee": "close",
+          "lineNumber": 49
+        },
+        {
+          "caller": "main",
+          "callee": "containerOf",
+          "lineNumber": 51
+        },
+        {
+          "caller": "main",
+          "callee": "element",
+          "lineNumber": 52
+        },
+        {
+          "caller": "main",
+          "callee": "byType",
+          "lineNumber": 52
+        },
+        {
+          "caller": "main",
+          "callee": "read",
+          "lineNumber": 54
+        },
+        {
+          "caller": "main",
+          "callee": "read",
+          "lineNumber": 55
+        },
+        {
+          "caller": "main",
+          "callee": "upsertFromQr",
+          "lineNumber": 56
+        },
+        {
+          "caller": "main",
+          "callee": "QrPayload",
+          "lineNumber": 56
+        },
+        {
+          "caller": "main",
+          "callee": "upsertFromQr",
+          "lineNumber": 57
+        },
+        {
+          "caller": "main",
+          "callee": "QrPayload",
+          "lineNumber": 57
+        },
+        {
+          "caller": "main",
+          "callee": "getAllGuestRows",
+          "lineNumber": 59
+        },
+        {
+          "caller": "main",
+          "callee": "getAllSettingRows",
+          "lineNumber": 60
+        },
+        {
+          "caller": "main",
+          "callee": "buildBackupJson",
+          "lineNumber": 61
+        },
+        {
+          "caller": "main",
+          "callee": "expect",
+          "lineNumber": 67
+        },
+        {
+          "caller": "main",
+          "callee": "contains",
+          "lineNumber": 67
+        },
+        {
+          "caller": "main",
+          "callee": "deleteAll",
+          "lineNumber": 69
+        },
+        {
+          "caller": "main",
+          "callee": "parseBackupJson",
+          "lineNumber": 70
+        },
+        {
+          "caller": "main",
+          "callee": "restoreFromBackup",
+          "lineNumber": 71
+        },
+        {
+          "caller": "main",
+          "callee": "invalidate",
+          "lineNumber": 73
+        },
+        {
+          "caller": "main",
+          "callee": "invalidate",
+          "lineNumber": 74
+        },
+        {
+          "caller": "main",
+          "callee": "invalidate",
+          "lineNumber": 75
+        },
+        {
+          "caller": "main",
+          "callee": "invalidate",
+          "lineNumber": 76
+        },
+        {
+          "caller": "main",
+          "callee": "invalidate",
+          "lineNumber": 77
+        },
+        {
+          "caller": "main",
+          "callee": "pumpAndSettle",
+          "lineNumber": 78
+        },
+        {
+          "caller": "main",
+          "callee": "tap",
+          "lineNumber": 80
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 80
+        },
+        {
+          "caller": "main",
+          "callee": "pumpAndSettle",
+          "lineNumber": 81
+        },
+        {
+          "caller": "main",
+          "callee": "drag",
+          "lineNumber": 82
+        },
+        {
+          "caller": "main",
+          "callee": "byType",
+          "lineNumber": 82
+        },
+        {
+          "caller": "main",
+          "callee": "Offset",
+          "lineNumber": 82
+        },
+        {
+          "caller": "main",
+          "callee": "pumpAndSettle",
+          "lineNumber": 83
+        },
+        {
+          "caller": "main",
+          "callee": "expect",
+          "lineNumber": 85
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 85
+        },
+        {
+          "caller": "main",
+          "callee": "expect",
+          "lineNumber": 86
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 86
+        },
+        {
+          "caller": "main",
+          "callee": "testWidgets",
+          "lineNumber": 89
+        },
+        {
+          "caller": "main",
+          "callee": "pumpTestApp",
+          "lineNumber": 92
+        },
+        {
+          "caller": "main",
+          "callee": "addTearDown",
+          "lineNumber": 93
+        },
+        {
+          "caller": "main",
+          "callee": "close",
+          "lineNumber": 93
+        },
+        {
+          "caller": "main",
+          "callee": "containerOf",
+          "lineNumber": 95
+        },
+        {
+          "caller": "main",
+          "callee": "element",
+          "lineNumber": 96
+        },
+        {
+          "caller": "main",
+          "callee": "byType",
+          "lineNumber": 96
+        },
+        {
+          "caller": "main",
+          "callee": "read",
+          "lineNumber": 98
+        },
+        {
+          "caller": "main",
+          "callee": "upsertFromQr",
+          "lineNumber": 99
+        },
+        {
+          "caller": "main",
+          "callee": "QrPayload",
+          "lineNumber": 99
+        },
+        {
+          "caller": "main",
+          "callee": "invalidate",
+          "lineNumber": 100
+        },
+        {
+          "caller": "main",
+          "callee": "invalidate",
+          "lineNumber": 101
+        },
+        {
+          "caller": "main",
+          "callee": "invalidate",
+          "lineNumber": 102
+        },
+        {
+          "caller": "main",
+          "callee": "invalidate",
+          "lineNumber": 103
+        },
+        {
+          "caller": "main",
+          "callee": "invalidate",
+          "lineNumber": 104
+        },
+        {
+          "caller": "main",
+          "callee": "pumpAndSettle",
+          "lineNumber": 105
+        },
+        {
+          "caller": "main",
+          "callee": "tap",
+          "lineNumber": 107
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 107
+        },
+        {
+          "caller": "main",
+          "callee": "pumpAndSettle",
+          "lineNumber": 108
+        },
+        {
+          "caller": "main",
+          "callee": "tap",
+          "lineNumber": 109
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 109
+        },
+        {
+          "caller": "main",
+          "callee": "pumpAndSettle",
+          "lineNumber": 110
+        },
+        {
+          "caller": "main",
+          "callee": "expect",
+          "lineNumber": 112
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 112
+        },
+        {
+          "caller": "main",
+          "callee": "tap",
+          "lineNumber": 113
+        },
+        {
+          "caller": "main",
+          "callee": "widgetWithText",
+          "lineNumber": 114
+        },
+        {
+          "caller": "main",
+          "callee": "pumpAndSettle",
+          "lineNumber": 116
+        },
+        {
+          "caller": "main",
+          "callee": "tap",
+          "lineNumber": 118
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 118
+        },
+        {
+          "caller": "main",
+          "callee": "pumpAndSettle",
+          "lineNumber": 119
+        },
+        {
+          "caller": "main",
+          "callee": "expect",
+          "lineNumber": 120
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 120
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "integration_test/guest_management_test.dart",
+      "language": "dart",
+      "fileCategory": "code",
+      "totalLines": 153,
+      "nonEmptyLines": 130,
+      "functions": [
+        {
+          "name": "_saveGuest",
+          "startLine": 14,
+          "endLine": 22,
+          "params": [
+            "tester",
+            "router",
+            "id",
+            "nama",
+            "instansi",
+            "meja",
+            "hadir"
+          ]
+        },
+        {
+          "name": "main",
+          "startLine": 46,
+          "endLine": 46,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "main",
+          "line": 46,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "_saveGuest",
+          "callee": "push",
+          "lineNumber": 23
+        },
+        {
+          "caller": "_saveGuest",
+          "callee": "QrPayload",
+          "lineNumber": 26
+        },
+        {
+          "caller": "_saveGuest",
+          "callee": "pumpAndSettle",
+          "lineNumber": 36
+        },
+        {
+          "caller": "_saveGuest",
+          "callee": "tap",
+          "lineNumber": 38
+        },
+        {
+          "caller": "_saveGuest",
+          "callee": "byType",
+          "lineNumber": 38
+        },
+        {
+          "caller": "_saveGuest",
+          "callee": "pumpAndSettle",
+          "lineNumber": 39
+        },
+        {
+          "caller": "_saveGuest",
+          "callee": "tap",
+          "lineNumber": 40
+        },
+        {
+          "caller": "_saveGuest",
+          "callee": "text",
+          "lineNumber": 40
+        },
+        {
+          "caller": "_saveGuest",
+          "callee": "pumpAndSettle",
+          "lineNumber": 41
+        },
+        {
+          "caller": "_saveGuest",
+          "callee": "tap",
+          "lineNumber": 42
+        },
+        {
+          "caller": "_saveGuest",
+          "callee": "widgetWithText",
+          "lineNumber": 42
+        },
+        {
+          "caller": "_saveGuest",
+          "callee": "pumpAndSettle",
+          "lineNumber": 43
+        },
+        {
+          "caller": "main",
+          "callee": "ensureInitialized",
+          "lineNumber": 47
+        },
+        {
+          "caller": "main",
+          "callee": "group",
+          "lineNumber": 49
+        },
+        {
+          "caller": "main",
+          "callee": "testWidgets",
+          "lineNumber": 50
+        },
+        {
+          "caller": "main",
+          "callee": "pumpTestApp",
+          "lineNumber": 51
+        },
+        {
+          "caller": "main",
+          "callee": "addTearDown",
+          "lineNumber": 52
+        },
+        {
+          "caller": "main",
+          "callee": "close",
+          "lineNumber": 52
+        },
+        {
+          "caller": "main",
+          "callee": "of",
+          "lineNumber": 53
+        },
+        {
+          "caller": "main",
+          "callee": "element",
+          "lineNumber": 53
+        },
+        {
+          "caller": "main",
+          "callee": "byType",
+          "lineNumber": 53
+        },
+        {
+          "caller": "main",
+          "callee": "_saveGuest",
+          "lineNumber": 55
+        },
+        {
+          "caller": "main",
+          "callee": "tap",
+          "lineNumber": 65
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 65
+        },
+        {
+          "caller": "main",
+          "callee": "pumpAndSettle",
+          "lineNumber": 66
+        },
+        {
+          "caller": "main",
+          "callee": "expect",
+          "lineNumber": 68
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 68
+        },
+        {
+          "caller": "main",
+          "callee": "expect",
+          "lineNumber": 69
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 69
+        },
+        {
+          "caller": "main",
+          "callee": "expect",
+          "lineNumber": 70
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 70
+        },
+        {
+          "caller": "main",
+          "callee": "pageBack",
+          "lineNumber": 72
+        },
+        {
+          "caller": "main",
+          "callee": "pumpAndSettle",
+          "lineNumber": 73
+        },
+        {
+          "caller": "main",
+          "callee": "expect",
+          "lineNumber": 74
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 74
+        },
+        {
+          "caller": "main",
+          "callee": "testWidgets",
+          "lineNumber": 77
+        },
+        {
+          "caller": "main",
+          "callee": "pumpTestApp",
+          "lineNumber": 78
+        },
+        {
+          "caller": "main",
+          "callee": "addTearDown",
+          "lineNumber": 79
+        },
+        {
+          "caller": "main",
+          "callee": "close",
+          "lineNumber": 79
+        },
+        {
+          "caller": "main",
+          "callee": "of",
+          "lineNumber": 80
+        },
+        {
+          "caller": "main",
+          "callee": "element",
+          "lineNumber": 80
+        },
+        {
+          "caller": "main",
+          "callee": "byType",
+          "lineNumber": 80
+        },
+        {
+          "caller": "main",
+          "callee": "_saveGuest",
+          "lineNumber": 82
+        },
+        {
+          "caller": "main",
+          "callee": "expect",
+          "lineNumber": 83
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 83
+        },
+        {
+          "caller": "main",
+          "callee": "drag",
+          "lineNumber": 85
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 85
+        },
+        {
+          "caller": "main",
+          "callee": "Offset",
+          "lineNumber": 85
+        },
+        {
+          "caller": "main",
+          "callee": "pumpAndSettle",
+          "lineNumber": 86
+        },
+        {
+          "caller": "main",
+          "callee": "tap",
+          "lineNumber": 89
+        },
+        {
+          "caller": "main",
+          "callee": "widgetWithText",
+          "lineNumber": 89
+        },
+        {
+          "caller": "main",
+          "callee": "pumpAndSettle",
+          "lineNumber": 90
+        },
+        {
+          "caller": "main",
+          "callee": "tap",
+          "lineNumber": 91
+        },
+        {
+          "caller": "main",
+          "callee": "widgetWithText",
+          "lineNumber": 91
+        },
+        {
+          "caller": "main",
+          "callee": "pumpAndSettle",
+          "lineNumber": 92
+        },
+        {
+          "caller": "main",
+          "callee": "expect",
+          "lineNumber": 94
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 94
+        },
+        {
+          "caller": "main",
+          "callee": "testWidgets",
+          "lineNumber": 97
+        },
+        {
+          "caller": "main",
+          "callee": "pumpTestApp",
+          "lineNumber": 98
+        },
+        {
+          "caller": "main",
+          "callee": "addTearDown",
+          "lineNumber": 99
+        },
+        {
+          "caller": "main",
+          "callee": "close",
+          "lineNumber": 99
+        },
+        {
+          "caller": "main",
+          "callee": "of",
+          "lineNumber": 100
+        },
+        {
+          "caller": "main",
+          "callee": "element",
+          "lineNumber": 100
+        },
+        {
+          "caller": "main",
+          "callee": "byType",
+          "lineNumber": 100
+        },
+        {
+          "caller": "main",
+          "callee": "_saveGuest",
+          "lineNumber": 102
+        },
+        {
+          "caller": "main",
+          "callee": "_saveGuest",
+          "lineNumber": 103
+        },
+        {
+          "caller": "main",
+          "callee": "enterText",
+          "lineNumber": 105
+        },
+        {
+          "caller": "main",
+          "callee": "byType",
+          "lineNumber": 105
+        },
+        {
+          "caller": "main",
+          "callee": "pump",
+          "lineNumber": 106
+        },
+        {
+          "caller": "main",
+          "callee": "Duration",
+          "lineNumber": 106
+        },
+        {
+          "caller": "main",
+          "callee": "pumpAndSettle",
+          "lineNumber": 107
+        },
+        {
+          "caller": "main",
+          "callee": "expect",
+          "lineNumber": 109
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 109
+        },
+        {
+          "caller": "main",
+          "callee": "expect",
+          "lineNumber": 110
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 110
+        },
+        {
+          "caller": "main",
+          "callee": "testWidgets",
+          "lineNumber": 113
+        },
+        {
+          "caller": "main",
+          "callee": "pumpTestApp",
+          "lineNumber": 114
+        },
+        {
+          "caller": "main",
+          "callee": "addTearDown",
+          "lineNumber": 115
+        },
+        {
+          "caller": "main",
+          "callee": "close",
+          "lineNumber": 115
+        },
+        {
+          "caller": "main",
+          "callee": "containerOf",
+          "lineNumber": 117
+        },
+        {
+          "caller": "main",
+          "callee": "element",
+          "lineNumber": 118
+        },
+        {
+          "caller": "main",
+          "callee": "byType",
+          "lineNumber": 118
+        },
+        {
+          "caller": "main",
+          "callee": "read",
+          "lineNumber": 120
+        },
+        {
+          "caller": "main",
+          "callee": "upsertFromQr",
+          "lineNumber": 122
+        },
+        {
+          "caller": "main",
+          "callee": "QrPayload",
+          "lineNumber": 123
+        },
+        {
+          "caller": "main",
+          "callee": "toString",
+          "lineNumber": 123
+        },
+        {
+          "caller": "main",
+          "callee": "padLeft",
+          "lineNumber": 123
+        },
+        {
+          "caller": "main",
+          "callee": "FilterParams",
+          "lineNumber": 127
+        },
+        {
+          "caller": "main",
+          "callee": "copyWith",
+          "lineNumber": 127
+        },
+        {
+          "caller": "main",
+          "callee": "invalidate",
+          "lineNumber": 128
+        },
+        {
+          "caller": "main",
+          "callee": "filteredGuestListProvider",
+          "lineNumber": 128
+        },
+        {
+          "caller": "main",
+          "callee": "invalidate",
+          "lineNumber": 129
+        },
+        {
+          "caller": "main",
+          "callee": "filteredGuestCountProvider",
+          "lineNumber": 129
+        },
+        {
+          "caller": "main",
+          "callee": "FilterParams",
+          "lineNumber": 129
+        },
+        {
+          "caller": "main",
+          "callee": "invalidate",
+          "lineNumber": 130
+        },
+        {
+          "caller": "main",
+          "callee": "invalidate",
+          "lineNumber": 131
+        },
+        {
+          "caller": "main",
+          "callee": "invalidate",
+          "lineNumber": 132
+        },
+        {
+          "caller": "main",
+          "callee": "pumpAndSettle",
+          "lineNumber": 133
+        },
+        {
+          "caller": "main",
+          "callee": "drag",
+          "lineNumber": 135
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 135
+        },
+        {
+          "caller": "main",
+          "callee": "Offset",
+          "lineNumber": 135
+        },
+        {
+          "caller": "main",
+          "callee": "pumpAndSettle",
+          "lineNumber": 136
+        },
+        {
+          "caller": "main",
+          "callee": "expect",
+          "lineNumber": 138
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 138
+        },
+        {
+          "caller": "main",
+          "callee": "drag",
+          "lineNumber": 141
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 141
+        },
+        {
+          "caller": "main",
+          "callee": "Offset",
+          "lineNumber": 141
+        },
+        {
+          "caller": "main",
+          "callee": "pumpAndSettle",
+          "lineNumber": 142
+        },
+        {
+          "caller": "main",
+          "callee": "drag",
+          "lineNumber": 143
+        },
+        {
+          "caller": "main",
+          "callee": "byType",
+          "lineNumber": 143
+        },
+        {
+          "caller": "main",
+          "callee": "Offset",
+          "lineNumber": 143
+        },
+        {
+          "caller": "main",
+          "callee": "pumpAndSettle",
+          "lineNumber": 144
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 147
+        },
+        {
+          "caller": "main",
+          "callee": "evaluate",
+          "lineNumber": 147
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 148
+        },
+        {
+          "caller": "main",
+          "callee": "evaluate",
+          "lineNumber": 148
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 149
+        },
+        {
+          "caller": "main",
+          "callee": "evaluate",
+          "lineNumber": 149
+        },
+        {
+          "caller": "main",
+          "callee": "expect",
+          "lineNumber": 150
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "integration_test/navigation_smoke_test.dart",
+      "language": "dart",
+      "fileCategory": "code",
+      "totalLines": 69,
+      "nonEmptyLines": 55,
+      "functions": [
+        {
+          "name": "main",
+          "startLine": 10,
+          "endLine": 10,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "main",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "main",
+          "callee": "ensureInitialized",
+          "lineNumber": 11
+        },
+        {
+          "caller": "main",
+          "callee": "group",
+          "lineNumber": 13
+        },
+        {
+          "caller": "main",
+          "callee": "testWidgets",
+          "lineNumber": 14
+        },
+        {
+          "caller": "main",
+          "callee": "pumpTestApp",
+          "lineNumber": 15
+        },
+        {
+          "caller": "main",
+          "callee": "addTearDown",
+          "lineNumber": 16
+        },
+        {
+          "caller": "main",
+          "callee": "close",
+          "lineNumber": 16
+        },
+        {
+          "caller": "main",
+          "callee": "expect",
+          "lineNumber": 18
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 18
+        },
+        {
+          "caller": "main",
+          "callee": "tap",
+          "lineNumber": 20
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 20
+        },
+        {
+          "caller": "main",
+          "callee": "pumpAndSettle",
+          "lineNumber": 21
+        },
+        {
+          "caller": "main",
+          "callee": "expect",
+          "lineNumber": 22
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 22
+        },
+        {
+          "caller": "main",
+          "callee": "tap",
+          "lineNumber": 24
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 24
+        },
+        {
+          "caller": "main",
+          "callee": "pumpAndSettle",
+          "lineNumber": 25
+        },
+        {
+          "caller": "main",
+          "callee": "expect",
+          "lineNumber": 26
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 26
+        },
+        {
+          "caller": "main",
+          "callee": "tap",
+          "lineNumber": 28
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 28
+        },
+        {
+          "caller": "main",
+          "callee": "pumpAndSettle",
+          "lineNumber": 29
+        },
+        {
+          "caller": "main",
+          "callee": "expect",
+          "lineNumber": 30
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 30
+        },
+        {
+          "caller": "main",
+          "callee": "testWidgets",
+          "lineNumber": 33
+        },
+        {
+          "caller": "main",
+          "callee": "pumpTestApp",
+          "lineNumber": 36
+        },
+        {
+          "caller": "main",
+          "callee": "addTearDown",
+          "lineNumber": 37
+        },
+        {
+          "caller": "main",
+          "callee": "close",
+          "lineNumber": 37
+        },
+        {
+          "caller": "main",
+          "callee": "of",
+          "lineNumber": 38
+        },
+        {
+          "caller": "main",
+          "callee": "element",
+          "lineNumber": 38
+        },
+        {
+          "caller": "main",
+          "callee": "byType",
+          "lineNumber": 38
+        },
+        {
+          "caller": "openAndBack",
+          "callee": "push",
+          "lineNumber": 41
+        },
+        {
+          "caller": "openAndBack",
+          "callee": "pumpAndSettle",
+          "lineNumber": 42
+        },
+        {
+          "caller": "openAndBack",
+          "callee": "expect",
+          "lineNumber": 43
+        },
+        {
+          "caller": "openAndBack",
+          "callee": "pop",
+          "lineNumber": 44
+        },
+        {
+          "caller": "openAndBack",
+          "callee": "pumpAndSettle",
+          "lineNumber": 45
+        },
+        {
+          "caller": "main",
+          "callee": "openAndBack",
+          "lineNumber": 48
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 48
+        },
+        {
+          "caller": "main",
+          "callee": "openAndBack",
+          "lineNumber": 49
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 49
+        },
+        {
+          "caller": "main",
+          "callee": "openAndBack",
+          "lineNumber": 50
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 50
+        },
+        {
+          "caller": "main",
+          "callee": "openAndBack",
+          "lineNumber": 51
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 51
+        },
+        {
+          "caller": "main",
+          "callee": "openAndBack",
+          "lineNumber": 52
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 52
+        },
+        {
+          "caller": "main",
+          "callee": "openAndBack",
+          "lineNumber": 53
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 53
+        },
+        {
+          "caller": "main",
+          "callee": "testWidgets",
+          "lineNumber": 56
+        },
+        {
+          "caller": "main",
+          "callee": "pumpTestApp",
+          "lineNumber": 57
+        },
+        {
+          "caller": "main",
+          "callee": "addTearDown",
+          "lineNumber": 58
+        },
+        {
+          "caller": "main",
+          "callee": "close",
+          "lineNumber": 58
+        },
+        {
+          "caller": "main",
+          "callee": "tap",
+          "lineNumber": 60
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 60
+        },
+        {
+          "caller": "main",
+          "callee": "pumpAndSettle",
+          "lineNumber": 61
+        },
+        {
+          "caller": "main",
+          "callee": "expect",
+          "lineNumber": 63
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 63
+        },
+        {
+          "caller": "main",
+          "callee": "expect",
+          "lineNumber": 64
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 64
+        },
+        {
+          "caller": "main",
+          "callee": "expect",
+          "lineNumber": 65
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 65
+        },
+        {
+          "caller": "main",
+          "callee": "expect",
+          "lineNumber": 66
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 66
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "integration_test/registration_flow_test.dart",
+      "language": "dart",
+      "fileCategory": "code",
+      "totalLines": 130,
+      "nonEmptyLines": 108,
+      "functions": [
+        {
+          "name": "main",
+          "startLine": 11,
+          "endLine": 11,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "main",
+          "line": 11,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "main",
+          "callee": "ensureInitialized",
+          "lineNumber": 12
+        },
+        {
+          "caller": "main",
+          "callee": "group",
+          "lineNumber": 14
+        },
+        {
+          "caller": "main",
+          "callee": "testWidgets",
+          "lineNumber": 15
+        },
+        {
+          "caller": "main",
+          "callee": "pumpTestApp",
+          "lineNumber": 18
+        },
+        {
+          "caller": "main",
+          "callee": "addTearDown",
+          "lineNumber": 19
+        },
+        {
+          "caller": "main",
+          "callee": "close",
+          "lineNumber": 19
+        },
+        {
+          "caller": "main",
+          "callee": "element",
+          "lineNumber": 21
+        },
+        {
+          "caller": "main",
+          "callee": "byType",
+          "lineNumber": 21
+        },
+        {
+          "caller": "main",
+          "callee": "of",
+          "lineNumber": 22
+        },
+        {
+          "caller": "main",
+          "callee": "push",
+          "lineNumber": 22
+        },
+        {
+          "caller": "main",
+          "callee": "QrPayload",
+          "lineNumber": 25
+        },
+        {
+          "caller": "main",
+          "callee": "pumpAndSettle",
+          "lineNumber": 35
+        },
+        {
+          "caller": "main",
+          "callee": "expect",
+          "lineNumber": 37
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 37
+        },
+        {
+          "caller": "main",
+          "callee": "expect",
+          "lineNumber": 38
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 38
+        },
+        {
+          "caller": "main",
+          "callee": "tap",
+          "lineNumber": 40
+        },
+        {
+          "caller": "main",
+          "callee": "widgetWithText",
+          "lineNumber": 40
+        },
+        {
+          "caller": "main",
+          "callee": "pumpAndSettle",
+          "lineNumber": 41
+        },
+        {
+          "caller": "main",
+          "callee": "expect",
+          "lineNumber": 43
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 43
+        },
+        {
+          "caller": "main",
+          "callee": "expect",
+          "lineNumber": 44
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 44
+        },
+        {
+          "caller": "main",
+          "callee": "testWidgets",
+          "lineNumber": 47
+        },
+        {
+          "caller": "main",
+          "callee": "pumpTestApp",
+          "lineNumber": 48
+        },
+        {
+          "caller": "main",
+          "callee": "addTearDown",
+          "lineNumber": 49
+        },
+        {
+          "caller": "main",
+          "callee": "close",
+          "lineNumber": 49
+        },
+        {
+          "caller": "main",
+          "callee": "of",
+          "lineNumber": 51
+        },
+        {
+          "caller": "main",
+          "callee": "element",
+          "lineNumber": 51
+        },
+        {
+          "caller": "main",
+          "callee": "byType",
+          "lineNumber": 51
+        },
+        {
+          "caller": "main",
+          "callee": "QrPayload",
+          "lineNumber": 52
+        },
+        {
+          "caller": "main",
+          "callee": "push",
+          "lineNumber": 54
+        },
+        {
+          "caller": "main",
+          "callee": "pumpAndSettle",
+          "lineNumber": 55
+        },
+        {
+          "caller": "main",
+          "callee": "tap",
+          "lineNumber": 56
+        },
+        {
+          "caller": "main",
+          "callee": "widgetWithText",
+          "lineNumber": 56
+        },
+        {
+          "caller": "main",
+          "callee": "pumpAndSettle",
+          "lineNumber": 57
+        },
+        {
+          "caller": "main",
+          "callee": "expect",
+          "lineNumber": 58
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 58
+        },
+        {
+          "caller": "main",
+          "callee": "push",
+          "lineNumber": 60
+        },
+        {
+          "caller": "main",
+          "callee": "pumpAndSettle",
+          "lineNumber": 61
+        },
+        {
+          "caller": "main",
+          "callee": "tap",
+          "lineNumber": 62
+        },
+        {
+          "caller": "main",
+          "callee": "widgetWithText",
+          "lineNumber": 62
+        },
+        {
+          "caller": "main",
+          "callee": "pumpAndSettle",
+          "lineNumber": 63
+        },
+        {
+          "caller": "main",
+          "callee": "expect",
+          "lineNumber": 65
+        },
+        {
+          "caller": "main",
+          "callee": "textContaining",
+          "lineNumber": 65
+        },
+        {
+          "caller": "main",
+          "callee": "expect",
+          "lineNumber": 66
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 66
+        },
+        {
+          "caller": "main",
+          "callee": "testWidgets",
+          "lineNumber": 69
+        },
+        {
+          "caller": "main",
+          "callee": "pumpTestApp",
+          "lineNumber": 72
+        },
+        {
+          "caller": "main",
+          "callee": "addTearDown",
+          "lineNumber": 73
+        },
+        {
+          "caller": "main",
+          "callee": "close",
+          "lineNumber": 73
+        },
+        {
+          "caller": "main",
+          "callee": "of",
+          "lineNumber": 75
+        },
+        {
+          "caller": "main",
+          "callee": "element",
+          "lineNumber": 75
+        },
+        {
+          "caller": "main",
+          "callee": "byType",
+          "lineNumber": 75
+        },
+        {
+          "caller": "main",
+          "callee": "push",
+          "lineNumber": 76
+        },
+        {
+          "caller": "main",
+          "callee": "QrPayload",
+          "lineNumber": 79
+        },
+        {
+          "caller": "main",
+          "callee": "pumpAndSettle",
+          "lineNumber": 83
+        },
+        {
+          "caller": "main",
+          "callee": "tap",
+          "lineNumber": 86
+        },
+        {
+          "caller": "main",
+          "callee": "widgetWithText",
+          "lineNumber": 86
+        },
+        {
+          "caller": "main",
+          "callee": "pumpAndSettle",
+          "lineNumber": 87
+        },
+        {
+          "caller": "main",
+          "callee": "expect",
+          "lineNumber": 88
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 88
+        },
+        {
+          "caller": "main",
+          "callee": "byType",
+          "lineNumber": 91
+        },
+        {
+          "caller": "main",
+          "callee": "enterText",
+          "lineNumber": 92
+        },
+        {
+          "caller": "main",
+          "callee": "at",
+          "lineNumber": 92
+        },
+        {
+          "caller": "main",
+          "callee": "tap",
+          "lineNumber": 93
+        },
+        {
+          "caller": "main",
+          "callee": "widgetWithText",
+          "lineNumber": 93
+        },
+        {
+          "caller": "main",
+          "callee": "pumpAndSettle",
+          "lineNumber": 94
+        },
+        {
+          "caller": "main",
+          "callee": "expect",
+          "lineNumber": 95
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 95
+        },
+        {
+          "caller": "main",
+          "callee": "enterText",
+          "lineNumber": 98
+        },
+        {
+          "caller": "main",
+          "callee": "at",
+          "lineNumber": 98
+        },
+        {
+          "caller": "main",
+          "callee": "enterText",
+          "lineNumber": 99
+        },
+        {
+          "caller": "main",
+          "callee": "at",
+          "lineNumber": 99
+        },
+        {
+          "caller": "main",
+          "callee": "tap",
+          "lineNumber": 100
+        },
+        {
+          "caller": "main",
+          "callee": "widgetWithText",
+          "lineNumber": 100
+        },
+        {
+          "caller": "main",
+          "callee": "pumpAndSettle",
+          "lineNumber": 101
+        },
+        {
+          "caller": "main",
+          "callee": "expect",
+          "lineNumber": 102
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 103
+        },
+        {
+          "caller": "main",
+          "callee": "testWidgets",
+          "lineNumber": 108
+        },
+        {
+          "caller": "main",
+          "callee": "pumpTestApp",
+          "lineNumber": 109
+        },
+        {
+          "caller": "main",
+          "callee": "addTearDown",
+          "lineNumber": 110
+        },
+        {
+          "caller": "main",
+          "callee": "close",
+          "lineNumber": 110
+        },
+        {
+          "caller": "main",
+          "callee": "of",
+          "lineNumber": 112
+        },
+        {
+          "caller": "main",
+          "callee": "element",
+          "lineNumber": 112
+        },
+        {
+          "caller": "main",
+          "callee": "byType",
+          "lineNumber": 112
+        },
+        {
+          "caller": "main",
+          "callee": "push",
+          "lineNumber": 113
+        },
+        {
+          "caller": "main",
+          "callee": "QrPayload",
+          "lineNumber": 116
+        },
+        {
+          "caller": "main",
+          "callee": "pumpAndSettle",
+          "lineNumber": 120
+        },
+        {
+          "caller": "main",
+          "callee": "tap",
+          "lineNumber": 122
+        },
+        {
+          "caller": "main",
+          "callee": "widgetWithText",
+          "lineNumber": 122
+        },
+        {
+          "caller": "main",
+          "callee": "pumpAndSettle",
+          "lineNumber": 123
+        },
+        {
+          "caller": "main",
+          "callee": "expect",
+          "lineNumber": 125
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 125
+        },
+        {
+          "caller": "main",
+          "callee": "expect",
+          "lineNumber": 127
+        },
+        {
+          "caller": "main",
+          "callee": "text",
+          "lineNumber": 127
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    }
+  ]
+}

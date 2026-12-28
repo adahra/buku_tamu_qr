@@ -1,0 +1,53 @@
+{
+  "nodes": [
+    {
+      "id": "document:docs/2026-12-28-template-portrait-badge-design.md",
+      "type": "document",
+      "name": "2026-12-28-template-portrait-badge-design.md",
+      "filePath": "docs/2026-12-28-template-portrait-badge-design.md",
+      "summary": "Design analysis for Template Portrait Badge Preset, covering visual analysis, element positioning for 54×90mm badges, color specifications, design decisions, data model changes for BadgeBackgroundPreset enum, and implementation workflow.",
+      "tags": ["documentation", "design", "badge", "template", "badge-design"],
+      "complexity": "moderate",
+      "languageNotes": "Contains detailed element mapping from reference template to 54×90mm badge format with mm-to-DPI calculations."
+    },
+    {
+      "id": "document:docs/2026-12-28-template-portrait-badge.md",
+      "type": "document",
+      "name": "2026-12-28-template-portrait-badge.md",
+      "filePath": "docs/2026-12-28-template-portrait-badge.md",
+      "summary": "Implementation plan for Template Portrait Badge Preset with 4 tasks: adding enum preset and background assets, registering BadgePreset, supporting portrait orientation in BadgeLayout, and end-to-end verification.",
+      "tags": ["documentation", "implementation-plan", "badge", "template", "portrait"],
+      "complexity": "complex",
+      "languageNotes": "Detailed task breakdown with code snippets for BadgeLayout portrait support and BadgePreset registry."
+    },
+    {
+      "id": "document:docs/cerita-update-blog.md",
+      "type": "document",
+      "name": "cerita-update-blog.md",
+      "filePath": "docs/cerita-update-blog.md",
+      "summary": "Blog post in Indonesian covering app updates: badge customization like business cards, friendlier QR codes, improved long guest list scrolling, data security improvements, and a social media promo draft.",
+      "tags": ["documentation", "blog", "marketing", "update", "announcement"],
+      "complexity": "simple",
+      "languageNotes": "Written in Bahasa Indonesia as a user-facing announcement post with social media copy."
+    },
+    {
+      "id": "document:docs/dependency_upgrade_plan.md",
+      "type": "document",
+      "name": "dependency_upgrade_plan.md",
+      "filePath": "docs/dependency_upgrade_plan.md",
+      "summary": "Dependency upgrade plan for Hadir app listing direct dependencies to upgrade, verification procedure per batch, YAGNI exclusions, and CI gate criteria for Batch 4.",
+      "tags": ["documentation", "dependency-management", "upgrade-plan", "ci-cd", "maintenance"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/design_template_portrait.md",
+      "type": "document",
+      "name": "design_template_portrait.md",
+      "filePath": "docs/design_template_portrait.md",
+      "summary": "Design specification for Template Portrait Preset covering overview, template analysis, badge specifications, element positioning (QR code, margins, text alignment), comparison with existing presets, and usage instructions.",
+      "tags": ["documentation", "design", "badge", "template", "specification"],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": []
+}

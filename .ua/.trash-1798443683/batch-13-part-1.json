@@ -1,0 +1,342 @@
+{
+  "nodes": [
+    {
+      "id": "file:test/pdf_card_render_test.dart",
+      "type": "file",
+      "name": "pdf_card_render_test.dart",
+      "filePath": "test/pdf_card_render_test.dart",
+      "summary": "Verifies PDF card render output by comparing pixel luminance and byte content against expected values.",
+      "tags": ["test", "pdf", "rendering"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:test/pdf_card_render_test.dart:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "test/pdf_card_render_test.dart",
+      "lineRange": [20, 20],
+      "summary": "Test entry point driving PDF card render expectations.",
+      "tags": ["test", "entry-point"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:test/printing/badge_thermal_renderer_test.dart",
+      "type": "file",
+      "name": "badge_thermal_renderer_test.dart",
+      "filePath": "test/printing/badge_thermal_renderer_test.dart",
+      "summary": "Tests the BadgeThermalRenderer output: ESC/POS byte sequences, payload building, and image encoding.",
+      "tags": ["test", "printing", "thermal"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:test/printing/badge_thermal_renderer_test.dart:indexOfSequence",
+      "type": "function",
+      "name": "indexOfSequence",
+      "filePath": "test/printing/badge_thermal_renderer_test.dart",
+      "lineRange": [16, 16],
+      "summary": "Locates a needle subsequence within a haystack byte list from a start offset.",
+      "tags": ["utility", "sequence"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:test/printing/badge_thermal_renderer_test.dart:payloadFor",
+      "type": "function",
+      "name": "payloadFor",
+      "filePath": "test/printing/badge_thermal_renderer_test.dart",
+      "lineRange": [30, 30],
+      "summary": "Builds a QrPayload JSON map for a given guest ID.",
+      "tags": ["payload", "qr"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:test/printing/badge_thermal_renderer_test.dart:guest",
+      "type": "function",
+      "name": "guest",
+      "filePath": "test/printing/badge_thermal_renderer_test.dart",
+      "lineRange": [38, 43],
+      "summary": "Constructs a GuestModel test fixture including a QR payload.",
+      "tags": ["fixture", "guest-model"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:test/printing/badge_thermal_renderer_test.dart:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "test/printing/badge_thermal_renderer_test.dart",
+      "lineRange": [58, 58],
+      "summary": "Test entry point exercising the thermal renderer against guest fixtures.",
+      "tags": ["test", "entry-point"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:test/printing/contract_test.dart",
+      "type": "file",
+      "name": "contract_test.dart",
+      "filePath": "test/printing/contract_test.dart",
+      "summary": "Covers print result contracts: PrintFailure, PrintSuccess, PrinterUnavailable, PrinterReady, and PrinterDevice types.",
+      "tags": ["test", "printing", "contract"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:test/printing/contract_test.dart:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "test/printing/contract_test.dart",
+      "lineRange": [4, 4],
+      "summary": "Test entry point asserting print contract type behavior.",
+      "tags": ["test", "entry-point"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:test/printing/escpos_text_test.dart",
+      "type": "file",
+      "name": "escpos_text_test.dart",
+      "filePath": "test/printing/escpos_text_test.dart",
+      "summary": "Tests ESC/POS text helpers: ASCII sanitization, dot truncation, dot-per-character width, and line wrapping.",
+      "tags": ["test", "escpos", "text"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:test/printing/escpos_text_test.dart:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "test/printing/escpos_text_test.dart",
+      "lineRange": [4, 4],
+      "summary": "Test entry point asserting text formatting helpers.",
+      "tags": ["test", "entry-point"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:test/printing/fake_transport_test.dart",
+      "type": "file",
+      "name": "fake_transport_test.dart",
+      "filePath": "test/printing/fake_transport_test.dart",
+      "summary": "Tests the FakePrinterTransport double used to capture ESC/POS output instead of a real printer.",
+      "tags": ["test", "printing", "mock"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:test/printing/fake_transport_test.dart:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "test/printing/fake_transport_test.dart",
+      "lineRange": [7, 7],
+      "summary": "Test entry point for fake transport connect, write, and discover behavior.",
+      "tags": ["test", "entry-point"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:test/printing/guest_detail_print_test.dart",
+      "type": "file",
+      "name": "guest_detail_print_test.dart",
+      "filePath": "test/printing/guest_detail_print_test.dart",
+      "summary": "Widget tests for the guest detail print screen using a fake transport and provider overrides.",
+      "tags": ["test", "printing", "widget"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:test/printing/guest_detail_print_test.dart:guest",
+      "type": "function",
+      "name": "guest",
+      "filePath": "test/printing/guest_detail_print_test.dart",
+      "lineRange": [21, 21],
+      "summary": "Builds a guest fixture with date, model, and QR payload.",
+      "tags": ["fixture"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:test/printing/guest_detail_print_test.dart:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "test/printing/guest_detail_print_test.dart",
+      "lineRange": [33, 33],
+      "summary": "Widget test entry point rendering GuestDetailScreen and tapping print actions.",
+      "tags": ["test", "entry-point"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:test/printing/print_service_test.dart",
+      "type": "file",
+      "name": "print_service_test.dart",
+      "filePath": "test/printing/print_service_test.dart",
+      "summary": "Tests PrintService printing flows with guest fixture, service builder, and print helper functions.",
+      "tags": ["test", "printing", "service"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:test/printing/print_service_test.dart:guest",
+      "type": "function",
+      "name": "guest",
+      "filePath": "test/printing/print_service_test.dart",
+      "lineRange": [17, 17],
+      "summary": "Builds a guest fixture for print service tests.",
+      "tags": ["fixture"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:test/printing/print_service_test.dart:service",
+      "type": "function",
+      "name": "service",
+      "filePath": "test/printing/print_service_test.dart",
+      "lineRange": [28, 31],
+      "summary": "Builds a PrintService instance bound to the fake transport.",
+      "tags": ["service", "printer"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:test/printing/print_service_test.dart:print",
+      "type": "function",
+      "name": "print",
+      "filePath": "test/printing/print_service_test.dart",
+      "lineRange": [38, 38],
+      "summary": "Prints a guest badge via the print service.",
+      "tags": ["printing", "action"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:test/printing/print_service_test.dart:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "test/printing/print_service_test.dart",
+      "lineRange": [45, 45],
+      "summary": "Test entry point driving print service scenarios.",
+      "tags": ["test", "entry-point"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:test/printing/printer_settings_screen_test.dart",
+      "type": "file",
+      "name": "printer_settings_screen_test.dart",
+      "filePath": "test/printing/printer_settings_screen_test.dart",
+      "summary": "Widget tests for the printer settings screen with provider overrides and a fake printer transport.",
+      "tags": ["test", "printing", "widget"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:test/printing/printer_settings_screen_test.dart:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "test/printing/printer_settings_screen_test.dart",
+      "lineRange": [19, 19],
+      "summary": "Widget test entry point for printer settings interactions.",
+      "tags": ["test", "entry-point"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:test/printing/printer_settings_test.dart",
+      "type": "file",
+      "name": "printer_settings_test.dart",
+      "filePath": "test/printing/printer_settings_test.dart",
+      "summary": "Tests printer device and paper-width parsing and encoding round-trips.",
+      "tags": ["test", "printing", "parsing"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:test/printing/printer_settings_test.dart:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "test/printing/printer_settings_test.dart",
+      "lineRange": [5, 5],
+      "summary": "Test entry point for parse and encode printer settings expectations.",
+      "tags": ["test", "entry-point"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:test/providers_test.dart",
+      "type": "file",
+      "name": "providers_test.dart",
+      "filePath": "test/providers_test.dart",
+      "summary": "Tests Riverpod providers covering guest insertion and filtered guest list behavior.",
+      "tags": ["test", "riverpod", "provider"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:test/providers_test.dart:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "test/providers_test.dart",
+      "lineRange": [9, 9],
+      "summary": "Test entry point for provider container and guest list scenarios.",
+      "tags": ["test", "entry-point"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:test/qr_pdf_exporter_test.dart",
+      "type": "file",
+      "name": "qr_pdf_exporter_test.dart",
+      "filePath": "test/qr_pdf_exporter_test.dart",
+      "summary": "Tests QR PDF export: generate and buildQrPdf output against expected byte content.",
+      "tags": ["test", "pdf", "qr"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:test/qr_pdf_exporter_test.dart:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "test/qr_pdf_exporter_test.dart",
+      "lineRange": [12, 12],
+      "summary": "Test entry point for QR PDF exporter expectations.",
+      "tags": ["test", "entry-point"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:test/repository_test.dart",
+      "type": "file",
+      "name": "repository_test.dart",
+      "filePath": "test/repository_test.dart",
+      "summary": "Tests GuestRepository upsert and update behavior with seeded QR payload data.",
+      "tags": ["test", "repository", "database"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:test/repository_test.dart:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "test/repository_test.dart",
+      "lineRange": [13, 13],
+      "summary": "Test entry point for repository seed, upsert, and update scenarios.",
+      "tags": ["test", "entry-point"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {"source": "file:test/pdf_card_render_test.dart", "target": "function:test/pdf_card_render_test.dart:main", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test/pdf_card_render_test.dart", "target": "function:test/pdf_card_render_test.dart:main", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:test/printing/badge_thermal_renderer_test.dart", "target": "function:test/printing/badge_thermal_renderer_test.dart:indexOfSequence", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test/printing/badge_thermal_renderer_test.dart", "target": "function:test/printing/badge_thermal_renderer_test.dart:indexOfSequence", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:test/printing/badge_thermal_renderer_test.dart", "target": "function:test/printing/badge_thermal_renderer_test.dart:payloadFor", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test/printing/badge_thermal_renderer_test.dart", "target": "function:test/printing/badge_thermal_renderer_test.dart:payloadFor", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:test/printing/badge_thermal_renderer_test.dart", "target": "function:test/printing/badge_thermal_renderer_test.dart:guest", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test/printing/badge_thermal_renderer_test.dart", "target": "function:test/printing/badge_thermal_renderer_test.dart:guest", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:test/printing/badge_thermal_renderer_test.dart", "target": "function:test/printing/badge_thermal_renderer_test.dart:main", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test/printing/badge_thermal_renderer_test.dart", "target": "function:test/printing/badge_thermal_renderer_test.dart:main", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:test/printing/contract_test.dart", "target": "function:test/printing/contract_test.dart:main", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test/printing/contract_test.dart", "target": "function:test/printing/contract_test.dart:main", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:test/printing/escpos_text_test.dart", "target": "function:test/printing/escpos_text_test.dart:main", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test/printing/escpos_text_test.dart", "target": "function:test/printing/escpos_text_test.dart:main", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:test/printing/fake_transport_test.dart", "target": "function:test/printing/fake_transport_test.dart:main", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test/printing/fake_transport_test.dart", "target": "function:test/printing/fake_transport_test.dart:main", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:test/printing/guest_detail_print_test.dart", "target": "function:test/printing/guest_detail_print_test.dart:guest", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test/printing/guest_detail_print_test.dart", "target": "function:test/printing/guest_detail_print_test.dart:guest", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:test/printing/guest_detail_print_test.dart", "target": "function:test/printing/guest_detail_print_test.dart:main", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test/printing/guest_detail_print_test.dart", "target": "function:test/printing/guest_detail_print_test.dart:main", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:test/printing/print_service_test.dart", "target": "function:test/printing/print_service_test.dart:guest", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test/printing/print_service_test.dart", "target": "function:test/printing/print_service_test.dart:guest", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:test/printing/print_service_test.dart", "target": "function:test/printing/print_service_test.dart:service", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test/printing/print_service_test.dart", "target": "function:test/printing/print_service_test.dart:service", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:test/printing/print_service_test.dart", "target": "function:test/printing/print_service_test.dart:print", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test/printing/print_service_test.dart", "target": "function:test/printing/print_service_test.dart:print", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:test/printing/print_service_test.dart", "target": "function:test/printing/print_service_test.dart:main", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test/printing/print_service_test.dart", "target": "function:test/printing/print_service_test.dart:main", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:test/printing/printer_settings_screen_test.dart", "target": "function:test/printing/printer_settings_screen_test.dart:main", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test/printing/printer_settings_screen_test.dart", "target": "function:test/printing/printer_settings_screen_test.dart:main", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:test/printing/printer_settings_test.dart", "target": "function:test/printing/printer_settings_test.dart:main", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test/printing/printer_settings_test.dart", "target": "function:test/printing/printer_settings_test.dart:main", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:test/providers_test.dart", "target": "function:test/providers_test.dart:main", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test/providers_test.dart", "target": "function:test/providers_test.dart:main", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:test/qr_pdf_exporter_test.dart", "target": "function:test/qr_pdf_exporter_test.dart:main", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test/qr_pdf_exporter_test.dart", "target": "function:test/qr_pdf_exporter_test.dart:main", "type": "exports", "direction": "forward", "weight": 0.8},
+    {"source": "file:test/repository_test.dart", "target": "function:test/repository_test.dart:main", "type": "contains", "direction": "forward", "weight": 1.0},
+    {"source": "file:test/repository_test.dart", "target": "function:test/repository_test.dart:main", "type": "exports", "direction": "forward", "weight": 0.8}
+  ]
+}

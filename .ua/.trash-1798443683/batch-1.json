@@ -1,0 +1,25 @@
+{
+  "nodes": [
+    {
+      "id": "pipeline:.github/workflows/deploy-pages.yml",
+      "type": "pipeline",
+      "label": "GitHub Actions: deploy-pages.yml",
+      "summary": "GitHub Actions workflow deploying the landing page to GitHub Pages on pushes to main affecting the landing/ directory or manual dispatch. Runs checkout, Pages configuration, artifact upload, and deployment steps.",
+      "tags": ["ci-cd", "deployment", "github-pages", "landing-page", "infrastructure"],
+      "complexity": "simple",
+      "language": "yaml",
+      "languageNotes": null
+    },
+    {
+      "id": "pipeline:.github/workflows/release.yml",
+      "type": "pipeline",
+      "label": "GitHub Actions: release.yml",
+      "summary": "GitHub Actions workflow building and releasing the Flutter APK when a version tag is pushed or manual dispatch. Sets up Java and Flutter, runs formatting check, analysis, tests, dependency check, builds release APK per-ABI, and creates a GitHub Release with APK artifacts.",
+      "tags": ["ci-cd", "deployment", "flutter", "apk-release", "github-actions"],
+      "complexity": "simple",
+      "language": "yaml",
+      "languageNotes": null
+    }
+  ],
+  "edges": []
+}

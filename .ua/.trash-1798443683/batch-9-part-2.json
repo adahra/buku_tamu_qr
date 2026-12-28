@@ -1,0 +1,1613 @@
+{
+  "nodes": [
+    {
+      "id": "file:lib/core/printing/bluetooth_printer_transport.dart",
+      "type": "file",
+      "name": "bluetooth_printer_transport.dart",
+      "filePath": "lib/core/printing/bluetooth_printer_transport.dart",
+      "summary": "Bluetooth printer transport: device discovery, connection, byte writing, and availability reporting.",
+      "tags": [
+        "printing",
+        "hardware",
+        "service"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:lib/core/printing/bluetooth_printer_transport.dart:BluetoothPrinterTransport",
+      "type": "class",
+      "name": "BluetoothPrinterTransport",
+      "filePath": "lib/core/printing/bluetooth_printer_transport.dart",
+      "summary": "Implements PrinterTransport over Bluetooth: scans devices, connects, writes bytes, and reports availability.",
+      "tags": [
+        "printing",
+        "hardware"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:lib/core/printing/bluetooth_printer_transport.dart:kind",
+      "type": "function",
+      "name": "kind",
+      "filePath": "lib/core/printing/bluetooth_printer_transport.dart",
+      "summary": "Returns the printer kind: bluetooth.",
+      "tags": [
+        "printing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/printing/bluetooth_printer_transport.dart:availability",
+      "type": "function",
+      "name": "availability",
+      "filePath": "lib/core/printing/bluetooth_printer_transport.dart",
+      "summary": "Reports whether a Bluetooth printer is available, ready, or unavailable.",
+      "tags": [
+        "printing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/printing/bluetooth_printer_transport.dart:discover",
+      "type": "function",
+      "name": "discover",
+      "filePath": "lib/core/printing/bluetooth_printer_transport.dart",
+      "summary": "Scans and returns discoverable Bluetooth printer devices.",
+      "tags": [
+        "printing",
+        "hardware"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/printing/bluetooth_printer_transport.dart:connect",
+      "type": "function",
+      "name": "connect",
+      "filePath": "lib/core/printing/bluetooth_printer_transport.dart",
+      "summary": "Connects to the selected Bluetooth printer device.",
+      "tags": [
+        "printing",
+        "hardware"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/printing/bluetooth_printer_transport.dart:write",
+      "type": "function",
+      "name": "write",
+      "filePath": "lib/core/printing/bluetooth_printer_transport.dart",
+      "summary": "Writes raw bytes to the connected Bluetooth printer.",
+      "tags": [
+        "printing",
+        "hardware"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/printing/bluetooth_printer_transport.dart:disconnect",
+      "type": "function",
+      "name": "disconnect",
+      "filePath": "lib/core/printing/bluetooth_printer_transport.dart",
+      "summary": "Disconnects from the Bluetooth printer.",
+      "tags": [
+        "printing",
+        "hardware"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:lib/core/constants/breakpoints.dart",
+      "type": "file",
+      "name": "breakpoints.dart",
+      "filePath": "lib/core/constants/breakpoints.dart",
+      "summary": "Screen-size classification into compact, medium, and expanded classes, plus two-pane layout thresholds.",
+      "tags": [
+        "layout",
+        "responsive",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:lib/core/constants/breakpoints.dart:WindowSizeClass",
+      "type": "class",
+      "name": "WindowSizeClass",
+      "filePath": "lib/core/constants/breakpoints.dart",
+      "summary": "Enum-like class defining screen width classes: compact, medium, expanded.",
+      "tags": [
+        "layout",
+        "data-model"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:lib/core/constants/breakpoints.dart:WindowSizeClassLayout",
+      "type": "class",
+      "name": "WindowSizeClassLayout",
+      "filePath": "lib/core/constants/breakpoints.dart",
+      "summary": "Computes two-pane eligibility and maximum content width from screen width.",
+      "tags": [
+        "layout",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/constants/breakpoints.dart:fromWidth",
+      "type": "function",
+      "name": "fromWidth",
+      "filePath": "lib/core/constants/breakpoints.dart",
+      "summary": "Maps a physical screen width to a WindowSizeClass.",
+      "tags": [
+        "layout",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/constants/breakpoints.dart:isCompact",
+      "type": "function",
+      "name": "isCompact",
+      "filePath": "lib/core/constants/breakpoints.dart",
+      "summary": "True when the screen width class is compact.",
+      "tags": [
+        "layout"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/constants/breakpoints.dart:isMediumOrLarger",
+      "type": "function",
+      "name": "isMediumOrLarger",
+      "filePath": "lib/core/constants/breakpoints.dart",
+      "summary": "True when the screen width class is medium or larger.",
+      "tags": [
+        "layout"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/constants/breakpoints.dart:isExpanded",
+      "type": "function",
+      "name": "isExpanded",
+      "filePath": "lib/core/constants/breakpoints.dart",
+      "summary": "True when the screen width class is expanded.",
+      "tags": [
+        "layout"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/constants/breakpoints.dart:shouldUseTwoPane",
+      "type": "function",
+      "name": "shouldUseTwoPane",
+      "filePath": "lib/core/constants/breakpoints.dart",
+      "summary": "True when the layout should use a two-pane presentation.",
+      "tags": [
+        "layout"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/constants/breakpoints.dart:maxContentWidth",
+      "type": "function",
+      "name": "maxContentWidth",
+      "filePath": "lib/core/constants/breakpoints.dart",
+      "summary": "Returns the maximum content width for a given screen width.",
+      "tags": [
+        "layout"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:lib/core/utils/card_slicer.dart",
+      "type": "file",
+      "name": "card_slicer.dart",
+      "filePath": "lib/core/utils/card_slicer.dart",
+      "summary": "Cuts printable pages into badge cards: grid detection, slicing, blank-card filtering, and render-size computation.",
+      "tags": [
+        "printing",
+        "graphics",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:lib/core/utils/card_slicer.dart:CardGrid",
+      "type": "class",
+      "name": "CardGrid",
+      "filePath": "lib/core/utils/card_slicer.dart",
+      "summary": "Grid description with columns, rows, uniform constructor, and cut positions.",
+      "tags": [
+        "data-model",
+        "printing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:lib/core/utils/card_slicer.dart:SliceResult",
+      "type": "class",
+      "name": "SliceResult",
+      "filePath": "lib/core/utils/card_slicer.dart",
+      "summary": "Slicing result holding produced cards and the skipped blank count.",
+      "tags": [
+        "data-model",
+        "printing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:lib/core/utils/card_slicer.dart:CardSlicer",
+      "type": "class",
+      "name": "CardSlicer",
+      "filePath": "lib/core/utils/card_slicer.dart",
+      "summary": "Detects grids on a page, slices into cards, drops blanks, and computes render sizes.",
+      "tags": [
+        "printing",
+        "graphics",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:lib/core/utils/card_slicer.dart:cols",
+      "type": "function",
+      "name": "cols",
+      "filePath": "lib/core/utils/card_slicer.dart",
+      "summary": "Column count accessor.",
+      "tags": [
+        "data-model"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/utils/card_slicer.dart:rows",
+      "type": "function",
+      "name": "rows",
+      "filePath": "lib/core/utils/card_slicer.dart",
+      "summary": "Row count accessor.",
+      "tags": [
+        "data-model"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/utils/card_slicer.dart:CardGrid.uniform",
+      "type": "function",
+      "name": "CardGrid.uniform",
+      "filePath": "lib/core/utils/card_slicer.dart",
+      "summary": "Creates a uniform grid with the given column and row counts.",
+      "tags": [
+        "data-model",
+        "printing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/utils/card_slicer.dart:detectGrid",
+      "type": "function",
+      "name": "detectGrid",
+      "filePath": "lib/core/utils/card_slicer.dart",
+      "summary": "Detects the badge grid on a page image.",
+      "tags": [
+        "printing",
+        "graphics"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/utils/card_slicer.dart:slice",
+      "type": "function",
+      "name": "slice",
+      "filePath": "lib/core/utils/card_slicer.dart",
+      "summary": "Slices a page into cards using the detected grid.",
+      "tags": [
+        "printing",
+        "graphics"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/utils/card_slicer.dart:sanitizePrefix",
+      "type": "function",
+      "name": "sanitizePrefix",
+      "filePath": "lib/core/utils/card_slicer.dart",
+      "summary": "Sanitizes a string for use as a filename prefix.",
+      "tags": [
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/utils/card_slicer.dart:renderSizeFor",
+      "type": "function",
+      "name": "renderSizeFor",
+      "filePath": "lib/core/utils/card_slicer.dart",
+      "summary": "Computes badge render size from page dimensions and DPI.",
+      "tags": [
+        "graphics",
+        "printing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:lib/core/utils/csv_converter.dart",
+      "type": "file",
+      "name": "csv_converter.dart",
+      "filePath": "lib/core/utils/csv_converter.dart",
+      "summary": "CSV conversion that auto-detects seating versus generic formats, maps columns, and converts rows to guest records.",
+      "tags": [
+        "serialization",
+        "data-pipeline",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:lib/core/utils/csv_converter.dart:CsvFormat",
+      "type": "class",
+      "name": "CsvFormat",
+      "filePath": "lib/core/utils/csv_converter.dart",
+      "summary": "CSV format constants: seating and generic.",
+      "tags": [
+        "data-model",
+        "serialization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:lib/core/utils/csv_converter.dart:ColumnMapping",
+      "type": "class",
+      "name": "ColumnMapping",
+      "filePath": "lib/core/utils/csv_converter.dart",
+      "summary": "Column name mapping: name, institution, table number, attendance, id prefix.",
+      "tags": [
+        "data-model",
+        "serialization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:lib/core/utils/csv_converter.dart:CsvConverter",
+      "type": "class",
+      "name": "CsvConverter",
+      "filePath": "lib/core/utils/csv_converter.dart",
+      "summary": "Converts CSV rows into guest records with seating-table detection and column mapping.",
+      "tags": [
+        "data-model",
+        "serialization"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:lib/core/utils/csv_converter.dart:decode",
+      "type": "function",
+      "name": "decode",
+      "filePath": "lib/core/utils/csv_converter.dart",
+      "summary": "Decodes CSV content into rows.",
+      "tags": [
+        "serialization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/utils/csv_converter.dart:encode",
+      "type": "function",
+      "name": "encode",
+      "filePath": "lib/core/utils/csv_converter.dart",
+      "summary": "Encodes rows into CSV content.",
+      "tags": [
+        "serialization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/utils/csv_converter.dart:detect",
+      "type": "function",
+      "name": "detect",
+      "filePath": "lib/core/utils/csv_converter.dart",
+      "summary": "Detects whether rows use the seating format.",
+      "tags": [
+        "serialization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/utils/csv_converter.dart:convertSeating",
+      "type": "function",
+      "name": "convertSeating",
+      "filePath": "lib/core/utils/csv_converter.dart",
+      "summary": "Converts seating-format rows into guest records keyed by table number.",
+      "tags": [
+        "serialization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/utils/csv_converter.dart:convertGeneric",
+      "type": "function",
+      "name": "convertGeneric",
+      "filePath": "lib/core/utils/csv_converter.dart",
+      "summary": "Converts generic-format rows using a column mapping.",
+      "tags": [
+        "serialization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/utils/csv_converter.dart:positionForMeja",
+      "type": "function",
+      "name": "positionForMeja",
+      "filePath": "lib/core/utils/csv_converter.dart",
+      "summary": "Computes the seating position for a table number.",
+      "tags": [
+        "serialization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:lib/core/utils/csv_exporter.dart",
+      "type": "file",
+      "name": "csv_exporter.dart",
+      "filePath": "lib/core/utils/csv_exporter.dart",
+      "summary": "CSV exporters for the guest list, final event report, and institution statistics.",
+      "tags": [
+        "serialization",
+        "printing",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:lib/core/utils/csv_exporter.dart:exportGuestsToCsv",
+      "type": "function",
+      "name": "exportGuestsToCsv",
+      "filePath": "lib/core/utils/csv_exporter.dart",
+      "summary": "Exports guests to CSV content.",
+      "tags": [
+        "serialization",
+        "printing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/utils/csv_exporter.dart:exportFinalReportCsv",
+      "type": "function",
+      "name": "exportFinalReportCsv",
+      "filePath": "lib/core/utils/csv_exporter.dart",
+      "summary": "Exports the final event report CSV with date, location, stats, and hourly counts.",
+      "tags": [
+        "serialization",
+        "printing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/utils/csv_exporter.dart:exportStatsToCsv",
+      "type": "function",
+      "name": "exportStatsToCsv",
+      "filePath": "lib/core/utils/csv_exporter.dart",
+      "summary": "Exports institution statistics to CSV content.",
+      "tags": [
+        "serialization",
+        "printing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:lib/core/utils/csv_importer.dart",
+      "type": "file",
+      "name": "csv_importer.dart",
+      "filePath": "lib/core/utils/csv_importer.dart",
+      "summary": "Guest CSV importer parsing and normalizing imported guest rows.",
+      "tags": [
+        "serialization",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:lib/core/utils/csv_importer.dart:parseGuestCsv",
+      "type": "function",
+      "name": "parseGuestCsv",
+      "filePath": "lib/core/utils/csv_importer.dart",
+      "summary": "Parses a guest CSV string into normalized guest records.",
+      "tags": [
+        "serialization",
+        "parsing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:lib/core/printing/escpos_text.dart",
+      "type": "file",
+      "name": "escpos_text.dart",
+      "filePath": "lib/core/printing/escpos_text.dart",
+      "summary": "ESC/POS text helpers: ASCII sanitization, character-per-dot estimation, dot-width truncation, and line wrapping.",
+      "tags": [
+        "printing",
+        "serialization",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:lib/core/printing/escpos_text.dart:sanitizeToAscii",
+      "type": "function",
+      "name": "sanitizeToAscii",
+      "filePath": "lib/core/printing/escpos_text.dart",
+      "summary": "Replaces non-ASCII characters with approximations for ESC/POS printers.",
+      "tags": [
+        "printing",
+        "serialization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/printing/escpos_text.dart:charsForDots",
+      "type": "function",
+      "name": "charsForDots",
+      "filePath": "lib/core/printing/escpos_text.dart",
+      "summary": "Estimates the character count that fits within a dot width at a font width.",
+      "tags": [
+        "printing",
+        "serialization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/printing/escpos_text.dart:truncateDots",
+      "type": "function",
+      "name": "truncateDots",
+      "filePath": "lib/core/printing/escpos_text.dart",
+      "summary": "Truncates input to fit within a dot width after ASCII sanitization.",
+      "tags": [
+        "printing",
+        "serialization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/printing/escpos_text.dart:wrapLines",
+      "type": "function",
+      "name": "wrapLines",
+      "filePath": "lib/core/printing/escpos_text.dart",
+      "summary": "Wraps input into lines bounded by dot width, font width, and maximum line count.",
+      "tags": [
+        "printing",
+        "serialization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:lib/core/printing/fake_printer_transport.dart",
+      "type": "file",
+      "name": "fake_printer_transport.dart",
+      "filePath": "lib/core/printing/fake_printer_transport.dart",
+      "summary": "In-memory fake printer transport for testing: configurable availability, connect or write failures, and write logging.",
+      "tags": [
+        "printing",
+        "test",
+        "service"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:lib/core/printing/fake_printer_transport.dart:FakePrinterTransport",
+      "type": "class",
+      "name": "FakePrinterTransport",
+      "filePath": "lib/core/printing/fake_printer_transport.dart",
+      "summary": "Test double for PrinterTransport: records writes, simulates failures, and reports configurable availability.",
+      "tags": [
+        "printing",
+        "test"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:lib/core/printing/fake_printer_transport.dart:FakePrinterTransport",
+      "type": "function",
+      "name": "FakePrinterTransport",
+      "filePath": "lib/core/printing/fake_printer_transport.dart",
+      "summary": "Constructs the fake transport with kind, availability, devices, and failure flags.",
+      "tags": [
+        "printing",
+        "test"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/printing/fake_printer_transport.dart:availability",
+      "type": "function",
+      "name": "availability",
+      "filePath": "lib/core/printing/fake_printer_transport.dart",
+      "summary": "Returns the configured availability result.",
+      "tags": [
+        "printing",
+        "test"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/printing/fake_printer_transport.dart:discover",
+      "type": "function",
+      "name": "discover",
+      "filePath": "lib/core/printing/fake_printer_transport.dart",
+      "summary": "Returns the configured device list.",
+      "tags": [
+        "printing",
+        "test"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/printing/fake_printer_transport.dart:connect",
+      "type": "function",
+      "name": "connect",
+      "filePath": "lib/core/printing/fake_printer_transport.dart",
+      "summary": "Connects or throws StateError if failOnConnect is set.",
+      "tags": [
+        "printing",
+        "test"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/printing/fake_printer_transport.dart:write",
+      "type": "function",
+      "name": "write",
+      "filePath": "lib/core/printing/fake_printer_transport.dart",
+      "summary": "Appends bytes to the writes log or throws StateError if failOnWrite is set.",
+      "tags": [
+        "printing",
+        "test"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/printing/fake_printer_transport.dart:disconnect",
+      "type": "function",
+      "name": "disconnect",
+      "filePath": "lib/core/printing/fake_printer_transport.dart",
+      "summary": "Increments the disconnect counter.",
+      "tags": [
+        "printing",
+        "test"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:lib/core/services/file_service.dart",
+      "type": "file",
+      "name": "file_service.dart",
+      "filePath": "lib/core/services/file_service.dart",
+      "summary": "Platform file I/O service: existence checks, read and write bytes, directory creation, and deletion.",
+      "tags": [
+        "file-system",
+        "service",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:lib/core/services/file_service.dart:FileService",
+      "type": "class",
+      "name": "FileService",
+      "filePath": "lib/core/services/file_service.dart",
+      "summary": "Wraps dart:io file operations with debug logging: exists, readAsBytes, writeAsBytes, toolsDir, createDir, delete.",
+      "tags": [
+        "file-system",
+        "service"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:lib/core/services/file_service.dart:exists",
+      "type": "function",
+      "name": "exists",
+      "filePath": "lib/core/services/file_service.dart",
+      "summary": "Checks whether a path exists on the file system.",
+      "tags": [
+        "file-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/services/file_service.dart:readAsBytes",
+      "type": "function",
+      "name": "readAsBytes",
+      "filePath": "lib/core/services/file_service.dart",
+      "summary": "Reads a file's bytes with debug logging.",
+      "tags": [
+        "file-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/services/file_service.dart:writeAsBytes",
+      "type": "function",
+      "name": "writeAsBytes",
+      "filePath": "lib/core/services/file_service.dart",
+      "summary": "Writes bytes to a file with debug logging.",
+      "tags": [
+        "file-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/services/file_service.dart:toolsDir",
+      "type": "function",
+      "name": "toolsDir",
+      "filePath": "lib/core/services/file_service.dart",
+      "summary": "Returns the application documents directory joined with a subdirectory name.",
+      "tags": [
+        "file-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/services/file_service.dart:createDir",
+      "type": "function",
+      "name": "createDir",
+      "filePath": "lib/core/services/file_service.dart",
+      "summary": "Creates a directory, including parents, if it does not exist.",
+      "tags": [
+        "file-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/core/services/file_service.dart:delete",
+      "type": "function",
+      "name": "delete",
+      "filePath": "lib/core/services/file_service.dart",
+      "summary": "Deletes a file system entity.",
+      "tags": [
+        "file-system"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:lib/core/printing/bluetooth_printer_transport.dart",
+      "target": "class:lib/core/printing/bluetooth_printer_transport.dart:BluetoothPrinterTransport",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/printing/bluetooth_printer_transport.dart",
+      "target": "class:lib/core/printing/bluetooth_printer_transport.dart:BluetoothPrinterTransport",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/printing/bluetooth_printer_transport.dart",
+      "target": "function:lib/core/printing/bluetooth_printer_transport.dart:kind",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/printing/bluetooth_printer_transport.dart",
+      "target": "function:lib/core/printing/bluetooth_printer_transport.dart:kind",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/printing/bluetooth_printer_transport.dart",
+      "target": "function:lib/core/printing/bluetooth_printer_transport.dart:availability",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/printing/bluetooth_printer_transport.dart",
+      "target": "function:lib/core/printing/bluetooth_printer_transport.dart:availability",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/printing/bluetooth_printer_transport.dart",
+      "target": "function:lib/core/printing/bluetooth_printer_transport.dart:discover",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/printing/bluetooth_printer_transport.dart",
+      "target": "function:lib/core/printing/bluetooth_printer_transport.dart:discover",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/printing/bluetooth_printer_transport.dart",
+      "target": "function:lib/core/printing/bluetooth_printer_transport.dart:connect",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/printing/bluetooth_printer_transport.dart",
+      "target": "function:lib/core/printing/bluetooth_printer_transport.dart:connect",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/printing/bluetooth_printer_transport.dart",
+      "target": "function:lib/core/printing/bluetooth_printer_transport.dart:write",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/printing/bluetooth_printer_transport.dart",
+      "target": "function:lib/core/printing/bluetooth_printer_transport.dart:write",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/printing/bluetooth_printer_transport.dart",
+      "target": "function:lib/core/printing/bluetooth_printer_transport.dart:disconnect",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/printing/bluetooth_printer_transport.dart",
+      "target": "function:lib/core/printing/bluetooth_printer_transport.dart:disconnect",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/constants/breakpoints.dart",
+      "target": "class:lib/core/constants/breakpoints.dart:WindowSizeClass",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/constants/breakpoints.dart",
+      "target": "class:lib/core/constants/breakpoints.dart:WindowSizeClass",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/constants/breakpoints.dart",
+      "target": "class:lib/core/constants/breakpoints.dart:WindowSizeClassLayout",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/constants/breakpoints.dart",
+      "target": "class:lib/core/constants/breakpoints.dart:WindowSizeClassLayout",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/constants/breakpoints.dart",
+      "target": "function:lib/core/constants/breakpoints.dart:fromWidth",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/constants/breakpoints.dart",
+      "target": "function:lib/core/constants/breakpoints.dart:fromWidth",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/constants/breakpoints.dart",
+      "target": "function:lib/core/constants/breakpoints.dart:isCompact",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/constants/breakpoints.dart",
+      "target": "function:lib/core/constants/breakpoints.dart:isCompact",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/constants/breakpoints.dart",
+      "target": "function:lib/core/constants/breakpoints.dart:isMediumOrLarger",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/constants/breakpoints.dart",
+      "target": "function:lib/core/constants/breakpoints.dart:isMediumOrLarger",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/constants/breakpoints.dart",
+      "target": "function:lib/core/constants/breakpoints.dart:isExpanded",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/constants/breakpoints.dart",
+      "target": "function:lib/core/constants/breakpoints.dart:isExpanded",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/constants/breakpoints.dart",
+      "target": "function:lib/core/constants/breakpoints.dart:shouldUseTwoPane",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/constants/breakpoints.dart",
+      "target": "function:lib/core/constants/breakpoints.dart:shouldUseTwoPane",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/constants/breakpoints.dart",
+      "target": "function:lib/core/constants/breakpoints.dart:maxContentWidth",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/constants/breakpoints.dart",
+      "target": "function:lib/core/constants/breakpoints.dart:maxContentWidth",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/utils/card_slicer.dart",
+      "target": "class:lib/core/utils/card_slicer.dart:CardGrid",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/utils/card_slicer.dart",
+      "target": "class:lib/core/utils/card_slicer.dart:CardGrid",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/utils/card_slicer.dart",
+      "target": "class:lib/core/utils/card_slicer.dart:SliceResult",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/utils/card_slicer.dart",
+      "target": "class:lib/core/utils/card_slicer.dart:SliceResult",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/utils/card_slicer.dart",
+      "target": "class:lib/core/utils/card_slicer.dart:CardSlicer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/utils/card_slicer.dart",
+      "target": "class:lib/core/utils/card_slicer.dart:CardSlicer",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/utils/card_slicer.dart",
+      "target": "function:lib/core/utils/card_slicer.dart:cols",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/utils/card_slicer.dart",
+      "target": "function:lib/core/utils/card_slicer.dart:cols",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/utils/card_slicer.dart",
+      "target": "function:lib/core/utils/card_slicer.dart:rows",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/utils/card_slicer.dart",
+      "target": "function:lib/core/utils/card_slicer.dart:rows",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/utils/card_slicer.dart",
+      "target": "function:lib/core/utils/card_slicer.dart:CardGrid.uniform",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/utils/card_slicer.dart",
+      "target": "function:lib/core/utils/card_slicer.dart:CardGrid.uniform",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/utils/card_slicer.dart",
+      "target": "function:lib/core/utils/card_slicer.dart:detectGrid",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/utils/card_slicer.dart",
+      "target": "function:lib/core/utils/card_slicer.dart:detectGrid",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/utils/card_slicer.dart",
+      "target": "function:lib/core/utils/card_slicer.dart:slice",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/utils/card_slicer.dart",
+      "target": "function:lib/core/utils/card_slicer.dart:slice",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/utils/card_slicer.dart",
+      "target": "function:lib/core/utils/card_slicer.dart:sanitizePrefix",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/utils/card_slicer.dart",
+      "target": "function:lib/core/utils/card_slicer.dart:sanitizePrefix",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/utils/card_slicer.dart",
+      "target": "function:lib/core/utils/card_slicer.dart:renderSizeFor",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/utils/card_slicer.dart",
+      "target": "function:lib/core/utils/card_slicer.dart:renderSizeFor",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:lib/core/utils/card_slicer.dart:CardGrid.uniform",
+      "target": "class:lib/core/utils/card_slicer.dart:CardGrid",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:lib/core/utils/card_slicer.dart:detectGrid",
+      "target": "function:lib/core/utils/card_slicer.dart:CardGrid.uniform",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:lib/core/utils/card_slicer.dart:detectGrid",
+      "target": "class:lib/core/utils/card_slicer.dart:CardGrid",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:lib/core/utils/card_slicer.dart:slice",
+      "target": "class:lib/core/utils/card_slicer.dart:SliceResult",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/utils/csv_converter.dart",
+      "target": "class:lib/core/utils/csv_converter.dart:CsvFormat",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/utils/csv_converter.dart",
+      "target": "class:lib/core/utils/csv_converter.dart:CsvFormat",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/utils/csv_converter.dart",
+      "target": "class:lib/core/utils/csv_converter.dart:ColumnMapping",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/utils/csv_converter.dart",
+      "target": "class:lib/core/utils/csv_converter.dart:ColumnMapping",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/utils/csv_converter.dart",
+      "target": "class:lib/core/utils/csv_converter.dart:CsvConverter",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/utils/csv_converter.dart",
+      "target": "class:lib/core/utils/csv_converter.dart:CsvConverter",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/utils/csv_converter.dart",
+      "target": "function:lib/core/utils/csv_converter.dart:decode",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/utils/csv_converter.dart",
+      "target": "function:lib/core/utils/csv_converter.dart:decode",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/utils/csv_converter.dart",
+      "target": "function:lib/core/utils/csv_converter.dart:encode",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/utils/csv_converter.dart",
+      "target": "function:lib/core/utils/csv_converter.dart:encode",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/utils/csv_converter.dart",
+      "target": "function:lib/core/utils/csv_converter.dart:detect",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/utils/csv_converter.dart",
+      "target": "function:lib/core/utils/csv_converter.dart:detect",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/utils/csv_converter.dart",
+      "target": "function:lib/core/utils/csv_converter.dart:convertSeating",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/utils/csv_converter.dart",
+      "target": "function:lib/core/utils/csv_converter.dart:convertSeating",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/utils/csv_converter.dart",
+      "target": "function:lib/core/utils/csv_converter.dart:convertGeneric",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/utils/csv_converter.dart",
+      "target": "function:lib/core/utils/csv_converter.dart:convertGeneric",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/utils/csv_converter.dart",
+      "target": "function:lib/core/utils/csv_converter.dart:positionForMeja",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/utils/csv_converter.dart",
+      "target": "function:lib/core/utils/csv_converter.dart:positionForMeja",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/utils/csv_exporter.dart",
+      "target": "function:lib/core/utils/csv_exporter.dart:exportGuestsToCsv",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/utils/csv_exporter.dart",
+      "target": "function:lib/core/utils/csv_exporter.dart:exportGuestsToCsv",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/utils/csv_exporter.dart",
+      "target": "function:lib/core/utils/csv_exporter.dart:exportFinalReportCsv",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/utils/csv_exporter.dart",
+      "target": "function:lib/core/utils/csv_exporter.dart:exportFinalReportCsv",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/utils/csv_exporter.dart",
+      "target": "function:lib/core/utils/csv_exporter.dart:exportStatsToCsv",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/utils/csv_exporter.dart",
+      "target": "function:lib/core/utils/csv_exporter.dart:exportStatsToCsv",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/utils/csv_importer.dart",
+      "target": "function:lib/core/utils/csv_importer.dart:parseGuestCsv",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/utils/csv_importer.dart",
+      "target": "function:lib/core/utils/csv_importer.dart:parseGuestCsv",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:lib/core/utils/csv_importer.dart:parseGuestCsv",
+      "target": "function:lib/core/utils/csv_converter.dart:decode",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/printing/escpos_text.dart",
+      "target": "function:lib/core/printing/escpos_text.dart:sanitizeToAscii",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/printing/escpos_text.dart",
+      "target": "function:lib/core/printing/escpos_text.dart:sanitizeToAscii",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/printing/escpos_text.dart",
+      "target": "function:lib/core/printing/escpos_text.dart:charsForDots",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/printing/escpos_text.dart",
+      "target": "function:lib/core/printing/escpos_text.dart:charsForDots",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/printing/escpos_text.dart",
+      "target": "function:lib/core/printing/escpos_text.dart:truncateDots",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/printing/escpos_text.dart",
+      "target": "function:lib/core/printing/escpos_text.dart:truncateDots",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/printing/escpos_text.dart",
+      "target": "function:lib/core/printing/escpos_text.dart:wrapLines",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/printing/escpos_text.dart",
+      "target": "function:lib/core/printing/escpos_text.dart:wrapLines",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:lib/core/printing/escpos_text.dart:truncateDots",
+      "target": "function:lib/core/printing/escpos_text.dart:charsForDots",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:lib/core/printing/escpos_text.dart:truncateDots",
+      "target": "function:lib/core/printing/escpos_text.dart:sanitizeToAscii",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/printing/fake_printer_transport.dart",
+      "target": "class:lib/core/printing/fake_printer_transport.dart:FakePrinterTransport",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/printing/fake_printer_transport.dart",
+      "target": "class:lib/core/printing/fake_printer_transport.dart:FakePrinterTransport",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/printing/fake_printer_transport.dart",
+      "target": "function:lib/core/printing/fake_printer_transport.dart:FakePrinterTransport",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/printing/fake_printer_transport.dart",
+      "target": "function:lib/core/printing/fake_printer_transport.dart:FakePrinterTransport",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/printing/fake_printer_transport.dart",
+      "target": "function:lib/core/printing/fake_printer_transport.dart:availability",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/printing/fake_printer_transport.dart",
+      "target": "function:lib/core/printing/fake_printer_transport.dart:availability",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/printing/fake_printer_transport.dart",
+      "target": "function:lib/core/printing/fake_printer_transport.dart:discover",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/printing/fake_printer_transport.dart",
+      "target": "function:lib/core/printing/fake_printer_transport.dart:discover",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/printing/fake_printer_transport.dart",
+      "target": "function:lib/core/printing/fake_printer_transport.dart:connect",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/printing/fake_printer_transport.dart",
+      "target": "function:lib/core/printing/fake_printer_transport.dart:connect",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/printing/fake_printer_transport.dart",
+      "target": "function:lib/core/printing/fake_printer_transport.dart:write",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/printing/fake_printer_transport.dart",
+      "target": "function:lib/core/printing/fake_printer_transport.dart:write",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/printing/fake_printer_transport.dart",
+      "target": "function:lib/core/printing/fake_printer_transport.dart:disconnect",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/printing/fake_printer_transport.dart",
+      "target": "function:lib/core/printing/fake_printer_transport.dart:disconnect",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/services/file_service.dart",
+      "target": "class:lib/core/services/file_service.dart:FileService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/services/file_service.dart",
+      "target": "class:lib/core/services/file_service.dart:FileService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/services/file_service.dart",
+      "target": "function:lib/core/services/file_service.dart:exists",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/services/file_service.dart",
+      "target": "function:lib/core/services/file_service.dart:exists",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/services/file_service.dart",
+      "target": "function:lib/core/services/file_service.dart:readAsBytes",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/services/file_service.dart",
+      "target": "function:lib/core/services/file_service.dart:readAsBytes",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/services/file_service.dart",
+      "target": "function:lib/core/services/file_service.dart:writeAsBytes",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/services/file_service.dart",
+      "target": "function:lib/core/services/file_service.dart:writeAsBytes",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/services/file_service.dart",
+      "target": "function:lib/core/services/file_service.dart:toolsDir",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/services/file_service.dart",
+      "target": "function:lib/core/services/file_service.dart:toolsDir",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/services/file_service.dart",
+      "target": "function:lib/core/services/file_service.dart:createDir",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/services/file_service.dart",
+      "target": "function:lib/core/services/file_service.dart:createDir",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/core/services/file_service.dart",
+      "target": "function:lib/core/services/file_service.dart:delete",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lib/core/services/file_service.dart",
+      "target": "function:lib/core/services/file_service.dart:delete",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:lib/core/services/file_service.dart:toolsDir",
+      "target": "function:lib/core/services/file_service.dart:createDir",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

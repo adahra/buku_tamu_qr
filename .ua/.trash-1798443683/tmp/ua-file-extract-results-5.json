@@ -1,0 +1,759 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 10,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 10,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 10
+    }
+  },
+  "results": [
+    {
+      "path": "docs/plans/2026-11-30-search-filter-custom-fields.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 707,
+      "nonEmptyLines": 515,
+      "sections": [
+        {
+          "heading": "Search/Filter + Pagination + Custom Fields Implementation Plan",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Global Constraints",
+          "level": 2,
+          "line": 13
+        },
+        {
+          "heading": "Review Focus",
+          "level": 2,
+          "line": 24
+        },
+        {
+          "heading": "Task 1: Database Migration & Schema (v1→v2)",
+          "level": 3,
+          "line": 34
+        },
+        {
+          "heading": "Task 2: Domain Models — GuestModel & QrPayload Custom Fields",
+          "level": 3,
+          "line": 99
+        },
+        {
+          "heading": "Task 3: Repository — Filtered Queries & Pagination",
+          "level": 3,
+          "line": 157
+        },
+        {
+          "heading": "Task 4: Providers — Filter State & Paginated List",
+          "level": 3,
+          "line": 245
+        },
+        {
+          "heading": "Task 5: HomeScreen — Search Bar, Filter Chips, Infinite Scroll",
+          "level": 3,
+          "line": 306
+        },
+        {
+          "heading": "Task 6: Custom Field Config — Model, Storage, Admin Screen",
+          "level": 3,
+          "line": 352
+        },
+        {
+          "heading": "Task 7: FormScreen — Dynamic Custom Fields Rendering & Validation",
+          "level": 3,
+          "line": 437
+        },
+        {
+          "heading": "Task 8: Repository — Save Custom Fields on Upsert",
+          "level": 3,
+          "line": 498
+        },
+        {
+          "heading": "Task 9: CSV Export/Import — Custom Fields Support",
+          "level": 3,
+          "line": 551
+        },
+        {
+          "heading": "Task 10: QR & PDF — Custom Fields in Payload & Export",
+          "level": 3,
+          "line": 611
+        },
+        {
+          "heading": "Task 11: Integration Test & Polish",
+          "level": 3,
+          "line": 661
+        },
+        {
+          "heading": "Execution Notes",
+          "level": 2,
+          "line": 701
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 15
+      }
+    },
+    {
+      "path": "docs/plans/2026-12-07-kiosk-fix-report.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 46,
+      "nonEmptyLines": 40,
+      "sections": [
+        {
+          "heading": "Kiosk Fix Report — Task 1 (KioskFix)",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Files changed",
+          "level": 2,
+          "line": 6
+        },
+        {
+          "heading": "Fix 1 — form_screen.dart post-save navigation",
+          "level": 2,
+          "line": 10
+        },
+        {
+          "heading": "Fix 2 — kiosk_screen.dart empty/null rawValue",
+          "level": 2,
+          "line": 24
+        },
+        {
+          "heading": "Checks",
+          "level": 2,
+          "line": 38
+        },
+        {
+          "heading": "Concerns",
+          "level": 2,
+          "line": 42
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 6
+      }
+    },
+    {
+      "path": "docs/plans/2026-12-07-reception-kiosk-stats-filter-export.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 205,
+      "nonEmptyLines": 157,
+      "sections": [
+        {
+          "heading": "Reception Kiosk, Real-Time Stats, and Filtered CSV Export — Implementation Plan",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Task 1: Kiosk Screen + Route",
+          "level": 2,
+          "line": 21
+        },
+        {
+          "heading": "Task 1.1: Create KioskScreen",
+          "level": 3,
+          "line": 23
+        },
+        {
+          "heading": "Task 1.2: Add /kiosk route in app_router.dart",
+          "level": 3,
+          "line": 33
+        },
+        {
+          "heading": "Task 1.3: Extend FormScreen to support kiosk mode",
+          "level": 3,
+          "line": 41
+        },
+        {
+          "heading": "Task 1.4: Wire FAB → /kiosk from HomeScreen",
+          "level": 3,
+          "line": 49
+        },
+        {
+          "heading": "Task 2: Statistics Dashboard — Add Today/This-Week/Unique Instansi",
+          "level": 2,
+          "line": 57
+        },
+        {
+          "heading": "Task 2.1: Extend GuestRepository.getStats()",
+          "level": 3,
+          "line": 59
+        },
+        {
+          "heading": "Task 2.2: Update statsProvider in providers.dart",
+          "level": 3,
+          "line": 69
+        },
+        {
+          "heading": "Task 2.3: Update StatsScreen to display new metrics",
+          "level": 3,
+          "line": 76
+        },
+        {
+          "heading": "Task 2.4: Wire StatsScreen into navigation (no change needed — already in MainNavigationScreen)",
+          "level": 3,
+          "line": 85
+        },
+        {
+          "heading": "Task 3: Filtered CSV Export to More Screen",
+          "level": 2,
+          "line": 88
+        },
+        {
+          "heading": "Task 3.1: Ensure _exportFiltered works without limit/offset",
+          "level": 3,
+          "line": 90
+        },
+        {
+          "heading": "Task 3.2: Add \"Ekspor CSV (Filter)\" to MoreScreen",
+          "level": 3,
+          "line": 97
+        },
+        {
+          "heading": "Task 3.3: Implement _exportFilteredFromMore",
+          "level": 3,
+          "line": 105
+        },
+        {
+          "heading": "Task 3.4: Verify export works with all filter combos",
+          "level": 3,
+          "line": 141
+        },
+        {
+          "heading": "Task 4: Testing & Verification",
+          "level": 2,
+          "line": 148
+        },
+        {
+          "heading": "Task 4.1: Add/update unit tests for new stats counts",
+          "level": 3,
+          "line": 150
+        },
+        {
+          "heading": "Task 4.2: Add/widget tests for KioskScreen",
+          "level": 3,
+          "line": 156
+        },
+        {
+          "heading": "Task 4.3: Run verification checklist",
+          "level": 3,
+          "line": 162
+        },
+        {
+          "heading": "Task 5: Integration & Polish",
+          "level": 2,
+          "line": 169
+        },
+        {
+          "heading": "Task 5.1: End-to-end flow walkthrough",
+          "level": 3,
+          "line": 171
+        },
+        {
+          "heading": "Task 5.2: Polish kiosk UX",
+          "level": 3,
+          "line": 176
+        },
+        {
+          "heading": "Task 5.3: Documentation update",
+          "level": 3,
+          "line": 181
+        },
+        {
+          "heading": "Success Criteria (Definition of Done)",
+          "level": 2,
+          "line": 186
+        },
+        {
+          "heading": "Execution Choice",
+          "level": 2,
+          "line": 195
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 26
+      }
+    },
+    {
+      "path": "docs/plans/2026-12-08-backup-restore.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 74,
+      "nonEmptyLines": 59,
+      "sections": [
+        {
+          "heading": "Backup & Restore Implementation Plan",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Global Constraints",
+          "level": 2,
+          "line": 13
+        },
+        {
+          "heading": "Review Focus",
+          "level": 2,
+          "line": 20
+        },
+        {
+          "heading": "Task 1: Backup encode/parse service",
+          "level": 3,
+          "line": 29
+        },
+        {
+          "heading": "Task 2: Repository restore + row export",
+          "level": 3,
+          "line": 43
+        },
+        {
+          "heading": "Task 3: MoreScreen backup/restore UI",
+          "level": 3,
+          "line": 55
+        },
+        {
+          "heading": "Task 4: Version-change backup prompt",
+          "level": 3,
+          "line": 63
+        },
+        {
+          "heading": "Task 5: Docs + launch checkbox",
+          "level": 3,
+          "line": 71
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 8
+      }
+    },
+    {
+      "path": "docs/plans/2026-12-10-background-kartu-qr.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 820,
+      "nonEmptyLines": 662,
+      "sections": [
+        {
+          "heading": "Background Kartu QR — Implementation Plan",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Task 1: Model `BadgeConfig`",
+          "level": 3,
+          "line": 15
+        },
+        {
+          "heading": "Task 2: Aset preset + resolver gambar",
+          "level": 3,
+          "line": 122
+        },
+        {
+          "heading": "Task 3: Background di `buildQrPdf`",
+          "level": 3,
+          "line": 284
+        },
+        {
+          "heading": "Task 4: Widget `QrCardPreview` + dialog",
+          "level": 3,
+          "line": 393
+        },
+        {
+          "heading": "Task 5: Kontrol UI di `BadgeSettingsColumn`",
+          "level": 3,
+          "line": 563
+        },
+        {
+          "heading": "Task 6: Wiring di screen + verifikasi akhir",
+          "level": 3,
+          "line": 672
+        },
+        {
+          "heading": "Self-Review",
+          "level": 2,
+          "line": 806
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 8
+      }
+    },
+    {
+      "path": "docs/plans/2026-12-10-skill-mining-backlog.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 69,
+      "nonEmptyLines": 58,
+      "sections": [
+        {
+          "heading": "Skill Mining Backlog (draft)",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Catatan bukti",
+          "level": 2,
+          "line": 8
+        },
+        {
+          "heading": "Kandidat 1: `flutter-pdf-export-verification`",
+          "level": 2,
+          "line": 13
+        },
+        {
+          "heading": "Kandidat 2: `split-commits-by-topic`",
+          "level": 2,
+          "line": 36
+        },
+        {
+          "heading": "Yang sengaja tidak dibuat",
+          "level": 2,
+          "line": 59
+        },
+        {
+          "heading": "Syarat promosi (backlog → skill)",
+          "level": 2,
+          "line": 67
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 6
+      }
+    },
+    {
+      "path": "docs/plans/2026-12-15-thermal-printer.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 135,
+      "nonEmptyLines": 101,
+      "sections": [
+        {
+          "heading": "Thermal Printer (Cetak Badge) Implementation Plan",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Global Constraints",
+          "level": 2,
+          "line": 13
+        },
+        {
+          "heading": "Review Focus",
+          "level": 2,
+          "line": 22
+        },
+        {
+          "heading": "Task 1: Dependencies + izin manifest",
+          "level": 3,
+          "line": 32
+        },
+        {
+          "heading": "Task 2: Kontrak transport + hasil cetak",
+          "level": 3,
+          "line": 41
+        },
+        {
+          "heading": "Task 3: Fake transport",
+          "level": 3,
+          "line": 51
+        },
+        {
+          "heading": "Task 4: Sanitizer & pemotong teks ESC/POS",
+          "level": 3,
+          "line": 59
+        },
+        {
+          "heading": "Task 5: Badge thermal renderer",
+          "level": 3,
+          "line": 68
+        },
+        {
+          "heading": "Task 6: Transport Bluetooth",
+          "level": 3,
+          "line": 78
+        },
+        {
+          "heading": "Task 7: PrintService",
+          "level": 3,
+          "line": 87
+        },
+        {
+          "heading": "Task 8: Provider + persistence",
+          "level": 3,
+          "line": 96
+        },
+        {
+          "heading": "Task 9: Layar Pengaturan Printer",
+          "level": 3,
+          "line": 105
+        },
+        {
+          "heading": "Task 10: Tombol cetak di detail tamu & badge designer",
+          "level": 3,
+          "line": 113
+        },
+        {
+          "heading": "Task 11: Verifikasi penuh",
+          "level": 3,
+          "line": 122
+        },
+        {
+          "heading": "Manual verification (butuh hardware, tidak bisa otomatis)",
+          "level": 2,
+          "line": 129
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 15
+      }
+    },
+    {
+      "path": "docs/plans/2026-12-15-tools-menu.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 1832,
+      "nonEmptyLines": 1540,
+      "sections": [
+        {
+          "heading": "Menu Alat (Konversi CSV + Ekstraksi Kartu PDF) Implementation Plan",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "File Structure",
+          "level": 2,
+          "line": 17
+        },
+        {
+          "heading": "Task 1: Dependency + inisialisasi pdfrx",
+          "level": 3,
+          "line": 43
+        },
+        {
+          "heading": "Task 2: `CsvConverter` (TDD)",
+          "level": 3,
+          "line": 91
+        },
+        {
+          "heading": "Task 3: `CardSlicer` (TDD)",
+          "level": 3,
+          "line": 365
+        },
+        {
+          "heading": "Task 4: `FileService.createDir` + `toolsDir`",
+          "level": 3,
+          "line": 686
+        },
+        {
+          "heading": "Task 5: Rute `/tools` + layar indeks + entri di menu Lainnya",
+          "level": 3,
+          "line": 779
+        },
+        {
+          "heading": "Task 6: Layar Konversi CSV",
+          "level": 3,
+          "line": 953
+        },
+        {
+          "heading": "Task 7: Layar Ekstraksi Gambar Kartu",
+          "level": 3,
+          "line": 1297
+        },
+        {
+          "heading": "Task 8: Dokumentasi + gerbang penuh",
+          "level": 3,
+          "line": 1736
+        },
+        {
+          "heading": "Catatan eksekusi",
+          "level": 2,
+          "line": 1827
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 11
+      }
+    },
+    {
+      "path": "docs/plans/2026-12-23-checkin-cepat-sync-p2p.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 408,
+      "nonEmptyLines": 308,
+      "sections": [
+        {
+          "heading": "Mode Check-in Cepat & Sinkronisasi P2P Implementation Plan",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Global Constraints",
+          "level": 2,
+          "line": 13
+        },
+        {
+          "heading": "Review Focus",
+          "level": 2,
+          "line": 24
+        },
+        {
+          "heading": "Task 1: Schema v6, model `checkinAt`, backup/restore",
+          "level": 3,
+          "line": 34
+        },
+        {
+          "heading": "Task 2: Repository check-in, merge, upsert & statistik waktu",
+          "level": 3,
+          "line": 114
+        },
+        {
+          "heading": "Task 3: Protokol sinkron murni",
+          "level": 3,
+          "line": 189
+        },
+        {
+          "heading": "Task 4: `SyncService` (host HTTP lokal + join)",
+          "level": 3,
+          "line": 229
+        },
+        {
+          "heading": "Task 5: Layar check-in cepat + akses dari Beranda",
+          "level": 3,
+          "line": 303
+        },
+        {
+          "heading": "Task 6: Layar Sinkronisasi Data + akses dari Lainnya",
+          "level": 3,
+          "line": 345
+        },
+        {
+          "heading": "Task 7: Dokumentasi & verifikasi akhir",
+          "level": 3,
+          "line": 384
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 10
+      }
+    },
+    {
+      "path": "docs/plans/2026-12-28-template-portrait.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 206,
+      "nonEmptyLines": 143,
+      "sections": [
+        {
+          "heading": "Implementation Plan: Template Portrait Preset",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Task 1: Model — Add orientation to `BadgeConfig`",
+          "level": 3,
+          "line": 11
+        },
+        {
+          "heading": "Task 2: Layout — Make `BadgeLayout` orientation-aware",
+          "level": 3,
+          "line": 42
+        },
+        {
+          "heading": "Task 3: Preview — Portrait rendering in `BadgePreview`",
+          "level": 3,
+          "line": 71
+        },
+        {
+          "heading": "Task 4: PDF Export — Portrait badges in PDF",
+          "level": 3,
+          "line": 95
+        },
+        {
+          "heading": "Task 5: QR PDF Export — Portrait cards in QR PDF",
+          "level": 3,
+          "line": 114
+        },
+        {
+          "heading": "Task 6: Thermal Renderer — Portrait output",
+          "level": 3,
+          "line": 129
+        },
+        {
+          "heading": "Task 7: UI — Template Portrait preset chip",
+          "level": 3,
+          "line": 142
+        },
+        {
+          "heading": "Task 8: Tests — Comprehensive coverage",
+          "level": 3,
+          "line": 155
+        },
+        {
+          "heading": "Task 9: Integration & Verification",
+          "level": 3,
+          "line": 176
+        },
+        {
+          "heading": "Self-Review",
+          "level": 2,
+          "line": 192
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 11
+      }
+    }
+  ]
+}

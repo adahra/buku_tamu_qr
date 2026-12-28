@@ -1,0 +1,182 @@
+{
+  "projectRoot": "/home/tovi/Projects/buku_tamu_qr",
+  "batchFiles": [
+    {
+      "path": "lib/core/utils/qr_crypto.dart",
+      "language": "dart",
+      "sizeLines": 30,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/core/utils/qr_layout.dart",
+      "language": "dart",
+      "sizeLines": 74,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/core/utils/qr_pdf_exporter.dart",
+      "language": "dart",
+      "sizeLines": 205,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/core/utils/stats_pdf_exporter.dart",
+      "language": "dart",
+      "sizeLines": 255,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/core/utils/sync_protocol.dart",
+      "language": "dart",
+      "sizeLines": 314,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/data/database/app_database.dart",
+      "language": "dart",
+      "sizeLines": 70,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/data/database/app_database.g.dart",
+      "language": "dart",
+      "sizeLines": 1343,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/data/repositories/guest_repository.dart",
+      "language": "dart",
+      "sizeLines": 731,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/domain/models/guest.dart",
+      "language": "dart",
+      "sizeLines": 133,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/domain/models/qr_payload.dart",
+      "language": "dart",
+      "sizeLines": 169,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/main.dart",
+      "language": "dart",
+      "sizeLines": 30,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/presentation/screens/badge_designer_screen.dart",
+      "language": "dart",
+      "sizeLines": 316,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/presentation/screens/checkin_screen.dart",
+      "language": "dart",
+      "sizeLines": 381,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/presentation/screens/csv_convert_screen.dart",
+      "language": "dart",
+      "sizeLines": 334,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/presentation/screens/form_screen.dart",
+      "language": "dart",
+      "sizeLines": 145,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/presentation/screens/guest_detail_screen.dart",
+      "language": "dart",
+      "sizeLines": 260,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/presentation/screens/help_screen.dart",
+      "language": "dart",
+      "sizeLines": 155,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/presentation/screens/home_screen.dart",
+      "language": "dart",
+      "sizeLines": 722,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/presentation/screens/import_screen.dart",
+      "language": "dart",
+      "sizeLines": 279,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/presentation/screens/kiosk_screen.dart",
+      "language": "dart",
+      "sizeLines": 360,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/presentation/screens/main_navigation_screen.dart",
+      "language": "dart",
+      "sizeLines": 93,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/presentation/screens/more_screen.dart",
+      "language": "dart",
+      "sizeLines": 366,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/presentation/screens/pdf_card_extract_screen.dart",
+      "language": "dart",
+      "sizeLines": 459,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/presentation/screens/pin_change_screen.dart",
+      "language": "dart",
+      "sizeLines": 155,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lib/presentation/screens/printer_settings_screen.dart",
+      "language": "dart",
+      "sizeLines": 218,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "lib/core/utils/qr_crypto.dart": [],
+    "lib/core/utils/qr_layout.dart": [],
+    "lib/core/utils/qr_pdf_exporter.dart": [],
+    "lib/core/utils/stats_pdf_exporter.dart": [],
+    "lib/core/utils/sync_protocol.dart": [],
+    "lib/data/database/app_database.dart": [],
+    "lib/data/database/app_database.g.dart": [],
+    "lib/data/repositories/guest_repository.dart": [],
+    "lib/domain/models/guest.dart": [],
+    "lib/domain/models/qr_payload.dart": [],
+    "lib/main.dart": [],
+    "lib/presentation/screens/badge_designer_screen.dart": [],
+    "lib/presentation/screens/checkin_screen.dart": [],
+    "lib/presentation/screens/csv_convert_screen.dart": [],
+    "lib/presentation/screens/form_screen.dart": [],
+    "lib/presentation/screens/guest_detail_screen.dart": [],
+    "lib/presentation/screens/help_screen.dart": [],
+    "lib/presentation/screens/home_screen.dart": [],
+    "lib/presentation/screens/import_screen.dart": [],
+    "lib/presentation/screens/kiosk_screen.dart": [],
+    "lib/presentation/screens/main_navigation_screen.dart": [],
+    "lib/presentation/screens/more_screen.dart": [],
+    "lib/presentation/screens/pdf_card_extract_screen.dart": [],
+    "lib/presentation/screens/pin_change_screen.dart": [],
+    "lib/presentation/screens/printer_settings_screen.dart": []
+  }
+}

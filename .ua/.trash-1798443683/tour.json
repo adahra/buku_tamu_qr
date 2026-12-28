@@ -1,0 +1,77 @@
+[
+  {
+    "order": 1,
+    "title": "Project Overview",
+    "description": "Start with README.md to understand Hadir: an offline-first Flutter Android app for QR-based guest check-in at events. It covers the feature set (QR scan, check-in, P2P sync, CSV/PDF export, PIN gate), the Drift database schema, dependencies, and CI/CD. This document is the roadmap for the rest of the tour.",
+    "nodeIds": ["document:README.md"]
+  },
+  {
+    "order": 2,
+    "title": "Application Entry Point",
+    "description": "main.dart bootstraps the app: it initializes PDF rendering, localization (id_ID), and mounts ProviderScope with MaterialApp.router. Every screen and provider is reachable from here, making it the natural place to understand the runtime structure.",
+    "nodeIds": ["file:lib/main.dart"],
+    "languageLesson": "Dart entry points use a top-level main() function; ProviderScope makes Riverpod providers available throughout the widget tree."
+  },
+  {
+    "order": 3,
+    "title": "Routing and Navigation",
+    "description": "app_router.dart defines the GoRouter configuration: shell tabs (/ Tamu, /stats, /more) and full-screen modals (/form, /scan, /kiosk, /checkin, /sync, ...). Data is passed between screens via state.extra rather than query params, keeping URLs clean and typed.",
+    "nodeIds": ["file:lib/core/router/app_router.dart"]
+  },
+  {
+    "order": 4,
+    "title": "State Management and Providers",
+    "description": "providers.dart holds all Riverpod providers: the database, guest repository, file service, sync service, filter/badge config, stats, and PIN notifier. The invalidateGuestLists extension refreshes filtered lists, counts, and stats after every mutation, keeping the UI consistent.",
+    "nodeIds": ["file:lib/core/providers.dart"]
+  },
+  {
+    "order": 5,
+    "title": "Guest Repository and Persistence",
+    "description": "guest_repository.dart is the central aggregate for guests: upsertFromQr (dedupe by idUnik, fallback qrPayload), checkInByPayload (marks kehadiran + checkinAt without touching scannedAt), mergeGuests (P2P sync merge in a transaction), CSV import/export, backup/restore, and PIN settings. Most business logic lives here, not in widgets.",
+    "nodeIds": ["file:lib/data/repositories/guest_repository.dart"]
+  },
+  {
+    "order": 6,
+    "title": "Database Schema (Drift)",
+    "description": "app_database.dart defines the Drift schema (version 6): Guests (qrPayload UNIQUE, nama, instansi, noMeja, kehadiran, scannedAt, checkinAt, customFields, idUnik) and AppSettings (key/value). app_database.g.dart is the generated table/class code. Timestamps are epoch milliseconds; checkinAt falls back to scannedAt for stats.",
+    "nodeIds": ["file:lib/data/database/app_database.dart", "file:lib/data/database/app_database.g.dart"]
+  },
+  {
+    "order": 7,
+    "title": "QR Payloads and Encryption",
+    "description": "qr_payload.dart parses encrypted or plain JSON QR payloads ({id, nama, instansi, noMeja, idUnik, ...}); qr_crypto.dart provides AES-256-CBC encrypt/decrypt in <ivBase64>:<cipherBase64> format. Encrypted vs plain JSON is detected before parsing, keeping QR intake tolerant and secure.",
+    "nodeIds": ["file:lib/domain/models/qr_payload.dart", "file:lib/core/utils/qr_crypto.dart"],
+    "languageLesson": "AES-256-CBC prepends a random IV to the ciphertext so identical payloads encrypt differently each time; the IV is stored alongside the ciphertext (iv:cipher) for decryption."
+  },
+  {
+    "order": 8,
+    "title": "Peer-to-Peer Sync Protocol and Transport",
+    "description": "sync_protocol.dart (pure Dart, no dart:io) encodes/decodes sync payloads and QR pairing codes with strict validation. sync_service.dart is the transport: an HttpServer host on 0.0.0.0:0 and an HttpClient join, with AES-256-CBC bodies derived from a per-session token. Host and peers exchange full snapshots bidirectionally.",
+    "nodeIds": ["file:lib/core/utils/sync_protocol.dart", "file:lib/core/services/sync_service.dart"]
+  },
+  {
+    "order": 9,
+    "title": "Badge Layout and PDF Export",
+    "description": "badge_layout.dart defines badge geometry (QR size, fields, logo, colors per BadgeConfig); badge_pdf_exporter.dart renders A4 badge/QR/stats PDFs. Badge Designer offers separate \"Ekspor PDF Badge\" and \"Ekspor QR PDF\" actions. Tests verify the exporter output deterministically.",
+    "nodeIds": ["file:lib/core/layout/badge_layout.dart", "file:lib/core/utils/badge_pdf_exporter.dart"],
+    "languageLesson": "PDF generation draws to a canvas page with absolute positioning; layout constants (margins, grid 2x3) keep badges aligned across pages."
+  },
+  {
+    "order": 10,
+    "title": "Pure CSV and Seating Tools",
+    "description": "csv_converter.dart and card_slicer.dart are deliberately pure: no dart:io, no plugins, so they can be tested with flutter test. CsvConverter.detect requires sparse headers; convertSeating runs only after detect returns CsvFormat.seating. CardSlicer detects grid and crops PDF cards.",
+    "nodeIds": ["file:lib/core/utils/csv_converter.dart", "file:lib/core/utils/card_slicer.dart"]
+  },
+  {
+    "order": 11,
+    "title": "Android Build and CI/CD",
+    "description": "android/app/build.gradle.kts configures the Flutter Gradle plugin, compileSdk 37, Java 17, signing, and release minification (ProGuard). .github/workflows/release.yml builds the release APK split per ABI and publishes a GitHub Release; deploy-pages.yml deploys the landing page to GitHub Pages.",
+    "nodeIds": ["file:android/app/build.gradle.kts", "pipeline:.github/workflows/release.yml"]
+  },
+  {
+    "order": 12,
+    "title": "Testing and Verification",
+    "description": "The test/ layer covers unit, repository, provider, database migration, backup, badge preset, scan lifecycle, check-in, sync protocol, sync service, and widget tests. Tests run with --dart-define=QR_ENCRYPTION_KEY=... because encryption depends on a 32-byte key. analyze must be clean before release.",
+    "nodeIds": ["file:test/badge_pdf_exporter_test.dart", "document:AGENTS.md"]
+  }
+]

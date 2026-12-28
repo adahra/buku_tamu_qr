@@ -1,0 +1,436 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 7,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 7,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 7
+    }
+  },
+  "results": [
+    {
+      "path": ".omp/plans/APP_ICON_GOLDEN_RATIO_PLAN.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 47,
+      "nonEmptyLines": 38,
+      "sections": [
+        {
+          "heading": "Plan: App Icon with Golden Ratio Geometry",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Context",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Approach",
+          "level": 2,
+          "line": 6
+        },
+        {
+          "heading": "Step 1: Create SVG source icon (vector)",
+          "level": 3,
+          "line": 8
+        },
+        {
+          "heading": "Step 2: Generate raster exports from SVG",
+          "level": 3,
+          "line": 17
+        },
+        {
+          "heading": "Step 3: Configure flutter_launcher_icons",
+          "level": 3,
+          "line": 25
+        },
+        {
+          "heading": "Step 4: Verify and build",
+          "level": 3,
+          "line": 29
+        },
+        {
+          "heading": "Critical Files & Anchors",
+          "level": 2,
+          "line": 34
+        },
+        {
+          "heading": "Verification",
+          "level": 2,
+          "line": 39
+        },
+        {
+          "heading": "Assumptions & Contingencies",
+          "level": 2,
+          "line": 44
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 10
+      }
+    },
+    {
+      "path": ".omp/plans/FEATURE_BRAINSTORMING_PLAN.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 25,
+      "nonEmptyLines": 20,
+      "sections": [
+        {
+          "heading": "Feature Brainstorming Plan — buku_tamu_qr",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Context",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Approach",
+          "level": 2,
+          "line": 6
+        },
+        {
+          "heading": "Critical Files & Anchors",
+          "level": 2,
+          "line": 11
+        },
+        {
+          "heading": "Verification",
+          "level": 2,
+          "line": 18
+        },
+        {
+          "heading": "Assumptions & Contingencies",
+          "level": 2,
+          "line": 22
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 6
+      }
+    },
+    {
+      "path": ".omp/plans/FEATURE_BRAINSTORMING_PLAN_BUKU_PLAN.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 25,
+      "nonEmptyLines": 20,
+      "sections": [
+        {
+          "heading": "Feature Brainstorming Plan — buku_tamu_qr",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Context",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Approach",
+          "level": 2,
+          "line": 6
+        },
+        {
+          "heading": "Critical Files & Anchors",
+          "level": 2,
+          "line": 11
+        },
+        {
+          "heading": "Verification",
+          "level": 2,
+          "line": 18
+        },
+        {
+          "heading": "Assumptions & Contingencies",
+          "level": 2,
+          "line": 22
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 6
+      }
+    },
+    {
+      "path": ".omp/plans/FILE_PICKER_UPGRADE_PLAN.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 41,
+      "nonEmptyLines": 32,
+      "sections": [
+        {
+          "heading": "Plan: Upgrade file_picker to v13.x (fix compileSdk warning)",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Context",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Approach",
+          "level": 2,
+          "line": 6
+        },
+        {
+          "heading": "Critical Files & Anchors",
+          "level": 2,
+          "line": 18
+        },
+        {
+          "heading": "Verification",
+          "level": 2,
+          "line": 24
+        },
+        {
+          "heading": "Assumptions & Contingencies",
+          "level": 2,
+          "line": 37
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 6
+      }
+    },
+    {
+      "path": ".omp/plans/QR_GUEST_REGISTRATION_PLAN.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 129,
+      "nonEmptyLines": 107,
+      "sections": [
+        {
+          "heading": "QR Guest Registration — Implementation Plan",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Context",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Approach",
+          "level": 2,
+          "line": 6
+        },
+        {
+          "heading": "1. Add Dependencies (`pubspec.yaml`)",
+          "level": 3,
+          "line": 8
+        },
+        {
+          "heading": "2. Android Permissions (`android/app/src/main/AndroidManifest.xml`)",
+          "level": 3,
+          "line": 16
+        },
+        {
+          "heading": "3. Database Schema (`lib/data/database/app_database.dart`)",
+          "level": 3,
+          "line": 23
+        },
+        {
+          "heading": "4. QR Payload Model (`lib/domain/models/qr_payload.dart`)",
+          "level": 3,
+          "line": 30
+        },
+        {
+          "heading": "5. Repository (`lib/data/repositories/guest_repository.dart`)",
+          "level": 3,
+          "line": 41
+        },
+        {
+          "heading": "6. Screens & Navigation",
+          "level": 3,
+          "line": 46
+        },
+        {
+          "heading": "7. State Management",
+          "level": 3,
+          "line": 55
+        },
+        {
+          "heading": "8. Form Validation",
+          "level": 3,
+          "line": 59
+        },
+        {
+          "heading": "9. Duplicate Handling",
+          "level": 3,
+          "line": 64
+        },
+        {
+          "heading": "10. UI Components",
+          "level": 3,
+          "line": 68
+        },
+        {
+          "heading": "11. Tests",
+          "level": 3,
+          "line": 73
+        },
+        {
+          "heading": "Critical Files & Anchors",
+          "level": 2,
+          "line": 80
+        },
+        {
+          "heading": "Verification",
+          "level": 2,
+          "line": 91
+        },
+        {
+          "heading": "Assumptions & Contingencies",
+          "level": 2,
+          "line": 112
+        },
+        {
+          "heading": "Step Order (Build Tree)",
+          "level": 2,
+          "line": 120
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 18
+      }
+    },
+    {
+      "path": ".omp/plans/SCAN_BOX_FRAME_PLAN-1.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 63,
+      "nonEmptyLines": 52,
+      "sections": [
+        {
+          "heading": "Plan: QR Scan Box Frame (scanWindow)",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Context",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Approach",
+          "level": 2,
+          "line": 6
+        },
+        {
+          "heading": "Critical files & anchors",
+          "level": 2,
+          "line": 41
+        },
+        {
+          "heading": "Verification",
+          "level": 2,
+          "line": 48
+        },
+        {
+          "heading": "Assumptions & contingencies",
+          "level": 2,
+          "line": 60
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 6
+      }
+    },
+    {
+      "path": ".omp/plans/SCAN_BOX_FRAME_PLAN.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 51,
+      "nonEmptyLines": 41,
+      "sections": [
+        {
+          "heading": "Plan: QR Scan Box Frame (scanWindow)",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Context",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Approach",
+          "level": 2,
+          "line": 6
+        },
+        {
+          "heading": "Step 1: Calculate scanWindow Rect",
+          "level": 3,
+          "line": 8
+        },
+        {
+          "heading": "Step 2: Add scanWindow to MobileScanner",
+          "level": 3,
+          "line": 22
+        },
+        {
+          "heading": "Step 3: Verify",
+          "level": 3,
+          "line": 32
+        },
+        {
+          "heading": "Critical Files & Anchors",
+          "level": 2,
+          "line": 38
+        },
+        {
+          "heading": "Verification",
+          "level": 2,
+          "line": 42
+        },
+        {
+          "heading": "Assumptions & Contingencies",
+          "level": 2,
+          "line": 48
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 9
+      }
+    }
+  ]
+}

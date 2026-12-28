@@ -1,0 +1,22 @@
+{
+  "batchIndex": 1,
+  "files": [
+    {
+      "path": ".github/workflows/deploy-pages.yml",
+      "language": "yaml",
+      "sizeLines": 39,
+      "fileCategory": "infra"
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "language": "yaml",
+      "sizeLines": 55,
+      "fileCategory": "infra"
+    }
+  ],
+  "batchImportData": {
+    ".github/workflows/deploy-pages.yml": [],
+    ".github/workflows/release.yml": []
+  },
+  "neighborMap": {}
+}

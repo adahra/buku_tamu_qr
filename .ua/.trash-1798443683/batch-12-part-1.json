@@ -1,0 +1,889 @@
+{
+  "nodes": [
+    {
+      "id": "file:lib/presentation/widgets/import_error_card.dart",
+      "type": "file",
+      "name": "import_error_card.dart",
+      "filePath": "lib/presentation/widgets/import_error_card.dart",
+      "summary": "Displays a card listing import errors for the guest QR import flow.",
+      "tags": [
+        "widget",
+        "validation",
+        "ui-component"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/presentation/widgets/import_error_card.dart:build",
+      "type": "function",
+      "name": "build",
+      "filePath": "lib/presentation/widgets/import_error_card.dart",
+      "lineRange": [
+        9,
+        9
+      ],
+      "summary": "Builds the import error card UI (Card with error list).",
+      "tags": [
+        "widget",
+        "ui-component",
+        "build-method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:lib/presentation/widgets/import_error_card.dart:ImportErrorCard",
+      "type": "class",
+      "name": "ImportErrorCard",
+      "filePath": "lib/presentation/widgets/import_error_card.dart",
+      "lineRange": [
+        3,
+        34
+      ],
+      "summary": "Stateless widget rendering the import error card with an error list.",
+      "tags": [
+        "widget",
+        "ui-component",
+        "stateless"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:lib/presentation/widgets/import_export_actions.dart",
+      "type": "file",
+      "name": "import_export_actions.dart",
+      "filePath": "lib/presentation/widgets/import_export_actions.dart",
+      "summary": "Action-bar widget offering generate-all-QR and PDF export entry points.",
+      "tags": [
+        "widget",
+        "event-handler",
+        "ui-component"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/presentation/widgets/import_export_actions.dart:build",
+      "type": "function",
+      "name": "build",
+      "filePath": "lib/presentation/widgets/import_export_actions.dart",
+      "lineRange": [
+        18,
+        18
+      ],
+      "summary": "Builds the import/export action bar (generate QR, export PDF).",
+      "tags": [
+        "widget",
+        "event-handler",
+        "build-method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:lib/presentation/widgets/import_export_actions.dart:ImportExportActions",
+      "type": "class",
+      "name": "ImportExportActions",
+      "filePath": "lib/presentation/widgets/import_export_actions.dart",
+      "lineRange": [
+        3,
+        47
+      ],
+      "summary": "Widget exposing generate-all-QR and export-PDF action callbacks.",
+      "tags": [
+        "widget",
+        "event-handler",
+        "stateless"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:lib/presentation/widgets/import_format_card.dart",
+      "type": "file",
+      "name": "import_format_card.dart",
+      "filePath": "lib/presentation/widgets/import_format_card.dart",
+      "summary": "Card prompting the user to download the CSV import template.",
+      "tags": [
+        "widget",
+        "utility",
+        "ui-component"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/presentation/widgets/import_format_card.dart:build",
+      "type": "function",
+      "name": "build",
+      "filePath": "lib/presentation/widgets/import_format_card.dart",
+      "lineRange": [
+        9,
+        9
+      ],
+      "summary": "Builds the import format card with a template download action.",
+      "tags": [
+        "widget",
+        "ui-component",
+        "build-method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:lib/presentation/widgets/import_format_card.dart:ImportFormatCard",
+      "type": "class",
+      "name": "ImportFormatCard",
+      "filePath": "lib/presentation/widgets/import_format_card.dart",
+      "lineRange": [
+        3,
+        36
+      ],
+      "summary": "Card prompting the user to download the CSV import template.",
+      "tags": [
+        "widget",
+        "utility",
+        "stateless"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:lib/presentation/widgets/import_parsed_list.dart",
+      "type": "file",
+      "name": "import_parsed_list.dart",
+      "filePath": "lib/presentation/widgets/import_parsed_list.dart",
+      "summary": "Scrollable list of parsed import payloads with a QR preview action per item.",
+      "tags": [
+        "widget",
+        "list",
+        "ui-component"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/presentation/widgets/import_parsed_list.dart:build",
+      "type": "function",
+      "name": "build",
+      "filePath": "lib/presentation/widgets/import_parsed_list.dart",
+      "lineRange": [
+        15,
+        15
+      ],
+      "summary": "Builds the scrollable parsed import payloads list.",
+      "tags": [
+        "widget",
+        "list",
+        "build-method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:lib/presentation/widgets/import_parsed_list.dart:ImportParsedList",
+      "type": "class",
+      "name": "ImportParsedList",
+      "filePath": "lib/presentation/widgets/import_parsed_list.dart",
+      "lineRange": [
+        4,
+        51
+      ],
+      "summary": "Stateless list widget rendering parsed import payloads with QR preview actions.",
+      "tags": [
+        "widget",
+        "list",
+        "stateless"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:lib/presentation/widgets/pin_verification_dialog.dart",
+      "type": "file",
+      "name": "pin_verification_dialog.dart",
+      "filePath": "lib/presentation/widgets/pin_verification_dialog.dart",
+      "summary": "Stateful PIN entry dialog that verifies a code and dismisses on success.",
+      "tags": [
+        "widget",
+        "validation",
+        "stateful"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:lib/presentation/widgets/pin_verification_dialog.dart:createState",
+      "type": "function",
+      "name": "createState",
+      "filePath": "lib/presentation/widgets/pin_verification_dialog.dart",
+      "lineRange": [
+        10,
+        10
+      ],
+      "summary": "Creates the _PinVerificationDialogState object.",
+      "tags": [
+        "widget",
+        "lifecycle",
+        "stateful"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/presentation/widgets/pin_verification_dialog.dart:dispose",
+      "type": "function",
+      "name": "dispose",
+      "filePath": "lib/presentation/widgets/pin_verification_dialog.dart",
+      "lineRange": [
+        20,
+        20
+      ],
+      "summary": "Releases the PIN text controller.",
+      "tags": [
+        "widget",
+        "lifecycle",
+        "stateful"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/presentation/widgets/pin_verification_dialog.dart:_verify",
+      "type": "function",
+      "name": "_verify",
+      "filePath": "lib/presentation/widgets/pin_verification_dialog.dart",
+      "lineRange": [
+        25,
+        25
+      ],
+      "summary": "Verifies the entered PIN and pops the dialog on success.",
+      "tags": [
+        "validation",
+        "event-handler",
+        "stateful"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/presentation/widgets/pin_verification_dialog.dart:build",
+      "type": "function",
+      "name": "build",
+      "filePath": "lib/presentation/widgets/pin_verification_dialog.dart",
+      "lineRange": [
+        38,
+        38
+      ],
+      "summary": "Builds the PIN verification AlertDialog.",
+      "tags": [
+        "widget",
+        "validation",
+        "build-method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:lib/presentation/widgets/pin_verification_dialog.dart:PinVerificationDialog",
+      "type": "class",
+      "name": "PinVerificationDialog",
+      "filePath": "lib/presentation/widgets/pin_verification_dialog.dart",
+      "lineRange": [
+        6,
+        12
+      ],
+      "summary": "Stateless PIN entry dialog widget.",
+      "tags": [
+        "widget",
+        "validation",
+        "stateless"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:lib/presentation/widgets/pin_verification_dialog.dart:_PinVerificationDialogState",
+      "type": "class",
+      "name": "_PinVerificationDialogState",
+      "filePath": "lib/presentation/widgets/pin_verification_dialog.dart",
+      "lineRange": [
+        14,
+        81
+      ],
+      "summary": "State managing the PIN controller, verification, and error display.",
+      "tags": [
+        "widget",
+        "validation",
+        "stateful"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:lib/presentation/widgets/qr_card_preview.dart",
+      "type": "file",
+      "name": "qr_card_preview.dart",
+      "filePath": "lib/presentation/widgets/qr_card_preview.dart",
+      "summary": "Zoomable QR card preview widget plus a showQrCardPreview dialog launcher.",
+      "tags": [
+        "widget",
+        "utility",
+        "ui-component"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:lib/presentation/widgets/qr_card_preview.dart:build",
+      "type": "function",
+      "name": "build",
+      "filePath": "lib/presentation/widgets/qr_card_preview.dart",
+      "lineRange": [
+        16,
+        16
+      ],
+      "summary": "Builds the zoomable QR card preview UI.",
+      "tags": [
+        "widget",
+        "utility",
+        "build-method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/presentation/widgets/qr_card_preview.dart:_crossAxisAlignment",
+      "type": "function",
+      "name": "_crossAxisAlignment",
+      "filePath": "lib/presentation/widgets/qr_card_preview.dart",
+      "lineRange": [
+        107,
+        107
+      ],
+      "summary": "Maps an alignment value to a Flex cross-axis alignment.",
+      "tags": [
+        "utility",
+        "layout"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/presentation/widgets/qr_card_preview.dart:_decode",
+      "type": "function",
+      "name": "_decode",
+      "filePath": "lib/presentation/widgets/qr_card_preview.dart",
+      "lineRange": [
+        114,
+        114
+      ],
+      "summary": "Decodes a base64-encoded image byte buffer.",
+      "tags": [
+        "utility",
+        "serialization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/presentation/widgets/qr_card_preview.dart:showQrCardPreview",
+      "type": "function",
+      "name": "showQrCardPreview",
+      "filePath": "lib/presentation/widgets/qr_card_preview.dart",
+      "lineRange": [
+        126,
+        130
+      ],
+      "summary": "Shows the QR card preview dialog for a guest payload.",
+      "tags": [
+        "widget",
+        "event-handler",
+        "dialog"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:lib/presentation/widgets/qr_card_preview.dart:QrCardPreview",
+      "type": "class",
+      "name": "QrCardPreview",
+      "filePath": "lib/presentation/widgets/qr_card_preview.dart",
+      "lineRange": [
+        9,
+        123
+      ],
+      "summary": "Stateful zoomable QR card preview widget.",
+      "tags": [
+        "widget",
+        "utility",
+        "stateful"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:lib/presentation/widgets/qr_preview_dialog.dart",
+      "type": "file",
+      "name": "qr_preview_dialog.dart",
+      "filePath": "lib/presentation/widgets/qr_preview_dialog.dart",
+      "summary": "Simple dialog rendering a QR image with a dismiss button.",
+      "tags": [
+        "widget",
+        "ui-component",
+        "dialog"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lib/presentation/widgets/qr_preview_dialog.dart:build",
+      "type": "function",
+      "name": "build",
+      "filePath": "lib/presentation/widgets/qr_preview_dialog.dart",
+      "lineRange": [
+        11,
+        11
+      ],
+      "summary": "Builds the QR preview dialog with image and dismiss button.",
+      "tags": [
+        "widget",
+        "ui-component",
+        "build-method"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:lib/presentation/widgets/qr_preview_dialog.dart:QrPreviewDialog",
+      "type": "class",
+      "name": "QrPreviewDialog",
+      "filePath": "lib/presentation/widgets/qr_preview_dialog.dart",
+      "lineRange": [
+        5,
+        49
+      ],
+      "summary": "Stateless dialog rendering a guest QR image.",
+      "tags": [
+        "widget",
+        "ui-component",
+        "stateless"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:spec/SPEC-guest-list-ops.md",
+      "type": "document",
+      "name": "SPEC-guest-list-ops.md",
+      "filePath": "spec/SPEC-guest-list-ops.md",
+      "summary": "Guest list operations specification covering import, check-in, and sync flows.",
+      "tags": [
+        "documentation",
+        "specification",
+        "operations"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:spec/capability-map.md",
+      "type": "document",
+      "name": "capability-map.md",
+      "filePath": "spec/capability-map.md",
+      "summary": "Short capability map outlining the Hadir app's functional areas.",
+      "tags": [
+        "documentation",
+        "architecture",
+        "overview"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tasks/plan.md",
+      "type": "document",
+      "name": "plan.md",
+      "filePath": "tasks/plan.md",
+      "summary": "Implementation task plan with sections for scope, milestones, and open items.",
+      "tags": [
+        "documentation",
+        "planning",
+        "implementation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tasks/todo.md",
+      "type": "document",
+      "name": "todo.md",
+      "filePath": "tasks/todo.md",
+      "summary": "Todo list tracking pending work items across the codebase.",
+      "tags": [
+        "documentation",
+        "planning",
+        "tasks"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:test/backup_service_test.dart",
+      "type": "file",
+      "name": "backup_service_test.dart",
+      "filePath": "test/backup_service_test.dart",
+      "summary": "Tests for guest backup JSON encoding, decoding, and round-trip integrity.",
+      "tags": [
+        "test",
+        "serialization",
+        "data-pipeline"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:test/backup_service_test.dart:_guest",
+      "type": "function",
+      "name": "_guest",
+      "filePath": "test/backup_service_test.dart",
+      "lineRange": [
+        7,
+        19
+      ],
+      "summary": "Builds a test Guest fixture with all fields.",
+      "tags": [
+        "test",
+        "data-model",
+        "fixture"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:test/backup_service_test.dart:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "test/backup_service_test.dart",
+      "lineRange": [
+        38,
+        38
+      ],
+      "summary": "Runs backup JSON encode/decode round-trip tests.",
+      "tags": [
+        "test",
+        "serialization",
+        "data-pipeline"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:test/badge_background_test.dart",
+      "type": "file",
+      "name": "badge_background_test.dart",
+      "filePath": "test/badge_background_test.dart",
+      "summary": "Tests for badge background byte resolution against presets.",
+      "tags": [
+        "test",
+        "utility",
+        "rendering"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:test/badge_background_test.dart:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "test/badge_background_test.dart",
+      "lineRange": [
+        5,
+        5
+      ],
+      "summary": "Tests badge background byte resolution against presets.",
+      "tags": [
+        "test",
+        "utility",
+        "rendering"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:lib/presentation/widgets/import_error_card.dart",
+      "target": "function:lib/presentation/widgets/import_error_card.dart:build",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/presentation/widgets/import_error_card.dart",
+      "target": "function:lib/presentation/widgets/import_error_card.dart:build",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:lib/presentation/widgets/import_error_card.dart",
+      "target": "class:lib/presentation/widgets/import_error_card.dart:ImportErrorCard",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/presentation/widgets/import_error_card.dart",
+      "target": "class:lib/presentation/widgets/import_error_card.dart:ImportErrorCard",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:lib/presentation/widgets/import_export_actions.dart",
+      "target": "function:lib/presentation/widgets/import_export_actions.dart:build",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/presentation/widgets/import_export_actions.dart",
+      "target": "function:lib/presentation/widgets/import_export_actions.dart:build",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:lib/presentation/widgets/import_export_actions.dart",
+      "target": "class:lib/presentation/widgets/import_export_actions.dart:ImportExportActions",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/presentation/widgets/import_export_actions.dart",
+      "target": "class:lib/presentation/widgets/import_export_actions.dart:ImportExportActions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:lib/presentation/widgets/import_format_card.dart",
+      "target": "function:lib/presentation/widgets/import_format_card.dart:build",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/presentation/widgets/import_format_card.dart",
+      "target": "function:lib/presentation/widgets/import_format_card.dart:build",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:lib/presentation/widgets/import_format_card.dart",
+      "target": "class:lib/presentation/widgets/import_format_card.dart:ImportFormatCard",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/presentation/widgets/import_format_card.dart",
+      "target": "class:lib/presentation/widgets/import_format_card.dart:ImportFormatCard",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:lib/presentation/widgets/import_parsed_list.dart",
+      "target": "function:lib/presentation/widgets/import_parsed_list.dart:build",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/presentation/widgets/import_parsed_list.dart",
+      "target": "function:lib/presentation/widgets/import_parsed_list.dart:build",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:lib/presentation/widgets/import_parsed_list.dart",
+      "target": "class:lib/presentation/widgets/import_parsed_list.dart:ImportParsedList",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/presentation/widgets/import_parsed_list.dart",
+      "target": "class:lib/presentation/widgets/import_parsed_list.dart:ImportParsedList",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:lib/presentation/widgets/pin_verification_dialog.dart",
+      "target": "function:lib/presentation/widgets/pin_verification_dialog.dart:createState",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/presentation/widgets/pin_verification_dialog.dart",
+      "target": "function:lib/presentation/widgets/pin_verification_dialog.dart:createState",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:lib/presentation/widgets/pin_verification_dialog.dart",
+      "target": "function:lib/presentation/widgets/pin_verification_dialog.dart:dispose",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/presentation/widgets/pin_verification_dialog.dart",
+      "target": "function:lib/presentation/widgets/pin_verification_dialog.dart:dispose",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:lib/presentation/widgets/pin_verification_dialog.dart",
+      "target": "function:lib/presentation/widgets/pin_verification_dialog.dart:_verify",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/presentation/widgets/pin_verification_dialog.dart",
+      "target": "function:lib/presentation/widgets/pin_verification_dialog.dart:_verify",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:lib/presentation/widgets/pin_verification_dialog.dart",
+      "target": "function:lib/presentation/widgets/pin_verification_dialog.dart:build",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/presentation/widgets/pin_verification_dialog.dart",
+      "target": "function:lib/presentation/widgets/pin_verification_dialog.dart:build",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:lib/presentation/widgets/pin_verification_dialog.dart",
+      "target": "class:lib/presentation/widgets/pin_verification_dialog.dart:PinVerificationDialog",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/presentation/widgets/pin_verification_dialog.dart",
+      "target": "class:lib/presentation/widgets/pin_verification_dialog.dart:PinVerificationDialog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:lib/presentation/widgets/pin_verification_dialog.dart",
+      "target": "class:lib/presentation/widgets/pin_verification_dialog.dart:_PinVerificationDialogState",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:lib/presentation/widgets/qr_card_preview.dart",
+      "target": "function:lib/presentation/widgets/qr_card_preview.dart:build",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/presentation/widgets/qr_card_preview.dart",
+      "target": "function:lib/presentation/widgets/qr_card_preview.dart:build",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:lib/presentation/widgets/qr_card_preview.dart",
+      "target": "function:lib/presentation/widgets/qr_card_preview.dart:_crossAxisAlignment",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:lib/presentation/widgets/qr_card_preview.dart",
+      "target": "function:lib/presentation/widgets/qr_card_preview.dart:_decode",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:lib/presentation/widgets/qr_card_preview.dart",
+      "target": "function:lib/presentation/widgets/qr_card_preview.dart:showQrCardPreview",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/presentation/widgets/qr_card_preview.dart",
+      "target": "function:lib/presentation/widgets/qr_card_preview.dart:showQrCardPreview",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:lib/presentation/widgets/qr_card_preview.dart",
+      "target": "class:lib/presentation/widgets/qr_card_preview.dart:QrCardPreview",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/presentation/widgets/qr_card_preview.dart",
+      "target": "class:lib/presentation/widgets/qr_card_preview.dart:QrCardPreview",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:lib/presentation/widgets/qr_preview_dialog.dart",
+      "target": "function:lib/presentation/widgets/qr_preview_dialog.dart:build",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/presentation/widgets/qr_preview_dialog.dart",
+      "target": "function:lib/presentation/widgets/qr_preview_dialog.dart:build",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:lib/presentation/widgets/qr_preview_dialog.dart",
+      "target": "class:lib/presentation/widgets/qr_preview_dialog.dart:QrPreviewDialog",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:lib/presentation/widgets/qr_preview_dialog.dart",
+      "target": "class:lib/presentation/widgets/qr_preview_dialog.dart:QrPreviewDialog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:test/backup_service_test.dart",
+      "target": "function:test/backup_service_test.dart:_guest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:test/backup_service_test.dart",
+      "target": "function:test/backup_service_test.dart:main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:test/backup_service_test.dart",
+      "target": "function:test/backup_service_test.dart:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:test/badge_background_test.dart",
+      "target": "function:test/badge_background_test.dart:main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:test/badge_background_test.dart",
+      "target": "function:test/badge_background_test.dart:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    }
+  ]
+}
