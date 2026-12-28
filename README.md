@@ -21,6 +21,9 @@ Aplikasi Flutter Android untuk registrasi tamu acara berbasis QR Code dengan pen
 - **PIN Gate** — Aksi sensitif dilindungi PIN (default `123456`, dapat diganti).
 - **Responsif** — `NavigationBar` pada ponsel, `NavigationRail` pada layar lebar.
 - **Dukungan Enkripsi QR** — Payload QR dienkripsi AES-256-CBC (`encrypt`).
+- **Check-in Cepat** — Scan QR langsung menandai tamu hadir; kartu hasil (sukses / sudah hadir / tidak ditemukan) dengan auto-lanjut.
+- **Sinkronisasi P2P** — Sinkron antar HP lewat hotspot + QR pairing; satu HP jadi Tuan Rumah, yang lain Gabung.
+- **Cetak Thermal Bluetooth** — Cetak badge ke printer thermal Bluetooth melalui layar Pengaturan Printer.
 
 ---
 
@@ -77,7 +80,7 @@ flutter build apk --release --dart-define=QR_ENCRYPTION_KEY="$KEY" --split-per-a
 
 # Kualitas kode
 flutter analyze                            # Static analysis (lints)
-flutter test --dart-define=QR_ENCRYPTION_KEY=test-key-32-bytes-abcdefghijklmn  # Unit + widget tests (9 file test)
+flutter test --dart-define=QR_ENCRYPTION_KEY=test-key-32-bytes-abcdefghijklmn  # Unit + widget tests (26 file test)
 flutter test --coverage --dart-define=QR_ENCRYPTION_KEY=test-key-32-bytes-abcdefghijklmn  # Coverage report (lcov.info)
 dart format .                              # Format kode
 ```
@@ -149,7 +152,7 @@ flutter run --dart-define=QR_ENCRYPTION_KEY="$(echo "tambak306" | sha256sum | cu
 
 ## Alat (Lainnya → Alat)
 
-Dua alur yang sebelumnya hanya lewat skrip di komputer, sekarang jalan di perangkat.
+Tiga alur yang sebelumnya hanya lewat skrip di komputer, sekarang jalan di perangkat.
 
 ### Konversi CSV
 
@@ -168,6 +171,11 @@ Keluaran memakai header `id,nama,instansi,noMeja,kehadiran` — sama dengan impo
 4. Hasil: `kartu_001_<PREFIX>.jpg`, `kartu_002_…` di folder app; **Bagikan semua** atau **Simpan ke folder**.
 
 Batasan: grid dihitung dari ruang kosong hasil render, bukan dari objek vektor PDF, jadi PDF dengan latar berwarna atau kartu yang saling menempel bisa perlu koreksi manual. Nama kartu tidak diambil dari teks PDF (tanpa OCR). Build memerlukan unduhan binary PDFium sekali saat `pub get`/build (dari GitHub), jadi build offline butuh cache.
+
+### Cetak Thermal Bluetooth
+- Buka **Lainnya → Alat → Pengaturan Printer** (rute `/printer`).
+- Pilih printer Bluetooth terhubung, atur lebar kertas, lalu cetak badge tamu.
+- Digunakan untuk mencetak badge fisik setelah registrasi atau check-in.
 
 ## Format QR Code
 
@@ -216,17 +224,17 @@ id,nama,instansi,noMeja,kehadiran
 
 ```
 Buka Aplikasi (Home)
-  └─► FAB "Scan QR" / ikon "Mode Kiosk" → Kamera aktif
-        └─► QR terdeteksi → Form pre-filled
-              ├─► [Simpan] Baru      → Snackbar sukses → Kembali ke Home
-              └─► [Simpan] Duplikat  → Snackbar "Tamu sudah terdaftar" → data diperbarui
+  ├─► FAB "Scan QR" → Form pre-filled → Simpan / Duplikat
+  ├─► FAB "Check-in Cepat" → Scan QR → kartu hasil (sukses/sudah hadir/tidak ditemukan)
+  └─► Ikon "Mode Kiosk" → Scan → form mandiri → kembali otomatis
 
 Home
   ├─► Search / Filter / Urutkan / Paginasi
   ├─► Long-press → multi-select → Hapus / Ekspor / Tandai Hadir
   ├─► Swipe item → Hapus
   └─► Tab "Statistik" → Dashboard + ekspor PDF
-      Tab "Lainnya"   → Impor/Ekspor CSV, Backup/Restore, Desain Badge, Ubah PIN, Bantuan
+      Tab "Lainnya"   → Impor/Ekspor CSV, Backup/Restore, Desain Badge, Ubah PIN, Cetak Thermal, Bantuan
+      Tab "Sinkron"   → Tuan Rumah / Gabung → sinkron P2P antar HP
 ```
 
 ---
@@ -235,34 +243,37 @@ Home
 
 ```
 lib/
-├── main.dart                          # Entry point: ProviderScope + MaterialApp.router
+├── main.dart # Entry point: ProviderScope + MaterialApp.router
 ├── core/
-│   ├── providers.dart                 # Riverpod providers + invalidateGuestLists()
-│   ├── constants/                     # app_info.dart, breakpoints.dart
-│   ├── layout/badge_layout.dart       # Tata letak elemen badge
-│   ├── models/                        # badge_config.dart, filter_params.dart
-│   ├── router/app_router.dart         # go_router: shell /, /stats, /more + route modal
-│   ├── services/file_service.dart     # Wrapper I/O file
-│   └── utils/                         # backup, PDF (QR/badge/stats), CSV, crypto, QR layout, help
+│ ├── providers.dart # Riverpod providers + invalidateGuestLists()
+│ ├── constants/ # app_info.dart, breakpoints.dart
+│ ├── layout/badge_layout.dart # Tata letak elemen badge
+│ ├── models/ # badge_config.dart, filter_params.dart
+│ ├── printing/ # Bluetooth thermal printer module
+│ ├── router/app_router.dart # go_router: shell /, /stats, /more + route modal
+│ ├── services/file_service.dart # Wrapper I/O file
+│ ├── services/sync_service.dart # Transport sinkron P2P
+│ └── utils/ # backup, PDF (QR/badge/stats), CSV, crypto, QR layout, help
 ├── data/
-│   ├── database/app_database.dart     # Drift schema v5 (Guests, AppSettings) + migrasi
-│   └── repositories/guest_repository.dart  # Query, upsert, bulk, stats, PIN, backup/restore
-├── domain/models/                     # qr_payload.dart, guest.dart
+│ ├── database/app_database.dart # Drift schema v6 (Guests + checkinAt, AppSettings)
+│ └── repositories/guest_repository.dart # Query, upsert, bulk, stats, PIN, backup/restore
+├── domain/models/ # qr_payload.dart, guest.dart
 └── presentation/
-    ├── screens/                       # home, scan, kiosk, form, import, stats, badge designer,
-    │                                  # guest detail, more, pin change, help, main navigation
-    └── widgets/                       # Komponen UI per fitur
+ ├── screens/ # home, scan, kiosk, form, import, stats, badge designer,
+ │ # guest detail, more, pin change, help, printer settings, main navigation
+ │ # checkin, sync, tools (csv-convert, pdf-extract)
+ └── widgets/ # Komponen UI per fitur
 
-test/                                  # 9 file: unit, repository, providers, migrasi DB,
-                                       # backup, badge preset, help, lifecycle scan, widget
-android/                               # AndroidManifest (kamera) + Gradle (namespace id.hadir.app)
-.github/workflows/release.yml          # CI build & rilis APK
-assets/                                # Ikon & aset brand
+test/ # 26 file: unit, repository, providers, migrasi DB,
+# backup, badge preset, help, lifecycle scan, widget, sync, checkin, tools
+android/ # AndroidManifest (kamera) + Gradle (namespace id.hadir.app)
+.github/workflows/release.yml # CI build & rilis APK
+assets/ # Ikon & aset brand
 ```
 
 ---
 
-## Skema Database (Drift, versi 5)
+## Skema Database (Drift, versi 6)
 
 **Tabel `Guests`:**
 
@@ -281,7 +292,7 @@ assets/                                # Ikon & aset brand
 
 **Tabel `AppSettings`:** `key` (primary key) + `value` — menyimpan PIN dan pengaturan lain.
 
-Migrasi bertahap tersedia untuk versi 1→5 (`MigrationStrategy.onUpgrade`).
+Migrasi bertahap tersedia untuk versi 1→6 (`MigrationStrategy.onUpgrade`).
 
 ---
 
@@ -289,7 +300,7 @@ Migrasi bertahap tersedia untuk versi 1→5 (`MigrationStrategy.onUpgrade`).
 
 | Package | Versi | Fungsi |
 |---------|-------|--------|
-| `mobile_scanner` | ^7.5.0 | Scan QR/barcode via kamera |
+| `mobile_scanner` | ^7.5.1 | Scan QR/barcode via kamera |
 | `permission_handler` | ^13.0.2 | Izin kamera |
 | `drift` | ^2.18.0 | Type-safe SQLite ORM |
 | `sqlite3_flutter_libs` | ^0.6.0+eol | Native SQLite untuk Flutter |
@@ -303,6 +314,11 @@ Migrasi bertahap tersedia untuk versi 1→5 (`MigrationStrategy.onUpgrade`).
 | `qr_flutter` / `pdf` | ^4.1.0 / ^3.11.1 | Render QR & dokumen PDF |
 | `encrypt` | ^5.0.3 | Enkripsi payload QR (AES-256-CBC) |
 | `flutter_hooks` | ^0.21.4 | Hooks untuk stateful logic |
+| `pdfrx` | ^3.7.0 | Render PDF di layar ekstraksi kartu |
+| `flutter_file_dialog` | ^3.3.6 | Akses penyimpanan sistem (SAF) |
+| `esc_pos_utils_plus` / `print_bluetooth_thermal` | 2.0.4 / ^1.2.5 | Cetak thermal Bluetooth |
+| `image` / `qr` | ^4.13.1 / ^3.0.3 | Manipulasi gambar & render QR |
+| `material_ui` / `cupertino_ui` | ^1.14.0 / ^1.1.8 | Komponen UI premium |
 
 **Dev:** `drift_dev`, `build_runner`, `flutter_lints`, `flutter_launcher_icons`.
 
@@ -318,7 +334,7 @@ Migrasi bertahap tersedia untuk versi 1→5 (`MigrationStrategy.onUpgrade`).
 | Compile SDK | 37 |
 | Java / Kotlin JVM target | 17 |
 | App icon | `assets/brand/app_icon.png` |
-| Adaptive icon | foreground `assets/brand/app_icon_foreground.png`, background `#3F51B5` |
+| Adaptive icon | foreground `assets/icon/app_icon.png`, background `#0B0F19` |
 
 ---
 
