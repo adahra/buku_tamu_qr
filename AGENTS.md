@@ -4,7 +4,7 @@
 
 Aplikasi Flutter Android untuk registrasi tamu acara via QR Code (**offline-first**, tanpa server). QR berisi JSON `{id, idUnik?, nama?, instansi?, noMeja?, kehadiran?, customFields?}`, form pre-filled, simpan ke SQLite (Drift), deteksi duplikat via `idUnik` (fallback `qrPayload`). Fitur: enkripsi payload QR (AES-256-CBC), mode check-in cepat (scan QR langsung menandai hadir), sinkronisasi P2P antar HP lewat hotspot + QR pairing, mode Kiosk (scan mandiri tamu), PIN gate, ekspor/impor CSV, PDF QR/badge/statistik, dashboard statistik, backup/restore JSON, multi-select bulk actions, search/filter/sort/paginasi, detail tamu.
 
-**Stack:** Flutter 3.50+, Dart 3.14 (`sdk: ^3.14.0`), `mobile_scanner` (QR), `permission_handler` (kamera), `drift` + `sqlite3_flutter_libs` (DB), `go_router` (navigasi), `flutter_riverpod` + `riverpod_annotation` (DI/state), `intl` (format tanggal/lokalisasi `id_ID`), `csv` + `file_picker` + `share_plus` (CSV import/export), `pdf` + `qr_flutter` (PDF QR/badge), `encrypt` (AES-256-CBC), `flutter_hooks`, `path_provider` + `path` (lokasi DB).
+**Stack:** Flutter 3.50+, Dart 3.14 (`sdk: ^3.14.0`), `mobile_scanner` (QR), `permission_handler` (kamera), `drift` + `sqlite3_flutter_libs` (DB), `go_router` (navigasi), `flutter_riverpod` + `riverpod_annotation` (DI/state), `intl` (format tanggal/lokalisasi `id_ID`), `csv` + `file_picker` + `share_plus` (CSV import/export), `pdf` + `qr_flutter` (PDF QR/badge), `encrypt` (AES-256-CBC), `flutter_hooks`, `path_provider` + `path` (lokasi DB), `pdfrx` + `flutter_file_dialog` (PDF card extract), `esc_pos_utils_plus` + `print_bluetooth_thermal` (cetak thermal), `image` + `qr` (gambar/QR), `material_ui` + `cupertino_ui` (komponen UI).
 
 ## Arsitektur & Struktur Direktori
 
@@ -21,6 +21,13 @@ lib/
 │   ├── router/app_router.dart  # GoRouter (lihat bagian Routing)
 │   ├── services/file_service.dart      # Wrapper I/O file (termasuk folder alat)
 │   ├── services/sync_service.dart      # Transport sinkron P2P: HttpServer host, HttpClient join (dart:io)
+│   ├── printing/                     # Bluetooth thermal printer module
+│   │   ├── bluetooth_printer_transport.dart
+│   │   ├── print_service.dart
+│   │   ├── escpos_text.dart
+│   │   ├── fake_printer_transport.dart
+│   │   ├── badge_thermal_renderer.dart
+│   │   └── printer_transport.dart
 │   └── utils/                         # backup, PDF (QR/badge/stats), CSV, crypto, QR layout, help,
 │                                      #   csv_converter (konversi CSV), card_slicer (potong kartu),
 │                                      #   sync_protocol.dart (payload & QR pairing MURNI)
@@ -128,7 +135,7 @@ dart format .                            # Format kode
 ### Routing (go_router)
 - Route di `app_router.dart` only, `rootNavigatorKey` untuk halaman full-screen.
 - Shell tab: `/` (Tamu), `/stats`, `/more`.
-- Route modal/full-screen: `/form`, `/scan`, `/kiosk`, `/checkin`, `/sync`, `/csv-import`, `/guest-detail`, `/badge-designer`, `/pin-change`, `/help`.
+- Route modal/full-screen: `/form`, `/scan`, `/kiosk`, `/checkin`, `/sync`, `/csv-import`, `/guest-detail`, `/badge-designer`, `/printer`, `/pin-change`, `/help`.
 - `/checkin` (FAB **Check-in** di Beranda) dan `/sync` (tile **Sinkronisasi Data** di Lainnya) memakai `parentNavigatorKey: rootNavigatorKey`.
 - Pass data via `state.extra` (Map), bukan query params.
 - `/form` extra: `{'qrPayload': QrPayload|String, 'kioskMode': bool}` · `/guest-detail` extra: `{'guest': GuestModel}`.
