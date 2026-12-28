@@ -6,7 +6,7 @@ import 'package:hadir/core/models/badge_config.dart';
 /// All badge rendering paths (widget preview, renderToImage, BadgeCapture, PDF export)
 /// must use these pure functions to guarantee consistent geometry and text sizing.
 class BadgeLayout {
-  // Physical dimensions (mm)
+  // Physical dimensions (mm) — landscape default
   static const double badgeWidthMm = 90;
   static const double badgeHeightMm = 54;
   static const double gapMm = 3;
@@ -21,11 +21,19 @@ class BadgeLayout {
   static double mmToDp(double mm) => mm * 72.0 / 25.4;
   static double mmToPt(double mm) => mm * 72.0 / 25.4;
 
+  /// Orientation-aware width/height in mm.
+  static double badgeWidth(BadgeOrientation o) => o.widthMm;
+  static double badgeHeight(BadgeOrientation o) => o.heightMm;
+
   // Badge size in logical pixels (dp) at given scale
-  static double badgeWidthDp({double scale = 1.0}) =>
-      mmToDp(badgeWidthMm) * scale;
-  static double badgeHeightDp({double scale = 1.0}) =>
-      mmToDp(badgeHeightMm) * scale;
+  static double badgeWidthDp({
+    double scale = 1.0,
+    BadgeOrientation o = BadgeOrientation.landscape,
+  }) => mmToDp(o.widthMm) * scale;
+  static double badgeHeightDp({
+    double scale = 1.0,
+    BadgeOrientation o = BadgeOrientation.landscape,
+  }) => mmToDp(o.heightMm) * scale;
 
   /// QR pixel size from badge width and config percentage.
   /// If [maxHeight] is provided, QR size is clamped to not exceed it.
@@ -67,19 +75,25 @@ class BadgeLayout {
   static double pixelRatioForDpi(double dpi) => dpi / baseDpi;
 
   /// Default text style (used for instansi/noMeja): Black, 12px, height 1.3.
-  static TextStyle textStyle({double pixelRatio = 1.0}) {
+  static TextStyle textStyle({
+    double pixelRatio = 1.0,
+    double fontSize = 12,
+  }) {
     return TextStyle(
       color: Colors.black,
-      fontSize: 12 * pixelRatio,
+      fontSize: fontSize * pixelRatio,
       height: 1.3,
     );
   }
 
   /// Nama text style (bold, slightly larger): Black, 16px, bold, height 1.2.
-  static TextStyle nameStyle({double pixelRatio = 1.0}) {
+  static TextStyle nameStyle({
+    double pixelRatio = 1.0,
+    double fontSize = 16,
+  }) {
     return TextStyle(
       color: Colors.black,
-      fontSize: 16 * pixelRatio,
+      fontSize: fontSize * pixelRatio,
       fontWeight: FontWeight.bold,
       height: 1.2,
     );

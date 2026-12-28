@@ -1,5 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 
+/// Orientation of the badge: landscape (90×54mm) or portrait (54×90mm).
+enum BadgeOrientation {
+  landscape(90, 54),
+  portrait(54, 90);
+
+  const BadgeOrientation(this.widthMm, this.heightMm);
+  final double widthMm;
+  final double heightMm;
+}
+
 /// Preset background kartu QR. [assetPath] null berarti tanpa background.
 enum BadgeBackgroundPreset {
   none('Tanpa', null),
@@ -30,6 +40,16 @@ class BadgeConfig {
   final TextAlign textAlign;
   final double qrHorizontalPercent; // 0.0 - 1.0 (0=kiri, 0.5=tengah, 1=kanan)
   final double qrVerticalPercent; // 0.0 - 1.0 (0=atas, 0.5=tengah, 1=bawah)
+  /// Posisi vertikal teks nama dalam area konten: 0 = tepi atas, 1 = tepi bawah (top-edge).
+  final double namaVerticalPercent;
+  /// Posisi vertikal teks instansi dalam area konten: 0 = tepi atas, 1 = tepi bawah (top-edge).
+  final double instansiVerticalPercent;
+  /// Posisi vertikal teks no meja dalam area konten: 0 = tepi atas, 1 = tepi bawah (top-edge).
+  final double noMejaVerticalPercent;
+  final double namaFontSize;
+  final double instansiFontSize;
+  final double noMejaFontSize;
+  final BadgeOrientation badgeOrientation;
 
   const BadgeConfig({
     this.logoBase64,
@@ -47,6 +67,13 @@ class BadgeConfig {
     this.textAlign = TextAlign.center,
     this.qrHorizontalPercent = 0.5,
     this.qrVerticalPercent = 0.8,
+    this.namaVerticalPercent = 0.24,
+    this.instansiVerticalPercent = 0.50,
+    this.noMejaVerticalPercent = 0.64,
+    this.namaFontSize = 14,
+    this.instansiFontSize = 10,
+    this.noMejaFontSize = 10,
+    this.badgeOrientation = BadgeOrientation.landscape,
   });
 
   BadgeConfig copyWith({
@@ -65,6 +92,13 @@ class BadgeConfig {
     TextAlign? textAlign,
     double? qrHorizontalPercent,
     double? qrVerticalPercent,
+    double? namaVerticalPercent,
+    double? instansiVerticalPercent,
+    double? noMejaVerticalPercent,
+    double? namaFontSize,
+    double? instansiFontSize,
+    double? noMejaFontSize,
+    BadgeOrientation? badgeOrientation,
   }) {
     return BadgeConfig(
       logoBase64: logoBase64 is _Unset
@@ -86,6 +120,15 @@ class BadgeConfig {
       textAlign: textAlign ?? this.textAlign,
       qrHorizontalPercent: qrHorizontalPercent ?? this.qrHorizontalPercent,
       qrVerticalPercent: qrVerticalPercent ?? this.qrVerticalPercent,
+      namaVerticalPercent: namaVerticalPercent ?? this.namaVerticalPercent,
+      instansiVerticalPercent:
+          instansiVerticalPercent ?? this.instansiVerticalPercent,
+      noMejaVerticalPercent:
+          noMejaVerticalPercent ?? this.noMejaVerticalPercent,
+      namaFontSize: namaFontSize ?? this.namaFontSize,
+      instansiFontSize: instansiFontSize ?? this.instansiFontSize,
+      noMejaFontSize: noMejaFontSize ?? this.noMejaFontSize,
+      badgeOrientation: badgeOrientation ?? this.badgeOrientation,
     );
   }
 
@@ -108,10 +151,17 @@ class BadgeConfig {
           margins == other.margins &&
           textAlign == other.textAlign &&
           qrHorizontalPercent == other.qrHorizontalPercent &&
-          qrVerticalPercent == other.qrVerticalPercent;
+          qrVerticalPercent == other.qrVerticalPercent &&
+          namaVerticalPercent == other.namaVerticalPercent &&
+          instansiVerticalPercent == other.instansiVerticalPercent &&
+          noMejaVerticalPercent == other.noMejaVerticalPercent &&
+          namaFontSize == other.namaFontSize &&
+          instansiFontSize == other.instansiFontSize &&
+          noMejaFontSize == other.noMejaFontSize &&
+          badgeOrientation == other.badgeOrientation;
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     logoBase64,
     showLogo,
     backgroundPreset,
@@ -127,11 +177,18 @@ class BadgeConfig {
     textAlign,
     qrHorizontalPercent,
     qrVerticalPercent,
-  );
+    namaVerticalPercent,
+    instansiVerticalPercent,
+    noMejaVerticalPercent,
+    namaFontSize,
+    instansiFontSize,
+    noMejaFontSize,
+    badgeOrientation,
+  ]);
 
   @override
   String toString() =>
-      'BadgeConfig(logoBase64: ${logoBase64 != null}, showLogo: $showLogo, backgroundPreset: $backgroundPreset, backgroundBase64: ${backgroundBase64 != null}, backgroundOpacity: $backgroundOpacity, eventName: $eventName, showNama: $showNama, showInstansi: $showInstansi, showNoMeja: $showNoMeja, showQrCode: $showQrCode, qrSizePercent: $qrSizePercent, qrHorizontalPercent: $qrHorizontalPercent, qrVerticalPercent: $qrVerticalPercent)';
+      'BadgeConfig(logoBase64: ${logoBase64 != null}, showLogo: $showLogo, backgroundPreset: $backgroundPreset, backgroundBase64: ${backgroundBase64 != null}, backgroundOpacity: $backgroundOpacity, eventName: $eventName, showNama: $showNama, showInstansi: $showInstansi, showNoMeja: $showNoMeja, showQrCode: $showQrCode, qrSizePercent: $qrSizePercent,       qrHorizontalPercent: $qrHorizontalPercent, qrVerticalPercent: $qrVerticalPercent, namaVerticalPercent: $namaVerticalPercent, instansiVerticalPercent: $instansiVerticalPercent, noMejaVerticalPercent: $noMejaVerticalPercent, namaFontSize: $namaFontSize, instansiFontSize: $instansiFontSize, noMejaFontSize: $noMejaFontSize, badgeOrientation: $badgeOrientation)';
 }
 
 class _Unset {
@@ -144,6 +201,7 @@ class BadgePreset {
     'Pernikahan Classic',
     'Seminar Corporate',
     'Ultah Minimalis',
+    'Template Portrait',
   ];
 
   static BadgeConfig fromName(String name) => switch (name) {
@@ -164,6 +222,18 @@ class BadgePreset {
       qrSizePercent: 0.40,
       margins: EdgeInsets.all(6),
       textAlign: TextAlign.center,
+    ),
+    'Template Portrait' => const BadgeConfig(
+      eventName: 'Template Portrait',
+      qrSizePercent: 0.35,
+      margins: EdgeInsets.all(8),
+      textAlign: TextAlign.center,
+      badgeOrientation: BadgeOrientation.portrait,
+      namaVerticalPercent: 0.26,
+      instansiVerticalPercent: 0.35,
+      noMejaVerticalPercent: 0.405,
+      qrHorizontalPercent: 0.5,
+      qrVerticalPercent: 0.62,
     ),
     _ => const BadgeConfig(),
   };

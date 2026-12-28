@@ -177,6 +177,119 @@ class BadgeSettingsColumn extends StatelessWidget {
         const SizedBox(height: 16),
 
         const Text(
+          'Posisi Nama',
+          style: TextStyle(fontWeight: FontWeight.w600, fontSize: 18),
+        ),
+        Slider(
+          value: config.namaVerticalPercent,
+          min: 0.0,
+          max: 1.0,
+          divisions: 10,
+          label: '${(config.namaVerticalPercent * 100).round()}%',
+          onChanged: (v) =>
+              onUpdateConfig(config.copyWith(namaVerticalPercent: v)),
+        ),
+        const Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text('Atas', style: TextStyle(fontSize: 12)),
+            Text('Tengah', style: TextStyle(fontSize: 12)),
+            Text('Bawah', style: TextStyle(fontSize: 12)),
+          ],
+        ),
+        const SizedBox(height: 16),
+
+        const Text(
+          'Posisi Instansi',
+          style: TextStyle(fontWeight: FontWeight.w600, fontSize: 18),
+        ),
+        Slider(
+          value: config.instansiVerticalPercent,
+          min: 0.0,
+          max: 1.0,
+          divisions: 10,
+          label: '${(config.instansiVerticalPercent * 100).round()}%',
+          onChanged: (v) =>
+              onUpdateConfig(config.copyWith(instansiVerticalPercent: v)),
+        ),
+        const Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text('Atas', style: TextStyle(fontSize: 12)),
+            Text('Tengah', style: TextStyle(fontSize: 12)),
+            Text('Bawah', style: TextStyle(fontSize: 12)),
+          ],
+        ),
+        const SizedBox(height: 16),
+
+        const Text(
+          'Posisi No Meja',
+          style: TextStyle(fontWeight: FontWeight.w600, fontSize: 18),
+        ),
+        Slider(
+          value: config.noMejaVerticalPercent,
+          min: 0.0,
+          max: 1.0,
+          divisions: 10,
+          label: '${(config.noMejaVerticalPercent * 100).round()}%',
+          onChanged: (v) =>
+              onUpdateConfig(config.copyWith(noMejaVerticalPercent: v)),
+        ),
+        const Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text('Atas', style: TextStyle(fontSize: 12)),
+            Text('Tengah', style: TextStyle(fontSize: 12)),
+            Text('Bawah', style: TextStyle(fontSize: 12)),
+          ],
+        ),
+        const SizedBox(height: 16),
+
+        const Text(
+          'Ukuran Font Nama',
+          style: TextStyle(fontWeight: FontWeight.w600, fontSize: 18),
+        ),
+        Slider(
+          value: config.namaFontSize.clamp(6, 28),
+          min: 6,
+          max: 28,
+          divisions: 22,
+          label: '${config.namaFontSize.round()} pt',
+          onChanged: (v) => onUpdateConfig(config.copyWith(namaFontSize: v)),
+        ),
+        const SizedBox(height: 16),
+
+        const Text(
+          'Ukuran Font Instansi',
+          style: TextStyle(fontWeight: FontWeight.w600, fontSize: 18),
+        ),
+        Slider(
+          value: config.instansiFontSize.clamp(6, 20),
+          min: 6,
+          max: 20,
+          divisions: 14,
+          label: '${config.instansiFontSize.round()} pt',
+          onChanged: (v) =>
+              onUpdateConfig(config.copyWith(instansiFontSize: v)),
+        ),
+        const SizedBox(height: 16),
+
+        const Text(
+          'Ukuran Font No Meja',
+          style: TextStyle(fontWeight: FontWeight.w600, fontSize: 18),
+        ),
+        Slider(
+          value: config.noMejaFontSize.clamp(6, 20),
+          min: 6,
+          max: 20,
+          divisions: 14,
+          label: '${config.noMejaFontSize.round()} pt',
+          onChanged: (v) =>
+              onUpdateConfig(config.copyWith(noMejaFontSize: v)),
+        ),
+        const SizedBox(height: 16),
+
+        const Text(
           'Background Kartu',
           style: TextStyle(fontWeight: FontWeight.w600, fontSize: 18),
         ),

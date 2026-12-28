@@ -48,4 +48,20 @@ void main() {
       expect(String.fromCharCodes(bytes.take(4)), '%PDF');
     });
   });
+
+  group('buildQrPdf orientation', () {
+    test('portrait menghasilkan PDF valid', () async {
+      final payloads = List.generate(
+        6,
+        (i) => QrPayload(id: 'TAMU-$i', nama: 'Tamu $i'),
+      );
+
+      final bytes = await buildQrPdf(
+        payloads,
+        config: const BadgeConfig(badgeOrientation: BadgeOrientation.portrait),
+      );
+
+      expect(String.fromCharCodes(bytes.take(4)), '%PDF');
+    });
+  });
 }

@@ -15,14 +15,20 @@ import 'package:hadir/domain/models/guest.dart';
 /// aligned inside the remaining space using the config position percentages.
 class BadgePdfExporter {
   // Layout constants from BadgeLayout (single source of truth)
-  static const double badgeWidthMm = BadgeLayout.badgeWidthMm;
-  static const double badgeHeightMm = BadgeLayout.badgeHeightMm;
   static const double gapMm = BadgeLayout.gapMm;
 
-  // PDF-specific layout (grid arrangement)
-  static const int badgesPerRow = 2;
-  static const int badgesPerCol = 5;
-  static const int badgesPerPage = badgesPerRow * badgesPerCol; // 10
+  // PDF-specific layout (grid arrangement) — orientation-aware
+  static const int effectiveBadgesPerRowLandscape = 2;
+  static const int effectiveBadgesPerColLandscape = 5;
+  static const int effectiveBadgesPerPageLandscape =
+      effectiveBadgesPerRowLandscape * effectiveBadgesPerColLandscape; // 10
+  static const int effectiveBadgesPerRowPortrait = 3;
+  static const int effectiveBadgesPerColPortrait = 2;
+  static const int effectiveBadgesPerPagePortrait =
+      effectiveBadgesPerRowPortrait * effectiveBadgesPerColPortrait; // 6
+
+  // Effective grid dimensions based on badge orientation (set at runtime in [generate])
+  // static const values above provide per-orientation defaults; runtime logic selects.
 
   // Cut line style (PDF-specific)
   static const double _dashMm = 2.5;
@@ -42,14 +48,34 @@ class BadgePdfExporter {
 
     final pageWidth = PdfPageFormat.a4.width;
     final pageHeight = PdfPageFormat.a4.height;
-    final badgeWidth = BadgeLayout.mmToPt(badgeWidthMm);
-    final badgeHeight = BadgeLayout.mmToPt(badgeHeightMm);
+    // Orientation-aware badge dimensions
+    final double badgeWidthMm =
+        config.badgeOrientation.widthMm; // 54 portrait, 90 landscape
+    final double badgeHeightMm =
+        config.badgeOrientation.heightMm; // 90 portrait, 54 landscape
+    final double badgeWidth = BadgeLayout.mmToPt(badgeWidthMm);
+    final double badgeHeight = BadgeLayout.mmToPt(badgeHeightMm);
     final gap = BadgeLayout.mmToPt(gapMm);
 
-    final totalWidth = badgesPerRow * badgeWidth + (badgesPerRow - 1) * gap;
+    // Effective grid dimensions based on badge orientation
+    final int effectiveBadgesPerRow =
+        config.badgeOrientation == BadgeOrientation.portrait
+        ? effectiveBadgesPerRowPortrait
+        : effectiveBadgesPerRowLandscape;
+    final int effectiveBadgesPerCol =
+        config.badgeOrientation == BadgeOrientation.portrait
+        ? effectiveBadgesPerColPortrait
+        : effectiveBadgesPerColLandscape;
+    final int effectiveBadgesPerPage =
+        effectiveBadgesPerRow * effectiveBadgesPerCol;
+
+    final totalWidth =
+        effectiveBadgesPerRow * badgeWidth + (effectiveBadgesPerRow - 1) * gap;
     final startX = (pageWidth - totalWidth) / 2;
     final startY =
-        (pageHeight - (badgesPerCol * badgeHeight + (badgesPerCol - 1) * gap)) /
+        (pageHeight -
+            (effectiveBadgesPerCol * badgeHeight +
+                (effectiveBadgesPerCol - 1) * gap)) /
         2;
 
     final pw.MemoryImage? logoImage = _resolveLogo(config, logoBytes);
@@ -58,8 +84,8 @@ class BadgePdfExporter {
       backgroundBytes,
     );
 
-    for (int i = 0; i < guests.length; i += badgesPerPage) {
-      final pageGuests = guests.skip(i).take(badgesPerPage).toList();
+    for (int i = 0; i < guests.length; i += effectiveBadgesPerPage) {
+      final pageGuests = guests.skip(i).take(effectiveBadgesPerPage).toList();
 
       pdf.addPage(
         pw.Page(
@@ -76,8 +102,8 @@ class BadgePdfExporter {
                 ...pageGuests.asMap().entries.map((entry) {
                   final index = entry.key;
                   final guest = entry.value;
-                  final row = index ~/ badgesPerRow;
-                  final col = index % badgesPerRow;
+                  final row = index ~/ effectiveBadgesPerRow;
+                  final col = index % effectiveBadgesPerRow;
 
                   final x = startX + col * (badgeWidth + gap);
                   final y = startY + row * (badgeHeight + gap);
@@ -193,50 +219,74 @@ class BadgePdfExporter {
     double badgeHeight,
     pw.MemoryImage? logoImage,
   ) {
-    final children = <pw.Widget>[];
-    final align = _textAlign(config.textAlign);
+    const margin = 8.0;
+    final contentHeight = badgeHeight - 2 * margin;
+    final stack = <pw.Widget>[];
+    final pdfAlign = _alignPdf(config.textAlign);
 
-    // Logo or event name
+    // Logo or event name (vp 0.04, tetap)
     if (logoImage != null) {
-      children.add(
-        pw.Container(
-          height: 40,
-          alignment: pw.Alignment.center,
-          child: pw.Image(logoImage, fit: pw.BoxFit.contain),
-        ),
-      );
-      children.add(pw.SizedBox(height: 6));
-    } else if (config.eventName.isNotEmpty) {
-      children.add(
-        pw.Text(
-          config.eventName,
-          style: const pw.TextStyle(
-            fontSize: 9,
-            color: PdfColors.grey600,
-            fontWeight: pw.FontWeight.bold,
+      stack.add(
+        pw.Positioned(
+          left: margin,
+          top: margin + 0.04 * contentHeight,
+          right: margin,
+          child: pw.Align(
+            alignment: pw.Alignment.center,
+            child: pw.Container(
+              height: 40,
+              alignment: pw.Alignment.center,
+              child: pw.Image(logoImage, fit: pw.BoxFit.contain),
+            ),
           ),
-          textAlign: align,
-          maxLines: 1,
-          overflow: pw.TextOverflow.clip,
         ),
       );
-      children.add(pw.SizedBox(height: 4));
+    } else if (config.eventName.isNotEmpty) {
+      stack.add(
+        pw.Positioned(
+          left: margin,
+          top: margin + 0.04 * contentHeight,
+          right: margin,
+          child: pw.Align(
+            alignment: pdfAlign,
+            child: pw.Text(
+              config.eventName,
+              style: const pw.TextStyle(
+                fontSize: 9,
+                color: PdfColors.grey600,
+                fontWeight: pw.FontWeight.bold,
+              ),
+              textAlign: _textAlign(config.textAlign),
+              maxLines: 1,
+              overflow: pw.TextOverflow.clip,
+            ),
+          ),
+        ),
+      );
     }
 
     // Nama
     if (config.showNama && guest.nama.isNotEmpty) {
-      children.add(
-        pw.Text(
-          guest.nama,
-          style: const pw.TextStyle(
-            fontSize: 14,
-            fontWeight: pw.FontWeight.bold,
-            color: PdfColors.black,
-            lineSpacing: 1.2,
+      stack.add(
+        pw.Positioned(
+          left: margin,
+          top: margin + config.namaVerticalPercent * contentHeight,
+          right: margin,
+          child: pw.Align(
+            alignment: pdfAlign,
+            child: pw.Text(
+              guest.nama,
+              style: pw.TextStyle(
+                fontSize: config.namaFontSize,
+                fontWeight: pw.FontWeight.bold,
+                color: PdfColors.black,
+                lineSpacing: 1.2,
+              ),
+              textAlign: _textAlign(config.textAlign),
+              maxLines: 2,
+              overflow: pw.TextOverflow.clip,
+            ),
           ),
-          textAlign: align,
-          maxLines: 2,
-          overflow: pw.TextOverflow.clip,
         ),
       );
     }
@@ -245,62 +295,76 @@ class BadgePdfExporter {
     if (config.showInstansi &&
         guest.instansi != null &&
         guest.instansi!.isNotEmpty) {
-      children.add(pw.SizedBox(height: 2));
-      children.add(
-        pw.Text(
-          guest.instansi!,
-          style: const pw.TextStyle(
-            fontSize: 10,
-            color: PdfColors.grey700,
-            lineSpacing: 1.3,
+      stack.add(
+        pw.Positioned(
+          left: margin,
+          top: margin + config.instansiVerticalPercent * contentHeight,
+          right: margin,
+          child: pw.Align(
+            alignment: pdfAlign,
+            child: pw.Text(
+              guest.instansi!,
+              style: pw.TextStyle(
+                fontSize: config.instansiFontSize,
+                color: PdfColors.grey700,
+                lineSpacing: 1.3,
+              ),
+              textAlign: _textAlign(config.textAlign),
+              maxLines: 1,
+              overflow: pw.TextOverflow.clip,
+            ),
           ),
-          textAlign: align,
-          maxLines: 1,
-          overflow: pw.TextOverflow.clip,
         ),
       );
     }
 
     // No Meja
     if (config.showNoMeja && guest.noMeja != null && guest.noMeja!.isNotEmpty) {
-      children.add(pw.SizedBox(height: 2));
-      children.add(
-        pw.Text(
-          'Meja: ${guest.noMeja}',
-          style: const pw.TextStyle(
-            fontSize: 10,
-            color: PdfColors.grey700,
-            lineSpacing: 1.3,
+      stack.add(
+        pw.Positioned(
+          left: margin,
+          top: margin + config.noMejaVerticalPercent * contentHeight,
+          right: margin,
+          child: pw.Align(
+            alignment: pdfAlign,
+            child: pw.Text(
+              'Meja: ${guest.noMeja}',
+              style: pw.TextStyle(
+                fontSize: config.noMejaFontSize,
+                color: PdfColors.grey700,
+                lineSpacing: 1.3,
+              ),
+              textAlign: _textAlign(config.textAlign),
+              maxLines: 1,
+              overflow: pw.TextOverflow.clip,
+            ),
           ),
-          textAlign: align,
-          maxLines: 1,
-          overflow: pw.TextOverflow.clip,
         ),
       );
     }
 
-    // QR Code — real, scannable, positioned like the on-screen preview.
+    // QR Code
     if (config.showQrCode) {
       final qrSize = BadgeLayout.qrPixels(config, badgeWidth);
-      children.add(
-        pw.Expanded(
-          child: pw.Padding(
-            padding: const pw.EdgeInsets.only(top: 4),
-            child: pw.Align(
-              alignment: pw.Alignment(
-                (config.qrHorizontalPercent - 0.5) * 2,
-                (config.qrVerticalPercent - 0.5) * 2,
-              ),
-              child: pw.BarcodeWidget(
-                barcode: pw.Barcode.qrCode(),
-                // Sama dengan Ekspor QR PDF: payload terenkripsi.
-                data: guest.toQrPayload().toQrString(),
-                width: qrSize,
-                height: qrSize,
-                drawText: false,
-                backgroundColor: PdfColors.white,
-                padding: const pw.EdgeInsets.all(2),
-              ),
+      stack.add(
+        pw.Positioned(
+          left: margin,
+          top: margin,
+          right: margin,
+          bottom: margin,
+          child: pw.Align(
+            alignment: pw.Alignment(
+              (config.qrHorizontalPercent - 0.5) * 2,
+              -(config.qrVerticalPercent - 0.5) * 2,
+            ),
+            child: pw.BarcodeWidget(
+              barcode: pw.Barcode.qrCode(),
+              data: guest.toQrPayload().toQrString(),
+              width: qrSize,
+              height: qrSize,
+              drawText: false,
+              backgroundColor: PdfColors.white,
+              padding: const pw.EdgeInsets.all(2),
             ),
           ),
         ),
@@ -310,15 +374,7 @@ class BadgePdfExporter {
     return pw.Container(
       width: badgeWidth,
       height: badgeHeight,
-      padding: const pw.EdgeInsets.all(8),
-      child: pw.Column(
-        crossAxisAlignment: config.textAlign == TextAlign.center
-            ? pw.CrossAxisAlignment.center
-            : config.textAlign == TextAlign.right
-            ? pw.CrossAxisAlignment.end
-            : pw.CrossAxisAlignment.start,
-        children: children,
-      ),
+      child: pw.Stack(children: stack),
     );
   }
 
@@ -336,4 +392,20 @@ class BadgePdfExporter {
         return pw.TextAlign.justify;
     }
   }
+
+  static pw.Alignment _alignPdf(TextAlign align) {
+    switch (align) {
+      case TextAlign.left:
+      case TextAlign.start:
+        return pw.Alignment.centerLeft;
+      case TextAlign.center:
+        return pw.Alignment.center;
+      case TextAlign.right:
+      case TextAlign.end:
+        return pw.Alignment.centerRight;
+      case TextAlign.justify:
+        return pw.Alignment.center;
+    }
+  }
+
 }

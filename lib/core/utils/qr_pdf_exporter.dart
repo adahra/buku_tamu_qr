@@ -17,7 +17,12 @@ Future<Uint8List> buildQrPdf(
   Uint8List? backgroundBytes,
 }) async {
   final pdf = pw.Document();
-  const itemsPerPage = 6; // 2 columns x 3 rows
+  // Orientation-aware grid: portrait uses 3 columns, landscape uses 2
+  final int effectiveItemsPerRow =
+      config.badgeOrientation == BadgeOrientation.portrait ? 3 : 2;
+  final int effectiveItemsPerPage =
+      effectiveItemsPerRow *
+      (config.badgeOrientation == BadgeOrientation.portrait ? 2 : 3);
 
   // Basis ukuran QR: 345pt (3× basis lama 115pt) agar kode cukup besar
   // dan mudah dipindai saat dicetak. FittedBox di bawah menjaga QR tetap
@@ -33,10 +38,12 @@ Future<Uint8List> buildQrPdf(
       ? null
       : pw.MemoryImage(backgroundBytes);
 
-  for (var i = 0; i < payloads.length; i += itemsPerPage) {
+  for (var i = 0; i < payloads.length; i += effectiveItemsPerPage) {
     final pageItems = payloads.sublist(
       i,
-      (i + itemsPerPage > payloads.length) ? payloads.length : i + itemsPerPage,
+      (i + effectiveItemsPerPage > payloads.length)
+          ? payloads.length
+          : i + effectiveItemsPerPage,
     );
 
     pdf.addPage(
@@ -45,7 +52,7 @@ Future<Uint8List> buildQrPdf(
         margin: const pw.EdgeInsets.all(24),
         build: (context) {
           return pw.GridView(
-            crossAxisCount: 2,
+            crossAxisCount: effectiveItemsPerRow,
             crossAxisSpacing: 16,
             mainAxisSpacing: 16,
             childAspectRatio: 0.95,
@@ -131,7 +138,7 @@ Future<Uint8List> buildQrPdf(
                     child: pw.Align(
                       alignment: pw.Alignment(
                         (config.qrHorizontalPercent - 0.5) * 2,
-                        (config.qrVerticalPercent - 0.5) * 2,
+                        -(config.qrVerticalPercent - 0.5) * 2,
                       ),
                       child: pw.FittedBox(
                         fit: pw.BoxFit.contain,

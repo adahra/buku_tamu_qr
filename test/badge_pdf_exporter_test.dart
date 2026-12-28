@@ -101,4 +101,20 @@ void main() {
       expect(config.copyWith(backgroundBase64: null).backgroundBase64, isNull);
     });
   });
+
+  group('BadgeConfig orientation', () {
+    test('default orientation adalah landscape', () {
+      const config = BadgeConfig();
+      expect(config.badgeOrientation, BadgeOrientation.landscape);
+    });
+
+    test('portrait menghasilkan PDF valid', () async {
+      final bytes = await BadgePdfExporter.generate(
+        guests: List.generate(6, _guest),
+        config: const BadgeConfig(badgeOrientation: BadgeOrientation.portrait),
+      );
+
+      expect(String.fromCharCodes(bytes.take(4)), '%PDF');
+    });
+  });
 }

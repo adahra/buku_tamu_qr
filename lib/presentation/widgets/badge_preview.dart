@@ -55,8 +55,10 @@ class BadgePreview extends StatelessWidget {
     double dpi = 300,
   }) async {
     final double pixelRatio = BadgeLayout.pixelRatioForDpi(dpi);
-    final double width = BadgeLayout.badgeWidthDp() * pixelRatio;
-    final double height = BadgeLayout.badgeHeightDp() * pixelRatio;
+    final double width =
+        BadgeLayout.badgeWidthDp(o: config.badgeOrientation) * pixelRatio;
+    final double height =
+        BadgeLayout.badgeHeightDp(o: config.badgeOrientation) * pixelRatio;
 
     final recorder = ui.PictureRecorder();
     final canvas = Canvas(recorder);
@@ -75,12 +77,36 @@ class BadgePreview extends StatelessWidget {
     // Inner content area
     final marginPx = 8 * pixelRatio;
     final contentWidth = width - 2 * marginPx;
-    double y = marginPx;
+    final contentHeight = height - 2 * marginPx;
 
     // Text styles (single source of truth via BadgeLayout)
-    final textStyle = BadgeLayout.textStyle(pixelRatio: pixelRatio);
-    final nameStyle = BadgeLayout.nameStyle(pixelRatio: pixelRatio);
+    final nameStyle = BadgeLayout.nameStyle(
+      pixelRatio: pixelRatio,
+      fontSize: config.namaFontSize,
+    );
     final smallStyle = BadgeLayout.smallStyle(pixelRatio: pixelRatio);
+    final instansiStyle = BadgeLayout.textStyle(
+      pixelRatio: pixelRatio,
+      fontSize: config.instansiFontSize,
+    );
+
+    double textX(TextAlign align, double textWidth) {
+      switch (align) {
+        case TextAlign.left:
+        case TextAlign.start:
+          return marginPx;
+        case TextAlign.center:
+          return marginPx + (contentWidth - textWidth) / 2;
+        case TextAlign.right:
+        case TextAlign.end:
+          return marginPx + contentWidth - textWidth;
+        case TextAlign.justify:
+          return marginPx;
+      }
+    }
+
+    double clamp(double value, double min, double max) =>
+        value.clamp(min, max);
 
     // Event name
     if (config.eventName.isNotEmpty) {
@@ -92,8 +118,10 @@ class BadgePreview extends StatelessWidget {
         ellipsis: '…',
       );
       tp.layout(maxWidth: contentWidth);
-      tp.paint(canvas, Offset(marginPx, y));
-      y += tp.height + 4 * pixelRatio;
+      tp.paint(
+        canvas,
+        Offset(textX(config.textAlign, tp.width), marginPx + 0.04 * contentHeight),
+      );
     }
 
     // Nama
@@ -106,8 +134,13 @@ class BadgePreview extends StatelessWidget {
         ellipsis: '…',
       );
       tp.layout(maxWidth: contentWidth);
-      tp.paint(canvas, Offset(marginPx, y));
-      y += tp.height + 2 * pixelRatio;
+      tp.paint(
+        canvas,
+        Offset(
+          textX(config.textAlign, tp.width),
+          marginPx + config.namaVerticalPercent * contentHeight,
+        ),
+      );
     }
 
     // Instansi
@@ -115,37 +148,66 @@ class BadgePreview extends StatelessWidget {
         guest.instansi != null &&
         guest.instansi!.isNotEmpty) {
       final tp = TextPainter(
-        text: TextSpan(text: guest.instansi, style: textStyle),
+        text: TextSpan(text: guest.instansi, style: instansiStyle),
         textDirection: TextDirection.ltr,
         textAlign: config.textAlign,
         maxLines: 1,
         ellipsis: '…',
       );
       tp.layout(maxWidth: contentWidth);
-      tp.paint(canvas, Offset(marginPx, y));
-      y += tp.height + 2 * pixelRatio;
+      tp.paint(
+        canvas,
+        Offset(
+          textX(config.textAlign, tp.width),
+          marginPx + config.instansiVerticalPercent * contentHeight,
+        ),
+      );
     }
 
     // No Meja
     if (config.showNoMeja && guest.noMeja != null && guest.noMeja!.isNotEmpty) {
       final tp = TextPainter(
-        text: TextSpan(text: 'Meja: ${guest.noMeja}', style: textStyle),
+        text: TextSpan(
+          text: 'Meja: ${guest.noMeja}',
+          style: BadgeLayout.textStyle(
+            pixelRatio: pixelRatio,
+            fontSize: config.noMejaFontSize,
+          ),
+        ),
         textDirection: TextDirection.ltr,
         textAlign: config.textAlign,
         maxLines: 1,
         ellipsis: '…',
       );
       tp.layout(maxWidth: contentWidth);
-      tp.paint(canvas, Offset(marginPx, y));
-      y += tp.height + 6 * pixelRatio;
+      tp.paint(
+        canvas,
+        Offset(
+          textX(config.textAlign, tp.width),
+          marginPx + config.noMejaVerticalPercent * contentHeight,
+        ),
+      );
     }
 
     // QR Code (real scannable code)
     final qrSize = BadgeLayout.qrPixels(config, width);
-    final qrX = (width - qrSize) / 2;
+    final qrX = clamp(
+      marginPx +
+          (config.qrHorizontalPercent - 0.5) * contentWidth -
+          qrSize / 2,
+      marginPx,
+      width - marginPx - qrSize,
+    );
+    final qrY = clamp(
+      marginPx +
+          (config.qrVerticalPercent - 0.5) * contentHeight -
+          qrSize / 2,
+      marginPx,
+      height - marginPx - qrSize,
+    );
     drawQrOnCanvas(
       canvas,
-      Offset(qrX, y),
+      Offset(qrX, qrY),
       qrSize,
       guest.qrPayload,
       version: QrVersions.auto,
@@ -162,8 +224,14 @@ class BadgePreview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final double width = BadgeLayout.badgeWidthDp(scale: scale);
-    final double height = BadgeLayout.badgeHeightDp(scale: scale);
+    final double width = BadgeLayout.badgeWidthDp(
+      scale: scale,
+      o: config.badgeOrientation,
+    );
+    final double height = BadgeLayout.badgeHeightDp(
+      scale: scale,
+      o: config.badgeOrientation,
+    );
     final double margin = 8 * scale;
     final logoBytes = config.showLogo ? _decodeLogo(config) : null;
     final backgroundBytes = _decodeBackground(config);
@@ -185,42 +253,55 @@ class BadgePreview extends StatelessWidget {
                 opacity: config.backgroundOpacity.clamp(0.0, 1.0),
               ),
       ),
-      padding: EdgeInsets.all(margin),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      child: Stack(
         children: [
-          // Logo event (base64) atau nama event
+          // Nama event / logo (vp 0.04, tetap)
           if (logoBytes != null)
-            Container(
-              height: 40 * scale,
-              alignment: Alignment.center,
-              child: Image.memory(
-                logoBytes,
-                fit: BoxFit.contain,
-                gaplessPlayback: true,
+            _buildTextPositioned(
+              margin,
+              margin + 0.04 * (height - 2 * margin),
+              margin,
+              Alignment.center,
+              Container(
+                height: 40 * scale,
+                alignment: Alignment.center,
+                child: Image.memory(
+                  logoBytes,
+                  fit: BoxFit.contain,
+                  gaplessPlayback: true,
+                ),
               ),
             )
           else if (config.eventName.isNotEmpty)
-            Text(
-              config.eventName,
-              style: BadgeLayout.smallStyle(pixelRatio: scale).copyWith(
-                fontWeight: FontWeight.w500,
-                color: Colors.grey.shade600,
+            _buildTextPositioned(
+              margin,
+              margin + 0.04 * (height - 2 * margin),
+              margin,
+              _align(config.textAlign),
+              Text(
+                config.eventName,
+                style: BadgeLayout.smallStyle(pixelRatio: scale).copyWith(
+                  fontWeight: FontWeight.w500,
+                  color: Colors.grey.shade600,
+                ),
+                textAlign: config.textAlign,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
               ),
-              textAlign: config.textAlign,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
             ),
-          if (logoBytes != null || config.eventName.isNotEmpty)
-            SizedBox(height: 6 * scale),
 
           // Nama
           if (config.showNama && guest.nama.isNotEmpty)
-            Flexible(
-              child: Text(
+            _buildTextPositioned(
+              margin,
+              margin + config.namaVerticalPercent * (height - 2 * margin),
+              margin,
+              _align(config.textAlign),
+              Text(
                 guest.nama,
-                style: BadgeLayout.nameStyle(pixelRatio: scale).copyWith(
-                  fontSize: 14 * scale, // widget tree uses 14 for nama
+                style: BadgeLayout.nameStyle(
+                  pixelRatio: scale,
+                  fontSize: config.namaFontSize,
                 ),
                 textAlign: config.textAlign,
                 maxLines: 2,
@@ -232,11 +313,17 @@ class BadgePreview extends StatelessWidget {
           if (config.showInstansi &&
               guest.instansi != null &&
               guest.instansi!.isNotEmpty)
-            Padding(
-              padding: EdgeInsets.only(top: 2 * scale),
-              child: Text(
+            _buildTextPositioned(
+              margin,
+              margin + config.instansiVerticalPercent * (height - 2 * margin),
+              margin,
+              _align(config.textAlign),
+              Text(
                 guest.instansi!,
-                style: BadgeLayout.smallStyle(pixelRatio: scale),
+                style: BadgeLayout.textStyle(
+                  pixelRatio: scale,
+                  fontSize: config.instansiFontSize,
+                ),
                 textAlign: config.textAlign,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -247,11 +334,17 @@ class BadgePreview extends StatelessWidget {
           if (config.showNoMeja &&
               guest.noMeja != null &&
               guest.noMeja!.isNotEmpty)
-            Padding(
-              padding: EdgeInsets.only(top: 2 * scale),
-              child: Text(
+            _buildTextPositioned(
+              margin,
+              margin + config.noMejaVerticalPercent * (height - 2 * margin),
+              margin,
+              _align(config.textAlign),
+              Text(
                 'Meja: ${guest.noMeja}',
-                style: BadgeLayout.smallStyle(pixelRatio: scale),
+                style: BadgeLayout.textStyle(
+                  pixelRatio: scale,
+                  fontSize: config.noMejaFontSize,
+                ),
                 textAlign: config.textAlign,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -260,41 +353,73 @@ class BadgePreview extends StatelessWidget {
 
           // QR Code
           if (config.showQrCode)
-            Expanded(
-              child: Padding(
-                padding: EdgeInsets.only(top: 4 * scale),
-                child: LayoutBuilder(
-                  builder: (context, constraints) {
-                    final qrSize = BadgeLayout.qrPixels(config, width);
-                    return Align(
-                      alignment: Alignment(
-                        (config.qrHorizontalPercent - 0.5) * 2,
-                        (config.qrVerticalPercent - 0.5) * 2,
+            Positioned(
+              left: margin,
+              right: margin,
+              top: margin,
+              bottom: margin,
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final qrSize = BadgeLayout.qrPixels(config, width);
+                  return Align(
+                    alignment: Alignment(
+                      (config.qrHorizontalPercent - 0.5) * 2,
+                      (config.qrVerticalPercent - 0.5) * 2,
+                    ),
+                    child: SizedBox(
+                      width: qrSize,
+                      height: qrSize,
+                      child: QrImageView(
+                        data: guest.qrPayload,
+                        version: QrVersions.auto,
+                        size: qrSize,
+                        backgroundColor: Colors.white,
+                        gapless: false,
+                        errorCorrectionLevel: QrErrorCorrectLevel.M,
                       ),
-                      child: SizedBox(
-                        width: qrSize,
-                        height: qrSize,
-                        child: QrImageView(
-                          data: guest.qrPayload,
-                          version: QrVersions.auto,
-                          size: qrSize,
-                          backgroundColor: Colors.white,
-                          gapless: false,
-                          errorCorrectionLevel: QrErrorCorrectLevel.M,
-                        ),
-                      ),
-                    );
-                  },
-                ),
+                    ),
+                  );
+                },
               ),
             ),
         ],
       ),
     );
   }
+
+  Widget _buildTextPositioned(
+    double left,
+    double top,
+    double right,
+    Alignment alignment,
+    Widget child,
+  ) {
+    return Positioned(
+      left: left,
+      right: right,
+      top: top,
+      child: Align(alignment: alignment, child: child),
+    );
+  }
+
+  static Alignment _align(TextAlign align) {
+    switch (align) {
+      case TextAlign.left:
+      case TextAlign.start:
+        return Alignment.centerLeft;
+      case TextAlign.center:
+        return Alignment.center;
+      case TextAlign.right:
+      case TextAlign.end:
+        return Alignment.centerRight;
+      case TextAlign.justify:
+        return Alignment.center;
+    }
+  }
+
 }
 
-/// Decodes [BadgeConfig.logoBase64] into image bytes, or null if absent/invalid.
+  /// Decodes [BadgeConfig.logoBase64] into image bytes, or null if absent/invalid.
 Uint8List? _decodeLogo(BadgeConfig config) => _decodeBase64(config.logoBase64);
 
 /// Decodes [BadgeConfig.backgroundBase64] into image bytes, or null.
