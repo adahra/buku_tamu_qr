@@ -21,6 +21,7 @@ import 'package:hadir/presentation/screens/printer_settings_screen.dart';
 import 'package:hadir/presentation/screens/tools_screen.dart';
 import 'package:hadir/presentation/screens/csv_convert_screen.dart';
 import 'package:hadir/presentation/screens/pdf_card_extract_screen.dart';
+import 'package:hadir/presentation/screens/admin_custom_fields_screen.dart';
 
 final rootNavigatorKey = GlobalKey<NavigatorState>();
 
@@ -156,6 +157,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/tools/pdf-extract',
         parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) => const PdfCardExtractScreen(),
+      ),
+      GoRoute(
+        path: '/admin/custom-fields',
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => const AdminCustomFieldsScreen(),
       ),
     ],
   );

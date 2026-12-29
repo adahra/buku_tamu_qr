@@ -279,4 +279,9 @@ class AppStrings {
   static const syncFailed = 'Sinkronisasi Gagal';
   static const syncTryAgain = 'Coba Lagi';
   static const syncBackToChoice = 'Kembali ke pilihan';
+
+  // Admin Custom Fields
+  static const adminCustomFieldsTitle = 'Pengaturan Field Kustom';
+  static const adminCustomFieldsEmpty = 'Belum ada field kustom';
+  static const adminCustomFieldsAdd = 'Tambah Field';
 }

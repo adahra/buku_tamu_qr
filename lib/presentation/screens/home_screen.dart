@@ -36,6 +36,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   List<GuestModel> _cachedGuests = const [];
   int? _cachedTotalCount;
   FilterParams _prevFilterParams = const FilterParams();
+int _adminLongPressCount = 0;
 
   @override
   void initState() {
@@ -543,7 +544,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: HomeAppBarTitle(filterParams: filterParams),
+        title: GestureDetector(
+          onLongPress: () {
+            _adminLongPressCount++;
+            if (_adminLongPressCount >= 3) {
+              _adminLongPressCount = 0;
+              context.push('/admin/custom-fields');
+            }
+          },
+          child: HomeAppBarTitle(filterParams: filterParams),
+        ),
         centerTitle: true,
         actions: _selectionMode
             ? [

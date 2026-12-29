@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hadir/core/constants/app_strings.dart';
 import 'package:hadir/core/constants/breakpoints.dart';
+import 'package:hadir/domain/models/custom_field_config.dart';
 import 'package:hadir/core/providers.dart';
 import 'package:hadir/domain/models/qr_payload.dart';
 import 'package:hadir/presentation/widgets/form_kehadiran_dropdown.dart';
@@ -26,6 +27,8 @@ class _FormScreenState extends ConsumerState<FormScreen> {
   final _noMejaController = TextEditingController();
   bool? _kehadiran; // true=Ya, false=Tidak
   bool _isSaving = false;
+  final Map<String, TextEditingController> _customControllers = {};
+  Map<String, dynamic>? _existingCustomFields;
 
   @override
   void initState() {
@@ -35,6 +38,7 @@ class _FormScreenState extends ConsumerState<FormScreen> {
       _instansiController.text = widget.qrPayload!.instansi ?? '';
       _noMejaController.text = widget.qrPayload!.noMeja ?? '';
       _kehadiran = widget.qrPayload!.kehadiran;
+      _existingCustomFields = widget.qrPayload!.customFields;
     }
   }
 
@@ -43,11 +47,29 @@ class _FormScreenState extends ConsumerState<FormScreen> {
     _namaController.dispose();
     _instansiController.dispose();
     _noMejaController.dispose();
+    for (final c in _customControllers.values) { c.dispose(); }
     super.dispose();
   }
 
   Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
+
+    final configs = ref.read(customFieldConfigProvider);
+    final customFields = <String, String>{};
+    for (final c in configs) {
+      final value = (_customControllers[c.key]?.text ?? '').trim();
+      if (c.required && value.isEmpty) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('${c.label} wajib diisi'),
+            backgroundColor: Colors.red,
+          ),
+        );
+        return;
+      }
+      if (value.isNotEmpty) customFields[c.key] = value;
+    }
 
     if (!mounted) return;
     setState(() => _isSaving = true);
@@ -69,6 +91,7 @@ class _FormScreenState extends ConsumerState<FormScreen> {
                   ? null
                   : _noMejaController.text.trim(),
               kehadiran: _kehadiran,
+              customFields: customFields.isEmpty ? null : customFields,
             ),
           );
       ref.invalidateGuestLists();
@@ -105,6 +128,47 @@ class _FormScreenState extends ConsumerState<FormScreen> {
     }
   }
 
+  /// Render field kustom berdasarkan konfigurasi admin yang tersedia.
+  List<Widget> _buildCustomFields(BuildContext context) {
+    final configs = ref.watch(customFieldConfigProvider);
+    if (configs.isEmpty) return const [];
+
+    // Pastikan setiap field punya controller dan diisi nilai awal sekali.
+    for (final c in configs) {
+      {
+        _customControllers.putIfAbsent(
+        c.key,
+        () => TextEditingController(
+          text: (_existingCustomFields?[c.key]?.toString() ?? ''),
+        ),
+      );
+      }
+    }
+
+    return [
+      const SizedBox(height: 16),
+      ...configs.expand((c) => [
+        TextFormField(
+          controller: _customControllers[c.key],
+          decoration: InputDecoration(
+            labelText: c.label + (c.required ? ' *' : ''),
+            hintText: 'Masukkan ${c.label.toLowerCase()}',
+          ),
+          validator: c.required
+              ? (v) => (v == null || v.trim().isEmpty) ? 'Wajib diisi' : null
+              : null,
+          keyboardType: c.type == CustomFieldType.number
+              ? TextInputType.number
+              : c.type == CustomFieldType.email
+                  ? TextInputType.emailAddress
+                  : TextInputType.text,
+        ),
+        const SizedBox(height: 12),
+      ]),
+      const SizedBox(height: 24),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     return Center(
@@ -132,6 +196,8 @@ class _FormScreenState extends ConsumerState<FormScreen> {
                     value: _kehadiran,
                     onChanged: (value) => setState(() => _kehadiran = value),
                   ),
+                  // Field kustom yang dikonfigurasi admin.
+                  ..._buildCustomFields(context),
                   const SizedBox(height: 24),
                   FormSaveButton(isSaving: _isSaving, onPressed: _save),
                 ],

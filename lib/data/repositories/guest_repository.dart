@@ -122,6 +122,10 @@ class GuestRepository {
           ? epochMs
           : existing.checkinAt;
       // Perbarui data lama (jika idUnik beda dari payload baru, tetap update scannedAt)
+      final customFieldsJson = payload.customFields != null &&
+              payload.customFields!.isNotEmpty
+          ? jsonEncode(payload.customFields)
+          : '{}';
       await (_db.update(
         _db.guests,
       )..where((t) => t.id.equals(existing.id))).write(
@@ -134,6 +138,7 @@ class GuestRepository {
           idUnik: Value(payload.idUnik ?? existing.idUnik),
           checkinAt: Value(newCheckinAt),
           scannedAt: Value(epochMs),
+          customFields: Value(customFieldsJson),
         ),
       );
       return (
@@ -157,6 +162,10 @@ class GuestRepository {
 
     // Insert baru
     final checkinAtMs = payload.kehadiran == true ? epochMs : null;
+    final customFieldsJson = payload.customFields != null &&
+            payload.customFields!.isNotEmpty
+        ? jsonEncode(payload.customFields)
+        : '{}';
     final companion = GuestsCompanion(
       qrPayload: Value(qrJson),
       nama: Value(payload.nama ?? ''),
@@ -167,6 +176,7 @@ class GuestRepository {
       checkinAt: Value(checkinAtMs),
       scannedAt: Value(epochMs),
       createdAt: Value(epochMs),
+      customFields: Value(customFieldsJson),
     );
 
     final id = await _db.into(_db.guests).insert(companion);
