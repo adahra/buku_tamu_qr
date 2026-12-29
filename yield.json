@@ -1,0 +1,16 @@
+{
+  "summary": "Plan/checklist for adding Template Portrait 54×90mm QR-badge preset; actual implementation diverged by using BadgeOrientation.portrait field on BadgeConfig instead of the plan's BadgeBackgroundPreset enum + generated PNG asset.",
+  "highlights": [
+    "Plan proposes template_portrait enum in BadgeBackgroundPreset and assets/backgrounds/template_portrait.png generation; shipped code uses BadgeOrientation.portrait on BadgeConfig with no new enum variant or PNG.",
+    "No template_portrait.png exists in assets/backgrounds/ (only desain_template.jpeg reference image; existing batik/floral/geometric PNGs).",
+    "BadgePreset.names contains 'Template Portrait' with config: qrSizePercent 0.35, margins EdgeInsets.all(8), vertical percents nama=0.26/instansi=0.35/noMeja=0.405, qrVerticalPercent=0.62, badgeOrientation=portrait.",
+    "Vertical position fields (namaVerticalPercent, instansiVerticalPercent, noMejaVerticalPercent) originate from .omp/plans/BADGE_POSITION_SETTINGS_PLAN.md and are consumed by the preset's test assertions.",
+    "Plan checklist has 20 unchecked items; implementation took a different path (BadgeOrientation enum, no new background preset).",
+    ".ua/meta.json records analysis metadata (lastAnalyzedAt, gitCommitHash 9ac3204e, version 1.0.0, analyzedFiles 197) as a repo-state artifact."
+  ],
+  "risks": [
+    "Plan doc stale relative to shipped code; following plan prescriptions would re-introduce enum/template_portrait/PNG not present in current build.",
+    "Orientation uses BadgeOrientation.portrait field rather than BadgeLayout.dimensions({isPortrait}) as planned; re-adding plan path could break existing portrait rendering.",
+    "New contributor might assume template_portrait enum exists and attempt to add it, causing diff conflicts with current BadgeConfig.badgeOrientation approach."
+  ]
+}
