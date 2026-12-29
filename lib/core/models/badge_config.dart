@@ -233,7 +233,7 @@ class BadgePreset {
       instansiVerticalPercent: 0.35,
       noMejaVerticalPercent: 0.405,
       qrHorizontalPercent: 0.5,
-      qrVerticalPercent: 0.62,
+      qrVerticalPercent: 0.75,
     ),
     _ => const BadgeConfig(),
   };
