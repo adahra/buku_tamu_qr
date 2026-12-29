@@ -14,6 +14,7 @@ import 'package:hadir/domain/models/qr_payload.dart';
 import 'package:hadir/presentation/screens/scan_screen.dart'
     show CameraControllerFactory, PermissionRequester;
 import 'package:hadir/presentation/widgets/checkin_result_card.dart';
+import 'package:hadir/presentation/widgets/scan_overlay.dart';
 
 /// Layar check-in cepat: scan QR langsung menandai tamu hadir.
 class CheckinScreen extends ConsumerStatefulWidget {
@@ -351,6 +352,13 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen>
               controller: camera,
               onDetect: _onDetect,
               scanWindow: scanRect,
+            ),
+            Positioned(
+              left: scanRect.left,
+              top: scanRect.top,
+              width: scanRect.width,
+              height: scanRect.height,
+              child: ScanOverlay(scanRect: scanRect),
             ),
             Positioned(
               left: 24,

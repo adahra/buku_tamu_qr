@@ -12,6 +12,7 @@ import 'package:hadir/core/services/sync_service.dart';
 import 'package:hadir/data/repositories/guest_repository.dart';
 import 'package:hadir/presentation/screens/scan_screen.dart'
     show CameraControllerFactory, PermissionRequester;
+import 'package:hadir/presentation/widgets/scan_overlay.dart';
 
 enum _SyncMode { none, host, join }
 
@@ -584,6 +585,13 @@ class _SyncScreenState extends ConsumerState<SyncScreen>
               controller: camera,
               onDetect: _onDetect,
               scanWindow: scanRect,
+            ),
+            Positioned(
+              left: scanRect.left,
+              top: scanRect.top,
+              width: scanRect.width,
+              height: scanRect.height,
+              child: ScanOverlay(scanRect: scanRect),
             ),
             Positioned(
               left: 24,
