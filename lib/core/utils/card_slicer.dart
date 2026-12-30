@@ -2,6 +2,9 @@ import 'package:image/image.dart' as img;
 
 /// Grid potong dalam fraksi 0..1 terhadap halaman.
 class CardGrid {
+  /// Membuat grid dengan batas potong [cutX] dan [cutY].
+  ///
+  /// [autoDetected] bernilai `true` bila batas berasal dari deteksi tinta.
   const CardGrid({
     required this.cutX,
     required this.cutY,
@@ -14,11 +17,16 @@ class CardGrid {
   /// `rows + 1` koordinat potong horizontal.
   final List<double> cutY;
 
+  /// Whether batas potong berasal dari deteksi tinta, bukan dari input manual.
   final bool autoDetected;
 
+  /// Jumlah kolom kartu.
   int get cols => cutX.length - 1;
+
+  /// Jumlah baris kartu.
   int get rows => cutY.length - 1;
 
+  /// Membuat grid seragam dengan [cols] kolom dan [rows] baris berukuran sama.
   factory CardGrid.uniform(int cols, int rows) {
     assert(cols >= 1 && rows >= 1);
     return CardGrid(
@@ -29,21 +37,34 @@ class CardGrid {
   }
 }
 
+/// Satu kartu hasil pemotongan beserta posisi selnya pada grid.
 class SlicedCard {
+  /// Membuat kartu hasil potong untuk sel ([row], [col]).
   const SlicedCard({required this.image, required this.row, required this.col});
 
+  /// Gambar kartu hasil potong.
   final img.Image image;
+
+  /// Indeks baris sel pada grid, mulai dari 0.
   final int row;
+
+  /// Indeks kolom sel pada grid, mulai dari 0.
   final int col;
 }
 
+/// Hasil pemotongan halaman menjadi kartu-kartu.
 class SliceResult {
+  /// Membuat hasil pemotongan dengan daftar [items] dan jumlah sel kosong
+  /// [skippedBlank].
   const SliceResult({required this.items, required this.skippedBlank});
 
-  /// Urutan: atas ke bawah, lalu kiri ke kanan.
+  /// Kartu berurutan atas ke bawah, lalu kiri ke kanan.
   final List<SlicedCard> items;
+
+  /// Jumlah sel kosong yang dilewati.
   final int skippedBlank;
 
+  /// Gambar kartu tanpa informasi posisi sel.
   List<img.Image> get cards => [for (final item in items) item.image];
 }
 

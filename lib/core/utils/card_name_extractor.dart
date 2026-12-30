@@ -1,7 +1,8 @@
 import 'card_slicer.dart';
 
-/// Satu karakter teks PDF beserta kotaknya dalam fraksi halaman (0..1),
-/// origin di kiri-atas.
+/// Satu karakter teks PDF beserta kotaknya dalam fraksi halaman (0..1).
+///
+/// Koordinat berorigin di kiri-atas.
 class CardTextGlyph {
   const CardTextGlyph({
     required this.char,
@@ -11,23 +12,45 @@ class CardTextGlyph {
     required this.bottom,
   });
 
+  /// Karakter teks, termasuk spasi.
   final String char;
+
+  /// Batas kiri kotak karakter dalam fraksi halaman.
   final double left;
+
+  /// Batas atas kotak karakter dalam fraksi halaman.
   final double top;
+
+  /// Batas kanan kotak karakter dalam fraksi halaman.
   final double right;
+
+  /// Batas bawah kotak karakter dalam fraksi halaman.
   final double bottom;
 
+  /// Koordinat horizontal titik tengah karakter.
   double get centerX => (left + right) / 2;
+
+  /// Koordinat vertikal titik tengah karakter.
   double get centerY => (top + bottom) / 2;
+
+  /// Tinggi kotak karakter dalam fraksi halaman.
   double get height => bottom - top;
+
+  /// Lebar kotak karakter dalam fraksi halaman.
   double get width => right - left;
 }
 
 /// Menebak nama tamu pada tiap sel kartu dari teks lapisan PDF.
 ///
-/// Heuristik: ambil baris teks berhuruf dengan ukuran huruf terbesar di dalam
-/// sel kartu (nama biasanya teks paling besar pada desain kartu).
+/// Heuristik: mengambil baris teks berhuruf dengan ukuran huruf terbesar di
+/// dalam sel kartu, karena nama biasanya teks paling besar pada desain kartu.
 class CardNameExtractor {
+  /// Mengembalikan nama pada sel ([row], [col]) dari [glyphs], atau `null`
+  /// bila sel tidak berisi teks berhuruf.
+  ///
+  /// Batas sel dihitung dari [grid]; karakter di luar sel diabaikan. Spasi yang
+  /// ada di teks PDF dipertahankan apa adanya, dan celah antar-karakter hanya
+  /// dijadikan spasi cadangan bila PDF tidak menyertakan karakter spasi.
   static String? nameForCell({
     required List<CardTextGlyph> glyphs,
     required CardGrid grid,
@@ -63,7 +86,9 @@ class CardNameExtractor {
       if (g.char.trim().isNotEmpty) continue;
       for (final line in lines) {
         final top = line.map((x) => x.top).reduce((a, b) => a < b ? a : b);
-        final bottom = line.map((x) => x.bottom).reduce((a, b) => a > b ? a : b);
+        final bottom = line
+            .map((x) => x.bottom)
+            .reduce((a, b) => a > b ? a : b);
         if (g.centerY >= top && g.centerY <= bottom) {
           line.add(g);
           break;
@@ -87,16 +112,19 @@ class CardNameExtractor {
   }
 
   static List<List<CardTextGlyph>> _groupLines(List<CardTextGlyph> glyphs) {
-    final sorted = [...glyphs]..sort((a, b) {
-      final byTop = a.top.compareTo(b.top);
-      return byTop != 0 ? byTop : a.left.compareTo(b.left);
-    });
+    final sorted = [...glyphs]
+      ..sort((a, b) {
+        final byTop = a.top.compareTo(b.top);
+        return byTop != 0 ? byTop : a.left.compareTo(b.left);
+      });
     final lines = <List<CardTextGlyph>>[];
     for (final glyph in sorted) {
       List<CardTextGlyph>? match;
       for (final line in lines) {
         final top = line.map((g) => g.top).reduce((a, b) => a < b ? a : b);
-        final bottom = line.map((g) => g.bottom).reduce((a, b) => a > b ? a : b);
+        final bottom = line
+            .map((g) => g.bottom)
+            .reduce((a, b) => a > b ? a : b);
         final overlap =
             (bottom < glyph.bottom ? bottom : glyph.bottom) -
             (top > glyph.top ? top : glyph.top);
@@ -142,7 +170,8 @@ class CardNameExtractor {
     return buffer.toString().replaceAll(RegExp(r'\s+'), ' ').trim();
   }
 
-  static bool _hasLetter(String text) => RegExp(r'[A-Za-z\u00C0-\u024F]').hasMatch(text);
+  static bool _hasLetter(String text) =>
+      RegExp(r'[A-Za-z\u00C0-\u024F]').hasMatch(text);
 
   static double _averageHeight(List<CardTextGlyph> line) {
     if (line.isEmpty) return 0;

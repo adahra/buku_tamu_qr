@@ -14,6 +14,11 @@ import 'package:hadir/core/providers.dart';
 import 'package:hadir/core/utils/card_name_extractor.dart';
 import 'package:hadir/core/utils/card_slicer.dart';
 
+/// Layar alat yang memotong halaman PDF kartu menjadi gambar JPG per kartu.
+///
+/// Pengguna memilih PDF, menyesuaikan baris/kolom/DPI, lalu memotong semua
+/// kartu. Nama berkas dapat memakai prefix manual atau nama yang terbaca dari
+/// teks tiap kartu.
 class PdfCardExtractScreen extends ConsumerStatefulWidget {
   const PdfCardExtractScreen({super.key});
 
