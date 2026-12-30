@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 /// Konfigurasi satu custom field dinamis yang diatur admin.
 /// Disimpan di AppSettings sebagai JSON list.
 enum CustomFieldType {

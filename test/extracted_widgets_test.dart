@@ -213,30 +213,6 @@ void main() {
               body: BadgeExportActions(
                 config: config,
                 logoBytes: null,
-                isExporting: false,
-                onExportPdf: () {},
-                onExportQrPdf: () {},
-              ),
-            ),
-          ),
-        ),
-      );
-
-      expect(find.byTooltip('Ekspor PDF Badge'), findsOneWidget);
-      expect(find.byTooltip('Ekspor QR PDF'), findsOneWidget);
-    });
-
-    testWidgets('disables buttons when exporting', (WidgetTester tester) async {
-      const config = BadgeConfig();
-
-      await tester.pumpWidget(
-        ProviderScope(
-          child: MaterialApp(
-            home: Scaffold(
-              body: BadgeExportActions(
-                config: config,
-                logoBytes: null,
-                isExporting: true,
                 onExportPdf: () {},
                 onExportQrPdf: () {},
               ),

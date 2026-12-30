@@ -36,7 +36,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   List<GuestModel> _cachedGuests = const [];
   int? _cachedTotalCount;
   FilterParams _prevFilterParams = const FilterParams();
-int _adminLongPressCount = 0;
+  int _adminLongPressCount = 0;
 
   @override
   void initState() {
@@ -393,6 +393,7 @@ int _adminLongPressCount = 0;
       final n = await ref
           .read(guestRepositoryProvider)
           .updateKehadiranForIds(ids, true);
+      if (!mounted) return;
       _invalidateListProviders();
       _exitSelection();
       if (mounted) {
@@ -499,9 +500,9 @@ int _adminLongPressCount = 0;
       for (final id in ids) {
         await repo.deleteById(id);
       }
+      if (!mounted) return;
       _invalidateListProviders();
       _exitSelection();
-      if (!mounted) return;
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text('${ids.length} tamu dihapus')));
     } catch (e) {

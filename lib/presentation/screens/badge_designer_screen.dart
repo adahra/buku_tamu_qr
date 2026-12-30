@@ -29,7 +29,6 @@ class _BadgeDesignerScreenState extends ConsumerState<BadgeDesignerScreen> {
   late BadgeConfig _config;
   Uint8List? _logoBytes;
   String? _logoName;
-  final bool _isExporting = false;
   bool _progressVisible = false;
   bool _isPrinting = false;
   final TextEditingController _eventNameController = TextEditingController();
@@ -103,6 +102,7 @@ class _BadgeDesignerScreenState extends ConsumerState<BadgeDesignerScreen> {
       if (files.isEmpty) return;
       final file = files.first;
       final bytes = await file.readAsBytes();
+      if (!mounted) return;
       setState(() {
         _logoBytes = bytes;
         _logoName = file.name;
@@ -226,7 +226,6 @@ class _BadgeDesignerScreenState extends ConsumerState<BadgeDesignerScreen> {
           BadgeExportActions(
             config: _config,
             logoBytes: _logoBytes,
-            isExporting: _isExporting,
             onExportPdf: _exportPdf,
             onExportQrPdf: _exportQrPdf,
           ),

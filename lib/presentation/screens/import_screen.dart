@@ -52,16 +52,19 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
       );
 
       if (files.isEmpty) {
+        if (!mounted) return;
         setState(() => _isLoading = false);
         return;
       }
 
       final file = files.first;
       final bytes = await file.readAsBytes();
+      if (!mounted) return;
       final csvString = utf8.decode(bytes);
 
       _parseCsv(csvString);
     } catch (e) {
+      if (!mounted) return;
       setState(() {
         _errors.add('Error membaca file: $e');
         _isLoading = false;
@@ -138,9 +141,8 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
 
     ref.invalidateGuestLists();
 
-    setState(() => _isLoading = false);
-
     if (!mounted) return;
+    setState(() => _isLoading = false);
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(

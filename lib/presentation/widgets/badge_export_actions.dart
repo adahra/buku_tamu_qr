@@ -12,7 +12,6 @@ import 'package:hadir/core/models/badge_config.dart';
 class BadgeExportActions extends ConsumerWidget {
   final BadgeConfig config;
   final Uint8List? logoBytes;
-  final bool isExporting;
   final VoidCallback onExportPdf;
   final VoidCallback onExportQrPdf;
 
@@ -20,7 +19,6 @@ class BadgeExportActions extends ConsumerWidget {
     super.key,
     required this.config,
     required this.logoBytes,
-    required this.isExporting,
     required this.onExportPdf,
     required this.onExportQrPdf,
   });
@@ -32,12 +30,12 @@ class BadgeExportActions extends ConsumerWidget {
       children: [
         IconButton(
           icon: const Icon(Icons.qr_code_2),
-          onPressed: isExporting ? null : onExportQrPdf,
+          onPressed: onExportQrPdf,
           tooltip: 'Ekspor QR PDF',
         ),
         IconButton(
           icon: const Icon(Icons.picture_as_pdf),
-          onPressed: isExporting ? null : onExportPdf,
+          onPressed: onExportPdf,
           tooltip: 'Ekspor PDF Badge',
         ),
       ],

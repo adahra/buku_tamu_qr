@@ -3,12 +3,12 @@ import 'package:hadir/domain/models/custom_field_config.dart';
 
 void main() {
   group('CustomFieldConfig', () {
-    final config = CustomFieldConfig(
+    const config = CustomFieldConfig(
       key: 'noHp',
       label: 'No HP',
       type: CustomFieldType.text,
       required: true,
-      options: const [],
+      options: [],
     );
 
     test('toJson menyimpan semua field', () {
@@ -52,19 +52,19 @@ void main() {
     });
 
     test('equality: sama jika semua field sama', () {
-      final a = CustomFieldConfig(key: 'k1', label: 'L1', type: CustomFieldType.date);
-      final b = CustomFieldConfig(key: 'k1', label: 'L1', type: CustomFieldType.date);
+      const a = CustomFieldConfig(key: 'k1', label: 'L1', type: CustomFieldType.date);
+      const b = CustomFieldConfig(key: 'k1', label: 'L1', type: CustomFieldType.date);
       expect(a, b);
       expect(a.hashCode, b.hashCode);
     });
 
     test('equality: beda jika key atau options beda', () {
-      final a = CustomFieldConfig(key: 'a', label: 'L', type: CustomFieldType.text);
-      final b = CustomFieldConfig(key: 'b', label: 'L', type: CustomFieldType.text);
+      const a = CustomFieldConfig(key: 'a', label: 'L', type: CustomFieldType.text);
+      const b = CustomFieldConfig(key: 'b', label: 'L', type: CustomFieldType.text);
       expect(a != b, true);
 
-      final c = CustomFieldConfig(key: 'k', label: 'L', type: CustomFieldType.text, options: ['x']);
-      final d = CustomFieldConfig(key: 'k', label: 'L', type: CustomFieldType.text, options: ['y']);
+      const c = CustomFieldConfig(key: 'k', label: 'L', type: CustomFieldType.text, options: ['x']);
+      const d = CustomFieldConfig(key: 'k', label: 'L', type: CustomFieldType.text, options: ['y']);
       expect(c != d, true);
     });
 

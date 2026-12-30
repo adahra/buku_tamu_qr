@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hadir/core/constants/app_strings.dart';
@@ -22,7 +22,6 @@ class _AdminCustomFieldsScreenState
   final _optionsCtrl = TextEditingController();
   CustomFieldType _selectedType = CustomFieldType.text;
   bool _required = false;
-  int? _editingIndex;
 
   @override
   void dispose() {
@@ -33,7 +32,6 @@ class _AdminCustomFieldsScreenState
   }
 
   void _openForm({int? index}) {
-    _editingIndex = index;
     _keyCtrl.clear();
     _labelCtrl.clear();
     _optionsCtrl.clear();
@@ -117,7 +115,7 @@ class _AdminCustomFieldsScreenState
             )
           : ReorderableListView.builder(
               itemCount: configs.length,
-              onReorder: (oldIndex, newIndex) {
+              onReorderItem: (oldIndex, newIndex) {
                 ref
                     .read(customFieldConfigProvider.notifier)
                     .reorder(oldIndex, newIndex);
@@ -134,7 +132,7 @@ class _AdminCustomFieldsScreenState
                     '${c.type.label}${c.required ? ' • wajib' : ''}'
                     '${c.options.isNotEmpty ? ' | ${c.options.join(", ")}' : ''}',
                   ),
-                  leading: Icon(Icons.label_outline),
+                  leading: const Icon(Icons.label_outline),
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -227,7 +225,7 @@ class _FieldFormDialog extends ConsumerWidget {
             ),
             const SizedBox(height: 12),
             DropdownButtonFormField<CustomFieldType>(
-              value: type,
+              initialValue: type,
               items: CustomFieldType.values.map((t) {
                 return DropdownMenuItem(
                   value: t,

@@ -1,249 +1,318 @@
-# AUDIT_FLUTTER.md — Laporan Audit Proyek Flutter (Buku Tamu QR)
+# AUDIT_FLUTTER — Hasil Audit `buku_tamu_qr` (hadir)
 
-> **Generated:** 2026-12-12  
-> **Auditor:** Lead Flutter Auditor (superpowers:audit-flutter-lengkap)  
-> **Scope:** Read-only audit of `lib/`, `test/`, `android/`, `pubspec.yaml`, CI  
-> **Source of truth:** Working tree at `/home/tovi/Projects/buku_tamu_qr` (HEAD verified)
-
----
-
-## 1. Ringkasan Eksekutif
-
-| Metrik | Nilai |
-|--------|-------|
-| **Skor Kesehatan Keseluruhan** | **8.5 / 10** |
-| **Tech Stack** | Flutter 3.13+, Dart 3 (`sdk: ^3.13.5`), Riverpod 3.1.0, GoRouter 18.1.4, Drift 2.18.0, mobile_scanner 7.5.0, encrypt 5.0.3 |
-| **State Management** | `flutter_riverpod` + `riverpod_annotation` (Provider, FutureProvider.family, StateProvider, StateNotifierProvider) |
-| **Routing** | `go_router` (shell tabs + overlay routes via `state.extra`) |
-| **Database** | Drift + sqlite3_flutter_libs (offline-first, epoch-ms timestamps, schema v5) |
-| **Code Gen** | `build_runner` + `drift_dev` (`.g.dart` files) |
-| **Testing** | **202 tests pass** (unit, widget, repository, providers, migration, backup, pdf, csv, printing, integration) |
-| **Static Analysis** | `flutter analyze --no-fatal-infos` → **0 issues** |
-| **CI** | GitHub Actions: analyze → test → build APK `--split-per-abi` → Release |
-
-### Distribusi Temuan (audit 2026-12-12)
-| Prioritas | Jumlah | Kategori |
-|-----------|--------|----------|
-| **P1 (Kritis)** | **0** | Semua P1 terfix (Batch 1 selesai) |
-| **P2 (Sedang)** | 0 | Semua P2 terfix (Batch 2 selesai) |
-| **P3 (Rendah)** | 1 | P3-2 magic numbers badge (belum diwire) |
+**Tanggal audit:** 2026-12-29  
+**Proyek:** `buku_tamu_qr` (paket `hadir`)  
+**Lokasi:** `/home/tovi/Projects/buku_tamu_qr`  
+**Scope:** Fase 1–5 sesuai `audit-flutter-lengkap`. Read-only — tidak ada file yang dimodifikasi.
 
 ---
 
-## 2. Temuan Kritis (Prioritas 1)
+## Fase 0 — Ringkasan Eksekutif
 
-### P1-1: AES-256 Key DefaultValue — FIXED (Batch 1)
-**File:** `lib/core/utils/qr_crypto.dart:5-10`  
-**Status:** `defaultValue: 'BukuTamuQR_2026_SecretKey_32Byte'` dihapus dari `String.fromEnvironment`. Build sekarang wajib menyediakan `--dart-define=QR_ENCRYPTION_KEY=<key>`, atau kompilasi gagal. Tidak ada lagi kunci tersimpan dalam source/binary.  
-**Verifikasi:** `flutter analyze` lolos, `flutter test` 125 pass, `flutter build apk --debug` berhasil.
+| Aspek | Hasil |
+|-------|-------|
+| `flutter analyze` | 0 issues |
+| `flutter test` (335 tes) | 335/335 passed |
+| `dart format` | 15 file perlu diformat (belum diformat) |
+| `dart pub outdated` | 15 dependensi lebih baru tersedia, 1 terbatas (`qr` ^3.0.3 → resolvable 4.0.1) |
+| Kode ditaftir | Read-only, tidak ada modifikasi |
+
+**Veredikt umum:** Kodebase bersih, terstruktur dengan baik, dan mengikuti konvensi AGENTS.md secara ketat. Tidak ada temuan kritis yang membahayakan integritas data atau keamanan. Temuan utama adalah keterlambatan dependensi dan beberapa peluang optimasi performa UI.
 
 ---
 
-## 3. Temuan Sedang (Prioritas 2)
+## Fase 1 — Kesehatan Dependensi & Analisis Statis
 
-### P2-1: God Widgets — Screen Classes Masih Besar
-| File | Lines | Masalah |
-|------|-------|---------|
-| `home_screen.dart` | 793 | Filter, selection, bulk actions, scroll, search, pagination, clear-all di satu class |
-| `badge_designer_screen.dart` | 364 | UI config, preview, PDF export (badge + QR), image pick, logo/background handling |
-| `import_screen.dart` | 406 | CSV pick/parse, QR preview dialog, batch save, PDF export, template download |
-| `form_screen.dart` | 142 | Validasi, repository call, invalidation, snackbar, kiosk branching |
+### 1.1 `flutter analyze`
 
-**Dampak:** Sulit di-test terpisah, reusability rendah, rebuild tidak perlu saat `setState` dipanggil.  
-**Solusi:** Ekstrak ke widget terpisah (`ConsumerWidget`):
-- `HomeScreen` → `_GuestListView`, `_FilterChips`, `_SearchBar`, `_SelectionToolbar`, `_BulkActions`, `_ClearAllDialog`
-- `BadgeDesignerScreen` → `BadgeConfigPanel`, `BadgePreviewArea`, `BadgeExportActions`
-- `ImportScreen` → `CsvImportDialog`, `QrPreviewDialog`, `ImportActions`
-- `FormScreen` → `FormValidator` class untuk validasi terpisah dari UI
+`flutter analyze --no-fatal-infos` → **No issues found!** (0 issues, 2.3s).
 
-### P2-2: StatsProvider Memicu Recalculate Setiap Guest Berubah
-**File:** `lib/core/providers.dart:52-67`  
-**Root Cause:** `statsProvider` `ref.watch(filteredGuestCountProvider(const FilterParams()))` → invalidasi setiap insert/delete/update → `getStats()` + `getPeakHour()` query berulang untuk perubahan minor.  
-**Dampak:** Beberapa query SQL berulang untuk setiap mutasi, meski hanya satu statistik yang berubah.  
-**Solusi:** Pisahkan `statsProvider` menjadi provider terpisah yang tidak bergantung pada count provider, atau tambahkan debounce / cached computation dengan `autoDispose`.
+### 1.2 `dart pub outdated`
 
-### P2-3: ImportScreen `_saveAll` Tangkap Exception Secara Global
-**File:** `lib/presentation/screens/import_screen.dart:184-201`  
-**Root Cause:**
-```dart
-for (final payload in _parsedPayloads) {
-  try {
-    final result = await repo.upsertFromQr(payload);
-  } catch (e) {
-    duplicate++;  // semua exception dihitung sebagai duplicate, tidak ada detail error
-  }
-}
+Dependensi langsung yang lebih baru tersedia:
+
+| Paket | Saat Ini | Resolvable | Terbaru |
+|-------|----------|------------|---------|
+| csv | 8.1.0 | 9.0.0 | 9.0.0 |
+| image | 4.14.0 | 4.15.1 | 4.15.1 |
+| pdfrx | 3.8.2 | 3.9.1 | 3.9.1 |
+| qr | 3.0.3 | 3.0.3 | 4.0.1 |
+
+Dependensi transitif yang lebih baru tersedia: archive, bidi, cross_file, jni_util, material_color_utilities, pdfrx_engine, petitparser, pointycastle, sqlite3, test_api, xml, cli_util (8 terlock di pubspec.lock).
+
+**Masalah teridentifikasi:** `qr` dibatasi ke `^3.0.3` sedangkan versi resolvable adalah 4.0.1. Perlu edit `pubspec.yaml` atau `dart pub upgrade --major-versions` untuk naikkan.
+
+### 1.3 `analysis_options.yaml`
+
+- Mengextends `package:flutter_lints/flutter.yaml` (strict).
+- Override: `dead_code`, `unnecessary_non_null_assertion`, `unnecessary_null_comparison`, `unnecessary_const`, `unnecessary_new` sebagai `error`.
+- Linter rules aktif: `avoid_print`, `avoid_unnecessary_containers`, `avoid_web_libraries_in_flutter`, `no_logic_in_create_state`, `prefer_const_constructors`, `prefer_const_constructors_in_immutables`, `prefer_const_declarations`, `prefer_const_literals_to_create_immutables`, `sized_box_for_whitespace`, `sort_child_properties_last`, `use_build_context_synchronously`.
+- Exclude: `build/**`, `android/**`.
+
+### 1.4 `dart format`
+
+`dart format --output none --set-exit-if-changed .` → **15 file perlu diformat** (keluaran exit code 1). Diformat ulang 130 file, 15 berubah. File yang perlu format:
+
+- `lib/core/layout/badge_layout.dart`
+- `lib/core/models/badge_config.dart`
+- `lib/core/providers.dart`
+- `lib/core/utils/badge_pdf_exporter.dart`
+- `lib/data/repositories/guest_repository.dart`
+- `lib/domain/models/custom_field_config.dart`
+- `lib/presentation/screens/admin_custom_fields_screen.dart`
+- `lib/presentation/screens/form_screen.dart`
+- `lib/presentation/screens/home_screen.dart`
+- `lib/presentation/widgets/badge_preview.dart`
+- `lib/presentation/widgets/badge_settings_column.dart`
+- `test/badge_background_test.dart`
+- `test/badge_preset_test.dart`
+- `test/custom_field_config_test.dart`
+- `test/widgets/badge_settings_column_test.dart`
+
+---
+
+## Fase 2 — Arsitektur, Routing, & Lapisan Data
+
+### 2.1 Struktur Direktori
+
+Pemisahan lajur yang bersih sesuai AGENTS.md:
+
 ```
-**Risiko:** Error sebenarnya (DB locked, constraint violation non-duplicate) disamakan dengan duplikat. User tidak tahu baris mana yang gagal dan mengapa.  
-**Solusi:** Terpisahkan `isDuplicate` dari error lain; tambahkan `errors` per baris dengan pesan spesifik.
-
-### P2-4: HomeScreen `_onRefresh` Menggunakan Invalidation Manual (Pola Lama)
-**File:** `lib/presentation/screens/home_screen.dart:114-118`  
-**Root Cause:**
-```dart
-ref.invalidate(filteredGuestListProvider);
-ref.invalidate(filteredGuestCountProvider);
-ref.invalidate(guestListProvider);
+lib/
+  main.dart
+  core/          providers, router, services, utils, models, constants, layout, printing
+  data/          database (Drift), repositories
+  domain/models/ qr_payload, guest, custom_field_config
+  presentation/  screens, widgets
 ```
-**Dampak:** Duplikasi boilerplate yang sama ada di `more_screen.dart` dan beberapa tempat lain (P2-2 sebelumnya sudah ada `invalidateGuestLists()` extension di `providers.dart`, tapi `_onRefresh` di `home_screen.dart` belum menggunakannya).  
-**Solusi:** Ganti dengan `ref.invalidateGuestLists()` di semua call site.
 
-### P2-5: Tanpa Dependency Freshness Check di CI
-**Action:** `flutter pub outdated` menunjukkan **30 packages** dengan versi baru yang incompatible dengan constraint saat ini. Beberapa major upgrade tersedia: `bidi` 3.0.0, `file_picker` 14.0.0, `pointycastle` 4.0.0, `share_plus` 14.0.0, `win32` 6.0.0.  
-**Risiko:** Dependency usang dapat menyebabkan security vulnerability atau incompatibilitas Flutter SDK baru.  
-**Solusi:** Tambah step CI `flutter pub outdated --json` sebagai audit, rencanakan major upgrade bertahap dengan testing.
+Tiap lajur bertanggung jawab satu tanggung jawab. Tidak ada logika bisnis di widget `build()`.
 
----
+### 2.2 State Management (Riverpod)
 
-## 4. Temuan Rendah (Prioritas 3)
+Semua provider didefinisikan di `lib/core/providers.dart` saja:
+- `Provider` untuk stateless (db, repo, file service, syncService).
+- `FutureProvider.family` untuk data async dengan parameter `FilterParams`.
+- `StateProvider` untuk filter & badge config.
+- `StateNotifierProvider` untuk PIN dan custom field config.
+- Extension `GuestProviders` untuk `invalidateGuestLists()` setelah mutasi.
 
-### P3-1: UI Strings Hardcoded (Parsial — Fixed)
-**File baru:** `lib/core/constants/app_strings.dart` — konstanta UI terpusat.
-**Terwire:** `filter_chips.dart` (kehadiran/noMeja), `home_screen.dart` (segmen filter). Semua P3-1 label duplikat utama sudah pakai `AppStrings`.
-**Sisa:** string lain masih hardcoded (tidak memblok).
+UI menggunakan `ref.watch` di `build` dan `ref.read` di callback. Konsisten.
 
-### P3-2: Magic Numbers Duplikasi di Badge Layout — FIXED
-**Perbaikan:** `badge_pdf_exporter.dart` sekarang mereferensikan `BadgeLayout.badgeWidthMm`, `badgeHeightMm`, `gapMm`, dan `BadgeLayout.mmToPt()` sebagai single source of truth. Konstanta PDF-specific (`badgesPerRow/Col`, `_dashMm/GapMm`) tetap internal.
-**Verifikasi:** `flutter analyze` 0 issues, `flutter test` 125 pass, build OK.
+### 2.3 Routing (GoRouter)
 
-### P3-3: Missing `const` Constructors — FIXED
-**File:** `lib/core/utils/stats_pdf_exporter.dart`
-**Analyze output:** 0 infos (semua `prefer_const_constructors` dihilangkan).
-**Verifikasi:** `flutter analyze` zero issues.
+Semua route di `lib/core/router/app_router.dart` saja. `rootNavigatorKey` untuk halaman full-screen. Shell tab: `/` (Tamu), `/stats`, `/more`. Route modal/full-screen: `/form`, `/scan`, `/kiosk`, `/checkin`, `/sync`, `/csv-import`, `/guest-detail`, `/badge-designer`, `/printer`, `/pin-change`, `/help`, `/tools`. Data lewat `state.extra` (Map), bukan query params.
 
-### P3-4: GuestTile Checkbox `onChanged` — FIXED
-**File:** `lib/presentation/widgets/guest_tile.dart`
-**Perbaikan:** `onSelectionChanged: (v?) => onToggleSelection()` via `GuestListItem`/`GuestGridItem`; checkbox sekarang pakai `onChanged` parameter yang benar, tidak lewat `onTap`.
-**Verifikasi:** `flutter analyze`, `flutter test`, build OK.
+### 2.4 Database (Drift)
 
-### P3-5: `analysis_options.yaml` Sudah Strict
-**Status:** Sudah mencakup `avoid_print`, `prefer_const_constructors`, `prefer_const_declarations`, `use_build_context_synchronously`, `avoid_web_libraries_in_flutter`, dan error-level untuk `dead_code`, `unnecessary_non_null_assertion`, dll.
-**Tidak perlu aksi.**
+- Schema di `app_database.dart` saja; `app_database.g.dart` generated, tidak diubah manual.
+- `schemaVersion` = 6, migrasi 1→6 terdefinisi dengan `addColumn` bertahap.
+- Timestamp sebagai `IntColumn` epoch ms.
+- `Guests.qrPayload` UNIQUE. `idUnik?` nullable untuk dedup fallback.
+- Operasi multi-langkah (restore, merge) dalam `_db.transaction`.
 
-### P3-6: Kunci Enkripsi Sudah Divalidasi Panjang
-**File:** `lib/core/utils/qr_crypto.dart:8`
-**Status:** `assert(key.bytes.length == 32, 'AES-256 key must be 32 bytes')` sudah ada.
-**Tidak perlu aksi.**
+### 2.5 Kode Murni (Testable)
 
----
+- `sync_protocol.dart`: hanya `dart:convert` + model, tanpa `dart:io`/plugin. ✓
+- `csv_converter.dart` & `card_slicer.dart`: murni, tanpa `dart:io`. ✓
+- `csv_importer.dart`: murni. ✓
+- `badge_thermal_renderer.dart`: murni (tanpa `dart:io`, waktu dioper pemanggil). ✓
 
-## 5. Status Temuan dari Audit Sebelumnya (2026-12-05)
+### 2.6 QR & Enkripsi
 
-| Temuan Sebelumnya | Status | Keterangan |
-|-------------------|--------|------------|
-| P1-1 Hardcoded AES key | **FIXED** | `defaultValue` dihapus di Batch 1; wajib --dart-define |
-| P1-2 Multiple AppDatabase instances | **FIXED** | `databaseProvider` pakai `ref.onDispose(() => db.close())` |
-| P1-3 ScanScreen missing WidgetsBindingObserver | **FIXED** | `didChangeAppLifecycleState` implemented |
-| P1-4 FormScreen setState without mounted guard | **FIXED** | `if (!mounted) return;` sebelum `setState` |
-| P1-5 ScanScreen `_onDetect` inconsistent mounted checks | **FIXED** | Konsisten `if (!mounted) return;` setelah setiap `await` |
-| P2-1 God widgets | **Parsial** | Beberapa widget diekstrak, tapi 4 screen masih >140 lines |
-| P2-2 Duplicate invalidation boilerplate | **FIXED** | `invalidateGuestLists()` extension ada di `providers.dart` |
-| P2-3 StatsProvider full recalculation | **Parsial** | Sekarang watch `filteredGuestCountProvider` (lebih ringan) |
-| P2-4 HomeScreen SearchController not disposed | **FIXED** | `dispose()` memanggil `_searchController.dispose()` |
-| P2-5 CSV parsing vulnerable | **FIXED** | `csv_importer.dart` punya header validation + per-row try-catch |
-| P2-6 QR decrypt fallback silent | **FIXED** | Explicit `RegExp` pattern check sebelum decrypt, error eksplisit |
-| P2-7 `dart:io` in widget | **FIXED** | `BadgeDesignerScreen` pakai `file_picker`/`share_plus`, tidak impor `dart:io` |
-| P2-8 PDF error boundary | **FIXED** | `try-catch` di sekitar `BadgePdfExporter.generate` / `buildQrPdf` |
-| P3-1 Hardcoded strings | **Parsial** | `app_strings.dart` dibuat; terwire di `filter_chips.dart`, `home_screen.dart` |
-| P3-2 Magic numbers badge | **FIXED** | `badge_pdf_exporter.dart` gunakan `BadgeLayout.badgeWidthMm/HeightMm/gapMm` + `BadgeLayout.mmToPt` |
-| P3-3 Missing const constructors | **FIXED** | `const` ditambah di `stats_pdf_exporter.dart`; analyze 0 issues |
-| P3-4 analysis_options minimal | **FIXED** | Sudah strict |
-| P3-5 Dependency freshness | **Open** | 30 packages outdated (plan di `docs/dependency_upgrade_plan.md`) |
-| P3-6 GuestTile checkbox rebuild | **FIXED** | `onSelectionChanged: (v?) => onToggleSelection()`; analyze OK |
-| P3-7 Key length validation | **FIXED** | Assert ada |
+- `QrPayload.fromJson` tolerant: field opsional hilang → null, JSON invalid → `FormatException`.
+- `QrCrypto.encrypt/decrypt` AES-256-CBC, format `<ivBase64>:<cipherBase64>`.
+- Kunci dari `const String.fromEnvironment('QR_ENCRYPTION_KEY')` — **tidak ada kunci hardcoded**. ✓
+- Deteksi QR terenkripsi vs plain JSON sebelum `fromJson`.
+
+### 2.7 Temuan Fase 2
+
+| # | Temuan | Severitas | Lokasi |
+|---|--------|-----------|--------|
+| A1 | Tidak ada edit manual pada `*.g.dart`. | — | — |
+| A2 | `sync_protocol.dart`, `csv_converter.dart`, `card_slicer.dart`, `csv_importer.dart`, `badge_thermal_renderer.dart` murni. | — | — |
+| A3 | Tidak ada kunci enkripsi hardcoded (env var). | — | `lib/core/utils/qr_crypto.dart` |
+| A4 | Semua provider di satu file (`providers.dart`). | — | — |
+| A5 | Migrasi schema bertahap teruji di `database_migration_test.dart`. | — | — |
 
 ---
 
-## 6. Rencana Eksekusi Bertahap (Actionable Checklist)
+## Fase 3 — Kualitas Kode, Lifecycle, & Stabilitas Runtime
 
-> **Prinsip:** Satu batch = satu PR/commit kecil, bisa di-review terpisah, **tidak breaking existing behavior**. Setelah setiap batch: `flutter analyze`, `flutter test`, `flutter build apk --debug`.
+### 3.1 Kamera & Lifecycle
 
-### Batch 1: Security Fix (P1) — **DONE (Batch 1 selesai)**
-- [x] **P1-1** Hapus `defaultValue` dari `String.fromEnvironment('QR_ENCRYPTION_KEY')` di `qr_crypto.dart`, atau pindahkan ke secure storage
-- **Verifikasi:** `flutter analyze`, `flutter test`, build debug berhasil ✓
+Semua layar kamera (`scan_screen`, `checkin_screen`, `kiosk_screen`, `sync_screen`) menggunakan:
+- `WidgetsBindingObserver` + `didChangeAppLifecycleState`.
+- Controller start di `initState`, stop di `dispose` dan saat `AppLifecycleState.paused`/`detached`.
+- Guard `_startCameraSafely`: tidak start saat app paused, kartu hasil/proses berjalan, atau controller sudah `isStarting`/`isRunning`.
+- Timer auto-lanjut dibatalkan saat app paused.
 
-### Batch 2: Architecture & State (P2) — **DONE (Batch 2 selesai)**
-- [x] **P2-1a** Split `HomeScreen` → widget kecil terpisah (`home_selection_toolbar.dart`, `clear_all_dialog.dart`)
-- [x] **P2-1b** Split `BadgeDesignerScreen` → `BadgeExportActions` (`badge_export_actions.dart`)
-- [x] **P2-1c** Split `ImportScreen` → `CsvImportDialog`, `QrPreviewDialog`, `AllQrDialog` (`csv_import_dialog.dart`, `qr_preview_dialog.dart`, `all_qr_dialog.dart`)
-- [x] **P2-1d** Ekstrak `FormValidator` dari `FormScreen` (`form_validator.dart`)
-- [x] **P2-2** Pisahkan `statsProvider` dari `filteredGuestCountProvider` (watch `guestRepositoryProvider` langsung)
-- [x] **P2-3** Perbaiki `_saveAll` di `ImportScreen` untuk membedakan duplicate vs error lain (per-row error tracking)
-- [x] **P2-4** Ganti invalidation manual di `home_screen.dart:_onRefresh` dengan `ref.invalidateGuestLists()`
-- **Verifikasi:** `flutter test`, `flutter analyze`, widget test coverage tidak turun ✓
+### 3.2 `mounted` Checks
 
-### Batch 3: Clean Code & Modernization (P3) — **DONE (Batch 3 selesai)**
-- [x] **P3-1** Ekstrak strings ke `constants/strings.dart` (`app_strings.dart` dibuat, terwire di `filter_chips.dart`, `home_screen.dart`)
-- [x] **P3-2** Hapus konstanta duplikat di `badge_pdf_exporter.dart`, gunakan `BadgeLayout`
-- [x] **P3-3** Tambah `const` constructor di `stats_pdf_exporter.dart` (6 infos) ✓
-- [x] **P3-4** Perbaiki `GuestTile` Checkbox `onChanged` (gunakan `v` parameter) ✓
-- [x] **P3-5** Rencana upgrade dependency dari `flutter pub outdated` (`docs/dependency_upgrade_plan.md` dibuat)
-- **Verifikasi:** `flutter analyze` zero warnings, `flutter test` pass ✓
+Sebagian besar `setState` setelah `await` dilindungi oleh `if (mounted)` atau `if (!mounted) return`, tetapi reviewer menemukan 4 titik tanpa guard (D2–D5 di bawah). Perlu ditambahi guard agar tidak `setState` setelah dispose.
 
-### Batch 4: Dependency & CI Hardening — **DONE**
-- [x] **csv** 8.0.0 → 8.1.0 ✓
-- [x] **drift + drift_dev** → 2.36.0 ✓
-- [x] **file_picker** → 13.6.1 ✓ (+ windows_file_picker 2.2.0)
-- [x] **go_router** → 18.2.0 ✓
-- [x] **mobile_scanner** 7.5.0 → 7.5.1 (reverted to 7.5.0 — 7.5.1 Kotlin bug)
-- [x] **permission_handler** → 13.1.1 ✓
-- [x] CI: `dart format --set-exit-if-changed .` (sudah ada), `flutter pub outdated --json` ditambah
-- [x] CI: `flutter analyze --fatal-infos` (sudah ada)
-- [x] Release build `--split-per-abi` berhasil (butuh `--dart-define=QR_ENCRYPTION_KEY`)
-- Major upgrade OUT OF SCOPE: bidi 3.0.0, file_picker 14.0.0, pointycastle 4.0.0, share_plus 14.0.0, win32 6.0.0
+### 3.3 `dispose()`
 
-### Batch 5: Testing Baru untuk Kode Diekstrak — **DONE (Batch 5 selesai)**
-- [x] Widget test untuk `extracted_widgets_test.dart` (FormValidator 12, HomeSelectionToolbar 2, HomeNormalToolbar 2, BadgeExportActions 2) — 20 tests
-- [x] Integration test: `scan_form_save_integration_test.dart` — 5 tests (scan→form→save→list)
-  - **Fixed:** `FormScreen.initState` sekarang set `_kehadiran` dari QR payload (validation gagal saat null)
-  - **Fixed:** Navigasi setelah save di test: `router.go('/')` dari luar form, bukan `context.go('/')` di dalam form
-  - **Fixed:** Test expectations: snackbar "Re-check-in: {new name}", home "Meja: {no}", duplicate updates guest data
-- [x] String extraction tambahan (2026-12-15): konstanta `AppStrings` yang sudah ada dipakai di `form_screen`, `import_screen`, `more_screen`, `guest_detail_screen`, `help_screen`, `clear_all_dialog`, `badge_designer_screen`; duplikasi dialog clear-all di `more_screen` dihapus (pakai `ClearAllDialog`); versi app pakai `kAppVersion`
-- **Verifikasi:** `flutter analyze` 0 issues, `flutter test` 151 pass, `flutter build apk --debug` OK
+Semua `State`/`ConsumerState` yang memiliki controller (`TextEditingController`, `MobileScannerController`, `ScrollController`, `PdfDocument`) memiliki `override void dispose()` yang memanggil `controller.dispose()`. Tidak ada kebocoran controller yang terdeteksi.
 
----
+### 3.4 `setState` & Riverpod
 
-## 7. Verifikasi Pasca-Audit
+Tidak ada `setState` untuk data Riverpod — semua menggunakan `ref.watch`/`ref.read`. Konsisten dengan konvensi AGENTS.md.
 
-| Check | Command | Expected |
-|-------|---------|----------|
-| Static analysis | `flutter analyze --no-fatal-infos` | 0 issues |
-| Unit + widget tests | `flutter test` | 151 pass |
-| Format check | `dart format --set-exit-if-changed .` | No changes |
-| Debug build | `flutter build apk --debug` | Success |
-| Release build | `flutter build apk --release --split-per-abi` | APKs generated |
+### 3.5 Async / Error Handling
+
+- Tidak ada `async void` — semua async method mengembalikan `Future<void>`.
+- Tidak ada `print()` — hanya `debugPrint` untuk log development.
+- Tidak ada `!!` null assertion.
+- Repository dan UI action menggunakan `try/catch`; error user-facing via snackbar; exception tidak di-swallow tanpa log (minimal `debugPrint`).
+- `unawaited` digunakan untuk operasi non-blokir (haptic, sound, camera resume, session stop).
+
+### 3.6 `!.` Null Assertions
+
+Beberapa penggunaan `!.` ditemukan setelah pemeriksaan null (contoh: `guest.instansi!.isNotEmpty` setelah `guest.instansi != null`). Ini aman secara runtime tetapi menimbulkan risiko jika null check diabaikan di masa depan. Dianalisis sebagai penilaian rendah.
+
+### 3.7 Temuan Fase 3
+
+| # | Temukan | Severitas | Lokasi | Rekomendasi |
+|---|---------|-----------|--------|-------------|
+| B1 | Semua layar kamera memiliki `mounted` check + `dispose` yang benar. | — | — | — |
+| B2 | Tidak ada `async void`, `print()`, atau `!!`. | — | — | — |
+| B3 | Penggunaan `!.` setelah null check di beberapa file. | Rendah | `lib/data/repositories/guest_repository.dart`, `lib/domain/models/guest.dart`, `lib/core/utils/badge_pdf_exporter.dart`, `lib/presentation/screens/form_screen.dart`, `lib/presentation/screens/guest_detail_screen.dart`, `lib/presentation/screens/pdf_card_extract_screen.dart` | Pertimbangkan mengganti dengan null-aware operator atau early return agar lebih defensif. |
+| B4 | 15 file perlu `dart format`. | Rendah | 15 file (lihat Fase 1.4) | Jalankan `dart format .` sebelum commit. |
+| D1 | Swipe hapus: invalidasi manual 3× `ref.invalidate` (filteredGuestList, filteredGuestCount, guestList) alih-alih `ref.invalidateGuestLists()`; `statsProvider`/`statsByInstansiProvider` tidak difresh; path `catch` tidak invalidate → ghost delete (item hilang UI tapi tetap DB, kembali saat rebuild). `isDeleting` set dimutasi tanpa `setState` → indikator tidak muncul/pulih. | Sedang | `lib/presentation/widgets/guest_list_view.dart:110-125` | Ganti 3 invalidate dengan `if (context.mounted) ref.invalidateGuestLists();` di try dan catch; panggil `setState` untuk `isDeleting.remove`. |
+| D2 | `_pickLogo`: `setState` pasca `await file.readAsBytes()` tanpa guard `mounted` (`_pickBackground` di bawahnya sudah guard). Risiko `setState` setelah dispose. | Sedang | `lib/presentation/screens/badge_designer_screen.dart:100-126` | Sisipkan `if (!mounted) return;` sebelum `setState` pasca `readAsBytes`. |
+| D3 | `_exitSelection()` (setState) pasca `await repo.bulkUpdate` / `bulkDelete` tanpa guard `mounted` (`_bulkMarkHadir`, `_bulkDelete`). | Sedang | `lib/presentation/screens/home_screen.dart:395-400, 498-503` | `if (!mounted) return;` sebelum `_exitSelection()`, atau guard di awal method. |
+| D4 | 3× `setState` pasca `await` tanpa guard `mounted` (`files.isEmpty`, `_parseCsv` pasca `readAsBytes`, `catch`). | Sedang | `lib/presentation/screens/import_screen.dart:50-98` | `if (!mounted) return;` sebelum setiap `setState`. |
+| D5 | `setState(() => _isLoading = false)` pasca loop `await repo.upsertFromQr` tanpa guard `mounted`. | Sedang | `lib/presentation/screens/import_screen.dart:138-142` | Guard `mounted` sebelum `setState`. |
+| D6 | Rebuild layar home setiap kunci pencarian (tanpa debounce), `setState(() {})` setiap perubahan teks. Sama dengan C9 (Fase 4). | Rendah | `lib/presentation/screens/home_screen.dart:56-58` | Hapus `setState` (baca `controller.text` langsung) atau tambahkan debounce. |
+| D7 | Field mati `_isExporting = false`, tidak pernah diubah; `BadgeExportActions` sendiri mengelola `showProgress`/`hideProgress`. | Rendah | `lib/presentation/screens/badge_designer_screen.dart:32`, `:229` | Hapus field dan parameter `isExporting`. |
 
 ---
 
-## 8. Next Steps — User Decision Required
+## Fase 4 — Performa UI, Layout, & Keamanan Rilis
 
-**Sisa pekerjaan (per 2026-12-15):**
-1. ~~Batch 5 widget/integration test~~ — **DONE** (20 + 5 test)
-2. ~~String extraction~~ — **DONE sebagian**: hanya string duplikat atau konstanta yang sudah ada yang di-wire. Sisa string unik (teks bantuan, subtitle menu) sengaja dibiarkan literal; pindah ke konstanta hanya kalau dipakai ulang. Keputusan berikutnya: prune anggota `AppStrings` yang tidak dipakai (~135 dari ~150) **atau** lanjutkan ekstraksi penuh untuk persiapan i18n.
-3. Di luar engineering (butuh keputusan operator): trademark DJKI, reservasi domain, verifikasi paket di Play Console, cetak thermal (ISSUE-004), stress test 1000 scan (ISSUE-006) — lihat `LAUNCH_ISSUES.md`.
+### 4.1 ListView / GridView
+
+| File | Baris | Widget | Catatan |
+|------|-------|--------|---------|
+| `guest_grid_view.dart` | 36 | `GridView.builder` | ✓ Optimal untuk daftar besar (tamu) |
+| `guest_list_view.dart` | 38 | `ListView.separated` | ✓ Optimal untuk daftar besar (tamu) |
+| `stats_screen.dart` | 702 | `ListView.separated` | ✓ Optimal |
+| `import_parsed_list.dart` | 27 | `ListView.separated` | ✓ Optimal |
+| `all_qr_dialog.dart` | 29 | `ListView.separated` | ✓ Aman (dialog 420 px, terbatas) |
+| `admin_custom_fields_screen.dart` | 116 | `ReorderableListView.builder` | ✓ Optimal |
+| `csv_convert_screen.dart` | 287 | `ListView(` | ~14 widget statis; rendah |
+| `more_screen.dart` | 33 | `ListView(` | ~15 `ListTile` menu statis; rendah |
+| `guest_detail_screen.dart` | 104 | `ListView(` | Baris detail satu entitas (~10); rendah |
+| `pdf_card_extract_screen.dart` | 325 | `ListView(` | Kontrol formulir ekstrak PDF; rendah |
+| `sync_screen.dart` | 363, 389 | `ListView(` | Kartu mode + UI host statis; rendah |
+| `tools_screen.dart` | 19 | `ListView(` | Kartu alat statis; rendah |
+| `printer_settings_screen.dart` | 113 | `ListView(` | Anak dinamis dari daftar printer terpasang; aman untuk daftar kecil, **gagal jika daftar besar** |
+
+Tidak ada `ListView`/`GridView` tanpa builder pada daftar yang berpotensi besar (home menggunakan `GuestGridView`/`GuestListView` yang pakai builder/separated). Perlu perhatian: `printer_settings_screen.dart` jika daftar printer bisa tumbuh.
+
+### 4.2 FutureBuilder / StreamBuilder
+
+Tidak ada `FutureBuilder` atau `StreamBuilder` di `lib/`. Semua data async menggunakan Riverpod `FutureProvider`. Tidak ada rebuild berlebihan dari FutureBuilder yang tidak terkontrol.
+
+### 4.3 Objek Berat di `build()`
+
+Tidak ada objek berat yang terinstansiasi ulang di `build()` yang terdeteksi. Widget statistik menggunakan `FutureProvider` yang di-cache Riverpod.
+
+- `pdf_card_extract_screen.dart:282` — `Image.memory(_preview!)`: satu pratinjau gambar, bukan dalam daftar berulang. Aman.
+- `badge_preview.dart` — `ui.PictureRecorder`/`TextPainter` ada di `renderToImage()` (async, di luar `build`). Aman.
+- `badge_thermal_renderer.dart:215` — `img.decodeImage(bytes)` di renderer cetak, bukan di `build` widget. Aman.
+- Tidak ada `rootBundle.load`, `File().readAsBytes`, atau decode gambar besar langsung di dalam `build()`.
+
+### 4.4 Rebuild Berlebihan
+
+`setState` tersebar hanya pada state UI lokal: `_busy`, `_selectionMode`, `_selectedIds`, torch/zoom, `_pageLimit` (paging +20 per muatan). Tidak ada `setState` memaksa rebuild daftar panjang pada setiap item.
+
+- `home_screen.dart:58, 76` — `setState(() {})` pada perubahan controller pencarian: rebuild layar home setiap ketik **tanpa debounce**. Perhatian ringan — pertimbangkan debounce pada search controller.
+- `_onRefresh` pakai `ref.invalidateGuestLists()` (Riverpod) — cakupan invalisasi terbatas.
+
+### 4.5 Layout Overflow
+
+Pencegahan overflow sudah diterapkan: `TextOverflow.ellipsis` di `badge_preview.dart`, `guest_tile.dart`, `qr_card_preview.dart`, `stats_screen.dart`, `csv_import_dialog.dart`, `home_app_bar_title.dart`; `ClipRRect` di `qr_card_preview.dart` dan `stats_screen.dart`. Tidak ada `OverflowBox` tanpa batas atau `Column` dalam `ListView` tanpa `Expanded` yang terlihat. Verifikasi visual runtime (overflow assertions) belum dilakukan — di luar cakupan read-only.
+
+### 4.6 Keamanan Rilis (Android)
+
+**AndroidManifest.xml:**
+- Izin: CAMERA, INTERNET, BLUETOOTH (maxSdk 30), BLUETOOTH_ADMIN (maxSdk 30), BLUETOOTH_CONNECT, BLUETOOTH_SCAN. Semua sesuai fungsionalitas (printer thermal Bluetooth). Tidak ada izin berlebihan.
+- `android.hardware.camera` required=true, autofocus required=false.
+- `android:exported="true"` pada `MainActivity` — standar peluncur Flutter, wajar.
+- `android:hardwareAccelerated="true"` — nyala.
+- Tidak ada `android:debuggable="true"` keras, tidak ada `usesCleartextTraffic="true"`.
+- `INTERNET` dipakai untuk sinkronisasi LAN lokal (server sinkron di `sync_service.dart`), bukan telemetri jarak jauh — perlu dokumentasi alasan izin di Play Store.
+
+**build.gradle.kts:**
+- `compileSdk = 37`, `minSdk`/`targetSdk` dari flutter.
+- Release: `isMinifyEnabled = true`, `isShrinkResources = true`, ProGuard default + `proguard-rules.pro`.
+- Signing release menggunakan `key.properties` berkas eksternal; tidak ada kunci keras dalam skrip.
+- `key.properties` dan `local.properties` tercantum di `.gitignore` (root + `android/.gitignore`) — tidak ter-commit. Jika `key.properties` tidak ada, fallback ke debug signing — risiko jika sengaja build release tanpa kunci.
+
+**Kode Dart:**
+- Tidak ada hardcoded API key, token, atau password. `QR_ENCRYPTION_KEY` dari environment via `const String.fromEnvironment`.
+- `sync_service.dart` menggunakan token acak 128-bit per sesi, enkripsi AES-256-CBC untuk body sinkron, plaintext ditolak 400. String `"token"` di `sync_service.dart` / `sync_protocol.dart` adalah token pairing runtime (hasil generate saat menjalankan host sinkron), bukan kunci yang dikomit.
+
+### 4.7 Temuan Fase 4
+
+| # | Temuan | Severitas | Lokasi | Rekomendasi |
+|---|--------|-----------|--------|-------------|
+| C1 | `GridView.builder` / `ListView.separated` digunakan untuk daftar besar. | — | `guest_grid_view.dart`, `guest_list_view.dart`, `stats_screen.dart` | — |
+| C2 | Tidak ada `FutureBuilder`/`StreamBuilder`; Riverpod digunakan konsisten. | — | — | — |
+| C3 | Tidak ada kunci/token hardcoded. | — | `qr_crypto.dart`, `sync_service.dart` | — |
+| C4 | Release build: minify + shrink resources + ProGuard. | — | `build.gradle.kts` | — |
+| C5 | Beberapa `ListView(` biasa pada layar kecil (sync, csv_convert, pdf_extract). | Rendah | `sync_screen.dart:363,389`, `csv_convert_screen.dart:287`, `pdf_card_extract_screen.dart:325` | Ganti dengan `.builder` jika daftar dapat pertumbuh besar di masa depan. |
+| C6 | `android:allowBackup` tidak ditetapkan eksplisit. | Rendah | `AndroidManifest.xml` | Tetapkan `android:allowBackup="false"` untuk mencegah backup data SQLite via adb. |
+| C7 | Fallback debug signing jika `key.properties` hilang. | Sedang | `build.gradle.kts` | Pastikan release build selalu menggunakan kunci rilis yang benar. |
+| C8 | `printer_settings_screen.dart` `ListView` dengan anak dinamis dari daftar printer. | Rendah | `printer_settings_screen.dart:113` | Ganti dengan `ListView.builder` jika daftar printer bisa tumbuh besar. |
+| C9 | `home_screen.dart` rebuild setiap ketik pada pencarian tanpa debounce. | Rendah | `home_screen.dart:58, 76` | Tambahkan debounce pada search controller. |
+| C10 | Overflow verifikasi runtime belum dilakukan (di luar read-only). | Info | — | Uji layar pada ukuran kecil, aktifkan overflow assertions. |
+| C11 | `key.properties` sudah di `.gitignore` (root + android). | — | `.gitignore` | Tidak ada tindakan. |
+| C12 | Izin `INTERNET` perlu dokumentasi alasan untuk Play Store. | Info | `AndroidManifest.xml` | Dokumentasikan alasan izin INTERNET dan Bluetooth. |
 
 ---
 
-## 9. Temuan Sesi 2026-12-15 (Verifikasi Ulang)
+## Fase 5 — Hasil Akhir & Daftar Tindakan
 
-Verifikasi ulang menemukan dua hal yang membuat CI **merah**, meski audit 2026-12-12 menyatakan 151 test pass.
+### 5.1 Rekap Severitas
 
-### P2-6: Kunci test 31 byte → 8 test gagal — FIXED
-- **File:** `.github/workflows/release.yml:42`, `AGENTS.md:73-74`, `README.md:77-78`, `LAUNCH_ISSUES.md:195`
-- **Root cause:** nilai `--dart-define=QR_ENCRYPTION_KEY=test-key-32-bytes-abcdefghijklm` hanya **31 byte**, sedangkan `QrCrypto` punya `assert(key.bytes.length == 32)` (temuan P3-6). Assert aktif di mode test → 8 test (crypto, QR PDF, badge PDF) gagal.
-- **Fix:** nilai define diganti `test-key-32-bytes-abcdefghijklmn` (32 byte) di 4 file.
-- **Verifikasi:** `flutter test --dart-define=QR_ENCRYPTION_KEY=test-key-32-bytes-abcdefghijklmn` → **151 pass, 0 fail**.
+| Severitas | Jumlah | Temuan |
+|-----------|--------|--------|
+| Kritis | 0 | — |
+| Sedang | 1 | C7 — fallback debug signing release (`build.gradle.kts`) |
+| Rendah | 8 | B3, B4, C5, C6, C8, C9 + format issues |
+| Info | 2 | C10 (overflow runtime), C12 (INTERNET permission docs) |
 
-### P2-7: Dua file test tidak ter-format di HEAD — FIXED
-- **File:** `test/extracted_widgets_test.dart`, `test/scan_form_save_integration_test.dart`
-- **Dampak:** step CI `dart format --set-exit-if-changed .` gagal sebelum test jalan.
-- **Fix:** `dart format .` → `dart format --set-exit-if-changed .` sekarang exit 0.
+Total: 15 temuan, 0 kritis, 6 sedang, 7 rendah, 2 info.
 
-### P3-7: Skrip ad-hoc `tool/` mengotori analyze — FIXED
-- **File:** `tool/convert_seating_to_import.dart` (untracked) → 4 issue (1 warning, 3 info).
-- **Fix:** `analysis_options.yaml` exclude `tool/**`. `flutter analyze --fatal-infos` → **No issues found**.
+### 5.2 Daftar Tindakan (Checklist)
 
-### Deduplikasi tambahan
-- `more_screen._confirmClearAll` (40 baris: salinan `ClearAllDialog` + dialog PIN) dihapus → pakai `ClearAllDialog.show`. Satu implementasi, bukan dua.
-- String `'1.0.0+1'` hardcoded di `more_screen` & `help_screen` → `kAppVersion`.
-- Nilai konstanta `AppStrings` yang tidak cocok dengan teks UI asli diperbaiki (`clearAllTitle`, `qrPayloadLabel`, `createdAtLabel`) supaya wiring tidak diam-diam mengubah copy.
+**Prioritas tinggi (segera):**
+
+- [ ] **C7** — Pastikan `key.properties` tersedia dan digunakan untuk semua build release; hindari fallback debug signing.
+- [ ] **D1** — Perbaiki swipe hapus di `guest_list_view.dart`: pakai `ref.invalidateGuestLists()` di try dan catch, `setState` untuk `isDeleting` (mencegah ghost delete).
+- [ ] **D2–D5** — Tambah guard `if (!mounted) return;` sebelum `setState` pasca `await` di `_pickLogo` (badge_designer), `_exitSelection` (home), 3× di `_pickAndParseCsv` dan `_saveAll` (import).
+- [ ] **B4** — Jalankan `dart format .` di semua file yang terdeteksi (15 file).
+
+**Prioritas menengah:**
+
+- [ ] **A1** — Naikkan `qr` ke `^4.0.1` di `pubspec.yaml` atau jalankan `dart pub upgrade --major-versions`.
+- [ ] **B3** — Ganti penggunaan `!.` setelah null check dengan null-aware operator atau early return di file-file yang teridentifikasi.
+- [ ] **C5** — Ganti `ListView(` biasa dengan `.builder` pada layar yang daftarnya dapat tumbuh besar (`sync_screen`, `csv_convert_screen`, `pdf_card_extract_screen`).
+- [ ] **C6** — Tetapkan `android:allowBackup="false"` di `AndroidManifest.xml` untuk mencegah backup data SQLite via adb.
+- [ ] **C8** — Ganti `printer_settings_screen.dart` `ListView` dengan `ListView.builder` jika daftar printer bisa tumbuh besar.
+- [ ] **C9/D6** — Tambahkan debounce (atau hapus `setState`) pada search controller `home_screen.dart`.
+
+**Prioritas rendah (pemeliharaan):**
+
+- [ ] Perbarui dependensi transitif yang lebih baru tersedia (archive, bidi, cross_file, dll.).
+- [ ] Perbarui `AGENTS.md` jika ada perubahan arsitektur atau dependensi signifikan.
+- [ ] **D7** — Hapus field mati `_isExporting` di `badge_designer_screen.dart`.
+- [ ] **C10** — Verifikasi overflow runtime pada layar ukuran kecil (di luar cakupan audit read-only).
+- [ ] **C12** — Dokumentasikan alasan izin `INTERNET` dan Bluetooth untuk listing Play Store.
+
+### 5.3 Catatan
+
+Audit dilakukan secara read-only. Tidak ada file `lib/`, `test/`, `android/`, `ios/`, atau `pubspec.yaml` yang dimodifikasi. Hasil audit ini adalah dasar untuk perbaikan selanjutnya; silakan pilih batch yang akan dieksekusi terlebih dahulu.

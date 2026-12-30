@@ -111,12 +111,8 @@ class GuestListView extends ConsumerWidget {
             final repo = ref.read(guestRepositoryProvider);
             try {
               await repo.deleteById(guest.id);
-              final params = ref.read(filterParamsProvider);
-              final listParams = params.copyWith(limit: 20, offset: 0);
-              ref.invalidate(filteredGuestListProvider(listParams));
-              ref.invalidate(filteredGuestCountProvider(params));
-              ref.invalidate(guestListProvider);
               if (context.mounted) {
+                ref.invalidateGuestLists();
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(content: Text('${guest.nama} dihapus')),
                 );
@@ -124,6 +120,7 @@ class GuestListView extends ConsumerWidget {
             } catch (e) {
               isDeleting.remove(guest.id);
               if (context.mounted) {
+                ref.invalidateGuestLists();
                 ScaffoldMessenger.of(
                   context,
                 ).showSnackBar(SnackBar(content: Text('Gagal menghapus: $e')));

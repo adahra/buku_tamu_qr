@@ -34,10 +34,10 @@ void main() {
     expect(bytes.take(8), [137, 80, 78, 71, 13, 10, 26, 10]); // signature PNG
   });
 
-  test('preset template_portrait memuat aset PNG valid', () async {
+  test('preset templatePortrait memuat aset PNG valid', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
     final bytes = await resolveBackgroundBytes(
-      const BadgeConfig(backgroundPreset: BadgeBackgroundPreset.template_portrait),
+      const BadgeConfig(backgroundPreset: BadgeBackgroundPreset.templatePortrait),
     );
     expect(bytes, isNotNull);
     expect(bytes!.isNotEmpty, isTrue);

@@ -16,7 +16,7 @@ enum BadgeBackgroundPreset {
   batik('Batik', 'assets/backgrounds/batik.png'),
   floral('Floral', 'assets/backgrounds/floral.png'),
   geometric('Geometris', 'assets/backgrounds/geometric.png'),
-  template_portrait('Template Portrait', 'assets/backgrounds/template_portrait.png');
+  templatePortrait('Template Portrait', 'assets/backgrounds/template_portrait.png');
 
   const BadgeBackgroundPreset(this.label, this.assetPath);
 
