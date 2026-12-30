@@ -7,6 +7,7 @@ import 'package:hadir/core/utils/csv_exporter.dart';
 import 'package:hadir/core/providers.dart';
 import 'package:hadir/core/constants/breakpoints.dart';
 import 'package:hadir/core/utils/stats_pdf_exporter.dart';
+import 'package:hadir/presentation/widgets/instansi_detail_sheet.dart';
 
 class StatsScreen extends ConsumerWidget {
   const StatsScreen({super.key});
@@ -64,74 +65,11 @@ class StatsScreen extends ConsumerWidget {
     );
   }
 
-  Future<_ReportMeta?> _showReportMetaDialog(BuildContext context) async {
-    final nameCtrl = TextEditingController();
-    final dateCtrl = TextEditingController(
-      text: DateTime.now().toIso8601String().split('T').first,
-    );
-    final locationCtrl = TextEditingController();
-    final result = await showDialog<_ReportMeta>(
+  Future<_ReportMeta?> _showReportMetaDialog(BuildContext context) {
+    return showDialog<_ReportMeta>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Info Laporan Acara'),
-        content: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(
-                controller: nameCtrl,
-                decoration: const InputDecoration(
-                  labelText: 'Nama acara *',
-                  hintText: 'Contoh: Resepsi Pernikahan',
-                ),
-                textCapitalization: TextCapitalization.words,
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: dateCtrl,
-                decoration: const InputDecoration(
-                  labelText: 'Tanggal',
-                  hintText: 'YYYY-MM-DD',
-                ),
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: locationCtrl,
-                decoration: const InputDecoration(
-                  labelText: 'Lokasi / Catatan (opsional)',
-                ),
-                textCapitalization: TextCapitalization.sentences,
-              ),
-            ],
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: const Text('Batal'),
-          ),
-          FilledButton(
-            onPressed: () {
-              final name = nameCtrl.text.trim();
-              if (name.isEmpty) return;
-              Navigator.pop(
-                ctx,
-                _ReportMeta(
-                  eventName: name,
-                  eventDate: dateCtrl.text.trim(),
-                  eventLocation: locationCtrl.text.trim(),
-                ),
-              );
-            },
-            child: const Text('Lanjut'),
-          ),
-        ],
-      ),
+      builder: (_) => const _ReportMetaDialog(),
     );
-    nameCtrl.dispose();
-    dateCtrl.dispose();
-    locationCtrl.dispose();
-    return result;
   }
 
   Future<void> _exportStatsCsv(BuildContext context, WidgetRef ref) async {
@@ -713,42 +651,51 @@ class StatsScreen extends ConsumerWidget {
                       : stat.rate >= 50
                       ? Colors.orange
                       : Colors.red;
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 12,
+                  return InkWell(
+                    borderRadius: BorderRadius.circular(12),
+                    onTap: () => showModalBottomSheet<void>(
+                      context: context,
+                      isScrollControlled: true,
+                      showDragHandle: true,
+                      builder: (_) => InstansiDetailSheet(instansi: entry.key),
                     ),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                entry.key,
-                                style: Theme.of(context).textTheme.titleSmall
-                                    ?.copyWith(fontWeight: FontWeight.w600),
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                'Total: ${stat.total} | Hadir: ${stat.hadir} | Tidak: ${stat.tidak}',
-                                style: Theme.of(context).textTheme.bodySmall
-                                    ?.copyWith(
-                                      color: colorScheme.onSurfaceVariant,
-                                    ),
-                              ),
-                            ],
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 12,
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  entry.key,
+                                  style: Theme.of(context).textTheme.titleSmall
+                                      ?.copyWith(fontWeight: FontWeight.w600),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  'Total: ${stat.total} | Hadir: ${stat.hadir} | Tidak: ${stat.tidak}',
+                                  style: Theme.of(context).textTheme.bodySmall
+                                      ?.copyWith(
+                                        color: colorScheme.onSurfaceVariant,
+                                      ),
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
-                        Text(
-                          '${stat.rate.toStringAsFixed(1)}%',
-                          style: Theme.of(context).textTheme.titleMedium
-                              ?.copyWith(
-                                fontWeight: FontWeight.w700,
-                                color: rateColor,
-                              ),
-                        ),
-                      ],
+                          Text(
+                            '${stat.rate.toStringAsFixed(1)}%',
+                            style: Theme.of(context).textTheme.titleMedium
+                                ?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                  color: rateColor,
+                                ),
+                          ),
+                        ],
+                      ),
                     ),
                   );
                 },
@@ -871,4 +818,89 @@ class _ReportMeta {
     required this.eventDate,
     required this.eventLocation,
   });
+}
+
+/// Dialog info laporan acara. Stateful agar controller dimiliki dan di-dispose
+/// bersama State, bukan langsung setelah `showDialog` selesai (saat animasi
+/// penutupan dialog masih membangun ulang TextField).
+class _ReportMetaDialog extends StatefulWidget {
+  const _ReportMetaDialog();
+
+  @override
+  State<_ReportMetaDialog> createState() => _ReportMetaDialogState();
+}
+
+class _ReportMetaDialogState extends State<_ReportMetaDialog> {
+  final _nameCtrl = TextEditingController();
+  final _dateCtrl = TextEditingController(
+    text: DateTime.now().toIso8601String().split('T').first,
+  );
+  final _locationCtrl = TextEditingController();
+
+  @override
+  void dispose() {
+    _nameCtrl.dispose();
+    _dateCtrl.dispose();
+    _locationCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('Info Laporan Acara'),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: _nameCtrl,
+              decoration: const InputDecoration(
+                labelText: 'Nama acara *',
+                hintText: 'Contoh: Resepsi Pernikahan',
+              ),
+              textCapitalization: TextCapitalization.words,
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _dateCtrl,
+              decoration: const InputDecoration(
+                labelText: 'Tanggal',
+                hintText: 'YYYY-MM-DD',
+              ),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _locationCtrl,
+              decoration: const InputDecoration(
+                labelText: 'Lokasi / Catatan (opsional)',
+              ),
+              textCapitalization: TextCapitalization.sentences,
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Batal'),
+        ),
+        FilledButton(
+          onPressed: () {
+            final name = _nameCtrl.text.trim();
+            if (name.isEmpty) return;
+            Navigator.pop(
+              context,
+              _ReportMeta(
+                eventName: name,
+                eventDate: _dateCtrl.text.trim(),
+                eventLocation: _locationCtrl.text.trim(),
+              ),
+            );
+          },
+          child: const Text('Lanjut'),
+        ),
+      ],
+    );
+  }
 }
