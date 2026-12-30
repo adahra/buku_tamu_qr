@@ -1,0 +1,11 @@
+{
+  "summary": "Card name extraction from PDF guest cards: introduces CardNameExtractor and SlicedCard refactor with grid detection, screen auto/manual prefix mode, and name flow through saved files.",
+  "highlights": [
+    "CardNameExtractor class new in card_name_extractor.dart: guesses guest name per cell by selecting text line with largest font size (names typically biggest element on card design).",
+    "SlicedCard refactored into its own class in card_slicer.dart: separates sliced card image+position from grid detection logic; SliceResult carries items + skippedBlank count.",
+    "CardSlicer.sanitizePrefix rules: only [A-Za-z0-9_], space→_ , empty→KARTU (mirrors Python ekstrak_gambar.py convention).",
+    "PdfCardExtractScreen adds _autoPrefix toggle: auto mode uses sanitized cell name, manual mode uses custom _prefix field 'KARTU' default.",
+    "Name flow: PDF page → CardGrid detectGrid → slice → CardTextGlyph per cell → CardNameExtractor.nameForCell → _stamp() with prefix → saveAll with prefixed filename."
+  ],
+  "risks": []
+}
