@@ -424,6 +424,8 @@ class _PdfCardExtractScreenState extends ConsumerState<PdfCardExtractScreen> {
                 ),
                 const SizedBox(height: 12),
                 SegmentedButton<bool>(
+                  expandedInsets: EdgeInsets.zero,
+                  showSelectedIcon: false,
                   segments: const [
                     ButtonSegment(
                       value: false,
