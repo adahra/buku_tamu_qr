@@ -105,8 +105,7 @@ class BadgePreview extends StatelessWidget {
       }
     }
 
-    double clamp(double value, double min, double max) =>
-        value.clamp(min, max);
+    double clamp(double value, double min, double max) => value.clamp(min, max);
 
     // Event name
     if (config.eventName.isNotEmpty) {
@@ -120,7 +119,10 @@ class BadgePreview extends StatelessWidget {
       tp.layout(maxWidth: contentWidth);
       tp.paint(
         canvas,
-        Offset(textX(config.textAlign, tp.width), marginPx + 0.04 * contentHeight),
+        Offset(
+          textX(config.textAlign, tp.width),
+          marginPx + 0.04 * contentHeight,
+        ),
       );
     }
 
@@ -192,16 +194,12 @@ class BadgePreview extends StatelessWidget {
     // QR Code (real scannable code)
     final qrSize = BadgeLayout.qrPixels(config, width);
     final qrX = clamp(
-      marginPx +
-          (config.qrHorizontalPercent - 0.5) * contentWidth -
-          qrSize / 2,
+      marginPx + (config.qrHorizontalPercent - 0.5) * contentWidth - qrSize / 2,
       marginPx,
       width - marginPx - qrSize,
     );
     final qrY = clamp(
-      marginPx +
-          (config.qrVerticalPercent - 0.5) * contentHeight -
-          qrSize / 2,
+      marginPx + (config.qrVerticalPercent - 0.5) * contentHeight - qrSize / 2,
       marginPx,
       height - marginPx - qrSize,
     );
@@ -416,10 +414,9 @@ class BadgePreview extends StatelessWidget {
         return Alignment.center;
     }
   }
-
 }
 
-  /// Decodes [BadgeConfig.logoBase64] into image bytes, or null if absent/invalid.
+/// Decodes [BadgeConfig.logoBase64] into image bytes, or null if absent/invalid.
 Uint8List? _decodeLogo(BadgeConfig config) => _decodeBase64(config.logoBase64);
 
 /// Decodes [BadgeConfig.backgroundBase64] into image bytes, or null.

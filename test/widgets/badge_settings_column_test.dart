@@ -25,8 +25,9 @@ void main() {
     captured = const BadgeConfig();
   });
 
-  testWidgets('renders 10 sliders incl. position dan font size',
-      (WidgetTester tester) async {
+  testWidgets('renders 10 sliders incl. position dan font size', (
+    WidgetTester tester,
+  ) async {
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(

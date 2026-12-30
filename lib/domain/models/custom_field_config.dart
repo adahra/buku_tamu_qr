@@ -1,14 +1,6 @@
 /// Konfigurasi satu custom field dinamis yang diatur admin.
 /// Disimpan di AppSettings sebagai JSON list.
-enum CustomFieldType {
-  text,
-  email,
-  number,
-  select,
-  multiselect,
-  date,
-  boolean,
-}
+enum CustomFieldType { text, email, number, select, multiselect, date, boolean }
 
 extension CustomFieldTypeName on CustomFieldType {
   String get label => switch (this) {
@@ -38,12 +30,12 @@ class CustomFieldConfig {
   });
 
   Map<String, dynamic> toJson() => {
-        'key': key,
-        'label': label,
-        'type': type.index,
-        'required': required,
-        'options': options,
-      };
+    'key': key,
+    'label': label,
+    'type': type.index,
+    'required': required,
+    'options': options,
+  };
 
   factory CustomFieldConfig.fromJson(Map<String, dynamic> json) {
     final typeIndex = (json['type'] as int?) ?? 0;
@@ -54,9 +46,8 @@ class CustomFieldConfig {
           ? CustomFieldType.values[typeIndex]
           : CustomFieldType.values.last,
       required: (json['required'] as bool?) ?? false,
-      options: (json['options'] as List<dynamic>?)
-          ?.whereType<String>()
-          .toList() ??
+      options:
+          (json['options'] as List<dynamic>?)?.whereType<String>().toList() ??
           const [],
     );
   }
@@ -89,13 +80,8 @@ class CustomFieldConfig {
           _listEquals(options, other.options);
 
   @override
-  int get hashCode => Object.hash(
-    key,
-    label,
-    type,
-    required,
-    _listHash(options),
-  );
+  int get hashCode =>
+      Object.hash(key, label, type, required, _listHash(options));
 
   @override
   String toString() =>

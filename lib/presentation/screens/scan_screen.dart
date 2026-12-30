@@ -265,8 +265,8 @@ class _ScanOverlay extends StatelessWidget {
           child: CustomPaint(
             painter: _CornerPainter(
               color: Theme.of(context).colorScheme.primary,
-              cornerLength: 30,
-              cornerThickness: 4,
+              cornerLength: scanAreaSize * 0.12,
+              cornerThickness: scanAreaSize * 0.02,
             ),
           ),
         ),
@@ -309,10 +309,10 @@ class _CornerPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;
 
-    const radius = 16.0;
+    final effectiveRadius = size.width.clamp(20, 100) / 8;
     final rrect = RRect.fromRectAndRadius(
       Rect.fromLTWH(0, 0, size.width, size.height),
-      const Radius.circular(radius),
+      Radius.circular(effectiveRadius),
     );
 
     canvas.drawRRect(rrect, paint..style = PaintingStyle.stroke);
@@ -320,24 +320,24 @@ class _CornerPainter extends CustomPainter {
     final path = Path();
     final offset = cornerThickness / 2;
 
-    path.moveTo(radius + offset, offset);
+    path.moveTo(effectiveRadius + offset, offset);
     path.lineTo(cornerLength, offset);
-    path.moveTo(offset, radius + offset);
+    path.moveTo(offset, effectiveRadius + offset);
     path.lineTo(offset, cornerLength);
 
-    path.moveTo(size.width - radius - offset, offset);
+    path.moveTo(size.width - effectiveRadius - offset, offset);
     path.lineTo(size.width - cornerLength, offset);
-    path.moveTo(size.width - offset, radius + offset);
+    path.moveTo(size.width - offset, effectiveRadius + offset);
     path.lineTo(size.width - offset, cornerLength);
 
-    path.moveTo(radius + offset, size.height - offset);
+    path.moveTo(effectiveRadius + offset, size.height - offset);
     path.lineTo(cornerLength, size.height - offset);
-    path.moveTo(offset, size.height - radius - offset);
+    path.moveTo(offset, size.height - effectiveRadius - offset);
     path.lineTo(offset, size.height - cornerLength);
 
-    path.moveTo(size.width - radius - offset, size.height - offset);
+    path.moveTo(size.width - effectiveRadius - offset, size.height - offset);
     path.lineTo(size.width - cornerLength, size.height - offset);
-    path.moveTo(size.width - offset, size.height - radius - offset);
+    path.moveTo(size.width - offset, size.height - effectiveRadius - offset);
     path.lineTo(size.width - offset, size.height - cornerLength);
 
     canvas.drawPath(path, paint);

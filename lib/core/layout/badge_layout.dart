@@ -75,10 +75,7 @@ class BadgeLayout {
   static double pixelRatioForDpi(double dpi) => dpi / baseDpi;
 
   /// Default text style (used for instansi/noMeja): Black, 12px, height 1.3.
-  static TextStyle textStyle({
-    double pixelRatio = 1.0,
-    double fontSize = 12,
-  }) {
+  static TextStyle textStyle({double pixelRatio = 1.0, double fontSize = 12}) {
     return TextStyle(
       color: Colors.black,
       fontSize: fontSize * pixelRatio,
@@ -87,10 +84,7 @@ class BadgeLayout {
   }
 
   /// Nama text style (bold, slightly larger): Black, 16px, bold, height 1.2.
-  static TextStyle nameStyle({
-    double pixelRatio = 1.0,
-    double fontSize = 16,
-  }) {
+  static TextStyle nameStyle({double pixelRatio = 1.0, double fontSize = 16}) {
     return TextStyle(
       color: Colors.black,
       fontSize: fontSize * pixelRatio,

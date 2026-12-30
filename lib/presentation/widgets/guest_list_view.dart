@@ -118,13 +118,14 @@ class GuestListView extends ConsumerWidget {
                 );
               }
             } catch (e) {
-              isDeleting.remove(guest.id);
               if (context.mounted) {
                 ref.invalidateGuestLists();
                 ScaffoldMessenger.of(
                   context,
                 ).showSnackBar(SnackBar(content: Text('Gagal menghapus: $e')));
               }
+            } finally {
+              isDeleting.remove(guest.id);
             }
           },
         );

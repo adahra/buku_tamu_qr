@@ -95,11 +95,7 @@ class _AdminCustomFieldsScreenState
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(
-                    Icons.tune,
-                    size: 64,
-                    color: Colors.grey,
-                  ),
+                  const Icon(Icons.tune, size: 64, color: Colors.grey),
                   const SizedBox(height: 16),
                   Text(
                     AppStrings.adminCustomFieldsEmpty,
@@ -185,12 +181,13 @@ class _FieldFormDialog extends ConsumerWidget {
     CustomFieldType type,
     bool required,
     List<String> options,
-  ) onSave;
+  )
+  onSave;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final isSelect = type == CustomFieldType.select ||
-        type == CustomFieldType.multiselect;
+    final isSelect =
+        type == CustomFieldType.select || type == CustomFieldType.multiselect;
 
     return AlertDialog(
       title: Text(isEditing ? 'Edit Field' : 'Tambah Field'),
@@ -227,10 +224,7 @@ class _FieldFormDialog extends ConsumerWidget {
             DropdownButtonFormField<CustomFieldType>(
               initialValue: type,
               items: CustomFieldType.values.map((t) {
-                return DropdownMenuItem(
-                  value: t,
-                  child: Text(t.label),
-                );
+                return DropdownMenuItem(value: t, child: Text(t.label));
               }).toList(),
               onChanged: (v) => onTypeChanged(v ?? CustomFieldType.text),
               decoration: const InputDecoration(labelText: 'Tipe field'),
@@ -257,10 +251,7 @@ class _FieldFormDialog extends ConsumerWidget {
         ),
       ),
       actions: [
-        TextButton(
-          onPressed: () => context.pop(),
-          child: const Text('Batal'),
-        ),
+        TextButton(onPressed: () => context.pop(), child: const Text('Batal')),
         FilledButton(
           onPressed: () {
             final key = keyCtrl.text.trim();
@@ -268,10 +259,10 @@ class _FieldFormDialog extends ConsumerWidget {
             if (key.isEmpty || label.isEmpty) return;
             final options = isSelect
                 ? optionsCtrl.text
-                    .split(',')
-                    .map((e) => e.trim())
-                    .where((e) => e.isNotEmpty)
-                    .toList()
+                      .split(',')
+                      .map((e) => e.trim())
+                      .where((e) => e.isNotEmpty)
+                      .toList()
                 : const <String>[];
             onSave(key, label, type, required, options);
           },

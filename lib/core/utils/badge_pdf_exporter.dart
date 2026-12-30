@@ -292,9 +292,8 @@ class BadgePdfExporter {
     }
 
     // Instansi
-    if (config.showInstansi &&
-        guest.instansi != null &&
-        guest.instansi!.isNotEmpty) {
+    final instansi = guest.instansi;
+    if (config.showInstansi && instansi != null && instansi.isNotEmpty) {
       stack.add(
         pw.Positioned(
           left: margin,
@@ -303,7 +302,7 @@ class BadgePdfExporter {
           child: pw.Align(
             alignment: pdfAlign,
             child: pw.Text(
-              guest.instansi!,
+              instansi,
               style: pw.TextStyle(
                 fontSize: config.instansiFontSize,
                 color: PdfColors.grey700,
@@ -319,7 +318,8 @@ class BadgePdfExporter {
     }
 
     // No Meja
-    if (config.showNoMeja && guest.noMeja != null && guest.noMeja!.isNotEmpty) {
+    final noMeja = guest.noMeja;
+    if (config.showNoMeja && noMeja != null && noMeja.isNotEmpty) {
       stack.add(
         pw.Positioned(
           left: margin,
@@ -328,7 +328,7 @@ class BadgePdfExporter {
           child: pw.Align(
             alignment: pdfAlign,
             child: pw.Text(
-              'Meja: ${guest.noMeja}',
+              'Meja: $noMeja',
               style: pw.TextStyle(
                 fontSize: config.noMejaFontSize,
                 color: PdfColors.grey700,
@@ -407,5 +407,4 @@ class BadgePdfExporter {
         return pw.Alignment.center;
     }
   }
-
 }

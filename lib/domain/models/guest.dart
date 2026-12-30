@@ -54,7 +54,7 @@ class GuestModel {
 
   Guest toDrift() {
     String customFieldsJson = '{}';
-    if (customFields != null && customFields!.isNotEmpty) {
+    if (customFields?.isNotEmpty ?? false) {
       customFieldsJson = jsonEncode(customFields);
     }
     return Guest(

@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:hadir/domain/models/guest.dart';
@@ -28,13 +26,7 @@ class GuestTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final dateFormat = DateFormat('dd MMM yyyy, HH:mm', 'id_ID');
-    bool isHadir = false;
-    try {
-      final decoded = jsonDecode(guest.qrPayload) as Map<String, dynamic>;
-      isHadir = decoded['kehadiran'] == true;
-    } catch (_) {
-      isHadir = false;
-    }
+    final isHadir = guest.kehadiran == true;
 
     return Card(
       margin: const EdgeInsets.only(bottom: 12),

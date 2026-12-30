@@ -16,13 +16,16 @@ void main() {
     final c = BadgePreset.fromName('Bukan Ada');
     expect(c.eventName, 'Event');
   });
-  test('Template Portrait menempatkan QR di kotak putih dan teks di atasnya', () {
-    final c = BadgePreset.fromName('Template Portrait');
-    expect(c.badgeOrientation, BadgeOrientation.portrait);
-    expect(c.qrVerticalPercent, 0.75);
-    expect(c.qrHorizontalPercent, 0.5);
-    expect(c.namaVerticalPercent, lessThan(c.instansiVerticalPercent));
-    expect(c.instansiVerticalPercent, lessThan(c.noMejaVerticalPercent));
-    expect(c.noMejaVerticalPercent, lessThan(0.45));
-  });
+  test(
+    'Template Portrait menempatkan QR di kotak putih dan teks di atasnya',
+    () {
+      final c = BadgePreset.fromName('Template Portrait');
+      expect(c.badgeOrientation, BadgeOrientation.portrait);
+      expect(c.qrVerticalPercent, 0.75);
+      expect(c.qrHorizontalPercent, 0.5);
+      expect(c.namaVerticalPercent, lessThan(c.instansiVerticalPercent));
+      expect(c.instansiVerticalPercent, lessThan(c.noMejaVerticalPercent));
+      expect(c.noMejaVerticalPercent, lessThan(0.45));
+    },
+  );
 }

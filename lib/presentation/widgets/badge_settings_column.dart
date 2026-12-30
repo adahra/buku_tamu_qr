@@ -284,8 +284,7 @@ class BadgeSettingsColumn extends StatelessWidget {
           max: 20,
           divisions: 14,
           label: '${config.noMejaFontSize.round()} pt',
-          onChanged: (v) =>
-              onUpdateConfig(config.copyWith(noMejaFontSize: v)),
+          onChanged: (v) => onUpdateConfig(config.copyWith(noMejaFontSize: v)),
         ),
         const SizedBox(height: 16),
 

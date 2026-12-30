@@ -16,7 +16,10 @@ enum BadgeBackgroundPreset {
   batik('Batik', 'assets/backgrounds/batik.png'),
   floral('Floral', 'assets/backgrounds/floral.png'),
   geometric('Geometris', 'assets/backgrounds/geometric.png'),
-  templatePortrait('Template Portrait', 'assets/backgrounds/template_portrait.png');
+  templatePortrait(
+    'Template Portrait',
+    'assets/backgrounds/template_portrait.png',
+  );
 
   const BadgeBackgroundPreset(this.label, this.assetPath);
 
@@ -43,8 +46,10 @@ class BadgeConfig {
   final double qrVerticalPercent; // 0.0 - 1.0 (0=atas, 0.5=tengah, 1=bawah)
   /// Posisi vertikal teks nama dalam area konten: 0 = tepi atas, 1 = tepi bawah (top-edge).
   final double namaVerticalPercent;
+
   /// Posisi vertikal teks instansi dalam area konten: 0 = tepi atas, 1 = tepi bawah (top-edge).
   final double instansiVerticalPercent;
+
   /// Posisi vertikal teks no meja dalam area konten: 0 = tepi atas, 1 = tepi bawah (top-edge).
   final double noMejaVerticalPercent;
   final double namaFontSize;

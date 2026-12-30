@@ -141,8 +141,7 @@ class _GuestDetailScreenState extends ConsumerState<GuestDetailScreen> {
                     _DetailRow(
                       icon: Icons.business_outlined,
                       label: AppStrings.instansi,
-                      value:
-                          (guest.instansi != null && guest.instansi!.isNotEmpty)
+                      value: (guest.instansi?.isNotEmpty ?? false)
                           ? guest.instansi!
                           : '-',
                     ),
@@ -150,7 +149,7 @@ class _GuestDetailScreenState extends ConsumerState<GuestDetailScreen> {
                     _DetailRow(
                       icon: Icons.table_restaurant_outlined,
                       label: 'Nomor Meja',
-                      value: (guest.noMeja != null && guest.noMeja!.isNotEmpty)
+                      value: (guest.noMeja?.isNotEmpty ?? false)
                           ? guest.noMeja!
                           : '-',
                     ),

@@ -270,9 +270,10 @@ class _PdfCardExtractScreenState extends ConsumerState<PdfCardExtractScreen> {
   }
 
   Widget _previewArea() {
-    final ratio = _doc == null
+    final doc = _doc;
+    final ratio = doc == null
         ? 1 / 1.414
-        : _doc!.pages.first.width / _doc!.pages.first.height;
+        : doc.pages.first.width / doc.pages.first.height;
     return AspectRatio(
       aspectRatio: ratio,
       child: Stack(

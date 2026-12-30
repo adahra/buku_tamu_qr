@@ -277,8 +277,8 @@ class _KioskOverlay extends StatelessWidget {
           child: CustomPaint(
             painter: _CornerPainter(
               color: Theme.of(context).colorScheme.primary,
-              cornerLength: 30,
-              cornerThickness: 4,
+              cornerLength: scanAreaSize * 0.12,
+              cornerThickness: scanAreaSize * 0.02,
             ),
           ),
         ),
@@ -306,10 +306,10 @@ class _CornerPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;
 
-    const radius = 16.0;
+    final effectiveRadius = size.width.clamp(20, 100) / 8;
     final rrect = RRect.fromRectAndRadius(
       Rect.fromLTWH(0, 0, size.width, size.height),
-      const Radius.circular(radius),
+      Radius.circular(effectiveRadius),
     );
 
     canvas.drawRRect(rrect, paint..style = PaintingStyle.stroke);
@@ -323,31 +323,31 @@ class _CornerPainter extends CustomPainter {
     final path = Path();
 
     path.moveTo(0, cornerLength);
-    path.lineTo(0, radius);
-    path.quadraticBezierTo(0, 0, radius, 0);
+    path.lineTo(0, effectiveRadius);
+    path.quadraticBezierTo(0, 0, effectiveRadius, 0);
     path.lineTo(cornerLength, 0);
     canvas.drawPath(path, cornerPaint);
 
     path.moveTo(size.width - cornerLength, 0);
-    path.lineTo(size.width - radius, 0);
-    path.quadraticBezierTo(size.width, 0, size.width, radius);
+    path.lineTo(size.width - effectiveRadius, 0);
+    path.quadraticBezierTo(size.width, 0, size.width, effectiveRadius);
     path.lineTo(size.width, cornerLength);
     canvas.drawPath(path, cornerPaint);
 
     path.moveTo(size.width, size.height - cornerLength);
-    path.lineTo(size.width, size.height - radius);
+    path.lineTo(size.width, size.height - effectiveRadius);
     path.quadraticBezierTo(
       size.width,
       size.height,
-      size.width - radius,
+      size.width - effectiveRadius,
       size.height,
     );
     path.lineTo(size.width - cornerLength, size.height);
     canvas.drawPath(path, cornerPaint);
 
     path.moveTo(cornerLength, size.height);
-    path.lineTo(radius, size.height);
-    path.quadraticBezierTo(0, size.height, 0, size.height - radius);
+    path.lineTo(effectiveRadius, size.height);
+    path.quadraticBezierTo(0, size.height, 0, size.height - effectiveRadius);
     path.lineTo(0, size.height - cornerLength);
     canvas.drawPath(path, cornerPaint);
   }
