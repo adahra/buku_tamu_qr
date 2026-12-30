@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
@@ -33,6 +34,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   bool _selectionMode = false;
   int _pageLimit = 20;
   bool _isLoadingMore = false;
+  Timer? _searchDebounce;
   List<GuestModel> _cachedGuests = const [];
   int? _cachedTotalCount;
   FilterParams _prevFilterParams = const FilterParams();
@@ -51,11 +53,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     _scrollController.dispose();
     _searchController.removeListener(_onSearchControllerChanged);
     _searchController.dispose();
+    _searchDebounce?.cancel();
     super.dispose();
   }
 
   void _onSearchControllerChanged() {
-    setState(() {});
+    _searchDebounce?.cancel();
+    _searchDebounce = Timer(const Duration(milliseconds: 300), () {
+      if (!mounted) return;
+      setState(() {});
+    });
   }
 
   void _onScroll() {
@@ -141,220 +148,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   }
 
   void _showFilterBottomSheet(BuildContext context) {
-    final currentParams = ref.read(filterParamsProvider);
-
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      builder: (context) => Padding(
-        padding: EdgeInsets.only(
-          bottom: MediaQuery.of(context).viewInsets.bottom,
-        ),
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 40,
-                height: 4,
-                margin: const EdgeInsets.symmetric(vertical: 12),
-                decoration: BoxDecoration(
-                  color: Colors.grey.shade300,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Filter Tamu',
-                      style: Theme.of(context).textTheme.titleLarge
-                          ?.copyWith(fontWeight: FontWeight.w600),
-                    ),
-                    const SizedBox(height: 16),
-                    Text(
-                      'Kehadiran',
-                      style: Theme.of(context).textTheme.labelLarge,
-                    ),
-                    const SizedBox(height: 8),
-                    SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: SegmentedButton<bool?>(
-                        segments: const [
-                          ButtonSegment(
-                            value: null,
-                            label: Text(AppStrings.allGuests),
-                          ),
-                          ButtonSegment(
-                            value: true,
-                            label: Text(AppStrings.filterHadir),
-                            icon: Icon(Icons.check_circle, size: 18),
-                          ),
-                          ButtonSegment(
-                            value: false,
-                            label: Text(AppStrings.filterTidakHadir),
-                            icon: Icon(Icons.cancel, size: 18),
-                          ),
-                        ],
-                        selected: {currentParams.kehadiranFilter},
-                        onSelectionChanged: (v) {
-                          ref.read(filterParamsProvider.notifier).state =
-                              currentParams.copyWith(kehadiranFilter: v.first);
-                        },
-                        multiSelectionEnabled: false,
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    Text(
-                      'Nomor Meja',
-                      style: Theme.of(context).textTheme.labelLarge,
-                    ),
-                    const SizedBox(height: 8),
-                    SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: SegmentedButton<bool?>(
-                        segments: const [
-                          ButtonSegment(
-                            value: null,
-                            label: Text(AppStrings.allGuests),
-                          ),
-                          ButtonSegment(
-                            value: true,
-                            label: Text(AppStrings.filterHasMeja),
-                            icon: Icon(Icons.table_restaurant, size: 18),
-                          ),
-                          ButtonSegment(
-                            value: false,
-                            label: Text(AppStrings.filterNoMeja),
-                            icon: Icon(
-                              Icons.table_restaurant_outlined,
-                              size: 18,
-                            ),
-                          ),
-                        ],
-                        selected: {currentParams.noMejaFilter},
-                        onSelectionChanged: (v) {
-                          ref.read(filterParamsProvider.notifier).state =
-                              currentParams.copyWith(noMejaFilter: v.first);
-                        },
-                        multiSelectionEnabled: false,
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    Text(
-                      'Rentang Tanggal',
-                      style: Theme.of(context).textTheme.labelLarge,
-                    ),
-                    const SizedBox(height: 8),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: OutlinedButton.icon(
-                            icon: const Icon(Icons.calendar_today, size: 18),
-                            label: Text(
-                              currentParams.dateRangeStart != null
-                                  ? 'Mulai: ${currentParams.dateRangeStart!.day}/${currentParams.dateRangeStart!.month}/${currentParams.dateRangeStart!.year}'
-                                  : 'Tanggal Mulai',
-                            ),
-                            onPressed: () async {
-                              final picked = await showDatePicker(
-                                context: context,
-                                initialDate:
-                                    currentParams.dateRangeStart ??
-                                    DateTime.now(),
-                                firstDate: DateTime(2020),
-                                lastDate: DateTime.now().add(
-                                  const Duration(days: 365),
-                                ),
-                              );
-                              if (picked != null) {
-                                ref
-                                    .read(filterParamsProvider.notifier)
-                                    .state = currentParams.copyWith(
-                                  dateRangeStart: picked,
-                                );
-                              }
-                            },
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: OutlinedButton.icon(
-                            icon: const Icon(Icons.calendar_today, size: 18),
-                            label: Text(
-                              currentParams.dateRangeEnd != null
-                                  ? 'Akhir: ${currentParams.dateRangeEnd!.day}/${currentParams.dateRangeEnd!.month}/${currentParams.dateRangeEnd!.year}'
-                                  : 'Tanggal Akhir',
-                            ),
-                            onPressed: () async {
-                              final picked = await showDatePicker(
-                                context: context,
-                                initialDate:
-                                    currentParams.dateRangeEnd ??
-                                    DateTime.now(),
-                                firstDate: DateTime(2020),
-                                lastDate: DateTime.now().add(
-                                  const Duration(days: 365),
-                                ),
-                              );
-                              if (picked != null) {
-                                ref
-                                    .read(filterParamsProvider.notifier)
-                                    .state = currentParams.copyWith(
-                                  dateRangeEnd: picked,
-                                );
-                              }
-                            },
-                          ),
-                        ),
-                      ],
-                    ),
-                    if (currentParams.dateRangeStart != null ||
-                        currentParams.dateRangeEnd != null)
-                      TextButton.icon(
-                        icon: const Icon(Icons.clear, size: 18),
-                        label: const Text('Hapus Filter Tanggal'),
-                        onPressed: () {
-                          ref
-                              .read(filterParamsProvider.notifier)
-                              .state = currentParams.copyWith(
-                            dateRangeStart: null,
-                            dateRangeEnd: null,
-                          );
-                        },
-                      ),
-                    const SizedBox(height: 24),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: OutlinedButton(
-                            onPressed: () {
-                              ref.read(filterParamsProvider.notifier).state =
-                                  const FilterParams();
-                            },
-                            child: const Text('Reset Semua'),
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: FilledButton(
-                            onPressed: () => Navigator.pop(context),
-                            child: const Text('Terapkan'),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 16),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 16),
-            ],
-          ),
-        ),
-      ),
+      builder: (_) => const _FilterBottomSheet(),
     );
   }
 
@@ -443,6 +240,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       dateRangeStart: params.dateRangeStart,
       dateRangeEnd: params.dateRangeEnd,
       noMejaFilter: params.noMejaFilter,
+      instansiFilter: params.instansiFilter,
       sortBy: params.sortBy,
       sortAsc: params.sortAsc,
       limit: null,
@@ -586,6 +384,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       body: Column(
         children: [
           FilterChips(params: filterParams),
+          if (_hasActiveFilter(filterParams))
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  'Total: ${countAsync.asData?.value ?? 0} tamu',
+                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+            ),
           Expanded(
             child: guestsAsync.when(
               data: (guests) => _buildGuestList(
@@ -648,6 +459,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       ),
     );
   }
+
+  bool _hasActiveFilter(FilterParams p) =>
+      (p.searchQuery != null && p.searchQuery!.isNotEmpty) ||
+      p.kehadiranFilter != null ||
+      p.noMejaFilter != null ||
+      (p.instansiFilter != null && p.instansiFilter!.isNotEmpty) ||
+      p.dateRangeStart != null ||
+      p.dateRangeEnd != null;
 
   Widget _buildGuestList(
     List<GuestModel> guests,
@@ -728,6 +547,240 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           onRefresh: _onRefresh,
         );
       },
+    );
+  }
+}
+
+class _FilterBottomSheet extends ConsumerWidget {
+  const _FilterBottomSheet();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final params = ref.watch(filterParamsProvider);
+    final instansiAsync = ref.watch(distinctInstansiProvider);
+    final instansiList = [...(instansiAsync.asData?.value ?? const <String>[])];
+    if (params.instansiFilter != null &&
+        !instansiList.contains(params.instansiFilter)) {
+      instansiList.add(params.instansiFilter!);
+    }
+
+    void update(FilterParams next) {
+      ref.read(filterParamsProvider.notifier).state = next;
+    }
+
+    return Padding(
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.of(context).viewInsets.bottom,
+      ),
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 40,
+              height: 4,
+              margin: const EdgeInsets.symmetric(vertical: 12),
+              decoration: BoxDecoration(
+                color: Colors.grey.shade300,
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Filter Tamu',
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    'Kehadiran',
+                    style: Theme.of(context).textTheme.labelLarge,
+                  ),
+                  const SizedBox(height: 8),
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: SegmentedButton<bool?>(
+                      segments: const [
+                        ButtonSegment(
+                          value: null,
+                          label: Text(AppStrings.allGuests),
+                        ),
+                        ButtonSegment(
+                          value: true,
+                          label: Text(AppStrings.filterHadir),
+                          icon: Icon(Icons.check_circle, size: 18),
+                        ),
+                        ButtonSegment(
+                          value: false,
+                          label: Text(AppStrings.filterTidakHadir),
+                          icon: Icon(Icons.cancel, size: 18),
+                        ),
+                      ],
+                      selected: {params.kehadiranFilter},
+                      onSelectionChanged: (v) =>
+                          update(params.copyWith(kehadiranFilter: v.first)),
+                      multiSelectionEnabled: false,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    'Nomor Meja',
+                    style: Theme.of(context).textTheme.labelLarge,
+                  ),
+                  const SizedBox(height: 8),
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: SegmentedButton<bool?>(
+                      segments: const [
+                        ButtonSegment(
+                          value: null,
+                          label: Text(AppStrings.allGuests),
+                        ),
+                        ButtonSegment(
+                          value: true,
+                          label: Text(AppStrings.filterHasMeja),
+                          icon: Icon(Icons.table_restaurant, size: 18),
+                        ),
+                        ButtonSegment(
+                          value: false,
+                          label: Text(AppStrings.filterNoMeja),
+                          icon: Icon(Icons.table_restaurant_outlined, size: 18),
+                        ),
+                      ],
+                      selected: {params.noMejaFilter},
+                      onSelectionChanged: (v) =>
+                          update(params.copyWith(noMejaFilter: v.first)),
+                      multiSelectionEnabled: false,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    'Instansi',
+                    style: Theme.of(context).textTheme.labelLarge,
+                  ),
+                  const SizedBox(height: 8),
+                  DropdownButtonFormField<String?>(
+                    initialValue: params.instansiFilter,
+                    isExpanded: true,
+                    decoration: const InputDecoration(
+                      border: OutlineInputBorder(),
+                      isDense: true,
+                    ),
+                    items: [
+                      const DropdownMenuItem<String?>(
+                        value: null,
+                        child: Text(AppStrings.allGuests),
+                      ),
+                      for (final instansi in instansiList)
+                        DropdownMenuItem<String?>(
+                          value: instansi,
+                          child: Text(instansi, overflow: TextOverflow.ellipsis),
+                        ),
+                    ],
+                    onChanged: (v) =>
+                        update(params.copyWith(instansiFilter: v)),
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    'Rentang Tanggal',
+                    style: Theme.of(context).textTheme.labelLarge,
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: OutlinedButton.icon(
+                          icon: const Icon(Icons.calendar_today, size: 18),
+                          label: Text(
+                            params.dateRangeStart != null
+                                ? 'Mulai: ${params.dateRangeStart!.day}/${params.dateRangeStart!.month}/${params.dateRangeStart!.year}'
+                                : 'Tanggal Mulai',
+                          ),
+                          onPressed: () async {
+                            final picked = await showDatePicker(
+                              context: context,
+                              initialDate:
+                                  params.dateRangeStart ?? DateTime.now(),
+                              firstDate: DateTime(2020),
+                              lastDate: DateTime.now().add(
+                                const Duration(days: 365),
+                              ),
+                            );
+                            if (picked != null) {
+                              update(params.copyWith(dateRangeStart: picked));
+                            }
+                          },
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: OutlinedButton.icon(
+                          icon: const Icon(Icons.calendar_today, size: 18),
+                          label: Text(
+                            params.dateRangeEnd != null
+                                ? 'Akhir: ${params.dateRangeEnd!.day}/${params.dateRangeEnd!.month}/${params.dateRangeEnd!.year}'
+                                : 'Tanggal Akhir',
+                          ),
+                          onPressed: () async {
+                            final picked = await showDatePicker(
+                              context: context,
+                              initialDate: params.dateRangeEnd ?? DateTime.now(),
+                              firstDate: DateTime(2020),
+                              lastDate: DateTime.now().add(
+                                const Duration(days: 365),
+                              ),
+                            );
+                            if (picked != null) {
+                              update(params.copyWith(dateRangeEnd: picked));
+                            }
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                  if (params.dateRangeStart != null ||
+                      params.dateRangeEnd != null)
+                    TextButton.icon(
+                      icon: const Icon(Icons.clear, size: 18),
+                      label: const Text('Hapus Filter Tanggal'),
+                      onPressed: () => update(
+                        params.copyWith(
+                          dateRangeStart: null,
+                          dateRangeEnd: null,
+                        ),
+                      ),
+                    ),
+                  const SizedBox(height: 24),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: OutlinedButton(
+                          onPressed: () => update(const FilterParams()),
+                          child: const Text('Reset Semua'),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: FilledButton(
+                          onPressed: () => Navigator.pop(context),
+                          child: const Text('Terapkan'),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                ],
+              ),
+            ),
+            const SizedBox(height: 16),
+          ],
+        ),
+      ),
     );
   }
 }

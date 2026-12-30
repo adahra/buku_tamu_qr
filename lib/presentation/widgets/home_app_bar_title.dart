@@ -12,6 +12,7 @@ class HomeAppBarTitle extends StatelessWidget {
         filterParams.searchQuery != null ||
         filterParams.kehadiranFilter != null ||
         filterParams.noMejaFilter != null ||
+        filterParams.instansiFilter != null ||
         filterParams.dateRangeStart != null ||
         filterParams.dateRangeEnd != null;
 

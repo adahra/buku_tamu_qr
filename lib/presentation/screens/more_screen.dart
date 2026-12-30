@@ -226,6 +226,7 @@ class MoreScreen extends ConsumerWidget {
       dateRangeStart: params.dateRangeStart,
       dateRangeEnd: params.dateRangeEnd,
       noMejaFilter: params.noMejaFilter,
+      instansiFilter: params.instansiFilter,
       sortBy: params.sortBy,
       sortAsc: params.sortAsc,
       limit: null,

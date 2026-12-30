@@ -73,6 +73,19 @@ class FilterChips extends ConsumerWidget {
       );
     }
 
+    if (params.instansiFilter != null && params.instansiFilter!.isNotEmpty) {
+      chips.add(
+        _FilterChip(
+          label: 'Instansi: ${params.instansiFilter}',
+          onDeleted: () {
+            ref.read(filterParamsProvider.notifier).state = params.copyWith(
+              instansiFilter: null,
+            );
+          },
+        ),
+      );
+    }
+
     if (params.dateRangeStart != null || params.dateRangeEnd != null) {
       String label = 'Tanggal';
       if (params.dateRangeStart != null && params.dateRangeEnd != null) {
