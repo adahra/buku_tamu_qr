@@ -122,8 +122,7 @@ class GuestRepository {
           ? epochMs
           : existing.checkinAt;
       // Perbarui data lama (jika idUnik beda dari payload baru, tetap update scannedAt)
-      final customFieldsJson = payload.customFields != null &&
-              payload.customFields!.isNotEmpty
+      final customFieldsJson = (payload.customFields?.isNotEmpty ?? false)
           ? jsonEncode(payload.customFields)
           : '{}';
       await (_db.update(
@@ -162,8 +161,7 @@ class GuestRepository {
 
     // Insert baru
     final checkinAtMs = payload.kehadiran == true ? epochMs : null;
-    final customFieldsJson = payload.customFields != null &&
-            payload.customFields!.isNotEmpty
+    final customFieldsJson = (payload.customFields?.isNotEmpty ?? false)
         ? jsonEncode(payload.customFields)
         : '{}';
     final companion = GuestsCompanion(
@@ -257,8 +255,7 @@ class GuestRepository {
             (incomingIdUnik != null ? byIdUnik[incomingIdUnik] : null) ??
             byQrPayload[inc.qrPayload];
         if (existing == null) {
-          final incomingCf =
-              inc.customFields == null || inc.customFields!.isEmpty
+          final incomingCf = (inc.customFields?.isEmpty ?? true)
               ? '{}'
               : jsonEncode(inc.customFields);
           final scanMs = inc.scannedAt.millisecondsSinceEpoch;
@@ -310,8 +307,7 @@ class GuestRepository {
         final mergedNoMeja = _kosong(existing.noMeja) && !_kosong(inc.noMeja)
             ? inc.noMeja
             : existing.noMeja;
-        final incomingCfNonEmpty =
-            inc.customFields != null && inc.customFields!.isNotEmpty;
+        final incomingCfNonEmpty = (inc.customFields?.isNotEmpty ?? false);
         final mergedCustomFields =
             _customFieldsKosong(existing.customFields) && incomingCfNonEmpty
             ? jsonEncode(inc.customFields)
@@ -416,8 +412,9 @@ class GuestRepository {
 
     final conditions = <Expression<bool> Function(Guests)>[];
 
-    if (params.searchQuery != null && params.searchQuery!.isNotEmpty) {
-      final search = params.searchQuery!.toLowerCase();
+    final searchQuery = params.searchQuery;
+    if (searchQuery != null && searchQuery.isNotEmpty) {
+      final search = searchQuery.toLowerCase();
       conditions.add(
         (g) =>
             g.nama.lower().like('%$search%') |
@@ -429,13 +426,15 @@ class GuestRepository {
       conditions.add((g) => g.kehadiran.equals(params.kehadiranFilter!));
     }
 
-    if (params.dateRangeStart != null) {
-      final startMs = params.dateRangeStart!.millisecondsSinceEpoch;
+    final dateRangeStart = params.dateRangeStart;
+    if (dateRangeStart != null) {
+      final startMs = dateRangeStart.millisecondsSinceEpoch;
       conditions.add((g) => g.scannedAt.isBiggerOrEqualValue(startMs));
     }
 
-    if (params.dateRangeEnd != null) {
-      final endMs = params.dateRangeEnd!.millisecondsSinceEpoch;
+    final dateRangeEnd = params.dateRangeEnd;
+    if (dateRangeEnd != null) {
+      final endMs = dateRangeEnd.millisecondsSinceEpoch;
       conditions.add((g) => g.scannedAt.isSmallerOrEqualValue(endMs));
     }
 
@@ -445,6 +444,13 @@ class GuestRepository {
       } else {
         conditions.add((g) => g.noMeja.isNull() | g.noMeja.equals(''));
       }
+    }
+
+    final instansiFilter = params.instansiFilter;
+    if (instansiFilter != null && instansiFilter.isNotEmpty) {
+      conditions.add(
+        (g) => g.instansi.lower().equals(instansiFilter.toLowerCase()),
+      );
     }
 
     if (conditions.isNotEmpty) {
@@ -465,8 +471,9 @@ class GuestRepository {
 
     final conditions = <Expression<bool>>[];
 
-    if (params.searchQuery != null && params.searchQuery!.isNotEmpty) {
-      final search = params.searchQuery!.toLowerCase();
+    final searchQuery = params.searchQuery;
+    if (searchQuery != null && searchQuery.isNotEmpty) {
+      final search = searchQuery.toLowerCase();
       conditions.add(
         (_db.guests.nama).lower().like('%$search%') |
             (_db.guests.instansi).lower().like('%$search%'),
@@ -477,13 +484,15 @@ class GuestRepository {
       conditions.add(_db.guests.kehadiran.equals(params.kehadiranFilter!));
     }
 
-    if (params.dateRangeStart != null) {
-      final startMs = params.dateRangeStart!.millisecondsSinceEpoch;
+    final dateRangeStart = params.dateRangeStart;
+    if (dateRangeStart != null) {
+      final startMs = dateRangeStart.millisecondsSinceEpoch;
       conditions.add(_db.guests.scannedAt.isBiggerOrEqualValue(startMs));
     }
 
-    if (params.dateRangeEnd != null) {
-      final endMs = params.dateRangeEnd!.millisecondsSinceEpoch;
+    final dateRangeEnd = params.dateRangeEnd;
+    if (dateRangeEnd != null) {
+      final endMs = dateRangeEnd.millisecondsSinceEpoch;
       conditions.add(_db.guests.scannedAt.isSmallerOrEqualValue(endMs));
     }
 
@@ -497,6 +506,13 @@ class GuestRepository {
           _db.guests.noMeja.isNull() | _db.guests.noMeja.equals(''),
         );
       }
+    }
+
+    final instansiFilter = params.instansiFilter;
+    if (instansiFilter != null && instansiFilter.isNotEmpty) {
+      conditions.add(
+        _db.guests.instansi.lower().equals(instansiFilter.toLowerCase()),
+      );
     }
 
     if (conditions.isNotEmpty) {
@@ -583,6 +599,43 @@ class GuestRepository {
       thisWeekCount: thisWeekCount,
       uniqueInstansiCount: uniqueInstansiCount,
     );
+  }
+
+  /// Returns distinct non-empty instansi names, ordered alphabetically.
+  Future<List<String>> getDistinctInstansi() async {
+    final rows = await (_db.selectOnly(_db.guests)
+          ..addColumns([_db.guests.instansi])
+          ..where(
+            _db.guests.instansi.isNotNull() &
+                _db.guests.instansi.isNotValue(''),
+          )
+          ..groupBy([_db.guests.instansi])
+          ..orderBy([
+            OrderingTerm.asc(_db.guests.instansi.lower()),
+          ]))
+        .get();
+    return rows
+        .map((r) => r.read(_db.guests.instansi))
+        .whereType<String>()
+        .where((s) => s.trim().isNotEmpty)
+        .toSet()
+        .toList();
+  }
+
+  /// Returns guests for [instansi], ordered by nama A→Z.
+  /// "Tanpa Instansi" matches rows with null/empty instansi; other values are
+  /// matched case-insensitively.
+  Future<List<GuestModel>> getGuestsByInstansi(String instansi) async {
+    final isTanpa = instansi == 'Tanpa Instansi';
+    final query = _db.select(_db.guests)
+      ..where(
+        (t) => isTanpa
+            ? t.instansi.isNull() | t.instansi.equals('')
+            : t.instansi.lower().equals(instansi.toLowerCase()),
+      )
+      ..orderBy([(t) => OrderingTerm.asc(t.nama)]);
+    final rows = await query.get();
+    return rows.map(GuestModel.fromDrift).toList();
   }
 
   /// Returns stats grouped by instansi (company).

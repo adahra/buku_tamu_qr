@@ -279,6 +279,36 @@ void main() {
       );
     });
 
+    test('instansiFilter returns guests matching instansi', () async {
+      await seedTestData();
+
+      final result = await repository.getFiltered(
+        const FilterParams(instansiFilter: 'PT ABC'),
+      );
+
+      expect(result.length, 3);
+      expect(result.every((g) => g.instansi == 'PT ABC'), isTrue);
+    });
+
+    test('instansiFilter is case-insensitive', () async {
+      await seedTestData();
+
+      final result = await repository.getFiltered(
+        const FilterParams(instansiFilter: 'pt def'),
+      );
+
+      expect(result.length, 1);
+      expect(result.single.instansi, 'PT DEF');
+    });
+
+    test('getDistinctInstansi returns unique non-empty instansi', () async {
+      await seedTestData();
+
+      final result = await repository.getDistinctInstansi();
+
+      expect(result, ['CV XYZ', 'PT ABC', 'PT DEF']);
+    });
+
     test('combined filters work together', () async {
       await seedTestData();
 
@@ -490,10 +520,22 @@ void main() {
       expect(count, list.length);
     });
 
+    test('countFiltered matches getFiltered count for instansiFilter', () async {
+      await seedTestData();
+
+      const params = FilterParams(instansiFilter: 'PT ABC');
+      final list = await repository.getFiltered(params);
+      final count = await repository.countFiltered(params);
+
+      expect(count, 3);
+      expect(count, list.length);
+    });
+
     test('countFiltered matches getFiltered count for noMejaFilter', () async {
       await seedTestData();
 
       const params = FilterParams(noMejaFilter: true);
+
       final list = await repository.getFiltered(params);
       final count = await repository.countFiltered(params);
 
@@ -777,6 +819,41 @@ void main() {
       await repository.setSetting('foo', 'bar');
       expect(await repository.getSetting('foo'), 'bar');
       expect(await repository.getSetting('missing'), equals(null));
+    });
+  });
+
+  group('GuestRepository - getGuestsByInstansi', () {
+    Future<void> seed() async {
+      await repository.upsertFromQr(
+        QrPayload(id: 'X1', nama: 'Zara', instansi: 'PT ABC', kehadiran: true),
+      );
+      await repository.upsertFromQr(
+        QrPayload(id: 'X2', nama: 'Budi', instansi: 'PT ABC', kehadiran: false),
+      );
+      await repository.upsertFromQr(
+        QrPayload(id: 'X3', nama: 'Citra', instansi: 'CV XYZ', kehadiran: true),
+      );
+      await repository.upsertFromQr(
+        QrPayload(id: 'X4', nama: 'Ani', instansi: null, kehadiran: false),
+      );
+    }
+
+    test('returns guests for matching instansi sorted by nama', () async {
+      await seed();
+      final result = await repository.getGuestsByInstansi('PT ABC');
+      expect(result.map((g) => g.nama).toList(), ['Budi', 'Zara']);
+    });
+
+    test('is case-insensitive', () async {
+      await seed();
+      final result = await repository.getGuestsByInstansi('pt abc');
+      expect(result.map((g) => g.nama).toList(), ['Budi', 'Zara']);
+    });
+
+    test('Tanpa Instansi returns guests with null or empty instansi', () async {
+      await seed();
+      final result = await repository.getGuestsByInstansi('Tanpa Instansi');
+      expect(result.map((g) => g.nama).toList(), ['Ani']);
     });
   });
 }
