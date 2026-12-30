@@ -101,6 +101,19 @@ final statsByInstansiProvider =
       return repo.getStatsByInstansi();
     });
 
+/// Daftar instansi unik (non-kosong) untuk pilihan filter.
+final distinctInstansiProvider = FutureProvider<List<String>>((ref) async {
+  final repo = ref.watch(guestRepositoryProvider);
+  return repo.getDistinctInstansi();
+});
+
+/// Daftar tamu untuk satu instansi (dipakai bottom sheet detail statistik).
+final instansiGuestsProvider =
+    FutureProvider.family<List<GuestModel>, String>((ref, instansi) {
+      final repo = ref.watch(guestRepositoryProvider);
+      return repo.getGuestsByInstansi(instansi);
+    });
+
 /// Hourly scan counts map (hour -> scan count, 0-23) for timeline.
 final hourlyScanCountProvider = FutureProvider<Map<int, int>>((ref) async {
   final repo = ref.watch(guestRepositoryProvider);
@@ -247,9 +260,9 @@ class CustomFieldConfigNotifier extends StateNotifier<List<CustomFieldConfig>> {
 /// Provider konfigurasi custom field admin. State utama diubah via notifier;
 /// baca di UI dengan `ref.watch(customFieldConfigProvider)`.
 final customFieldConfigProvider =
-    StateNotifierProvider<CustomFieldConfigNotifier, List<CustomFieldConfig>>(
-  (ref) {
-    final repo = ref.watch(guestRepositoryProvider);
-    return CustomFieldConfigNotifier(repo);
-  },
-);
+    StateNotifierProvider<CustomFieldConfigNotifier, List<CustomFieldConfig>>((
+      ref,
+    ) {
+      final repo = ref.watch(guestRepositoryProvider);
+      return CustomFieldConfigNotifier(repo);
+    });
