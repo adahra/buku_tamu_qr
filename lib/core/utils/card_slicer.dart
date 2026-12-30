@@ -29,12 +29,22 @@ class CardGrid {
   }
 }
 
+class SlicedCard {
+  const SlicedCard({required this.image, required this.row, required this.col});
+
+  final img.Image image;
+  final int row;
+  final int col;
+}
+
 class SliceResult {
-  const SliceResult({required this.cards, required this.skippedBlank});
+  const SliceResult({required this.items, required this.skippedBlank});
 
   /// Urutan: atas ke bawah, lalu kiri ke kanan.
-  final List<img.Image> cards;
+  final List<SlicedCard> items;
   final int skippedBlank;
+
+  List<img.Image> get cards => [for (final item in items) item.image];
 }
 
 /// Deteksi selokan putih pada bitmap halaman, pengganti `get_drawings()` PyMuPDF.
@@ -67,7 +77,7 @@ class CardSlicer {
   static SliceResult slice(img.Image page, CardGrid grid) {
     final xs = [for (final f in grid.cutX) (f * page.width).round()];
     final ys = [for (final f in grid.cutY) (f * page.height).round()];
-    final cards = <img.Image>[];
+    final cards = <SlicedCard>[];
     var skipped = 0;
 
     for (var r = 0; r < ys.length - 1; r++) {
@@ -86,10 +96,10 @@ class CardSlicer {
           skipped++;
           continue;
         }
-        cards.add(crop);
+        cards.add(SlicedCard(image: crop, row: r, col: c));
       }
     }
-    return SliceResult(cards: cards, skippedBlank: skipped);
+    return SliceResult(items: cards, skippedBlank: skipped);
   }
 
   /// Aturan mirip `tool/ekstrak_gambar.py`: hanya [A-Za-z0-9_ ], spasi → `_`,

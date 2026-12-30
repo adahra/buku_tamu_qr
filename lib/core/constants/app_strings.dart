@@ -181,6 +181,11 @@ class AppStrings {
   static const toolsPdfRows = 'Baris';
   static const toolsPdfCols = 'Kolom';
   static const toolsPdfPrefix = 'Prefix nama';
+  static const toolsPdfPrefixManual = 'Manual';
+  static const toolsPdfPrefixAuto = 'Otomatis';
+  static const toolsPdfPrefixAutoHint =
+      'Nama diambil dari teks pada tiap kartu (butuh teks asli di PDF)';
+  static const toolsPdfPrefixMode = 'Sumber nama berkas';
   static const toolsPdfCutAll = 'Potong Semua';
   static const toolsPdfCancel = 'Batal';
   static const toolsPdfShareAll = 'Bagikan semua';

@@ -11,6 +11,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:hadir/core/constants/app_strings.dart';
 import 'package:hadir/core/constants/breakpoints.dart';
 import 'package:hadir/core/providers.dart';
+import 'package:hadir/core/utils/card_name_extractor.dart';
 import 'package:hadir/core/utils/card_slicer.dart';
 
 class PdfCardExtractScreen extends ConsumerStatefulWidget {
@@ -33,6 +34,7 @@ class _PdfCardExtractScreenState extends ConsumerState<PdfCardExtractScreen> {
   Uint8List? _preview;
   int _dpi = 250;
   String _prefix = 'KARTU';
+  bool _autoPrefix = false;
   bool _busy = false;
   bool _cutting = false;
   bool _cancel = false;
@@ -122,6 +124,28 @@ class _PdfCardExtractScreenState extends ConsumerState<PdfCardExtractScreen> {
     setState(() => _grid = CardGrid.uniform(cols, rows));
   }
 
+  List<CardTextGlyph> _glyphsFromRaw(PdfPageRawText raw, PdfPage page) {
+    final glyphs = <CardTextGlyph>[];
+    final n = raw.fullText.length < raw.charRects.length
+        ? raw.fullText.length
+        : raw.charRects.length;
+    for (var i = 0; i < n; i++) {
+      final ch = raw.fullText[i];
+      if (ch.trim().isEmpty) continue;
+      final rect = raw.charRects[i];
+      glyphs.add(
+        CardTextGlyph(
+          char: ch,
+          left: rect.left / page.width,
+          top: 1 - rect.top / page.height,
+          right: rect.right / page.width,
+          bottom: 1 - rect.bottom / page.height,
+        ),
+      );
+    }
+    return glyphs;
+  }
+
   Future<void> _cutAll() async {
     final doc = _doc;
     if (doc == null || _busy) return;
@@ -145,12 +169,34 @@ class _PdfCardExtractScreenState extends ConsumerState<PdfCardExtractScreen> {
       if (_cancel) break;
       try {
         final page = await _render(doc, p, _dpi);
+        var glyphs = const <CardTextGlyph>[];
+        if (_autoPrefix) {
+          try {
+            final raw = await doc.pages[p].loadText();
+            if (raw != null) glyphs = _glyphsFromRaw(raw, doc.pages[p]);
+          } catch (e) {
+            debugPrint('page ${p + 1} text extract gagal: $e');
+          }
+        }
         final result = CardSlicer.slice(page, _grid);
         skippedBlankTotal += result.skippedBlank;
-        for (final card in result.cards) {
+        for (final item in result.items) {
           if (_cancel) break;
+          final card = item.image;
           final nextNo = cardNo + 1;
-          final name = 'kartu_${nextNo.toString().padLeft(3, '0')}_$prefix.jpg';
+          final cardPrefix = _autoPrefix
+              ? CardSlicer.sanitizePrefix(
+                  CardNameExtractor.nameForCell(
+                        glyphs: glyphs,
+                        grid: _grid,
+                        row: item.row,
+                        col: item.col,
+                      ) ??
+                      prefix,
+                )
+              : prefix;
+          final name =
+              'kartu_${nextNo.toString().padLeft(3, '0')}_$cardPrefix.jpg';
           final path = '$dir/$name';
           final ok = await service.writeAsBytes(
             path,
@@ -361,38 +407,54 @@ class _PdfCardExtractScreenState extends ConsumerState<PdfCardExtractScreen> {
                   ],
                 ),
                 const SizedBox(height: 12),
-                Row(
-                  children: [
-                    Expanded(
-                      child: DropdownButtonFormField<int>(
-                        key: ValueKey('dpi-$_dpi'),
-                        initialValue: _dpi,
-                        decoration: const InputDecoration(
-                          labelText: AppStrings.toolsPdfDpi,
-                          border: OutlineInputBorder(),
-                        ),
-                        items: [
-                          for (final dpi in _dpiOptions)
-                            DropdownMenuItem(value: dpi, child: Text('$dpi')),
-                        ],
-                        onChanged: (v) {
-                          if (v != null) setState(() => _dpi = v);
-                        },
-                      ),
+                DropdownButtonFormField<int>(
+                  key: ValueKey('dpi-$_dpi'),
+                  initialValue: _dpi,
+                  decoration: const InputDecoration(
+                    labelText: AppStrings.toolsPdfDpi,
+                    border: OutlineInputBorder(),
+                  ),
+                  items: [
+                    for (final dpi in _dpiOptions)
+                      DropdownMenuItem(value: dpi, child: Text('$dpi')),
+                  ],
+                  onChanged: (v) {
+                    if (v != null) setState(() => _dpi = v);
+                  },
+                ),
+                const SizedBox(height: 12),
+                SegmentedButton<bool>(
+                  segments: const [
+                    ButtonSegment(
+                      value: false,
+                      label: Text(AppStrings.toolsPdfPrefixManual),
+                      icon: Icon(Icons.edit),
                     ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: TextFormField(
-                        initialValue: _prefix,
-                        decoration: const InputDecoration(
-                          labelText: AppStrings.toolsPdfPrefix,
-                          border: OutlineInputBorder(),
-                        ),
-                        onChanged: (v) => _prefix = v,
-                      ),
+                    ButtonSegment(
+                      value: true,
+                      label: Text(AppStrings.toolsPdfPrefixAuto),
+                      icon: Icon(Icons.auto_awesome),
                     ),
                   ],
+                  selected: {_autoPrefix},
+                  onSelectionChanged: (selection) =>
+                      setState(() => _autoPrefix = selection.first),
                 ),
+                const SizedBox(height: 8),
+                if (_autoPrefix)
+                  Text(
+                    AppStrings.toolsPdfPrefixAutoHint,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  )
+                else
+                  TextFormField(
+                    initialValue: _prefix,
+                    decoration: const InputDecoration(
+                      labelText: AppStrings.toolsPdfPrefix,
+                      border: OutlineInputBorder(),
+                    ),
+                    onChanged: (v) => _prefix = v,
+                  ),
                 const SizedBox(height: 16),
                 if (_busy) ...[
                   const LinearProgressIndicator(),
