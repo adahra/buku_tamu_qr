@@ -192,10 +192,7 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
           if (size.width <= 0 || size.height <= 0) {
             return const SizedBox.shrink();
           }
-          final scanAreaSize = size.width * 0.7;
-          final left = (size.width - scanAreaSize) / 2;
-          final top = (size.height - scanAreaSize) / 2;
-          final scanRect = Rect.fromLTWH(left, top, scanAreaSize, scanAreaSize);
+          final scanRect = Rect.fromLTWH(0, 0, size.width, size.height);
 
           return Stack(
             children: [

@@ -339,13 +339,7 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen>
         if (size.width <= 0 || size.height <= 0 || camera == null) {
           return const SizedBox.shrink();
         }
-        final scanAreaSize = size.width * 0.7;
-        final scanRect = Rect.fromLTWH(
-          (size.width - scanAreaSize) / 2,
-          (size.height - scanAreaSize) / 2,
-          scanAreaSize,
-          scanAreaSize,
-        );
+        final scanRect = Rect.fromLTWH(0, 0, size.width, size.height);
         return Stack(
           children: [
             MobileScanner(
