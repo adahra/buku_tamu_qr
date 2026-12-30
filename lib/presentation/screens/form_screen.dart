@@ -33,12 +33,24 @@ class _FormScreenState extends ConsumerState<FormScreen> {
   @override
   void initState() {
     super.initState();
-    if (widget.qrPayload != null) {
-      _namaController.text = widget.qrPayload!.nama ?? '';
-      _instansiController.text = widget.qrPayload!.instansi ?? '';
-      _noMejaController.text = widget.qrPayload!.noMeja ?? '';
-      _kehadiran = widget.qrPayload!.kehadiran;
-      _existingCustomFields = widget.qrPayload!.customFields;
+    final payload = widget.qrPayload;
+    if (payload != null) {
+      _namaController.text = payload.nama ?? '';
+      _instansiController.text = payload.instansi ?? '';
+      _noMejaController.text = payload.noMeja ?? '';
+      _kehadiran = payload.kehadiran;
+      _existingCustomFields = payload.customFields;
+    }
+    // Buat controller field kustom di initState, bukan di build, agar
+    // lifecycle controller terikat pada State (tidak terakses setelah dispose).
+    final configs = ref.read(customFieldConfigProvider);
+    for (final c in configs) {
+      _customControllers.putIfAbsent(
+        c.key,
+        () => TextEditingController(
+          text: (_existingCustomFields?[c.key]?.toString() ?? ''),
+        ),
+      );
     }
   }
 
@@ -47,12 +59,14 @@ class _FormScreenState extends ConsumerState<FormScreen> {
     _namaController.dispose();
     _instansiController.dispose();
     _noMejaController.dispose();
-    for (final c in _customControllers.values) { c.dispose(); }
+    for (final c in _customControllers.values) {
+      c.dispose();
+    }
     super.dispose();
   }
 
   Future<void> _save() async {
-    if (!_formKey.currentState!.validate()) return;
+    if (!(_formKey.currentState?.validate() ?? false)) return;
 
     final configs = ref.read(customFieldConfigProvider);
     final customFields = <String, String>{};
@@ -133,38 +147,40 @@ class _FormScreenState extends ConsumerState<FormScreen> {
     final configs = ref.watch(customFieldConfigProvider);
     if (configs.isEmpty) return const [];
 
-    // Pastikan setiap field punya controller dan diisi nilai awal sekali.
+    // Controller sudah dibuat di initState; buat controller untuk config baru
+    // yang muncul belakangan (mis. admin menambah saat form terbuka) tanpa
+    // mengganti yang sudah ada.
     for (final c in configs) {
-      {
-        _customControllers.putIfAbsent(
+      _customControllers.putIfAbsent(
         c.key,
         () => TextEditingController(
           text: (_existingCustomFields?[c.key]?.toString() ?? ''),
         ),
       );
-      }
     }
 
     return [
       const SizedBox(height: 16),
-      ...configs.expand((c) => [
-        TextFormField(
-          controller: _customControllers[c.key],
-          decoration: InputDecoration(
-            labelText: c.label + (c.required ? ' *' : ''),
-            hintText: 'Masukkan ${c.label.toLowerCase()}',
+      ...configs.expand(
+        (c) => [
+          TextFormField(
+            controller: _customControllers[c.key],
+            decoration: InputDecoration(
+              labelText: c.label + (c.required ? ' *' : ''),
+              hintText: 'Masukkan ${c.label.toLowerCase()}',
+            ),
+            validator: c.required
+                ? (v) => (v == null || v.trim().isEmpty) ? 'Wajib diisi' : null
+                : null,
+            keyboardType: c.type == CustomFieldType.number
+                ? TextInputType.number
+                : c.type == CustomFieldType.email
+                ? TextInputType.emailAddress
+                : TextInputType.text,
           ),
-          validator: c.required
-              ? (v) => (v == null || v.trim().isEmpty) ? 'Wajib diisi' : null
-              : null,
-          keyboardType: c.type == CustomFieldType.number
-              ? TextInputType.number
-              : c.type == CustomFieldType.email
-                  ? TextInputType.emailAddress
-                  : TextInputType.text,
-        ),
-        const SizedBox(height: 12),
-      ]),
+          const SizedBox(height: 12),
+        ],
+      ),
       const SizedBox(height: 24),
     ];
   }
