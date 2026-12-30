@@ -603,17 +603,16 @@ class GuestRepository {
 
   /// Returns distinct non-empty instansi names, ordered alphabetically.
   Future<List<String>> getDistinctInstansi() async {
-    final rows = await (_db.selectOnly(_db.guests)
-          ..addColumns([_db.guests.instansi])
-          ..where(
-            _db.guests.instansi.isNotNull() &
-                _db.guests.instansi.isNotValue(''),
-          )
-          ..groupBy([_db.guests.instansi])
-          ..orderBy([
-            OrderingTerm.asc(_db.guests.instansi.lower()),
-          ]))
-        .get();
+    final rows =
+        await (_db.selectOnly(_db.guests)
+              ..addColumns([_db.guests.instansi])
+              ..where(
+                _db.guests.instansi.isNotNull() &
+                    _db.guests.instansi.isNotValue(''),
+              )
+              ..groupBy([_db.guests.instansi])
+              ..orderBy([OrderingTerm.asc(_db.guests.instansi.lower())]))
+            .get();
     return rows
         .map((r) => r.read(_db.guests.instansi))
         .whereType<String>()
@@ -630,7 +629,9 @@ class GuestRepository {
     final query = _db.select(_db.guests)
       ..where(
         (t) => isTanpa
-            ? t.instansi.isNull() | t.instansi.equals('')
+            ? t.instansi.isNull() |
+                  t.instansi.equals('') |
+                  t.instansi.lower().equals('tanpa instansi')
             : t.instansi.lower().equals(instansi.toLowerCase()),
       )
       ..orderBy([(t) => OrderingTerm.asc(t.nama)]);

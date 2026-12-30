@@ -520,16 +520,19 @@ void main() {
       expect(count, list.length);
     });
 
-    test('countFiltered matches getFiltered count for instansiFilter', () async {
-      await seedTestData();
+    test(
+      'countFiltered matches getFiltered count for instansiFilter',
+      () async {
+        await seedTestData();
 
-      const params = FilterParams(instansiFilter: 'PT ABC');
-      final list = await repository.getFiltered(params);
-      final count = await repository.countFiltered(params);
+        const params = FilterParams(instansiFilter: 'PT ABC');
+        final list = await repository.getFiltered(params);
+        final count = await repository.countFiltered(params);
 
-      expect(count, 3);
-      expect(count, list.length);
-    });
+        expect(count, 3);
+        expect(count, list.length);
+      },
+    );
 
     test('countFiltered matches getFiltered count for noMejaFilter', () async {
       await seedTestData();
@@ -854,6 +857,20 @@ void main() {
       await seed();
       final result = await repository.getGuestsByInstansi('Tanpa Instansi');
       expect(result.map((g) => g.nama).toList(), ['Ani']);
+    });
+
+    test('Tanpa Instansi also includes literal Tanpa Instansi rows', () async {
+      await seed();
+      await repository.upsertFromQr(
+        QrPayload(
+          id: 'X5',
+          nama: 'Bambang',
+          instansi: 'Tanpa Instansi',
+          kehadiran: false,
+        ),
+      );
+      final result = await repository.getGuestsByInstansi('Tanpa Instansi');
+      expect(result.map((g) => g.nama).toList(), ['Ani', 'Bambang']);
     });
   });
 }

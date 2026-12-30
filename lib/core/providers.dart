@@ -108,11 +108,13 @@ final distinctInstansiProvider = FutureProvider<List<String>>((ref) async {
 });
 
 /// Daftar tamu untuk satu instansi (dipakai bottom sheet detail statistik).
-final instansiGuestsProvider =
-    FutureProvider.family<List<GuestModel>, String>((ref, instansi) {
-      final repo = ref.watch(guestRepositoryProvider);
-      return repo.getGuestsByInstansi(instansi);
-    });
+final instansiGuestsProvider = FutureProvider.family<List<GuestModel>, String>((
+  ref,
+  instansi,
+) {
+  final repo = ref.watch(guestRepositoryProvider);
+  return repo.getGuestsByInstansi(instansi);
+});
 
 /// Hourly scan counts map (hour -> scan count, 0-23) for timeline.
 final hourlyScanCountProvider = FutureProvider<Map<int, int>>((ref) async {
@@ -130,6 +132,7 @@ extension GuestProviders on WidgetRef {
     invalidate(guestListProvider);
     invalidate(statsProvider);
     invalidate(statsByInstansiProvider);
+    invalidate(instansiGuestsProvider);
   }
 }
 
