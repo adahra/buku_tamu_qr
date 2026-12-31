@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:csv/csv.dart';
 
-const source = 'TUTUP TAHUN 2026_2027 - List Tempat Duduk A.csv';
+const source = 'ListTempatDuduk.csv';
 const output = 'import_ready.csv';
 
 final _csv = Csv();
