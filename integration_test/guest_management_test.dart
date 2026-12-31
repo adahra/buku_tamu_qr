@@ -5,8 +5,8 @@ import 'package:go_router/go_router.dart';
 import 'package:integration_test/integration_test.dart';
 
 import 'package:hadir/core/constants/app_strings.dart';
-import 'package:hadir/core/models/filter_params.dart';
 import 'package:hadir/core/providers.dart';
+import 'package:hadir/domain/models/guest.dart';
 import 'package:hadir/domain/models/qr_payload.dart';
 
 import 'app_bootstrap.dart';
@@ -85,10 +85,11 @@ void main() {
       await tester.drag(find.text('HapusSaya'), const Offset(-500, 0));
       await tester.pumpAndSettle();
 
-      // konfirmasi hapus ('Hapus'), lalu verifikasi PIN ('Lanjut')
-      await tester.tap(find.widgetWithText(FilledButton, 'Hapus'));
-      await tester.pumpAndSettle();
+      // gerbang PIN dulu (default 123456), lalu dialog konfirmasi hapus
+      await tester.enterText(find.byType(TextField).first, '123456');
       await tester.tap(find.widgetWithText(FilledButton, 'Lanjut'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(FilledButton, 'Hapus'));
       await tester.pumpAndSettle();
 
       expect(find.text('HapusSaya'), findsNothing);
@@ -117,37 +118,34 @@ void main() {
       final container = ProviderScope.containerOf(
         tester.element(find.byType(Navigator).first),
       );
+      // Seed deterministik via mergeGuests: scannedAt naik per tamu → urutan
+      // list (scannedAt DESC) pasti Tamu 24 di atas ... Tamu 00 di bawah.
       final repo = container.read(guestRepositoryProvider);
-      for (var i = 0; i < 25; i++) {
-        await repo.upsertFromQr(
-          QrPayload(id: 'p$i', nama: 'Tamu ${i.toString().padLeft(2, '0')}'),
-        );
+      final base = DateTime.now().subtract(const Duration(hours: 1));
+      await repo.mergeGuests([
+        for (var i = 0; i < 25; i++)
+          GuestModel(
+            id: 0,
+            qrPayload: 'seed-$i',
+            nama: 'Tamu ${i.toString().padLeft(2, '0')}',
+            scannedAt: base.add(Duration(seconds: i)),
+            createdAt: base.add(Duration(seconds: i)),
+          ),
+      ]);
+      refreshGuestData(container);
+      await tester.pumpAndSettle();
+
+      // Halaman pertama: tamu terbaru di atas
+      expect(find.text('Tamu 24'), findsOneWidget);
+      expect(find.text('Tamu 00'), findsNothing);
+
+      // Scroll ke bawah sampai load-more memuat halaman berikutnya
+      final scrollable = find.byType(Scrollable).first;
+      for (var i = 0; i < 12 && find.text('Tamu 00').evaluate().isEmpty; i++) {
+        await tester.drag(scrollable, const Offset(0, -400));
+        await tester.pumpAndSettle();
       }
-      // refresh data - must match home screen's effectiveParams (limit=20, offset=0)
-      final listParams = const FilterParams().copyWith(limit: 20, offset: 0);
-      container.invalidate(filteredGuestListProvider(listParams));
-      container.invalidate(filteredGuestCountProvider(const FilterParams()));
-      container.invalidate(guestListProvider);
-      container.invalidate(statsProvider);
-      container.invalidate(statsByInstansiProvider);
-      await tester.pumpAndSettle();
-      // pull-to-refresh gesture to force reload
-      await tester.drag(find.text('Tamu 00'), const Offset(0, 400));
-      await tester.pumpAndSettle();
-
       expect(find.text('Tamu 00'), findsOneWidget);
-
-      // scroll down (load more / reveal later items)
-      await tester.drag(find.text('Tamu 00'), const Offset(0, -600));
-      await tester.pumpAndSettle();
-      await tester.drag(find.byType(Scrollable).first, const Offset(0, -600));
-      await tester.pumpAndSettle();
-
-      final laterVisible =
-          find.text('Tamu 20').evaluate().isNotEmpty ||
-          find.text('Tamu 24').evaluate().isNotEmpty ||
-          find.text('Tamu 15').evaluate().isNotEmpty;
-      expect(laterVisible, isTrue);
     });
   });
 }

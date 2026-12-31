@@ -29,11 +29,8 @@ void main() {
       await repo.upsertFromQr(
         QrPayload(id: 'st2', nama: 'Tidak Satu', kehadiran: false),
       );
-      container.invalidate(statsProvider);
-      container.invalidate(statsByInstansiProvider);
-      container.invalidate(filteredGuestListProvider);
-      container.invalidate(filteredGuestCountProvider);
-      container.invalidate(guestListProvider);
+      refreshGuestData(container);
+      await tester.pumpAndSettle();
 
       await tester.tap(find.text('Statistik').last);
       await tester.pumpAndSettle();
@@ -70,11 +67,7 @@ void main() {
       final payload = parseBackupJson(json);
       await repo.restoreFromBackup(payload);
 
-      container.invalidate(filteredGuestListProvider);
-      container.invalidate(filteredGuestCountProvider);
-      container.invalidate(guestListProvider);
-      container.invalidate(statsProvider);
-      container.invalidate(statsByInstansiProvider);
+      refreshGuestData(container);
       await tester.pumpAndSettle();
 
       await tester.tap(find.text('Tamu').last);
@@ -97,17 +90,28 @@ void main() {
       );
       final repo = container.read(guestRepositoryProvider);
       await repo.upsertFromQr(QrPayload(id: 'c1', nama: 'Akan Dihapus'));
-      container.invalidate(filteredGuestListProvider);
-      container.invalidate(filteredGuestCountProvider);
-      container.invalidate(guestListProvider);
-      container.invalidate(statsProvider);
-      container.invalidate(statsByInstansiProvider);
+      refreshGuestData(container);
       await tester.pumpAndSettle();
 
       await tester.tap(find.text('Lainnya').last);
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Hapus Semua Data'));
+      await tester.scrollUntilVisible(
+        find.text('Kosongkan Semua Data'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.tap(find.text('Kosongkan Semua Data'));
       await tester.pumpAndSettle();
+
+      // Gerbang PIN dulu (default 123456)
+      await tester.tap(find.byType(TextField).first);
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).first, '123456');
+      await tester.pump();
+      await tester.tap(find.widgetWithText(FilledButton, 'Lanjut'));
+      await tester.pumpAndSettle();
+      // ignore: avoid_print
+      print('TEXTS: ' + tester.widgetList<Text>(find.byType(Text)).map((t) => t.data).where((d) => d != null).join(' | '));
 
       expect(find.text(AppStrings.clearAllTitle), findsOneWidget);
       await tester.tap(

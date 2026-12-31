@@ -23,7 +23,7 @@ void main() {
 
       await tester.tap(find.text('Lainnya').last);
       await tester.pumpAndSettle();
-      expect(find.text('Pengaturan'), findsOneWidget);
+      expect(find.text('Impor CSV'), findsOneWidget);
 
       await tester.tap(find.text('Tamu').last);
       await tester.pumpAndSettle();
@@ -46,7 +46,7 @@ void main() {
       }
 
       await openAndBack('/tools', find.text(AppStrings.toolsTitle));
-      await openAndBack('/help', find.text(AppStrings.helpTitle));
+      await openAndBack('/help', find.text('Bantuan'));
       await openAndBack('/badge-designer', find.text(AppStrings.badgeTitle));
       await openAndBack('/pin-change', find.text(AppStrings.pinChangeTitle));
       await openAndBack('/printer', find.text('Pengaturan Printer'));
@@ -60,10 +60,23 @@ void main() {
       await tester.tap(find.text('Lainnya').last);
       await tester.pumpAndSettle();
 
-      expect(find.text('Impor dari CSV'), findsOneWidget);
+      expect(find.text('Impor CSV'), findsOneWidget);
       expect(find.text('Desain Badge'), findsOneWidget);
-      expect(find.text('Alat & Utilitas'), findsOneWidget);
-      expect(find.text('Bantuan & Feedback'), findsOneWidget);
+
+      final scrollable = find.byType(Scrollable).first;
+      await tester.scrollUntilVisible(
+        find.text('Alat'),
+        200,
+        scrollable: scrollable,
+      );
+      expect(find.text('Alat'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('FAQ & Bantuan'),
+        200,
+        scrollable: scrollable,
+      );
+      expect(find.text('FAQ & Bantuan'), findsOneWidget);
+      expect(find.text('Kirim Masukan'), findsOneWidget);
     });
   });
 }

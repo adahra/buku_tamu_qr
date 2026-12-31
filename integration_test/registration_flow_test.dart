@@ -49,13 +49,22 @@ void main() {
       addTearDown(() => db.close());
 
       final router = GoRouter.of(tester.element(find.byType(Navigator).first));
-      final payload = QrPayload(id: 'dup-1', nama: 'Sari', instansi: 'X');
+      final payload = QrPayload(
+        id: 'dup-1',
+        nama: 'Sari',
+        instansi: 'X',
+        kehadiran: true,
+      );
 
       router.push('/form', extra: {'qrPayload': payload, 'kioskMode': false});
       await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(FilledButton, AppStrings.save));
       await tester.pumpAndSettle();
       expect(find.text('Sari'), findsOneWidget);
+
+      // Biarkan snackbar simpan sukses hilang agar snackbar duplikat tidak antre.
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
 
       router.push('/form', extra: {'qrPayload': payload, 'kioskMode': false});
       await tester.pumpAndSettle();
@@ -113,7 +122,7 @@ void main() {
       router.push(
         '/form',
         extra: {
-          'qrPayload': QrPayload(id: 'k1', nama: 'Tamu Kiosk'),
+          'qrPayload': QrPayload(id: 'k1', nama: 'Tamu Kiosk', kehadiran: true),
           'kioskMode': true,
         },
       );
